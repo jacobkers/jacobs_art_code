@@ -116,21 +116,31 @@ for Field_colidx=1:LH
      else
         artval_col=ValuesIN_num(:,Field_colidx);
     end
-    colname=strcat(ColLetters(Field_colidx),'2');
+    if Field_colidx<27
+        ColName=ColLetters(Field_colidx);
+    else
+        ColName=strcat('A',ColLetters(Field_colidx)); %next 26....
+    end
+    colname=strcat(ColName,'2');
     xlswrite(strcat(InPath,targetfile),artval_col,'Sheet1',colname);  
      dum=1;
 end
 end
 
 
-%% write an extra column, processed from separate 'ranking' file
+%% write extra columns, processed from separate 'ranking' file
 if 1 
     [RankingCol,Fit2ShowCol,MisCatCol]=Get_ClickRanking(InPath,ValuesIN_num);
-    colname1=strcat(ColLetters(LH+1),'2');
+    
+    if (LH+1)<27, colname1=strcat(ColLetters(LH+1),'2');else 
+                  colname1=strcat('A',ColLetters(LH-26+1),'2'); end
+    if (LH+2)<27, colname2=strcat(ColLetters(LH+2),'2');else 
+                  colname2=strcat('A',ColLetters(LH-26+2),'2'); end
+    if (LH+3)<27, colname3=strcat(ColLetters(LH+3),'2');else 
+                  colname3=strcat('A',ColLetters(LH-26+3),'2'); end    
+        
     xlswrite(strcat(InPath,targetfile),RankingCol,'Sheet1',colname1);
-    colname2=strcat(ColLetters(LH+2),'2');
     xlswrite(strcat(InPath,targetfile),Fit2ShowCol,'Sheet1',colname2);
-    colname3=strcat(ColLetters(LH+3),'2');
     xlswrite(strcat(InPath,targetfile),MisCatCol,'Sheet1',colname3);
 end
 

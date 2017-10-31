@@ -74,7 +74,7 @@ artnamelist=(fullartfilenamelist(2,:))';
     case 8,  row_candidates=find((strcmp(Type,'Panorama'))&(strcmp(Technique,'Oil/Acrylic')));  
     case 9, row_candidates=find((strcmp(Place,'Dana')));
     case 10,row_candidates=find((strcmp(Place,'Jacob'))&(Ranking==0));
-    case 11,row_candidates=find(strcmp(Type,'portrait/model')&(Ranking==0)); 
+    case 11,row_candidates=find(strcmp(Type,'antropomorphic')&(Ranking==0)); 
     case 12,row_candidates=find(strcmp(Type,'postcard')&(Ranking==0)); 
  end
  LC=length(row_candidates);
