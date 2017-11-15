@@ -11,9 +11,6 @@ function A030_ReadWriteDataBase_AddCols
 %
 %References: %Jacob Kers 2017 %
 %:JWJK_A-------------------------------------------------------------------
-
-
-%------------------------------------------------------------------------
 close all;
 InPath='D:\jkerssemakers\My Documents\JK Art Recent\2016_11_16 WebsiteStuff\'
 ImageSourcePath='D:\jkerssemakers\My Documents\JK Art Recent\2016_11_16 WebsiteStuff\DataBase_Works\'
@@ -148,6 +145,7 @@ function [RankingCol,Fit2ShowCol,MisCatCol]=Get_ClickRanking(InPath,ValuesIN_num
 %JWJK_C:
 %read a click-ranked table of file index and rank; build a column from
 %these. empty elements are left at 0
+%Note that re-ranking overrrules earlier occurences of same entry
 %:JWJK_C
 [Ranked,~]=xlsread(strcat(InPath,'Ranking By Type.xlsx'));
 [Rd,~]=size(Ranked);
@@ -156,11 +154,11 @@ Indices=ValuesIN_num(:,1);
 RankingCol=zeros(Ra,1);
 Fit2ShowCol=zeros(Ra,1);
 MisCatCol=zeros(Ra,1);
-for ii=1:Rd
-    FileIndex=Ranked(ii,1);
-    RankingCol(FileIndex==Indices)=Ranked(ii,2);   
-    Fit2ShowCol(FileIndex==Indices)=1.0*(Ranked(ii,3)>50);
-    MisCatCol(FileIndex==Indices)=Ranked(ii,4);  
+for ii=1:Rd  
+    FileIndex=Ranked(ii,2);
+    RankingCol(FileIndex==Indices)=Ranked(ii,3);   
+    Fit2ShowCol(FileIndex==Indices)=1.0*(Ranked(ii,4)>50);
+    MisCatCol(FileIndex==Indices)=Ranked(ii,5);  
 end
 dum=1;
 

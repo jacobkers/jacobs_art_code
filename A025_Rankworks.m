@@ -53,6 +53,7 @@ artnamelist=(fullartfilenamelist(2,:))';
  col_technique=find(strcmp(Headers,'technique')); %identify type column
  col_filename=find(strcmp(Headers,'filename')); %identify type column
  col_ranked=find(strcmp(Headers,'ranking')); %identify type column
+ col_year=find(strcmp(Headers,'year')); %identify type column
  
  
  FileIndex=numdat(1:end,col_index);
@@ -61,8 +62,9 @@ artnamelist=(fullartfilenamelist(2,:))';
  Technique=txtdat(2:end,col_technique);
  FileName=txtdat(2:end,col_filename);
  Ranking=numdat(1:end,col_ranked);
+ Year=numdat(1:end,col_year);
  
- switch 11
+ switch 16
     case 1,row_candidates=find((strcmp(Type,'Panorama'))&(strcmp(Technique,'Col.Drawing'))); 
     case 2,row_candidates=find((strcmp(Type,'other'))&(strcmp(Place,'Katwijk'))); 
     case 3,row_candidates=find((strcmp(Type,'portrait/model'))); 
@@ -76,6 +78,10 @@ artnamelist=(fullartfilenamelist(2,:))';
     case 10,row_candidates=find((strcmp(Place,'Jacob'))&(Ranking==0));
     case 11,row_candidates=find(strcmp(Type,'antropomorphic')&(Ranking==0)); 
     case 12,row_candidates=find(strcmp(Type,'postcard')&(Ranking==0)); 
+    case 13,row_candidates=find((strcmp(Place,'Academy/Course'))&(Ranking==0));
+    case 14,row_candidates=find(strcmp(Type,'objects')&(Ranking==0)&(Year>=2007));
+    case 15,row_candidates=find(strcmp(Type,'panorama')&(Ranking<=60));  %re-ranks
+    case 16,row_candidates=find(strcmp(Type,'country')&(Ranking==0));
  end
  LC=length(row_candidates);
  [~,shuffle_idx]=sort(rand(1,LC));
