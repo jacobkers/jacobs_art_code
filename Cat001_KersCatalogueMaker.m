@@ -11,23 +11,15 @@ close all;
 imagedatabase_list='D:\jkerssemakers\My Documents\JK Art Archive\Art_Images 2016 and before\';
 projects_path='D:\jkerssemakers\My Documents\JK Art Recent\';
 
-expo='Revaleiland2016'; 
+expo='OWH'; 
 switch expo     
-    case 'Revaleiland2016'
+    case 'OWH'
         excelname='Catalogus Revaleiland.xlsx';
         initval.justify=0;
         initval.oneperline=0;
-        thinworks=1;
-        if thinworks
-            initval.stripwidth=165; %10;  %25 %165 max
-            initval.striplength=ceil(40*initval.stripwidth);   %2000;  64 fits nice
-            initval.blanklabels=0;
-        else
-            initval.stripwidth=4*165; %10;  %25 %165 max
-            initval.striplength=ceil(30*initval.stripwidth/2.3);   %2000;  64 fits nice
-            initval.blanklabels=0;
-        end
-        
+        initval.stripwidth=165; %10;  %25 %165 max
+        initval.striplength=ceil(40*initval.stripwidth);   %2000;  64 fits nice
+        initval.blanklabels=0;       
         initval.spacecolor=255;%230;%  230; %220;
         initval.ribbcolor=255;
         ribb=ceil(initval.stripwidth/10);        
@@ -35,8 +27,18 @@ end
 
 %% collect image sources, info
 LabelList=Scroll_ImageDirs(pwd,'Numberlist*.jpg');
+
+
+
+
+
 ExpoSource=Scroll_ImageDirs(projects_path,excelname);
 [catnums,cattext]= xlsread(strcat(ExpoSource(1).dirname,'\',ExpoSource(1).filname));
+
+
+
+
+
 
 
 %% initializations; set blank strips; define the size of the strips; 
@@ -53,7 +55,7 @@ ribb_im=zeros(ribb,initval.striplength,3)+initval.ribbcolor;     %in between row
         if isempty(ImageSource(1).filname), 
             disp(strcat('image not found:',FileName));
         else            
-            Write_catalogue_line(FileName,catnums,ImIdx);
+            Cat_100_Write_catalogue_line(FileName,catnums,ImIdx);
             
             %% load and combine art and label
             artim=imread(strcat(ImageSource(1).dirname,'\',ImageSource(1).filname));
@@ -114,16 +116,7 @@ ribb_im=zeros(ribb,initval.striplength,3)+initval.ribbcolor;     %in between row
     bandheightcm=118.9*initval.stripwidth/c
     
 
-    function Write_catalogue_line(FileName,catnums,ImIdx);
-        %build catalogue text line
-        placeno=num2str((catnums(ImIdx,1)));
-        width=num2str((catnums(ImIdx,4)));
-        height=num2str(catnums(ImIdx,5));
-        tech=char(cattext(ImIdx+1,3));
-        price=num2str((catnums(ImIdx,6))); 
-        disp([placeno, blanks(1) ,'"',FileName(12:end-4),'"',blanks(1), ...
-             tech, ';',blanks(1), width, 'x',height,'cm', blanks(1),...
-             '(',FileName(1:4),')',blanks(1), 'Eur' ,blanks(1), price,',-' ]) ;  
+   
   
 
         
