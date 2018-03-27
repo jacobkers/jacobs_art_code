@@ -1,4 +1,4 @@
-function KersCatalogueMaker
+function Cat001_KersCatalogueMaker
 %This function creates a catalogue. Images are loaded according to an
 % excel catalogue that specifies:
 % 1) placing order
@@ -7,38 +7,81 @@ function KersCatalogueMaker
 % can be pasted into a word file
 %images are pulled from an 'image archive'
 %Jacob Kers, 2016---------------------------------
-close all;
-imagedatabase_list='D:\jkerssemakers\My Documents\JK Art Archive\Art_Images 2016 and before\';
-projects_path='D:\jkerssemakers\My Documents\JK Art Recent\';
+close all; clc; clear all
 
-expo='OWH'; 
-switch expo     
-    case 'OWH'
-        excelname='Catalogus Revaleiland.xlsx';
+project_path='D:\jkerssemakers\_Recent\JK Art\2018_ArtDataBaseWebsite\';
+ImageSourcePath=strcat(project_path,'DataBase_Works\');
+outpath=strcat(project_path,'DataBase_Catalogs');
+
+catalogue='Kunsthal'; 
+switch catalogue     
+    case 'Kunsthal'
+        [Headers,catnumbers,catstrings]=Cat100_GetSelectedCatalogue(6);
         initval.justify=0;
         initval.oneperline=0;
         initval.stripwidth=165; %10;  %25 %165 max
-        initval.striplength=ceil(40*initval.stripwidth);   %2000;  64 fits nice
+        initval.striplength=ceil(42*initval.stripwidth);   %2000;  64 fits nice
         initval.blanklabels=0;       
         initval.spacecolor=255;%230;%  230; %220;
         initval.ribbcolor=255;
-        ribb=ceil(initval.stripwidth/10);        
+        ribb=ceil(initval.stripwidth/10); 
+    case 'AllSales'
+        [Headers,catnumbers,catstrings]=Cat100_GetSelectedCatalogue(4);
+        initval.justify=0;
+        initval.oneperline=0;
+        initval.stripwidth=165; %10;  %25 %165 max
+        initval.striplength=ceil(45*initval.stripwidth);   %2000;  64 fits nice
+        initval.blanklabels=0;       
+        initval.spacecolor=255;%230;%  230; %220;
+        initval.ribbcolor=255;
+        ribb=ceil(initval.stripwidth/10);   
+     case 'Panoramas'
+        [Headers,catnumbers,catstrings]=Cat100_GetSelectedCatalogue(5);
+        initval.justify=0;
+        initval.oneperline=0;
+        initval.stripwidth=165; %10;  %25 %165 max
+        initval.striplength=ceil(60*initval.stripwidth);   %2000;  64 fits nice
+        initval.blanklabels=0;       
+        initval.spacecolor=255;%230;%  230; %220;
+        initval.ribbcolor=255;
+        ribb=ceil(initval.stripwidth/10);   
+     case 'Kunsthal'
+        [Headers,catnumbers,catstrings]=Cat100_GetSelectedCatalogue(6);
+        initval.justify=0;
+        initval.oneperline=0;
+        initval.stripwidth=165; %10;  %25 %165 max
+        initval.striplength=ceil(60*initval.stripwidth);   %2000;  64 fits nice
+        initval.blanklabels=0;       
+        initval.spacecolor=255;%230;%  230; %220;
+        initval.ribbcolor=255;
+        ribb=ceil(initval.stripwidth/10);   
 end
 
+dt = datestr(now, 'mmmm_dd_yyyy_HH_MM_SS');
+nm=strcat(outpath,'Catalogue_',catalogue,'_made',dt,'W',num2str(initval.striplength),'.jpg');   
+diary(strcat(nm(1:end-4),'.txt'));    
+
 %% collect image sources, info
-LabelList=Scroll_ImageDirs(pwd,'Numberlist*.jpg');
 
-
-
-
-
-ExpoSource=Scroll_ImageDirs(projects_path,excelname);
-[catnums,cattext]= xlsread(strcat(ExpoSource(1).dirname,'\',ExpoSource(1).filname));
-
-
-
-
-
+[catcount,~]=size(catnumbers);
+ col_index=find(strcmp(Headers,'index')); %identify type column
+ col_type=find(strcmp(Headers,'main/other')); %identify type column 
+ col_place=find(strcmp(Headers,'place')); %identify type column
+ col_technique=find(strcmp(Headers,'technique')); %identify type column
+ col_filename=find(strcmp(Headers,'filename')); %identify type column
+ col_ranked=find(strcmp(Headers,'ranking')); %identify type column
+ col_sold=find(strcmp(Headers,'sold')); %identify type column
+ col_owner=find(strcmp(Headers,'owner')); %identify type column
+ 
+%Define some columns for selection
+ FileIndex=catnumbers(1:end,col_index);
+ Type=catstrings(1:end,col_type);
+ Place=catstrings(1:end,col_place);
+ Technique=catstrings(1:end,col_technique);
+ FileNames=catstrings(1:end,col_filename);
+ Ranking=catnumbers(1:end,col_ranked);
+ Sold=catstrings(1:end,col_sold);
+ Owner=catstrings(1:end,col_owner);
 
 
 %% initializations; set blank strips; define the size of the strips; 
@@ -49,21 +92,19 @@ ribb_im=zeros(ribb,initval.striplength,3)+initval.ribbcolor;     %in between row
 
 %% Build pattern
  for ii=1:catcount;
-    	ImIdx=find(catnums(:,1)==ii);  %placement order
-        FileName=strcat(char(cattext(ImIdx+1,2)),'.jpg'); % name in dir
-        ImageSource=Scroll_ImageDirs(imagedatabase_list,FileName);
-        if isempty(ImageSource(1).filname), 
-            disp(strcat('image not found:',FileName));
-        else            
-            Cat_100_Write_catalogue_line(FileName,catnums,ImIdx);
-            
+    	ImIdx=ii;  %placement order
+        FileName=FileNames(ii); % name in dir         
+        catline=Cat100_Write_catalogue_line(Headers,catnumbers,catstrings,ImIdx);
+        disp(catline);    
             %% load and combine art and label
-            artim=imread(strcat(ImageSource(1).dirname,'\',ImageSource(1).filname));
-            [ww,~]=size(strip_im);
-            artim=Scale_it(artim,ww,'width');  %scale it 
+            artim=imread(strcat(ImageSourcePath,char(FileName)));  
+            [rws,~]=size(strip_im);
+            artim=Scale_it(artim,10E6,rws);  %scale it 
             
-            labelim=imread(strcat(LabelList(ii).dirname,'\',LabelList(ii).filname));                        %load label
-            labelim=Scale_it(labelim,ww,'width');  %scale it
+            %labelim=imread(strcat(LabelList(ii).dirname,'\',LabelList(ii).filname));                        %load label
+            labelim=MakeNumberPicture(artim,ii);            
+            labelim=Scale_it(labelim,10E6,rws);  %scale it
+ 
             if initval.blanklabels, %erase label number
                 labelim=initval.spacecolor+0*labelim;
             end           
@@ -81,12 +122,12 @@ ribb_im=zeros(ribb,initval.striplength,3)+initval.ribbcolor;     %in between row
             
        %% paste label&image into a strip 
             [~,c,~]=size(outim);
-            if c0+c <=initval.striplength&initval.oneperline ==0       %just paste it      
+            if c0+c <initval.striplength&initval.oneperline ==0       %just paste it      
                strip_im=Pastit(strip_im,outim,c0);
                 c0=c0+c;
-            else                    %new band 
-                bands=bands+1;          
-                strip_im=Justify_Strip( strip_im,initval);
+            else                    %strip full; new band 
+                bands=bands+1; 
+                strip_im=Cat100_Justify_Strip( strip_im,initval);
                 all_im=[all_im; ribb_im; strip_im;];
                 c0=1;
                 strip_im=zeros(initval.stripwidth,initval.striplength,3)+initval.spacecolor; 
@@ -94,26 +135,23 @@ ribb_im=zeros(ribb,initval.striplength,3)+initval.ribbcolor;     %in between row
                 strip_im=Pastit(strip_im,outim,c0);
                 c0=c0+c;
             end   
-        end
- end
-  shwim = uint8(round(all_im - 1));
-  imshow(shwim);
+ end 
+strip_im=Cat100_Justify_Strip( strip_im,initval);
+all_im=[all_im; ribb_im; strip_im];         %last strip   
  
- %% saving
-    strip_im=Justify_Strip( strip_im,initval);
-    all_im=[all_im; ribb_im; strip_im];         %last strip 
-    shwim = uint8(round(all_im - 1));
-    imshow(shwim);     
-    dt = datestr(now, 'mmmm_dd_yyyy_HH_MM_SS');
-    nm=strcat(pwd,'\',dt,'W',num2str(initval.striplength),'.jpg');
-    imwrite(shwim, nm, 'jpg');  
-    [r,c,~]=size(all_im);
-    total_length_inbandunits=r*c/(initval.stripwidth)^2 
+%% saving         
+shwim = uint8(round(all_im - 1));
+imshow(shwim);     
+imwrite(shwim, nm, 'jpg');  
+[r,c,~]=size(all_im);
+total_length_inbandunits=r*c/(initval.stripwidth)^2 
 
-    %% some properties, handy for test runs
-    bands
-    ratio=c/r
-    bandheightcm=118.9*initval.stripwidth/c
+%% some properties, handy for test runs
+bands;
+ratio=c/r;
+bandheightcm=118.9*initval.stripwidth/c;
+diary off
+clc;
     
 
    

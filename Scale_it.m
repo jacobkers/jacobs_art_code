@@ -9,20 +9,28 @@ function outim=Scale_it(im,w,h);
 
 if nargin <3
     close all;
-    pth='D:\jkerssemakers\My Documents\JK Art Recent\2016_99 Art_Beelden\';
-    nme='2017_04_28 09 Scilly Ladies Vet Race Approaching.jpg';
-    w=1000;
-    h=30;
+    pth='D:\jkerssemakers\_Recent\JK Art\2018_ArtDataBaseWebsite\DataBase_Works\';
+    nme='1984_00_00 web.jpg';
+    w=50;
+    h=10E6;
     loadim=imread(strcat(pth,nme))+1;
     im=double(loadim);
 end
 
 
-[sx,sy,rgb]=size(im); %sx=height!
+[sr,sc,rgb]=size(im); %sr=height!
+[smallestsize,idx]=min([w h]);
 
-step=max([sx/h sy/w]');
+if idx==1;
+    colsampling=linspace(1,sc,w);
+    rowsampling=linspace(1,sr,round(w*sr/sc));
+else
+    rowsampling=linspace(1,sr,h);
+    colsampling=linspace(1,sc,round(h*sc/sr));    
+end
+
     %stepsize needed to get 'initval.hgt' gridlines in old image (can be larger or smaller than 1)
-[XI,YI] = meshgrid(1:step:sy,1:step:sx);
+[XI,YI] = meshgrid(colsampling, rowsampling);
 
 for i=1:rgb
 	buf=double(im(:,:,i))+1;  %R/G or B image

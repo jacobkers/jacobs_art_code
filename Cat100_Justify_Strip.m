@@ -1,4 +1,4 @@
-function strip_im=Justify_Strip( strip_im,initval);
+function strip_im=Cat100_Justify_Strip( strip_im,initval);
  % As it says; 
 if initval.justify==1
     strip_curve=max(strip_im)-min(strip_im);

@@ -1,4 +1,4 @@
-function [catnumbers_out,catstrings_out]=DB0260_GetSelectedCatalogue(catalogue)
+function [Headers,catnumbers_out,catstrings_out]=Cat100_GetSelectedCatalogue(catalogue)
 %JWJK_A:-------------------------------------------------------------------
 %keyword-selection of  works
 %
@@ -32,7 +32,7 @@ if nargin<1
 end
 
 close all;
-InPath='D:\jkerssemakers\_Recent\JK Art\2018_ArtDataBaseWebsite\'
+InPath='D:\jkerssemakers\_Recent\JK Art\2018_ArtDataBaseWebsite\';
 ImageSourcePath='D:\jkerssemakers\_Recent\JK Art\2018_ArtDataBaseWebsite\DataBase_Works\';
 
 %source database
@@ -54,8 +54,11 @@ artnamelist=(fullartfilenamelist(2,:))';
  col_technique=find(strcmp(Headers,'technique')); %identify type column
  col_filename=find(strcmp(Headers,'filename')); %identify type column
  col_ranked=find(strcmp(Headers,'ranking')); %identify type column
+ col_out=find(strcmp(Headers,'year out')); %identify type column
  col_sold=find(strcmp(Headers,'sold')); %identify type column
  col_owner=find(strcmp(Headers,'owner')); %identify type column
+ col_show=find(strcmp(Headers,'show')); %identify type column
+ col_where=find(strcmp(Headers,'where')); %identify type column
  
 %Define some columns for selection
  FileIndex=catnumbers(1:end,col_index);
@@ -65,12 +68,28 @@ artnamelist=(fullartfilenamelist(2,:))';
  FileName=catstrings(2:end,col_filename);
  Ranking=catnumbers(1:end,col_ranked);
  Sold=catstrings(2:end,col_sold);
+ YearOut=catnumbers(1:end,col_out);
  Owner=catstrings(2:end,col_owner);
+ Where=catstrings(2:end,col_where);
  
  switch catalogue
-    case 2,row_candidates=find((strcmp(Type,'seaside'))&(strcmp(Place,'Katwijk'))); 
-    case 3,row_candidates=find(strcmp(Owner,'PM'));
-    case 4,row_candidates=find(strcmp(Sold,'y'));
+    case 2,
+        row_candidates=find(...
+            (strcmp(Type,'seaside')) &...
+            (strcmp(Place,'Katwijk'))); 
+    case 3,
+        row_candidates=find(strcmp(Owner,'PM'));
+    case 4, %Sales, optionally sorted by year out
+        row_candidates=find(strcmp(Sold,'y'));
+        if 1
+            sortcol=YearOut(row_candidates);
+            [~,idxes]=sort(sortcol);
+            row_candidates=row_candidates(idxes);
+        end
+    case 5, %Panorama's
+        row_candidates=find(strcmp(Type,'panorama'));
+    case 6, %Kunsthal
+        row_candidates=find(strcmp(Where,'KunstHal'));
  end
  LC=length(row_candidates);
  
@@ -87,8 +106,8 @@ artnamelist=(fullartfilenamelist(2,:))';
      end
  end
  
- catnumbers_out=catnumbers(row_candidates,:)
- catstrings_out=catstrings(row_candidates+1,:)
+ catnumbers_out=catnumbers(row_candidates,:);
+ catstrings_out=catstrings(row_candidates+1,:);
 dum=1;
 
  
