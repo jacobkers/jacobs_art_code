@@ -32,8 +32,8 @@ if nargin<1
 end
 
 close all;
-InPath='D:\jkerssemakers\_Recent\JK Art\2018_ArtDataBaseWebsite\';
-ImageSourcePath='D:\jkerssemakers\_Recent\JK Art\2018_ArtDataBaseWebsite\DataBase_Works\';
+InPath='D:\jkerssemakers\_Recent\JK Art\2019_ArtDataBaseWebsite\';
+ImageSourcePath='D:\jkerssemakers\_Recent\JK Art\2019_ArtDataBaseWebsite\DataBase_Works\';
 
 %source database
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';
@@ -59,6 +59,8 @@ artnamelist=(fullartfilenamelist(2,:))';
  col_owner=find(strcmp(Headers,'owner')); %identify type column
  col_show=find(strcmp(Headers,'show')); %identify type column
  col_where=find(strcmp(Headers,'where')); %identify type column
+ col_lanes=find(strcmp(Headers,'lanes')); %identify type column
+ 
  
 %Define some columns for selection
  FileIndex=catnumbers(1:end,col_index);
@@ -71,6 +73,10 @@ artnamelist=(fullartfilenamelist(2,:))';
  YearOut=catnumbers(1:end,col_out);
  Owner=catstrings(2:end,col_owner);
  Where=catstrings(2:end,col_where);
+ Public=catstrings(2:end,col_show);
+ Lanes=catnumbers(1:end,col_lanes);
+
+ 
  
  switch catalogue
     case 2,
@@ -90,6 +96,17 @@ artnamelist=(fullartfilenamelist(2,:))';
         row_candidates=find(strcmp(Type,'panorama'));
     case 6, %Kunsthal
         row_candidates=find(strcmp(Where,'KunstHal'));
+        sortcol=Lanes(row_candidates);
+         [vals,idxes]=sort(sortcol,'descend');
+         row_candidates=row_candidates(idxes);
+     case 7, %Animals
+        row_candidates=find(strcmp(Type,'animal'));
+     case 8, %Animals
+        row_candidates=find(strcmp(Type,'antropomorphic'));
+    case 9, %Science
+        row_candidates=find(strcmp(Type,'science'));
+     case 10, %public, on website
+        row_candidates=find(strcmp(Public,'y'));
  end
  LC=length(row_candidates);
  

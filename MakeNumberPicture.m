@@ -1,4 +1,4 @@
-function numberpic=MakeNumberPicture(inpic,no)
+function numberpic=MakeNumberPicture(inpic,no,stripunits)
 %this function builds a number-picture from a specified number (max 3 digits), with a
 %specified height in pixels. JacobKers 2016. This number can then be used as a
 %black&white pixel mask to add numbers to a pixel map
@@ -6,6 +6,7 @@ whitetop=1;
 if nargin < 2
     inpic=zeros(80,800,3);  inpic(:,:,3)=90;
     close all;
+    stripunits=4;
     no=567;     
 end
 [hh,cc,~]=size(inpic);
@@ -20,7 +21,7 @@ for jj=1:decimals
 end
 
 %2 load corresponding pictures
-initval.inpath='D:\jkerssemakers\_Recent\JK Art\2018_ArtDataBaseWebsite\MatlabDataBase\Numberlist_SingleMask\';
+initval.inpath='D:\jkerssemakers\_Recent\JK Art\2019_ArtDataBaseWebsite\DataBase_Matlab\Numberlist_SingleMask\';
 currentFolder = pwd; cd(initval.inpath); filnames=dir('*.tif'); cd(currentFolder);
 fils=length(filnames);
 firstim=double(imread(strcat(initval.inpath,filnames(1).name)));
@@ -49,6 +50,7 @@ totalim = uint8(round(inpic - 1));
 
 if whitetop
     blanco=0*numberpic+max(numberpic(:));
+    blanco=repmat(blanco, stripunits,1);
     numberpic=[blanco; numberpic];
     numberpic=Scale_it(numberpic,cc,hh);
 end
