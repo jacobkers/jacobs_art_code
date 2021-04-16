@@ -1,0 +1,32 @@
+
+13-12
+made catalogmaker multi-page; some debugging
+allowed variation in stripwidth?
+
+27-3 sent to github
+catalogmaker works!
+added 'where' column to excel
+
+
+
+26-3-18 sent to github
+cleaning up; cosmetics
+made a function: Cat100_Select_Catalogue
+
+
+19-2-18
+Renamed 'A' functions to 'DB' 'database'
+added Catalogue functions 'Cat'
+
+
+
+18-11-16
+Make labeling a function (im in-imout after loading)
+Make labels smaller
+
+
+Framed catalogues 
+Apply tiling 'randomwalk' program to pattern?
+
+start githubbing things
+	

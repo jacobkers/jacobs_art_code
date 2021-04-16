@@ -1,0 +1,5 @@
+photoprints-catalogue
+1) collect catalogue list
+2) build combi-im+multi-lanelist; save these (or store the combi-properties)
+3) use 'photoprint maker' with page-fraction of list; pack by length.
+	 keep the leftovers as firsts for a next page

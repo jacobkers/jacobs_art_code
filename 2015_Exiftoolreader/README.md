@@ -1,0 +1,1 @@
+tryouts to read exiftool information from files

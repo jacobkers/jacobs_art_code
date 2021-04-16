@@ -1,0 +1,48 @@
+
+1) Build a picture list:
+Start with: fill the 'landscapestock' directory and adapt the 'multilanes' info file
+
+
+A_000 Get_Props.m; Open, check the path and run it. 
+Program collects& stores image property list for quick building of pattern. 
+Also loads the 'Multilanes' excel that tells which works cover more than one strip.
+Be sure to update this one! check extensions carefully
+If pattern is nice, real images can be pasted in same pattern (more time consuming)
+
+
+
+
+2) Tune picture of interest: 
+open A010 FotoPrintMaker_RandomPicWalker: main program
+With real pictures: 
+line 20: SortPicList: in here, number of pictures to use is set 
+	(to use all, use overvalues):
+    Nmulti=180;      %multilane, of ~25
+    Npano=2000;       %panos, of 302
+    Nfillers=2000;    %small ones, of 206
+    program will use all multilanes
+	final selection is:
+    %all multilanes shuffled, 
+    %random pick panos  long to short
+    %fillers fixed number , shuffled
+
+3) open SetImageSize
+Set AR is aspect ratio per strip,
+AR for whole image
+and fillfract (how much space is approximately left open
+
+4) program will create a place pattern and show&save the result
+ Build_picture_from_blocks
+
+5) Run A020 Build_picture_from_pre_madelist; loads a user-set output file, runs
+Build_picture_from_blocks; note the per-strip resolution value.
+Inside, output background color is set. line 7: 150 creates blue
+
+Using as many as possible strips,nice settings are:
+a) the dense square
+    strip_AR=30;
+    im_AR=1;
+    fillfract=0.8;
+
+
+

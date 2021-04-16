@@ -1,0 +1,20 @@
+         4,242  05/03/06  Correct_rectangle.m
+Adjust perspective
+         7,667  22/01/07  Get_Areas.m
+Performs 2D stepfit on image, user sets end result
+           252  06/01/07  Get_file.m
+lib function: Gets a file
+           277  06/01/07  Get_points.m
+lib function: Reads two XY coordinates from existing figure
+         1,133  23/01/07  Get_Props.m
+
+         2,777  24/01/07  MatchImage2Area.m
+         3,566  21/01/07  Metsel.m
+         4,008  16/01/07  Metsel_Auto.m
+         4,771  24/01/07  PasteImage2Area.m
+           825  21/01/07  Resize_allFiles.m
+           534  06/01/07  Resize_im.m
+           754  07/01/07  Resize_ManualSelect.asv
+           532  06/01/07  Scale_it.m
+         2,178  23/01/07  Split_it.m
+

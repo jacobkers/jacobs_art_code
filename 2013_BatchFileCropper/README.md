@@ -1,0 +1,1 @@
+crop files per directory to get uni_sized files

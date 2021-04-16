@@ -1,0 +1,10 @@
+18-11-16
+Make labeling a function (im in-imout after loading)
+Make labels smaller
+
+
+Framed catalogues 
+Apply tiling 'randomwalk' program to pattern?
+
+start githubbing things
+	
