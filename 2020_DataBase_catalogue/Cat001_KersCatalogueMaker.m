@@ -7,21 +7,22 @@ function Cat001_KersCatalogueMaker
 % can be pasted into a word file
 %images are pulled from an 'image archive'
 %Jacob Kers, 2016---------------------------------
+
 close all; clc; clear all
 initval.addsold=1;
 initval=Add_defaults(initval);
 
-project_path=swap_path('Dropbox\JK Art_recent\2021_ArtDataBaseWebsite\')
-ImageSourcePath=strcat(project_path,'DataBase_Works\');
-
-%project_path=swap_path('Dropbox\JK Art_recent\2019_10_26 Drukwerk Mama\')
-%ImageSourcePath=strcat(project_path,'PerSerieEentje\');
-
-outpath=strcat(project_path,'DataBase_Catalogs\');
+cur_code_pth=pwd;
+cd ..
+main_code_path=pwd;
+addpath([main_code_path '\tools']);
+cd(cur_code_pth);
 
 
+initval.project_path=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
+initval.ImageSourcePath=strcat(initval.project_path,'DataBase_Works\');
 
-
+outpath=strcat(initval.project_path,'DataBase_Catalogs\');
 
 initval.stripwidth=165; %10;  %25 %165 max
 initval.number_rel_height=1/4;
@@ -33,7 +34,6 @@ catalogue='Zutphen';
 catalogue='Beatrix';
 catalogue='Kenia';
 catalogue='All';
-
 
 switch catalogue     
      case 'Kunsthal',       buildcatno=6;
@@ -66,7 +66,7 @@ switch catalogue
      case 'Kenia',            buildcatno=19; 
          initval.striplength=ceil(17*initval.stripwidth);   %2000;  64 fits nice
 end
-[Headers,catnumbers,catstrings]=Cat100_GetSelectedCatalogue(buildcatno);
+[Headers,catnumbers,catstrings]=Cat100_GetSelectedCatalogue(buildcatno,initval);
 
 dt = datestr(now, 'mmmm_dd_yyyy_HH_MM_SS');
 nm=strcat(outpath,'Catalogue_',catalogue,'_made',dt,'W',num2str(initval.striplength));   
@@ -133,7 +133,7 @@ disp(['Page:' num2str(pageno,'%02.0f')]);
         %% load art
             if (Lanes(ii)>1) stripunits=1/initval.number_rel_height*widelanefactor;
             else           stripunits=1/initval.number_rel_height;     end  %wider for more lanes
-            artim=imread(strcat(ImageSourcePath,char(FileName)));  
+            artim=imread(strcat(initval.ImageSourcePath,char(FileName)));  
             outim= Build_CombiIm(strip_im,artim,stripunits,initval,ii,extrainfo);
              
             
@@ -152,7 +152,7 @@ disp(['Page:' num2str(pageno,'%02.0f')]);
                 [rra,cca,dda]=size(all_im);
                 [rrs,ccs,dds]=size(strip_im);
                 if ccs~=initval.striplength
-                    strip_im=Scale_it(strip_im,initval.striplength,1E6);
+                    strip_im=Scale_it_cat(strip_im,initval.striplength,1E6);
                 end                 
                 if cca>0
                        all_im=[all_im; ribb_im; strip_im;];
@@ -174,7 +174,7 @@ disp(['Page:' num2str(pageno,'%02.0f')]);
                     dum=1; end
                 [ro,~,~]=size(outim); [rs,~,~,]=size(strip_im);
                 if ro~=rs 
-                    outim=Scale_it(outim,10E6,rs);  %rescale it   
+                    outim=Scale_it_cat(outim,10E6,rs);  %rescale it   
                 end
                 %rebuild outim
                 if (Lanes(ii)>1) stripunits=1/initval.number_rel_height*widelanefactor;
@@ -214,9 +214,9 @@ clc;
 function outim= Build_CombiIm(strip_im,artim,stripunits,initval,ii,extrainfo)
     %build combined number%artwork
     [rws,~]=size(strip_im);
-    artim=Scale_it(artim,10E6,rws);  %scale it 
+    artim=Scale_it_cat(artim,10E6,rws);  %scale it 
     labelim=MakeNumberPicture(artim,ii,stripunits);            
-    labelim=Scale_it(labelim,10E6,rws);  %scale it
+    labelim=Scale_it_cat(labelim,10E6,rws);  %scale it
     if initval.blanklabels, %erase label number
         labelim=initval.spacecolor+0*labelim;
     end            

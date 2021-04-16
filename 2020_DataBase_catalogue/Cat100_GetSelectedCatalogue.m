@@ -1,4 +1,4 @@
-function [Headers,catnumbers_out,catstrings_out]=Cat100_GetSelectedCatalogue(catalogue)
+function [Headers,catnumbers_out,catstrings_out]=Cat100_GetSelectedCatalogue(catalogue,initval)
 %JWJK_A:-------------------------------------------------------------------
 %keyword-selection of  works
 %
@@ -12,40 +12,25 @@ function [Headers,catnumbers_out,catstrings_out]=Cat100_GetSelectedCatalogue(cat
 %
 %References: %Jacob Kers 2017 %
 %:JWJK_A-------------------------------------------------------------------
-
-% assembly
-% panorama
-% postcard
-% urban
-% land
-% science
-% animal
-% portrait/model
-% objects
-% seaside
-% 3D
 %------------------------------------------------------------------------
 shoit=0;
 if nargin<1
     catalogue=3;
     shoit=1;
 end
-
 close all;
-InPath=swap_path('Dropbox\JK Art_recent\2021_ArtDataBaseWebsite\');
-ImageSourcePath=swap_path('Dropbox\JK Art_recent\2021_ArtDataBaseWebsite\DataBase_Works\');
 
 %source database
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';
 
 %pictures in database
-fullartlist=Scroll_ImageDirs(ImageSourcePath,'*.j*g');
+fullartlist=Scroll_ImageDirs(initval.ImageSourcePath,'*.j*g');
 fullartfilenamelist=struct2cell(fullartlist);
 artnamelist=(fullartfilenamelist(2,:))';
 
 %identify headers
 %% get detailed info 
-[catnumbers,catstrings]=xlsread(strcat(InPath,sourcefile));
+[catnumbers,catstrings]=xlsread(strcat(initval.project_path,sourcefile));
 
  Headers=catstrings(1,:);
  col_index=find(strcmp(Headers,'index')); %identify type column

@@ -1,0 +1,10 @@
+16-4 Cat001_KersCatalogueMaker
+adapting paths etc;
+putting files in the right place
+(split general dtabase actions off from catalogue)
+works again
+
+
+16-4-2021 'matlab_art' :before linking to repo
+-reorganized all matlab art projects
+-output per project to 'matlab-output'

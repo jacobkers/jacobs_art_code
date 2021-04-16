@@ -21,9 +21,8 @@ for jj=1:decimals
 end
 
 %2 load corresponding pictures
-initval.inpath=swap_path('Dropbox\JK Art_recent\2021_ArtDataBaseWebsite\DataBase_Matlab\Numberlist_SingleMask\');
+initval.inpath=[pwd '\Numberlist_SingleMask\'];
 currentFolder = pwd; cd(initval.inpath); filnames=dir('*.tif'); cd(currentFolder);
-fils=length(filnames);
 firstim=double(imread(strcat(initval.inpath,filnames(1).name)));
 [h0,w0,~]=size(firstim);
 
