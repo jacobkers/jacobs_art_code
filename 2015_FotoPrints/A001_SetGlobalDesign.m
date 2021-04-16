@@ -8,7 +8,7 @@ function ArtDesign=A001_SetGlobalDesign
 % 
 % Open Get_Props.m; check the path and run it. 
 % Program collects& stores image property list for quick building of pattern. 
-% Also loads the 'Multilanes' excel that tells whicjh works cover more than one strip.
+% Also loads the 'Multilanes' excel that tells which works cover more than one strip.
 % Be sure to update this one!
 % If pattern is nice, real images can be pasted in same pattern (more time consuming)
 % 

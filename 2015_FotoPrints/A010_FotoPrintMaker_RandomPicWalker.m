@@ -60,7 +60,7 @@ end
 
 function [hh,ww]=SetImageSize(imstoplace,ArtDesign)
      %SetImageSize
-    
+   
     AspectRatioImage=ArtDesign.AspectRatioImage;
     ImageFillFraction=ArtDesign.ImageFillFraction;
 

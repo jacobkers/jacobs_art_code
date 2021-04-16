@@ -1,3 +1,20 @@
+to do:
+
+(these run in : 2015_FotoPrints)
+tiling programs should then have option to run by list from within dir (current would be 'all')
+
+16-4 Cat001_KersCatalogueMaker II
+-setting up config file;
+-improving generalized 'excel reading
+-saving output to 'matlab-output'
+-include a list_per_page option with saving
+	use this list (page nr. & row number in excel) for driving tiling programs 
+
+
+
+
+
+
 16-4 Cat001_KersCatalogueMaker
 adapting paths etc;
 putting files in the right place
