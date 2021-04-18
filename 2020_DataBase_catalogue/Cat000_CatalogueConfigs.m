@@ -45,11 +45,6 @@ switch catalogue
          initval.striplength=ceil(17*initval.stripwidth);   %2000;  64 fits nice
 end
 
-
-
-
-
-
 function initval=Add_defaults(initval);
 initval.stripwidth=165; %10;  %25 %165 max
 initval.number_rel_height=1/4;

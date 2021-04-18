@@ -1,16 +1,11 @@
-
 1) Build a picture list:
 Start with: fill the 'landscapestock' directory and adapt the 'multilanes' info file
-
 
 A_000 Get_Props.m; Open, check the path and run it. 
 Program collects& stores image property list for quick building of pattern. 
 Also loads the 'Multilanes' excel that tells which works cover more than one strip.
 Be sure to update this one! check extensions carefully
 If pattern is nice, real images can be pasted in same pattern (more time consuming)
-
-
-
 
 2) Tune picture of interest: 
 open A010 FotoPrintMaker_RandomPicWalker: main program

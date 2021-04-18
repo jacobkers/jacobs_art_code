@@ -1,4 +1,4 @@
-function ArtDesign=A001_SetGlobalDesign
+function ArtDesign=A001_SetGlobalDesign(initval)
 %This function collects the 'rules for a certain design of my RandomWalks
 %These rules are written as text to the trial run version
 %Jacob Kers 2017.
@@ -19,7 +19,7 @@ function ArtDesign=A001_SetGlobalDesign
 % Build_picture_from_blocks; note the per-strip resolution value.
 % Inside, output background color is set. line 7: 150 creates blue
 
-ArtDesign.outpath='D:\jkerssemakers\My Documents\JK Art Recent\2015_10_20 FotoPrints\Output\';  
+ArtDesign.outpath=initval.outpath;  
 ArtDesign.Type='Deep Blue Sky';
 %ArtDesign.Type='QuickTest';
 ArtDesign.Type='CatalogHoutHavens';

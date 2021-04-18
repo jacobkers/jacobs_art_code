@@ -1,4 +1,4 @@
-function outim=Build_picture_from_blocks(ArtDesign,OutFileName,hh,ww,placelist,imstoplace,option,pixperlane,enhanceoption,runtype) 
+function outim=Build_picture_from_blocks(ArtDesign,OutFileName,hh,ww,placelist,imstoplace,option,pixperlane,enhanceoption,runtype,initval) 
     %Build a picture based on picture list using only size&color info.
     %Since coordinates are in units of 'strip height', image is blown up
     %somehwat. Result is saved. JacobKers15    
@@ -33,7 +33,6 @@ function outim=Build_picture_from_blocks(ArtDesign,OutFileName,hh,ww,placelist,i
             outim(:,:,3)=outim(:,:,3)+imstoplace.Blue(placed_idx);
                   
             case 'realpics'
-             initval=A002_Get_initvals;
             pth=initval.inpath;  
             loadim=imread(strcat(pth,picname)); 
             loadim=Deform_it(loadim,hixb-loxb+1,hiyb-loyb+1);          

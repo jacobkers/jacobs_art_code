@@ -1,24 +1,23 @@
-function A010_FotoPrintMaker_RandomPicWalker
+function A010_FotoPrintMaker_RandomPicWalker(initval);
 %build a random walk starting in center
 %In: a table of picture properties;
 %plus (later) a cell array with names
 %idx widths heights RR GG BB aspectratios
 %Out: this same list, with the coordinates and sizes were to place it
-%
 %JacobKers, 2015/16.-----------------------------------
 dt = datestr(now, 'yyyy_mm_dd');
 timestamp=datestr(now, 'HHMMSS');
 
-reps=5;
+reps=initval.reps;
 for vv=1:reps  %repeats to select the nicest one
     tic
-    ArtDesign=A001_SetGlobalDesign;
+    ArtDesign=A001_SetGlobalDesign(initval);
     OutFileName=strcat(dt,' Horizons_T', timestamp,'_sample',num2str(vv,'%02.0f'),'_designrun')
     close all
     if 0
-        [~,impropsin]=BuildFakePicList; %load all available pics
+        [~,impropsin]=BuildFakePicList; %
     else
-        impropsin=LoadRealPicList;  %build all available pics
+        impropsin=LoadRealPicList(initval);  %build all available pics
     end
     [imstoplace,ArtDesign]=SortPicList(impropsin,ArtDesign);  %sort&select
     
@@ -47,7 +46,7 @@ for vv=1:reps  %repeats to select the nicest one
     Build_picture_from_blocks(...
         ArtDesign,OutFileName,hh,ww,...
         placelist,imstoplace,...  
-        'realpics', 10,'MaxContrast','designrun');
+        'realpics', 10,'MaxContrast','designrun',initval);
     else
         Build_picture_from_blocks(...
         ArtDesign,OutFileName,hh,ww,...
@@ -74,8 +73,7 @@ function [hh,ww]=SetImageSize(imstoplace,ArtDesign)
     hh=round(AA/im_AR)^0.5;
     ww=im_AR*hh;
 
- function improps=LoadRealPicList;
-     initval=A002_Get_initvals;
+ function improps=LoadRealPicList(initval);
      %inpath='D:\jkerssemakers\My Documents\JK Art Recent\2015_11_05 Insights\ScienceStockRaw\Original\'; 
      infile2='ImageProps.mat';
      load(strcat(initval.inpath,infile2),'improps');
