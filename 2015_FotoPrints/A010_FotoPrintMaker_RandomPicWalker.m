@@ -29,14 +29,17 @@ for vv=1:reps  %repeats to select the nicest one
     N_to_place=length(imstoplace.lanes);
     placelist=[];   %first one in center
     for jj=1:N_to_place; 
-        N_to_place-jj+1; 
-        [XX,YY]=BuildRandomWalk(imstoplace,hh,ww,jj) ;
-        allok=Find_FreePositions(XX,YY,placelist,imstoplace,jj,hh,ww);
-        firstok=min(find(allok==1)); %second that fits
-        if ~isempty(firstok);
-            CX=XX(1:firstok);
-            CY=YY(1:firstok); 
-            placelist=[placelist; [CY(firstok) CX(firstok) jj]];
+        placed=0;
+        while placed==0
+            [XX,YY]=BuildRandomWalk(imstoplace,hh,ww,jj,ArtDesign.startpos) ;
+            allok=Find_FreePositions(XX,YY,placelist,imstoplace,jj,hh,ww);
+            firstok=min(find(allok==1)); %second that fits
+            if ~isempty(firstok);
+                placed=1;
+                CX=XX(1:firstok);
+                CY=YY(1:firstok); 
+                placelist=[placelist; [CY(firstok) CX(firstok) jj]];
+            end
         end
     end
 
@@ -46,12 +49,12 @@ for vv=1:reps  %repeats to select the nicest one
     Build_picture_from_blocks(...
         ArtDesign,OutFileName,hh,ww,...
         placelist,imstoplace,...  
-        'realpics', 10,'MaxContrast','designrun',initval);
+        'realpics', 30,'MaxContrast','designrun',initval);
     else
         Build_picture_from_blocks(...
         ArtDesign,OutFileName,hh,ww,...
         placelist,imstoplace,...  
-        'tiles', 10,'AsIs','designrun');
+        'tiles', 50,'AsIs','designrun');
     end
     end
     toc

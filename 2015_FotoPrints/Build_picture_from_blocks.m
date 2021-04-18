@@ -5,8 +5,19 @@ function outim=Build_picture_from_blocks(ArtDesign,OutFileName,hh,ww,placelist,i
     blowup=pixperlane;
     ImageInLanes=hh;
     totalpic=ones(round(blowup*hh),round(blowup*ww),3)+1; 
+    
     for CL=1:3,totalpic(:,:,CL)=ArtDesign.BackGroundColor(CL); end
- 
+    
+    if ArtDesign.add_lines
+        line_halfwidth=max([1 round(blowup/30)]);   %linewidth
+        for ii=2:hh-1;
+            rowrange=pixperlane+(ii-1)*pixperlane-line_halfwidth:pixperlane+(ii-1)*pixperlane+line_halfwidth;
+            totalpic(rowrange,:)=round(255*((hh-ii)/hh));
+        end
+    else
+        line_halfwidth=0;
+    end
+    
     [picno,~]=size(placelist);
     striplengths=imstoplace.lanes.*imstoplace.aspectratios;
     for ii=1:picno       
@@ -19,10 +30,10 @@ function outim=Build_picture_from_blocks(ArtDesign,OutFileName,hh,ww,placelist,i
         xc=placelist(ii,2); 
         yc=placelist(ii,1);  
          
-        loxb=round(blowup*(xc-hpix)+1);
-        hixb=round(blowup*(xc+hpix))    ;   
-        loyb=round(blowup*(yc-hpixy)+1);
-        hiyb=round(blowup*(yc+hpixy)) ;       
+        loxb=round(blowup*(xc-hpix)+1)+line_halfwidth;
+        hixb=round(blowup*(xc+hpix))-line_halfwidth    ;   
+        loyb=round(blowup*(yc-hpixy)+1)+line_halfwidth;
+        hiyb=round(blowup*(yc+hpixy))-line_halfwidth ;       
         
         
         switch option

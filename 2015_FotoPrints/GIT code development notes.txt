@@ -2,14 +2,21 @@ april 2021
 to do: make photoprint work perpage on a 'pagelist' export format of catalogue maker
 to have the catalogue text and images-per-page running with it
 two options:
-1) current functionality: load imagenames (and color props) via a 'landscapestock' directory. Use these names to find all properties in the excel database (this replaces multilanes)
-2) catalogue option: build image name list based on per-page list saved in 'catalogue' output dir
-A000_Get_Props: 
+	1) current functionality: load imagenames (and color props) via a 'landscapestock' directory. 
+	2) catalogue option: build image name list based on per-page list saved in 'catalogue' output dir
+	A000_Get_Props: 
 	load a pagelist as made by CatMaker OR
 	read DB entries
 	read files by names as listed in entries
+add numbers+sell code to pics
 
-done:
+
+
+17-4 II 
+-organized output dir
+-options added for randmom walk
+-options for adding black lines
+-force all pictures to be placed
 
 17-4 Photoprints revive&preparation
 abuilt A000 Runshell 

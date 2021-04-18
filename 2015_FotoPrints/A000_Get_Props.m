@@ -20,7 +20,7 @@ cd(initval.inpath);  %go to image directory
 names=dir('*.*g');
 cd(cur_code_pth);
 
-%2) to be made: follow the pagelist and look in the DB
+%2) to be made: follow the pagelist, look in the DB
 %.........
 
 
@@ -28,7 +28,7 @@ fils=min([initval.shortset length(names)]);
 namelist=cell(fils,1);
 proplist=zeros(fils,18);
 
-%% get DB image prperties
+%% get DB image properties
 DB_props=Collect_DB_props(names,all_entries);
 improps.lanes=DB_props.lanes;
 

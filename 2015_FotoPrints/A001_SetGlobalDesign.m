@@ -20,9 +20,13 @@ function ArtDesign=A001_SetGlobalDesign(initval)
 % Inside, output background color is set. line 7: 150 creates blue
 
 ArtDesign.outpath=initval.outpath;  
-ArtDesign.Type='Deep Blue Sky';
+ArtDesign.Type='QuickTest';  %default
+switch initval.catalogue
+    case 'Manual', ArtDesign.Type='QuickTest';
+end
+
 %ArtDesign.Type='QuickTest';
-ArtDesign.Type='CatalogHoutHavens';
+
 
 switch ArtDesign.Type
     case 'CatalogHoutHavens'
@@ -37,8 +41,10 @@ switch ArtDesign.Type
     %Above sets amount of strips to be placed; following, global image lay
     ArtDesign.AspectRatioImage=1.5;  %as it says; >1 is landscape
     ArtDesign.ImageFillFraction=0.3;  %sets amount of free space, <1 is more white
-    ArtDesign.BackGroundColor=[255 255 255];  %blue
-    
+    ArtDesign.BackGroundColor=[255 255 255];  %white
+    ArtDesign.startpos='center';
+    ArtDesign.place_order='MPF';  %M=multi;P=pano; F=filler
+    ArtDesign.add_lines=0;
     case 'QuickTest'
     %settings for the relative abundance of works ('regular' panoramas,
     %'multilane' assemblies and 'fillers' small-aspectratio single works    
@@ -49,9 +55,12 @@ switch ArtDesign.Type
     ArtDesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
     ArtDesign.FSkips=0;        %randomly 'decimated' designs; 0=full  
     %Above sets amount of strips to be placed; following, global image lay
-    ArtDesign.AspectRatioImage=1;  %as it says; >1 is landscape
-    ArtDesign.ImageFillFraction=0.5;  %sets amount of free space, <1 is more white
-    ArtDesign.BackGroundColor=[1 1 90];  %blue
+    ArtDesign.AspectRatioImage=2;  %as it says; >1 is landscape
+    ArtDesign.ImageFillFraction=0.6;  %sets amount of free space, <1 is more white
+    ArtDesign.BackGroundColor=[255 255 255];;  white
+    ArtDesign.startpos='BM';  %bottom middle
+    ArtDesign.place_order='MPF';  %M=multi;P=pano; F=filler
+    ArtDesign.add_lines=1;
  case 'Deep Blue Sky'
     ArtDesign.Nmulti=20;              ArtDesign.Npano=150;      
     ArtDesign.Nfillers=300;           ArtDesign.AspectRatioImage=1; 
@@ -60,5 +69,8 @@ switch ArtDesign.Type
     %ArtDesign.BackGroundColor=[220 220 255]; %light blue
     ArtDesign.MSkips=1;        %randomly 'decimated' designs; 0=full
     ArtDesign.PSkips=1;        %randomly 'decimated' designs; 0=full  
-    ArtDesign.FSkips=1;        %randomly 'decimated' designs; 0=full  
+    ArtDesign.FSkips=1;        %randomly 'decimated' designs; 0=full 
+    ArtDesign.startpos='center';
+    ArtDesign.place_order='MPF';  %M=multi;P=pano; F=filler
+    ArtDesign.add_lines=0;
 end

@@ -51,9 +51,9 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
     end
     ArtDesign.Npano=length(pick_pano);
  
-    %3) Get random pick from short ones ('fillers', but not necesarily all
+    %3) Get random pick from short ones ('fillers',
     
-    fillers=find(improps.lanes==1&improps.aspectratios<=3);  %small pictures
+    fillers=find(improps.lanes==1);  %small pictures
     Nfillers=min([Nfillers length(fillers)]);
     pick_fillers=[];
     while length(pick_fillers)<Nfillers;
@@ -73,13 +73,18 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
     end
     ArtDesign.Nfillers=length(pick_fillers);
 
-    totalsel=[multi_sel_shuffle ; pick_pano ; pick_fillers]  ;
     
+    switch ArtDesign.place_order
+        case 'MPF';  %M=multi;P=pano; F=other
+        totalsel=[multi_sel_shuffle ; pick_pano ; pick_fillers]  ;
+        case 'PMF';  %M=multi;P=pano; O=other
+        totalsel=[pick_pano ; multi_sel_shuffle ; pick_fillers]  ;
+    end
     %all multilanes shuffled, 
     %random pick panos  long to short
     %fillers fixed number , shuffled
     
-    if 1  %put all in order of brighness and ignore above
+    if 0  %put all in order of brighness and ignore above
         selector=improps.Hue(totalsel);
         [~,sortix]=(sort(selector)); sortix=flipud(sortix);
         totalsel=totalsel(sortix);   %sorted by 'selector'; 

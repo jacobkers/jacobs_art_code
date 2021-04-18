@@ -4,5 +4,5 @@ function A000_RunShell_photoprints
 catname='ManualDir'  %load from non-DB directory (classic option)
 
 initval=A002_Get_initvals(catname);
-if 1, A000_Get_Props(initval); end
+if 0, A000_Get_Props(initval); end
 if 1, A010_FotoPrintMaker_RandomPicWalker(initval); end
