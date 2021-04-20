@@ -52,8 +52,7 @@ disp(['Page:' num2str(pageno,'%02.0f')]);
             else           stripunits=1/initval.number_rel_height;     end  %wider for more lanes
             artim=imread(strcat(initval.ImageSourcePath,char(FileName)));  
             outim= Build_CombiIm(strip_im,artim,stripunits,initval,ii,extrainfo);
-             
-           
+                       
        %% paste label&image into a strip 
             [~,c,~]=size(outim);
             if (c0+c <initval.striplength) & (initval.oneperline ==0) 
@@ -116,7 +115,7 @@ strip_im=Cat100_Justify_Strip( strip_im,initval);
 all_im=[all_im; ribb_im; strip_im];         %last strip   
 
 
-%% saving last page        
+%% saving last page and pagelist       
 shwim = uint8(round(all_im - 1));
 imshow(shwim);     
 imwrite(shwim, [cat_dir cat_outname,'_page',num2str(pageno,'%02.0f'),'.jpg'], 'jpg');

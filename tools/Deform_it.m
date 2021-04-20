@@ -1,39 +1,35 @@
-function outim=Deform_it(im,wo,ho);
-% 'Use this section for a Quicksheet'
-%------------------------------------------------------------------
-    %This function rescales an image in woxho blocks by averaging, not by
-    %interpolation.  Jacob Kers 2007 or so
-% 'End of Quicksheet section'
+function outim=Deform_it(im,w1,h1);
+%This function rescales an image in woxho blocks by
+%interpolation. 
 
-
-if nargin <3
-    close all;
-    pth='D:\jkerssemakers\My Documents\JK Art Recent\2016_99 Art_Beelden\';
-    nme='2017_04_28 09 Scilly Ladies Vet Race Approaching.jpg';
-    wo=200;
-    ho=500;
-    loadim=imread(strcat(pth,nme))+1;
-    im=double(loadim);
+if nargin<3
+    im=ones(500,500);
+    h1=200;
+    w1=300;
 end
 
+[h0,w0,d0]=size(im); 
+outim=zeros(h1,w1,d0);
 
-[hh,ww,dd]=size(im); 
-outim=zeros(ho,wo,dd);
+hgrid=linspace(1,h0,h1);
+wgrid=linspace(1,w0,w1);
+    %stepsize needed to get 'initval.hgt' gridlines in old image (can be larger or smaller than 1)
+    
+[XI,YI] = meshgrid(wgrid,hgrid);
 
-gridax_w=linspace(1,ww,wo);
-gridax_h=linspace(1,hh,ho);
-
-[XI,YI] = meshgrid(gridax_w,gridax_h);
-
-for ii=1:dd
-	buf=double(im(:,:,ii))+1;  %R/G or B image
+if d0>1
+    for i=1:3
+	buf=double(im(:,:,i))+1;  %R/G or B image
 	outbuf=interp2(buf,XI,YI);
-	outim(:,:,ii)=outbuf;
+	outim(:,:,i)=outbuf;
+    end
+else
+    buf=double(im)+1;  %R/G or B image
+	outbuf=interp2(buf,XI,YI);
+	outim=outbuf;
 end
-outim = uint8(round(outim - 1)); 
-if nargin <3
-    figure(1); subplot(1,2,1); imshow(loadim); shading flat;
-    figure(1); subplot(1,2,2); imshow(outim); shading flat
-end
+outim = uint8(round(outim - 1));
 
-%outim = uint8(round(outim - 1));
+if nargin<3
+    imshow(outim);
+end

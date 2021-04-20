@@ -24,16 +24,16 @@
             y0=1;
     end
     normlength=sum(imstoplace.aspectratios.*imstoplace.lanes);  %length of pictures in width units
-    randomwalklength=ceil(5*(normlength/(xstp*ystp)));
+    randomwalklength=ceil(4*(normlength/(xstp*ystp)));
     dx=2*xstp*rand(randomwalklength,1)-xstp;
     dy=2*ystp*rand(randomwalklength,1)-ystp;
     
     if 0
         XX=(mod(cumsum(dx)+x0,ww));
-        YY=ceil(mod(cumsum(dy)+y0,hh))+offset-0.5;   %'periodic '
+        YY=ceil(mod(abs(cumsum(dy)+y0),hh))+offset-0.5;   %'top'
     else
         XX=(mod(cumsum(dx)+x0,ww));
-        YY=ceil(hh)-ceil(mod(abs(cumsum(dy)+y0),hh))+offset-0.5;   %'bounce '
+        YY=ceil(hh)-ceil(mod(abs(cumsum(dy)+y0),hh))+offset-0.5;   %'bottom '
     end
     
     

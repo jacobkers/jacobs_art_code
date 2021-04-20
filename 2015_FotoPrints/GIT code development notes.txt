@@ -11,8 +11,20 @@ two options:
 add numbers+sell code to pics
 
 
+20-4
+-added catalogue selector
+-slight input reformat
+-save improps to output dir
+-expand DB-props
+-write catalogue  (not syncd yet)
 
-17-4 II 
+
+19-4
+-added optional numbering to photos
+-trying some layouts
+
+
+17-4 Photoprints II 
 -organized output dir
 -options added for randmom walk
 -options for adding black lines

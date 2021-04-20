@@ -1,4 +1,4 @@
-function A010_FotoPrintMaker_RandomPicWalker(initval);
+function A010_FotoPrintMaker_RandomPicWalker(initval)
 %build a random walk starting in center
 %In: a table of picture properties;
 %plus (later) a cell array with names
@@ -10,18 +10,11 @@ timestamp=datestr(now, 'HHMMSS');
 
 reps=initval.reps;
 for vv=1:reps  %repeats to select the nicest one
-    tic
     ArtDesign=A001_SetGlobalDesign(initval);
-    OutFileName=strcat(dt,' Horizons_T', timestamp,'_sample',num2str(vv,'%02.0f'),'_designrun')
+    OutFileName=strcat(dt,' Horizons_T', timestamp,'_sample',num2str(vv,'%02.0f'),'_designrun');
     close all
-    if 0
-        [~,impropsin]=BuildFakePicList; %
-    else
-        impropsin=LoadRealPicList(initval);  %build all available pics
-    end
+    [impropsin,DB_props]=LoadRealPicList(initval);  %build all available pics
     [imstoplace,ArtDesign]=SortPicList(impropsin,ArtDesign);  %sort&select
-    
-    if 1
     [hh,ww]=SetImageSize(imstoplace,ArtDesign);
 
     %Place all imagerectangles in order of sorting. if a rectangle cannot be
@@ -39,6 +32,8 @@ for vv=1:reps  %repeats to select the nicest one
                 CX=XX(1:firstok);
                 CY=YY(1:firstok); 
                 placelist=[placelist; [CY(firstok) CX(firstok) jj]];
+            else
+                placed=1;
             end
         end
     end
@@ -48,16 +43,14 @@ for vv=1:reps  %repeats to select the nicest one
     if 1
     Build_picture_from_blocks(...
         ArtDesign,OutFileName,hh,ww,...
-        placelist,imstoplace,...  
+        placelist,DB_props, imstoplace,...  
         'realpics', 30,'MaxContrast','designrun',initval);
     else
         Build_picture_from_blocks(...
         ArtDesign,OutFileName,hh,ww,...
-        placelist,imstoplace,...  
-        'tiles', 50,'AsIs','designrun');
+        placelist,DB_props,imstoplace,...  
+        'tiles', 50,'AsIs','designrun',DB_props);
     end
-    end
-    toc
 end
 
 function [hh,ww]=SetImageSize(imstoplace,ArtDesign)
@@ -76,10 +69,13 @@ function [hh,ww]=SetImageSize(imstoplace,ArtDesign)
     hh=round(AA/im_AR)^0.5;
     ww=im_AR*hh;
 
- function improps=LoadRealPicList(initval);
-     %inpath='D:\jkerssemakers\My Documents\JK Art Recent\2015_11_05 Insights\ScienceStockRaw\Original\'; 
-     infile2='ImageProps.mat';
-     load(strcat(initval.inpath,infile2),'improps');
+ function [improps,DB_props]=LoadRealPicList(initval);
+     %inpath='D:\jkerssemakers\My Documents\JK Art Recent\2015_11_05 Insights\ScienceStockRaw\Original\';
+     cur_code_pth=pwd; 
+     cd(initval.outpath);
+       load('ImageProps','improps','DB_props');
+     cd(cur_code_pth); 
+    
 
 
 

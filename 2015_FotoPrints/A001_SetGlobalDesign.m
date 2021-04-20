@@ -55,16 +55,16 @@ switch ArtDesign.Type
     ArtDesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
     ArtDesign.FSkips=0;        %randomly 'decimated' designs; 0=full  
     %Above sets amount of strips to be placed; following, global image lay
-    ArtDesign.AspectRatioImage=2;  %as it says; >1 is landscape
-    ArtDesign.ImageFillFraction=0.6;  %sets amount of free space, <1 is more white
-    ArtDesign.BackGroundColor=[255 255 255];;  white
+    ArtDesign.AspectRatioImage=1.7;  %as it says; >1 is landscape
+    ArtDesign.ImageFillFraction=0.7;  %sets amount of free space, <1 is more white
+    ArtDesign.BackGroundColor=[255 255 255];  %white
     ArtDesign.startpos='BM';  %bottom middle
     ArtDesign.place_order='MPF';  %M=multi;P=pano; F=filler
     ArtDesign.add_lines=1;
  case 'Deep Blue Sky'
     ArtDesign.Nmulti=20;              ArtDesign.Npano=150;      
     ArtDesign.Nfillers=300;           ArtDesign.AspectRatioImage=1; 
-    ArtDesign.ImageFillFraction=0.6;  
+    ArtDesign.ImageFillFraction=0.7;  
     ArtDesign.BackGroundColor=[0 0 90]; %deep blue
     %ArtDesign.BackGroundColor=[220 220 255]; %light blue
     ArtDesign.MSkips=1;        %randomly 'decimated' designs; 0=full

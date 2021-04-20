@@ -1,14 +1,16 @@
 function numberpic=MakeNumberPicture(inpic,no,stripunits)
-%this function builds a number-picture from a specified number (max 3 digits), with a
+%this function builds a number-picture from a specified number with a
 %specified height in pixels. JacobKers 2016. This number can then be used as a
 %black&white pixel mask to add numbers to a pixel map
 whitetop=1;
 if nargin < 2
-    inpic=zeros(80,800,3);  inpic(:,:,3)=90;
+    inpic=zeros(165,800,3);  inpic(:,:,3)=90;
     close all;
-    stripunits=4;
-    no=567;     
+    stripunits=6;
+    no=3567;     
 end
+
+
 [hh,cc,~]=size(inpic);
 %1) split the number
 decimals=ceil(log10(no+0.01));
@@ -23,8 +25,13 @@ end
 %2 load corresponding pictures
 initval.inpath=[pwd '\Numberlist_SingleMask\'];
 currentFolder = pwd; cd(initval.inpath); filnames=dir('*.tif'); cd(currentFolder);
-firstim=double(imread(strcat(initval.inpath,filnames(1).name)));
-[h0,w0,~]=size(firstim);
+if 0
+    firstim=double(imread(strcat(initval.inpath,filnames(1).name)));
+    [h0,w0,~]=size(firstim);
+else
+    h0=90;
+    w0=60;
+end
 
 
 Lno=length(decimalarray);
@@ -39,7 +46,7 @@ for ii=1:Lno
     numberpic(loy:hiy,lox:hix)=msk;
 end
 
-numberpic=Scale_it(numberpic,cc,hh);
+numberpic=Scale_it_cat(numberpic,cc,hh);
 numberpic=round(numberpic/max(numberpic(:)));
 [hhn,ccn]=size(numberpic);
 [XX,YY]=meshgrid(1:ccn,1:hhn);
@@ -51,7 +58,7 @@ if whitetop
     blanco=0*numberpic+max(numberpic(:));
     blanco=repmat(blanco, stripunits,1);
     numberpic=[blanco; numberpic];
-    numberpic=Scale_it(numberpic,cc,hh);
+    numberpic=Scale_it_cat(numberpic,cc,hh);
 end
 
 numberpic=uint8(255*numberpic - 1);

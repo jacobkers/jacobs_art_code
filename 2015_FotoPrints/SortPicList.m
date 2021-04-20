@@ -12,6 +12,7 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
     
     Nmulti=min([Nmulti length(multi_sel)]);
     multi_sel_shuffle=[];
+    if 0
     while length(multi_sel_shuffle)<Nmulti;
         i0=randi(length(multi_sel));  %pick an index
         idx=multi_sel(i0); 
@@ -19,7 +20,11 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
         if isempty(alreadypicked)
             multi_sel_shuffle=[multi_sel_shuffle ; idx];
         end
-    end   
+    end
+    else
+        [vals,sortidx]=sort(improps.lanes(multi_sel), 'descend');
+        multi_sel_shuffle=multi_sel(sortidx);
+    end
      
      if MSkips>1;
         multi_sel_shuffle=multi_sel_shuffle(1:MSkips:length(multi_sel_shuffle));
@@ -41,11 +46,12 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
             pick_pano=[pick_pano ; idx];
         end
     end   
-    selector=improps.aspectratios(pick_pano);
-    selector=improps.Hue(pick_pano);
-    [~,sortix]=(sort(selector)); sortix=flipud(sortix);
-    pick_pano=pick_pano(sortix);   %sorted by 'selector';   
-    
+    if 0
+        selector=improps.aspectratios(pick_pano);
+        selector=improps.Hue(pick_pano);
+        [~,sortix]=(sort(selector)); sortix=flipud(sortix);
+        pick_pano=pick_pano(sortix);   %sorted by 'selector';   
+    end
     if PSkips>1;
         pick_pano=pick_pano(1:PSkips:length(pick_pano));
     end

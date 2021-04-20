@@ -11,18 +11,21 @@ function A000_Get_Props(initval)
 %add fetch_entries here
 %% get detailed info from general database
 [catnumbers,catstrings]=xlsread(strcat(initval.DB_inpath,'Jacob KerssemakersArtDatabase.xlsx'));
-[Headers, ~,all_entries]=fetch_entries(catnumbers,catstrings);
+[~, ~,all_entries]=fetch_entries(catnumbers,catstrings);
 
 %two options to get the names:
-%1) raw mode: read all in dir
 cur_code_pth=pwd; 
-cd(initval.inpath);  %go to image directory
-names=dir('*.*g');
-cd(cur_code_pth);
-
-%2) to be made: follow the pagelist, look in the DB
-%.........
-
+if strcmp(initval.catalogue, 'Manual')   %raw mode: read all in buffer dir    
+    cd(initval.inpath);  %go to image directory
+    names_struct=dir('*.*g');
+    names=cell(length(names_struct),1);
+    for nmi=1:length(names_struct)
+        names{nmi,1}=names_struct(nmi).name;
+    end
+    cd(cur_code_pth);
+else %use DB
+    names=getCatalogue(initval.catalogue,all_entries);
+end
 
 fils=min([initval.shortset length(names)]);
 namelist=cell(fils,1);
@@ -33,11 +36,16 @@ DB_props=Collect_DB_props(names,all_entries);
 improps.lanes=DB_props.lanes;
 
 %%get non-DB image properties
-for ii=1:fils
-    FileName=names(ii).name;         %Get file&dir
-    DirName=names(ii).folder;       
-    namelist{ii}=FileName;
+for imno=1:fils
+    FileName=names{imno};         %Get file&dir
+    DirName=initval.inpath;       
+    namelist{imno}=FileName;
     im=imread([DirName, '/', FileName]);
+    if initval.use_numbers
+        [hh,ww,dd]=size(im);
+        extrainfo.wasitsold=0;
+        im= Build_CombiIm(imno, im,hh, improps.lanes(imno),extrainfo);
+    end
     im=double(im)+1;
     [h,w,d]=size(im);
     Av_red=mean(mean(im(:,:,1)));
@@ -60,11 +68,11 @@ for ii=1:fils
     filarr=double(FileName);
     filcode_a=sum(filarr);
     filcode_b=length(filarr);
-    lns=improps.lanes(ii);
-    proplist(ii,:)=[ii filcode_a filcode_b lns w h  Av_red Av_gre Av_blu w/h 0 hue Lo_red Lo_gre Lo_blu Hi_red Hi_gre Hi_blu];
+    lns=improps.lanes(imno);
+    proplist(imno,:)=[imno filcode_a filcode_b lns w h  Av_red Av_gre Av_blu w/h 0 hue Lo_red Lo_gre Lo_blu Hi_red Hi_gre Hi_blu];
 
     clear im;
-    msg=strcat('file ', int2str(ii), ' from ',int2str(fils));, disp(msg);
+    msg=strcat('file ', int2str(imno), ' from ',int2str(fils));, disp(msg);
 end
     improps.names=namelist;
     improps.lanes=proplist(:,4);
@@ -81,8 +89,7 @@ end
     improps.Blue_Lo=proplist(:,15);
     improps.Blue_Hi=proplist(:,18);
     improps.Hue=proplist(:,12); 
-    cd(initval.inpath);
-    dlmwrite('ImageProps.txt',proplist','\t');
+    cd(initval.outpath);
     save('ImageProps','improps','proplist','DB_props');
     cd(cur_code_pth); 
 
@@ -91,34 +98,40 @@ function DB_props=Collect_DB_props(names,all_entries);
    % row_candidates=find(strcmp(all_entries.Lanes,'y'));
    fils=length(names);
    for ii=1:fils
-       nme=char(names(ii).name);
-       idx=find(strcmp(all_entries.FileNames,nme));
-       DB_props.lanes(ii,1)=all_entries.Lanes(idx);
-       dum=1;
+        nme=names{ii};
+        idx=find(strcmp(all_entries.FileNames,nme));
+        DB_props.FileIndex(ii,1)=all_entries.FileIndex(idx);
+        DB_props.Subject(ii,1)=all_entries.Subject(idx);
+        DB_props.Type(ii,1)=all_entries.Type(idx);
+        DB_props.Place(ii,1)=all_entries.Place(idx);
+        DB_props.Technique(ii,1)=all_entries.Technique(idx);
+        DB_props.FileNames(ii,1)=all_entries.FileNames(idx);
+        DB_props.Ranking(ii,1)=all_entries.Ranking(idx);
+        DB_props.Sold(ii,1)=all_entries.Sold(idx);
+        DB_props.Show(ii,1)=all_entries.Show(idx);
+        DB_props.Owner(ii,1)=all_entries.Owner(idx);
+        DB_props.Where(ii,1)=all_entries.Where(idx);
+        DB_props.lanes(ii,1)=all_entries.Lanes(idx);
+        DB_props.Price(ii,1)=all_entries.Price(idx);
+        DB_props.AspectRatio(ii,1)=all_entries.AspectRatio(idx);
+        DB_props.When(ii,1)=all_entries.When(idx);
+        DB_props.WhenSold(ii,1)=all_entries.WhenSold(idx);
+        DB_props.Status(ii,1)=all_entries.Status(idx);
+        DB_props.Length(ii,1)=all_entries.Length(idx);
+        DB_props.Height(ii,1)=all_entries.Height(idx);
    end 
     
-function [proplist]=Add_number_of_lanes(proplist,namelist,all_entries);
-%Add number of lanes to the multi-lane files
-   % row_candidates=find(strcmp(all_entries.Lanes,'y'));
-    row_candidates=find(all_entries.Lanes>1);
-    multilane_val
-    multinames_lanes
-     [multis,~]=size(multinames);
-        
-     sel=zeros(multis,1);
-     for ii=2:multis
-         multiname_txt=multinames(ii,1);
-         lanes=multilane_val(ii,2);
-          fnd =find(strcmp(multiname_txt, namelist)==1);
-          if ~isempty(fnd)
-              sel(ii)=fnd;
-              proplist(fnd,4)=lanes;
-          else
-              disp('could not find');
-              disp(multiname_txt);
-          end
-     end
-     dum=1;
+function names=getCatalogue(catname,entries)
+ switch catname
+    case 'All'
+         row_candidate=1;
+      case 'Zutphen'
+         row_candidates=find(strcmp(entries.Place,'Zutphen'));
+    
+ end
+names=entries.FileNames(row_candidates);
+dum=1;
+ 
 
     
 
