@@ -4,9 +4,9 @@ function numbered_field=MakeNumberPicture(inpic,no,stripunits)
 %black&white pixel mask to add numbers to a pixel map
 whitetop=1;
 if nargin < 2
-    inpic=zeros(80,800,3);  inpic(:,:,3)=90;
+    inpic=zeros(180,800,3);  inpic(:,:,3)=90;
     close all;
-    stripunits=4;
+    stripunits=1;
     no=567;     
 end
 [hh,cc,dd]=size(inpic);
@@ -28,21 +28,25 @@ firstim=double(imread(strcat(initval.inpath,filnames(1).name)));
 
 
 Lno=length(decimalarray);
-numbered_field=ones(h0,ceil(w0*(Lno+0.5)));
+numbered_field=ones(ceil(1.1*h0),ceil(w0*(Lno+0.1)));
 
 
 for ii=1:Lno
     nme=strcat(initval.inpath,'No',num2str(decimalarray(ii)),'.tif');
     im3=double(imread(nme)+1);    
     msk=im3(:,:,1); msk=msk/max(msk(:));   
-    lox=ceil(0.5*w0)+1+(ii-1)*w0; 
+    lox=ceil(0.5*w0)+1+(ii-1)*w0;
+    lox=1+(ii-1)*w0;
     hix=lox+w0-1;
     loy=1; hiy=h0;   
     numbered_field(loy:hiy,lox:hix)=msk;
 end
 blanco=0*numbered_field+max(numbered_field(:));
+[hb,wb]=size(blanco);
+blanco_top=repmat(blanco,3,1);
+blanco_bot=zeros(ceil(hb/10),wb)+max(numbered_field(:));
 
-numbered_field=Scale_it([blanco; numbered_field],cc,hh);
+numbered_field=Scale_it([blanco_top; numbered_field ; blanco_bot],cc,hh);
 numbered_field=round(numbered_field/max(numbered_field(:)));
 [hhn,ccn]=size(numbered_field);
 [XX,YY]=meshgrid(1:ccn,1:hhn);

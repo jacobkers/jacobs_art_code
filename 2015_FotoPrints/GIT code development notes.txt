@@ -1,5 +1,5 @@
 april 2021 
-to do: make photoprint work perpage on a 'pagelist' export format of catalogue maker
+to do: make photoprint work per page on a 'pagelist' export format of catalogue maker
 to have the catalogue text and images-per-page running with it
 two options:
 	1) current functionality: load imagenames (and color props) via a 'landscapestock' directory. 
@@ -8,8 +8,25 @@ two options:
 	load a pagelist as made by CatMaker OR
 	read DB entries
 	read files by names as listed in entries
-add numbers+sell code to pics
+place until end_of_placing
+	artwork: when an image cannot be placed anymore
+	catalogue: until all imstoplace are done
 
+randomwalk should be based on image size and stripheight only!
+
+23-4
+A000_Get_Props: use only named structures
+-Artdesign-add option catalogue (current is 'artwork')
+-Shuffler ('artwork'): make shuffling for IM and DB structures
+-save backup copy for ImageProps (against overwrting, building it is slow)
+-catalogue listing is now correct!
+-bringing in enlargement of non-multilane, higher works with 'lanes to cover'
+-lots of layouting
+-Added A20
+works!
+
+done
+add numbers+sell code to pics
 
 20-4
 -added catalogue selector

@@ -1,4 +1,4 @@
-function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
+function [NameList,IM_props_to_place,DB_props_to_place, ArtDesign]=SortPicList(NameList,IM_props,DB_props,ArtDesign);
 %sort &select the picture list by a selection criterium 
     Nmulti=ArtDesign.Nmulti;
     Npano=ArtDesign.Npano;
@@ -7,9 +7,8 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
     PSkips=ArtDesign.PSkips;        %randomly 'decimated' designs; 0=full  
     FSkips=ArtDesign.FSkips;        %randomly 'decimated' designs; 0=full            
 
-    %1) Get multi-lanes; shuffle them
-    multi_sel=find(improps.lanes>1);
-    
+    %1) Get multi-lanes_to_cover; shuffle them
+    multi_sel=find(IM_props.lanes_to_cover>1);   
     Nmulti=min([Nmulti length(multi_sel)]);
     multi_sel_shuffle=[];
     if 0
@@ -22,7 +21,7 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
         end
     end
     else
-        [vals,sortidx]=sort(improps.lanes(multi_sel), 'descend');
+        [vals,sortidx]=sort(IM_props.lanes_to_cover(multi_sel), 'descend');
         multi_sel_shuffle=multi_sel(sortidx);
     end
      
@@ -35,7 +34,7 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
     %improps.names(multi_sel_shuffle)
     
     %2) Get random pick from panos, but not necesarily all
-    panos=find(improps.lanes==1&improps.aspectratios>5);  %panoramic pictures
+    panos=find(IM_props.lanes_to_cover==1&IM_props.aspectratios>5);  %panoramic pictures
     Npano=min([Npano length(panos)]);
     pick_pano=[];
     while length(pick_pano)<Npano;
@@ -47,8 +46,8 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
         end
     end   
     if 0
-        selector=improps.aspectratios(pick_pano);
-        selector=improps.Hue(pick_pano);
+        selector=IM_props.aspectratios(pick_pano);
+        selector=IM_props.Hue(pick_pano);
         [~,sortix]=(sort(selector)); sortix=flipud(sortix);
         pick_pano=pick_pano(sortix);   %sorted by 'selector';   
     end
@@ -59,7 +58,7 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
  
     %3) Get random pick from short ones ('fillers',
     
-    fillers=find(improps.lanes==1);  %small pictures
+    fillers=find(IM_props.lanes_to_cover==1);  %small pictures
     Nfillers=min([Nfillers length(fillers)]);
     pick_fillers=[];
     while length(pick_fillers)<Nfillers;
@@ -70,7 +69,7 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
             pick_fillers=[pick_fillers ; idx];
         end
     end   
-    selector=improps.aspectratios(pick_fillers);
+    selector=IM_props.aspectratios(pick_fillers);
     [~,sortix]=(sort(selector)); sortix=flipud(sortix);
     pick_fillers=pick_fillers(sortix);   %sorted by 'selector'; 
     
@@ -80,39 +79,31 @@ function [impropsout,ArtDesign]=SortPicList(improps,ArtDesign);
     ArtDesign.Nfillers=length(pick_fillers);
 
     
+    
+    
+    
     switch ArtDesign.place_order
         case 'MPF';  %M=multi;P=pano; F=other
-        totalsel=[multi_sel_shuffle ; pick_pano ; pick_fillers]  ;
+        pick_idx=[multi_sel_shuffle ; pick_pano ; pick_fillers]  ;
         case 'PMF';  %M=multi;P=pano; O=other
-        totalsel=[pick_pano ; multi_sel_shuffle ; pick_fillers]  ;
+        pick_idx=[pick_pano ; multi_sel_shuffle ; pick_fillers]  ;
     end
-    %all multilanes shuffled, 
-    %random pick panos  long to short
-    %fillers fixed number , shuffled
     
+
     if 0  %put all in order of brighness and ignore above
-        selector=improps.Hue(totalsel);
+        selector=IM_props.Hue(pick_idx);
         [~,sortix]=(sort(selector)); sortix=flipud(sortix);
-        totalsel=totalsel(sortix);   %sorted by 'selector'; 
+        pick_idx=pick_idx(sortix);   %sorted by 'selector'; 
     end 
-    
+    dum=1;
+    %pick_idx is points to those entries that were chosen
+   
+   NameList=NameList(pick_idx);
+   IM_props_to_place=sortStructure(IM_props, pick_idx); 
+   DB_props_to_place=sortStructure(DB_props, pick_idx);
+   
 
-    impropsout.names=improps.names(totalsel);
-    impropsout.lanes=improps.lanes(totalsel);
-    impropsout.widths=improps.widths(totalsel);;
-    impropsout.heights=improps.heights(totalsel);
-    impropsout.aspectratios=improps.aspectratios(totalsel);
-    impropsout.Red=improps.Red(totalsel);
-    impropsout.Green=improps.Green(totalsel);
-    impropsout.Blue=improps.Blue(totalsel);
-    impropsout.Hue=improps.Hue(totalsel);
 
-    impropsout.Red_Lo=improps.Red_Lo(totalsel);
-    impropsout.Red_Hi=improps.Red_Hi(totalsel);
-    impropsout.Green_Lo=improps.Green_Lo(totalsel);
-    impropsout.Green_Hi=improps.Green_Hi(totalsel);
-    impropsout.Blue_Lo=improps.Blue_Lo(totalsel);
-    impropsout.Blue_Hi=improps.Blue_Hi(totalsel);
     
     
    

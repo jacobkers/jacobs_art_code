@@ -11,72 +11,78 @@ timestamp=datestr(now, 'HHMMSS');
 reps=initval.reps;
 for vv=1:reps  %repeats to select the nicest one
     ArtDesign=A001_SetGlobalDesign(initval);
-    OutFileName=strcat(dt,' Horizons_T', timestamp,'_sample',num2str(vv,'%02.0f'),'_designrun');
     close all
-    [impropsin,DB_props]=LoadRealPicList(initval);  %build all available pics
-    [imstoplace,ArtDesign]=SortPicList(impropsin,ArtDesign);  %sort&select
-    [hh,ww]=SetImageSize(imstoplace,ArtDesign);
+    [NameList,IM_props,DB_props]=LoadRealPicList(initval);  %build all available pics
+    
+    %sort&select: list of images in order of placing
+    [NameList,IM_props,DB_props, ArtDesign]=...
+                          SortPicList(NameList,IM_props,DB_props,ArtDesign);
+    [hh,ww]=SetImageSize(IM_props,ArtDesign,initval);
 
+    %to be done: loop following section until end-of-page;
     %Place all imagerectangles in order of sorting. if a rectangle cannot be
     %fitted, image will be skipped
-    N_to_place=length(imstoplace.lanes);
+    N_to_tryplacing=length(IM_props.lanes_to_cover);
     placelist=[];   %first one in center
-    for jj=1:N_to_place; 
-        placed=0;
-        while placed==0
-            [XX,YY]=BuildRandomWalk(imstoplace,hh,ww,jj,ArtDesign.startpos) ;
-            allok=Find_FreePositions(XX,YY,placelist,imstoplace,jj,hh,ww);
+    for jj=1:N_to_tryplacing; 
+            [XX,YY]=BuildRandomWalk(IM_props,hh,ww,jj,ArtDesign.startpos) ;
+            allok=Find_FreePositions(XX,YY,placelist,IM_props,jj,hh,ww);
             firstok=min(find(allok==1)); %second that fits
             if ~isempty(firstok);
-                placed=1;
                 CX=XX(1:firstok);
                 CY=YY(1:firstok); 
                 placelist=[placelist; [CY(firstok) CX(firstok) jj]];
-            else
-                placed=1;
             end
         end
     end
-
     [ArtDesign.PlacedImages,~]=size(placelist);
-  
-    if 1
-    Build_picture_from_blocks(...
-        ArtDesign,OutFileName,hh,ww,...
-        placelist,DB_props, imstoplace,...  
-        'realpics', 30,'MaxContrast','designrun',initval);
-    else
-        Build_picture_from_blocks(...
-        ArtDesign,OutFileName,hh,ww,...
-        placelist,DB_props,imstoplace,...  
-        'tiles', 50,'AsIs','designrun',DB_props);
-    end
-end
-
-function [hh,ww]=SetImageSize(imstoplace,ArtDesign)
-     %SetImageSize
-   
-    AspectRatioImage=ArtDesign.AspectRatioImage;
-    ImageFillFraction=ArtDesign.ImageFillFraction;
-
-    im_AR=AspectRatioImage;  
-    fillfract=ImageFillFraction;
     
-    aspectratios=imstoplace.aspectratios; 
-    lanes=imstoplace.lanes;  %serves as width
-    normlength=sum(aspectratios.*(lanes.^2));  %surface of pictures in width units
-    AA=normlength/fillfract;  %surface to offer (sets margins)
-    hh=round(AA/im_AR)^0.5;
-    ww=im_AR*hh;
+    %% build the page!
+    block_choice='tiles';
+    %block_choice='realpics';
+    switch block_choice
+        case 'tiles'
+            hgt=100; enh='AsIs';
+        case 'realpics'
+            hgt=30; enh='MaxContrast';          
+    end
+    Build_picture_from_blocks(...
+        ArtDesign,hh,ww,placelist,DB_props, IM_props,...  
+        block_choice, hgt,enh,'designrun',initval);  
+    
+    
+function [hh,ww]=SetImageSize(imstoplace,ArtDesign, initval)
+     %SetImageSize, in two ways: 
+     %1) 'artwork': make one page that will
+     %approximately fit most works selected to place (classic option)
+     %2  'catalogue': fixed size, multiple pages will be made
+   
+     im_AR=ArtDesign.AspectRatioImage;
+     lanes_to_cover=imstoplace.lanes_to_cover;  %serves as stripheight
+     switch initval.style
+        case 'artwork' 
+            
+            ImageFillFraction=ArtDesign.ImageFillFraction; 
+            fillfract=ImageFillFraction;
 
- function [improps,DB_props]=LoadRealPicList(initval);
+            aspectratios=imstoplace.aspectratios; 
+         
+            normlength=sum(aspectratios.*(lanes_to_cover^2));  %surface of pictures in stripheight units
+            AA=normlength/fillfract;  %surface to offer (sets margins)
+
+            %final page size
+            hh=round(AA/im_AR)^0.5;
+            ww=im_AR*hh;    
+        case 'catalogue' 
+            hh=ArtDesign.lanes_per_page;
+            ww=im_AR*hh;
+    end
+
+ function [NameList,IM_props,DB_props]=LoadRealPicList(initval);
      %inpath='D:\jkerssemakers\My Documents\JK Art Recent\2015_11_05 Insights\ScienceStockRaw\Original\';
      cur_code_pth=pwd; 
      cd(initval.outpath);
-       load('ImageProps','improps','DB_props');
+       load('ImageProps','NameList','IM_props','DB_props');
      cd(cur_code_pth); 
-    
-
-
 
 

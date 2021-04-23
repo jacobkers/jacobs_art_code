@@ -7,27 +7,29 @@
  if nargin < 3
      close all
      hh=200;      ww=300;
-     imstoplace.lanes=1*ones(100,1);
+     imstoplace.lanes_to_cover=1*ones(100,1);
      imstoplace.aspectratios=20*ones(100,1);
      jj=1;
      startpos='BM';
  end
-    offset=0.5-mod(imstoplace.lanes(jj),2)/2;
+    offset=0.5-mod(imstoplace.lanes_to_cover(jj),2)/2;
     xstp=0.4;
     ystp=xstp*hh/ww;
     switch startpos
-        case 'center'
-            x0=ww/2;
-            y0=hh/2;
-        case 'BM'
-            x0=ww/2;
-            y0=1;
+        case 'center', x0=ww/2;  y0=hh/2;
+        case 'BM',     x0=ww/2;  y0=1;
     end
-    normlength=sum(imstoplace.aspectratios.*imstoplace.lanes);  %length of pictures in width units
-    randomwalklength=ceil(4*(normlength/(xstp*ystp)));
-    dx=2*xstp*rand(randomwalklength,1)-xstp;
-    dy=2*ystp*rand(randomwalklength,1)-ystp;
     
+    %set up a random walk step length based on the expected image size
+    normlength=sum(imstoplace.aspectratios.*imstoplace.lanes_to_cover);  %length of pictures in stripwidth units
+    randomwalklength=ceil(4*(normlength/(xstp*ystp)));
+    
+    
+    %make said number of random relative steps
+    dx=2*xstp*rand(randomwalklength,1)-xstp;  %random x steps
+    dy=2*ystp*rand(randomwalklength,1)-ystp;  %random y steps
+    
+    %what to do on edges
     if 0
         XX=(mod(cumsum(dx)+x0,ww));
         YY=ceil(mod(abs(cumsum(dy)+y0),hh))+offset-0.5;   %'top'
@@ -35,6 +37,5 @@
         XX=(mod(cumsum(dx)+x0,ww));
         YY=ceil(hh)-ceil(mod(abs(cumsum(dy)+y0),hh))+offset-0.5;   %'bottom '
     end
-    
     
     if nargin < 3, plot(XX,YY,'o', 'MarkerSize', 2); axis tight; end
