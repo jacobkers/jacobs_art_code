@@ -9,12 +9,14 @@ function outim=Build_picture_from_blocks(ArtDesign,hh,ww,placelist,DB_props, ims
     for CL=1:3,totalpic(:,:,CL)=ArtDesign.BackGroundColor(CL); end
     
     if ArtDesign.add_lines
-        line_halfwidth=max([1 round(blowup/60)]);   %linewidth 3pt
+        line_halfwidth=max([1 round(blowup/40)]);   %linewidth 3pt
         for stripno=1:hh-1;
+            %colorcode=(hh-0.5*stripno);
+            colorcode=hh;
             rowrange=pixperlane+(stripno-1)*pixperlane-line_halfwidth:pixperlane+(stripno-1)*pixperlane+line_halfwidth;
-            totalpic(rowrange,:,1)=round(220*((hh-0.5*stripno)/hh));
-            totalpic(rowrange,:,2)=round(220*((hh-0.5*stripno)/hh));
-            totalpic(rowrange,:,3)=round(255*((hh-0.5*stripno)/hh));
+            totalpic(rowrange,:,1)=round(200*(colorcode/hh));
+            totalpic(rowrange,:,2)=round(200*(colorcode/hh));
+            totalpic(rowrange,:,3)=round(255*(colorcode/hh));
             %totalpic(rowrange,:)=round(255*(imno)/hh);
         end
     else
@@ -85,13 +87,14 @@ function outim=Build_picture_from_blocks(ArtDesign,hh,ww,placelist,DB_props, ims
             pause(0.1);
         end
         
-    catline=Write_catalogue_line(DB_props,imno);
+    catline=Write_catalogue_line(imno,DB_props,placed_idx);
     disp(catline);
     end
-     
+    diary off;
+    
+    
     totalim = uint8(round(totalpic - 1));
-    outpath=ArtDesign.outpath;
-    nm=strcat(outpath,cat_outname,runtype, '.jpg');
+    outname=strcat(cat_outname,runtype);
   
     figure(2);
     switch runtype
@@ -117,10 +120,10 @@ function outim=Build_picture_from_blocks(ArtDesign,hh,ww,placelist,DB_props, ims
 %             pause(0.2);
 %             subplot(1,2,2); 
             imshow(totalim); axis equal
-            saveas(gcf, nm, 'jpg'); 
+            saveas(gcf, [initval.outpath outname, '.jpg'], 'jpg'); 
         case 'photoprint'
             imshow(totalim); axis equal
-            imwrite(totalim, nm, 'jpg'); 
+            imwrite(totalim, [initval.outpath outname, '.jpg'], 'jpg'); 
     end
-    save(strcat(outpath,cat_outname,'.mat'), 'hh','ww','placelist','imstoplace','option','initval','DB_props');
+    save([initval.outpath outname,'.mat'], 'hh','ww','placelist','imstoplace','option','initval','DB_props');
     

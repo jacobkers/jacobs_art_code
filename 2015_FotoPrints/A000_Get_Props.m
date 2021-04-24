@@ -83,7 +83,6 @@ for imno=1:fils
     IM_props.Green_Hi(imno,1)=Hi_gre;
     IM_props.Blue_Hi(imno,1)=Hi_blu;
     
-
     clear im;
     msg=strcat('file ', int2str(imno), ' from ',int2str(fils)); disp(msg);
 end
@@ -130,11 +129,11 @@ function DB_props=Collect_DB_props(names,all_entries);
     
 function NameList=getCatalogue(catname,entries)
  switch catname
-    case 'All'
-         row_candidate=1;
-      case 'Zutphen'
-         row_candidates=find(strcmp(entries.Place,'Zutphen'));
-    
+ case 'All',row_candidate=1;
+ case 'Zutphen',   row_candidates=find(strcmp(entries.Place,'Zutphen'));
+ case 'Ierland',   row_candidates=find(strcmp(entries.Place,'Ireland')); 
+ case 'Kenia',     row_candidates=find(strcmp(entries.Place,'Kenia'));
+ case 'Quicknotes',row_candidates=find(strcmp(entries.Type,'quicknotes')); 
  end
 NameList=entries.FileNames(row_candidates);
 dum=1;

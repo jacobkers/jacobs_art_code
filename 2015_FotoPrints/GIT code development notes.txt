@@ -1,6 +1,7 @@
 april 2021 
 to do: make photoprint work per page on a 'pagelist' export format of catalogue maker
 to have the catalogue text and images-per-page running with it
+
 two options:
 	1) current functionality: load imagenames (and color props) via a 'landscapestock' directory. 
 	2) catalogue option: build image name list based on per-page list saved in 'catalogue' output dir
@@ -12,7 +13,10 @@ place until end_of_placing
 	artwork: when an image cannot be placed anymore
 	catalogue: until all imstoplace are done
 
-randomwalk should be based on image size and stripheight only!
+24-4 multi-page setup
+-create a running 'workset' structure plus tools
+-add gitignore
+
 
 23-4
 A000_Get_Props: use only named structures

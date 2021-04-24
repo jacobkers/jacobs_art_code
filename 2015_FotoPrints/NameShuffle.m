@@ -1,4 +1,4 @@
-function [NameList,IM_props_to_place,DB_props_to_place, ArtDesign]=SortPicList(NameList,IM_props,DB_props,ArtDesign);
+function [NameList,IM_props_to_place,DB_props_to_place, ArtDesign]=NameShuffle(NameList,IM_props,DB_props,ArtDesign);
 %sort &select the picture list by a selection criterium 
     Nmulti=ArtDesign.Nmulti;
     Npano=ArtDesign.Npano;
@@ -36,21 +36,32 @@ function [NameList,IM_props_to_place,DB_props_to_place, ArtDesign]=SortPicList(N
     %2) Get random pick from panos, but not necesarily all
     panos=find(IM_props.lanes_to_cover==1&IM_props.aspectratios>5);  %panoramic pictures
     Npano=min([Npano length(panos)]);
-    pick_pano=[];
-    while length(pick_pano)<Npano;
-        i0=randi(length(panos));  %pick an index
-        idx=panos(i0); 
-        alreadypicked=find(pick_pano==idx);
-        if isempty(alreadypicked)
-            pick_pano=[pick_pano ; idx];
+    
+    
+    switch 3
+        case 1  %random picks
+        pick_pano=[];
+        while length(pick_pano)<Npano;
+            i0=randi(length(panos));  %pick an index
+            idx=panos(i0); 
+            alreadypicked=find(pick_pano==idx);
+            if isempty(alreadypicked)
+                pick_pano=[pick_pano ; idx];
+            end
         end
-    end   
-    if 0
-        selector=IM_props.aspectratios(pick_pano);
-        selector=IM_props.Hue(pick_pano);
-        [~,sortix]=(sort(selector)); sortix=flipud(sortix);
-        pick_pano=pick_pano(sortix);   %sorted by 'selector';   
+        case 2   %start with white
+            pick_pano=panos;
+            selector=IM_props.aspectratios(pick_pano);
+            selector=IM_props.Hue(pick_pano);
+            [~,sortix]=(sort(selector)); sortix=flipud(sortix);
+            pick_pano=pick_pano(sortix);   %sorted by 'selector'; 
+        case 3  %start with longest
+            pick_pano=panos;
+            AR=IM_props.aspectratios(pick_pano);
+            [~,sortix]=sort(AR,'descend');
+            pick_pano=pick_pano(sortix);   %sorted by 'selector'; 
     end
+    
     if PSkips>1;
         pick_pano=pick_pano(1:PSkips:length(pick_pano));
     end
@@ -78,10 +89,7 @@ function [NameList,IM_props_to_place,DB_props_to_place, ArtDesign]=SortPicList(N
     end
     ArtDesign.Nfillers=length(pick_fillers);
 
-    
-    
-    
-    
+
     switch ArtDesign.place_order
         case 'MPF';  %M=multi;P=pano; F=other
         pick_idx=[multi_sel_shuffle ; pick_pano ; pick_fillers]  ;
@@ -96,11 +104,12 @@ function [NameList,IM_props_to_place,DB_props_to_place, ArtDesign]=SortPicList(N
         pick_idx=pick_idx(sortix);   %sorted by 'selector'; 
     end 
     dum=1;
-    %pick_idx is points to those entries that were chosen
+    %pick_idx points to those entries that were chosen
    
+   %sorting per field property
    NameList=NameList(pick_idx);
-   IM_props_to_place=sortStructure(IM_props, pick_idx); 
-   DB_props_to_place=sortStructure(DB_props, pick_idx);
+   IM_props_to_place=structAdapt(IM_props, pick_idx); 
+   DB_props_to_place=structAdapt(DB_props, pick_idx);
    
 
 

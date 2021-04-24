@@ -24,7 +24,7 @@ flatwgt=ones(hh,ww);
 RaRa=(XX.^2+YY.^2).^0.5;
 wgt=exp(-(RaRa/(0.5*mw)).^2);
 
-localwgt=wgt(round(yc),round(xc));
+localwgt=wgt(ceil(yc),ceil(xc));
 
 ColorRanges=Get_ranges(outim);
 

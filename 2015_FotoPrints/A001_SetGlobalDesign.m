@@ -49,10 +49,10 @@ switch ArtDesign.Type
         end
     case 'QuickTest'       
         %global image layout
-        ArtDesign.AspectRatioImage=1.7;  %as it says; >1 is landscape       
+        ArtDesign.AspectRatioImage=2*1.618;  %as it says; >1 is landscape       
         ArtDesign.BackGroundColor=[255 255 255];  %white
         ArtDesign.startpos='BM';  %bottom middle
-        ArtDesign.place_order='MPF';  %M=multi;P=pano; F=filler
+        ArtDesign.place_order='PMF';  %M=multi;P=pano; F=filler
         ArtDesign.add_lines=1;
         
         switch initval.style

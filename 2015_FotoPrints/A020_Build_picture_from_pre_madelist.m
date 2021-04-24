@@ -3,7 +3,7 @@ tic; close all;
 curpath=pwd;
 ArtDesign=A001_SetGlobalDesign(initval); 
 cd(initval.outpath); 
-InFileName=uigetfile('Catalogue*.mat','open .mat');
+InFileName=uigetfile('Catalogue*designrun.mat','open .mat');
 load(InFileName);
 cd(curpath);
 
