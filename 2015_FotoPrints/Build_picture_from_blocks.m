@@ -1,11 +1,10 @@
-function outim=Build_picture_from_blocks(ArtDesign,hh,ww,placelist,DB_props, imstoplace,option,pixperlane,enhanceoption,runtype,initval) 
+function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props,IM_props,option,pixperlane,enhanceoption,runtype,initval) 
     %Build a picture based on picture list using only size&color info.
     %Since coordinates are in units of 'strip height', image is blown up
     %somehwat. Result is saved. JacobKers15    
     blowup=pixperlane;
     ImageInlanes_to_cover=hh;
-    totalpic=ones(round(blowup*hh),round(blowup*ww),3)+1; 
-    
+    totalpic=ones(round(blowup*hh),round(blowup*ww),3)+1;     
     for CL=1:3,totalpic(:,:,CL)=ArtDesign.BackGroundColor(CL); end
     
     if ArtDesign.add_lines
@@ -24,20 +23,21 @@ function outim=Build_picture_from_blocks(ArtDesign,hh,ww,placelist,DB_props, ims
     end
     
     [picno,~]=size(placelist);
-    striplengths=imstoplace.lanes_to_cover.*imstoplace.aspectratios;
+    striplengths=IM_props.lanes_to_cover.*IM_props.aspectratios;
     
     %set up diary
     clc;
-    dt = datestr(now, 'mmmm_dd_yyyy_HH_MM');
-    cat_outname=strcat('Catalogue_',initval.catalogue,'_made',dt);
-    diary(strcat(initval.outpath,cat_outname, runtype ,'.txt')); 
+    cat_dir_outname=strcat(initval.outpath, 'Catalogue_',initval.catalogue,'_made',dt,'\');
+    if ~isfolder(cat_dir_outname),mkdir(cat_dir_outname); end
+    cat_outname=strcat('Catalogue_',initval.catalogue,'_page',num2str(pg,'%04.0f'),'_made',dt);
+    diary(strcat(cat_dir_outname,cat_outname, runtype ,'.txt')); 
     
     for imno=1:picno         
         placed_idx=placelist(imno,3);        
         picsize=striplengths(placed_idx);
-        picsize_y=imstoplace.lanes_to_cover(placed_idx);  
-        picname=char(imstoplace.names(placed_idx)); 
-        lanes_to_cover=imstoplace.lanes_to_cover(placed_idx);
+        picsize_y=IM_props.lanes_to_cover(placed_idx);  
+        picname=char(IM_props.names(placed_idx)); 
+        lanes_to_cover=IM_props.lanes_to_cover(placed_idx);
         hpix=(picsize)/2;
         hpixy=(picsize_y)/2;
         xc=placelist(imno,2); 
@@ -52,9 +52,9 @@ function outim=Build_picture_from_blocks(ArtDesign,hh,ww,placelist,DB_props, ims
         switch option
             case 'tiles'
             outim=zeros(hiyb-loyb+1,hixb-loxb+1,3);
-            outim(:,:,1)=outim(:,:,1)+imstoplace.Red(placed_idx);
-            outim(:,:,2)=outim(:,:,2)+imstoplace.Green(placed_idx);
-            outim(:,:,3)=outim(:,:,3)+imstoplace.Blue(placed_idx);
+            outim(:,:,1)=outim(:,:,1)+IM_props.Red(placed_idx);
+            outim(:,:,2)=outim(:,:,2)+IM_props.Green(placed_idx);
+            outim(:,:,3)=outim(:,:,3)+IM_props.Blue(placed_idx);
                   
             case 'realpics'
             pth=initval.inpath;  
@@ -83,7 +83,7 @@ function outim=Build_picture_from_blocks(ArtDesign,hh,ww,placelist,DB_props, ims
         
         if (mod(imno-1,40)==0)&(blowup<101)
             figure(2); imshow(totalim); axis equal
-            title(num2str(picno-imno+1));
+            title(num2str(pg));
             pause(0.1);
         end
         
@@ -91,39 +91,18 @@ function outim=Build_picture_from_blocks(ArtDesign,hh,ww,placelist,DB_props, ims
     disp(catline);
     end
     diary off;
-    
-    
+      
     totalim = uint8(round(totalpic - 1));
     outname=strcat(cat_outname,runtype);
-  
+    
     figure(2);
     switch runtype
         case 'designrun',  
-            %subplot(1,2,1); 
-%             plot(100,100); hold on; plot(0,0);
-%             axis off; axis equal
-%             title(char(strcat('File',filnme)));
-%             text(10,90,ArtDesign.Type);
-%             text(20,80,strcat('Images placed ',num2str(ArtDesign.PlacedImages)));
-%             text(20,75,strcat('Nmulti ',num2str(ArtDesign.Nmulti)));
-%             text(20,70,strcat('Npano ',num2str(ArtDesign.Npano)));
-%             text(20,65,strcat('Nsmall ',num2str(ArtDesign.Nfillers)));
-%             text(20,60,strcat('MSkips ',num2str(ArtDesign.MSkips)));
-%             text(20,55,strcat('PSkips ',num2str(ArtDesign.PSkips)));
-%             text(20,50,strcat('FSkips ',num2str(ArtDesign.FSkips)));
-%             text(20,45,strcat('Aspect Ratio ',num2str(ArtDesign.AspectRatioImage)));
-%             text(20,40,strcat('Fill Fraction ',num2str(ArtDesign.ImageFillFraction)));
-%             text(20,35,strcat('Background Red ',num2str(ArtDesign.BackGroundColor(1))));
-%             text(20,30,strcat('Background Green ',num2str(ArtDesign.BackGroundColor(2))));
-%             text(20,25,strcat('Background Blue ',num2str(ArtDesign.BackGroundColor(3))));
-%             text(20,20,strcat('lanes_to_coverPerImage ',num2str(ceil(ImageInlanes_to_cover))));
-%             pause(0.2);
-%             subplot(1,2,2); 
             imshow(totalim); axis equal
-            saveas(gcf, [initval.outpath outname, '.jpg'], 'jpg'); 
+            saveas(gcf, [cat_dir_outname outname, '.jpg'], 'jpg'); 
         case 'photoprint'
             imshow(totalim); axis equal
-            imwrite(totalim, [initval.outpath outname, '.jpg'], 'jpg'); 
+            imwrite(totalim, [cat_dir_outname outname, '.jpg'], 'jpg'); 
     end
-    save([initval.outpath outname,'.mat'], 'hh','ww','placelist','imstoplace','option','initval','DB_props');
+    save([cat_dir_outname outname,'.mat'], 'pg','hh','ww','placelist','IM_props','option','initval','DB_props');
     

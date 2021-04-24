@@ -2,7 +2,7 @@ function initval=A002_Get_initvals(catname);
 
 %% runtime settings
 initval.shortset=10E6;
-switch 2
+switch 1
     case 1, initval.block_choice='realpics';  
     case 2, initval.block_choice='tiles';
 end
@@ -32,7 +32,7 @@ switch catname
         initval.handsize=100;      %setsize to work with per page
     case 'Quicknotes'       
         initval.style='catalogue';  %place all, multiple fixed-size pages
-        initval.handsize=100;      %setsize to work with per page
+        initval.handsize=150;      %setsize to work with per page
 end
 
 initval.catalogue=catname;

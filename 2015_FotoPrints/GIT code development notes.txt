@@ -13,10 +13,18 @@ place until end_of_placing
 	artwork: when an image cannot be placed anymore
 	catalogue: until all imstoplace are done
 
+24-4 working in 'workset' actions
+-removed ArtDesignAdaptation (only used for size estimate)
+-cleaned shuffler, integrated in workset
+-cleaned placement, integrated in workset
+-completed loop by page, works!
+-savings per page
+-works on quicktest
+
 24-4 multi-page setup
 -create a running 'workset' structure plus tools
 -add gitignore
-
+-remving old outcommented in buildingblocks
 
 23-4
 A000_Get_Props: use only named structures
