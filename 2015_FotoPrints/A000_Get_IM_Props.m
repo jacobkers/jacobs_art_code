@@ -1,4 +1,4 @@
-function A000_Get_Props(initval)
+function A000_Get_IM_Props(initval)
 %this function checks image files in a directory, and collects properties
 %for later use
 %output: [filcode_a filcode_b w h  Av_red Av_gre Av_blu]'
@@ -13,7 +13,7 @@ function A000_Get_Props(initval)
 
 %two options to get the names:
 cur_code_pth=pwd; 
-if strcmp(initval.catalogue, 'Manual')   %raw mode: read all in buffer dir    
+if strcmp(initval.catalogue, 'ManualDir')   %raw mode: read all in buffer dir    
     cd(initval.inpath);  %go to image directory
     names_struct=dir('*.*g');
     NameList=cell(length(names_struct),1);
@@ -29,27 +29,15 @@ end
 %'proplist' is associated image properties
 fils=min([initval.shortset length(NameList)]);
 NameList=NameList(1:fils);
-
-%% get DB image properties
-DB_props=Collect_DB_props(NameList,all_entries);
-IM_props.lanes=DB_props.lanes;
+               
 IM_props.names=NameList;
-
-IM_props.lanes_to_cover=(IM_props.lanes>1).*IM_props.lanes+...        %multi-lane
-                   (IM_props.lanes==1).*(1+floor(DB_props.Height/initval.lanelimit));%large ones
- 
-%% get non-DB 'image' properties
+                              
+%% get non-DB 'IM' properties
 for imno=1:fils
     FileName=NameList{imno};         %Get file&dir
     DirName=initval.inpath;       
     NameList{imno}=FileName;
-    im=imread([DirName, '/', FileName]);
-    if initval.use_numbers
-        [h0,~,~]=size(im);
-        extrainfo.wasitsold=0;
-        im= Build_CombiIm(imno, im,h0, IM_props.lanes_to_cover(imno),extrainfo);
-    end
-    im=double(im)+1;
+    im=double(imread([DirName, FileName]));
     [hh,ww,dd]=size(im);
     Av_red=mean(mean(im(:,:,1)));
     Lo_red=min(min(im(:,:,1)));
@@ -69,12 +57,14 @@ for imno=1:fils
     end
     hue=mean([Av_red Av_gre Av_blu]');
  
+    IM_props.cat_index(imno,1)=imno;
     IM_props.widths(imno,1)=ww;
     IM_props.heights(imno,1)=hh;
+    IM_props.aspectratios(imno,1)=ww/hh;
+        
     IM_props.Red(imno,1)=Av_red;
     IM_props.Blue(imno,1)=Av_blu;
-    IM_props.Green(imno,1)=Av_gre;
-    IM_props.aspectratios(imno,1)=ww/hh;
+    IM_props.Green(imno,1)=Av_gre;   
     IM_props.Hue(imno,1)=hue;
     IM_props.Red_Lo(imno,1)=Lo_red;
     IM_props.Green_Lo(imno,1)=Lo_gre;
@@ -87,17 +77,15 @@ for imno=1:fils
     msg=strcat('file ', int2str(imno), ' from ',int2str(fils)); disp(msg);
 end
 
-
-
-
 cd(initval.outpath);
-save('ImageProps.mat','NameList','IM_props','DB_props');
+save('ImageProps.mat','NameList','IM_props');
 dt = datestr(now, 'yyyy_mm_dd');
 timestamp=datestr(now, 'HHMMSS');
 %copy for backup 
-save(['ImageProps_backup_',num2str(fils) ,'ims_date',timestamp, '.mat'],'NameList','IM_props','DB_props');
+save(['ImageProps_backup_',num2str(fils) ,'ims_date',timestamp, '.mat'],'NameList','IM_props','dt');
 cd(cur_code_pth); 
 disp('done');
+
 
 function DB_props=Collect_DB_props(names,all_entries);
 %Add number of lanes to the multi-lane files
@@ -129,11 +117,13 @@ function DB_props=Collect_DB_props(names,all_entries);
     
 function NameList=getCatalogue(catname,entries)
  switch catname
- case 'All',row_candidate=1;
  case 'Zutphen',   row_candidates=find(strcmp(entries.Place,'Zutphen'));
  case 'Ierland',   row_candidates=find(strcmp(entries.Place,'Ireland')); 
  case 'Kenia',     row_candidates=find(strcmp(entries.Place,'Kenia'));
- case 'Quicknotes',row_candidates=find(strcmp(entries.Type,'quicknotes')); 
+ case 'Quicknotes',row_candidates=find(strcmp(entries.Type,'quicknotes'));
+ case 'Katwijk',   row_candidates=find(strcmp(entries.Place,'Katwijk'));
+ case 'All',       row_candidates=(1:length(entries.Place))';
+ case 'ManualDir',    row_candidates=(1:length(entries.Place))';
  end
 NameList=entries.FileNames(row_candidates);
 dum=1;

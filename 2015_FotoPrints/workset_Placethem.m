@@ -4,14 +4,14 @@ function [placed, not_placed, placelist,hh,ww]=workset_Placethem(workset,ArtDesi
 
 IM_props=workset.to_place.IM_props;
 DB_props=workset.to_place.DB_props;                  
-[hh,ww]=SetImageSize(IM_props,ArtDesign,initval);                
-N_to_tryplacing=length(IM_props.lanes_to_cover);
+[hh,ww]=SetImageSize(IM_props,DB_props,ArtDesign,initval);                
+N_to_tryplacing=length(DB_props.lanes_to_cover);
 placelist=[];   %first one in center
 placed=[];
 not_placed=[];
 for jj=1:N_to_tryplacing; 
-        [XX,YY]=BuildRandomWalk(IM_props,hh,ww,jj,ArtDesign.startpos) ;
-        allok=Find_FreePositions(XX,YY,placelist,IM_props,jj,hh,ww);
+        [XX,YY]=BuildRandomWalk(IM_props,DB_props,hh,ww,jj,ArtDesign.startpos) ;
+        allok=Find_FreePositions(XX,YY,placelist,IM_props,DB_props,jj,hh,ww);
         firstok=min(find(allok==1)); %place that fits
         if ~isempty(firstok);
             CX=XX(1:firstok);
@@ -25,21 +25,21 @@ for jj=1:N_to_tryplacing;
         end
 end
 
-function [hh,ww]=SetImageSize(imstoplace,ArtDesign, initval)
+function [hh,ww]=SetImageSize(IM_props,DB_props,ArtDesign, initval)
      %SetImageSize, in two ways: 
      %1) 'artwork': make one page that will
      %approximately fit most works selected to place (classic option)
      %2  'catalogue': fixed size, multiple pages will be made
    
      im_AR=ArtDesign.AspectRatioImage;
-     lanes_to_cover=imstoplace.lanes_to_cover;  %serves as stripheight
+     lanes_to_cover=DB_props.lanes_to_cover;  %serves as stripheight
      switch initval.style
         case 'artwork' 
             
             ImageFillFraction=ArtDesign.ImageFillFraction; 
             fillfract=ImageFillFraction;
 
-            aspectratios=imstoplace.aspectratios; 
+            aspectratios=IM_props.aspectratios; 
          
             normlength=sum(aspectratios.*(lanes_to_cover^2));  %surface of pictures in stripheight units
             AA=normlength/fillfract;  %surface to offer (sets margins)

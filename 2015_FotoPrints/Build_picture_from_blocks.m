@@ -23,7 +23,7 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
     end
     
     [picno,~]=size(placelist);
-    striplengths=IM_props.lanes_to_cover.*IM_props.aspectratios;
+    striplengths=DB_props.lanes_to_cover.*IM_props.aspectratios;
     
     %set up diary
     clc;
@@ -33,11 +33,12 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
     diary(strcat(cat_dir_outname,cat_outname, runtype ,'.txt')); 
     
     for imno=1:picno         
-        placed_idx=placelist(imno,3);        
+        placed_idx=placelist(imno,3);  
+        cat_index=IM_props.cat_index(placed_idx);
         picsize=striplengths(placed_idx);
-        picsize_y=IM_props.lanes_to_cover(placed_idx);  
+        picsize_y=DB_props.lanes_to_cover(placed_idx);  
         picname=char(IM_props.names(placed_idx)); 
-        lanes_to_cover=IM_props.lanes_to_cover(placed_idx);
+        lanes_to_cover=DB_props.lanes_to_cover(placed_idx);
         hpix=(picsize)/2;
         hpixy=(picsize_y)/2;
         xc=placelist(imno,2); 
@@ -62,7 +63,7 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
             if initval.use_numbers
                 [hh,ww,dd]=size(loadim);
                 extrainfo.wasitsold=1;
-                loadim= Build_CombiIm(imno,loadim,hh,lanes_to_cover,extrainfo);
+                loadim= Build_CombiIm(cat_index,loadim,hh,lanes_to_cover,extrainfo);
             end
 
             loadim=Deform_it(loadim,hixb-loxb+1,hiyb-loyb+1);          
@@ -87,7 +88,7 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
             pause(0.1);
         end
         
-    catline=Write_catalogue_line(imno,DB_props,placed_idx);
+    catline=Write_catalogue_line(cat_index,DB_props,placed_idx);
     disp(catline);
     end
     diary off;

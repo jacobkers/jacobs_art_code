@@ -1,4 +1,4 @@
-function ArtDesign=A001_SetGlobalDesign(initval)
+function ArtDesign=A001_SetArtDesign(initval)
 %This function collects the 'rules for a certain design of my RandomWalks
 %These rules are written as text to the trial run version
 %Jacob Kers 2017.
@@ -49,7 +49,7 @@ switch ArtDesign.Type
         end
     case 'QuickTest'       
         %global image layout
-        ArtDesign.AspectRatioImage=1.618;  %as it says; >1 is landscape       
+        ArtDesign.AspectRatioImage=2*1.618;  %as it says; >1 is landscape       
         ArtDesign.BackGroundColor=[255 255 255];  %white
         ArtDesign.startpos='BM';  %bottom middle
         ArtDesign.place_order='PMF';  %M=multi;P=pano; F=filler

@@ -1,4 +1,4 @@
- function [XX,YY,hh,ww]=BuildRandomWalk(imstoplace,hh,ww,jj,startpos)  
+ function [XX,YY,hh,ww]=BuildRandomWalk(IM_props,DB_props,hh,ww,jj,startpos)  
  %create a -not too long- random walk   
     %Set up random walk with periodic boundaries. 
     %Y position is rounded to integer with an offset to properly align
@@ -7,12 +7,12 @@
  if nargin < 3
      close all
      hh=200;      ww=300;
-     imstoplace.lanes_to_cover=1*ones(100,1);
-     imstoplace.aspectratios=20*ones(100,1);
+     DB_props.lanes_to_cover=1*ones(100,1);
+     IM_props.aspectratios=20*ones(100,1);
      jj=1;
      startpos='BM';
  end
-    offset=0.5-mod(imstoplace.lanes_to_cover(jj),2)/2;
+    offset=0.5-mod(DB_props.lanes_to_cover(jj),2)/2;
     xstp=0.4;
     ystp=xstp*hh/ww;
     switch startpos
@@ -21,7 +21,7 @@
     end
     
     %set up a random walk step length based on the expected image size
-    normlength=sum(imstoplace.aspectratios.*imstoplace.lanes_to_cover);  %length of pictures in stripwidth units
+    normlength=sum(IM_props.aspectratios.*DB_props.lanes_to_cover);  %length of pictures in stripwidth units
     randomwalklength=ceil(4*(normlength/(xstp*ystp)));
     
     

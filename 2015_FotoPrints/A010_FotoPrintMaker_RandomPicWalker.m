@@ -9,7 +9,7 @@ dt = datestr(now, 'mmmm_dd_yyyy_HH_MM');
 timestamp=datestr(now, 'HHMMSS');
 reps=initval.reps;
 for vv=1:reps  %repeats to select the nicest one
-    ArtDesign=A001_SetGlobalDesign(initval);
+    ArtDesign=A001_SetArtDesign(initval);
     close all 
     %collect the initial stock
     runsettings=[];
@@ -59,17 +59,17 @@ for vv=1:reps  %repeats to select the nicest one
             case 'realpics'
                 hgt=100; enh='MaxContrast';          
         end
-       
+        switch 1
+            case 1, quality='designrun';
+            case 2, quality='photoprint';
+                    hgt=180;
+        end            
         Build_picture_from_blocks(dt,pg,...
             ArtDesign,hh,ww,placelist,DB_props, IM_props,...  
-            block_choice, hgt,enh,'designrun',initval);
-        end
+            block_choice, hgt,enh,quality,initval);
+        end 
     end
 end 
-
-
-
-
 
 
  function workset=worksetSetup(initval);

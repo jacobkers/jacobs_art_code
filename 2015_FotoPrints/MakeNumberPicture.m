@@ -6,7 +6,7 @@ whitetop=1;
 if nargin < 2
     inpic=zeros(180,800,3);  inpic(:,:,3)=90;
     close all;
-    stripunits=1;
+    stripunits=10;
     no=567;     
 end
 [hh,cc,dd]=size(inpic);
@@ -26,16 +26,16 @@ currentFolder = pwd; cd(initval.inpath); filnames=dir('*.tif'); cd(currentFolder
 firstim=double(imread(strcat(initval.inpath,filnames(1).name)));
 [h0,w0,~]=size(firstim);
 
-
 Lno=length(decimalarray);
-numbered_field=ones(ceil(1.1*h0),ceil(w0*(Lno+0.1)));
+numbered_field=ones(ceil(1*h0),ceil(w0*(Lno)));
+
 
 
 for ii=1:Lno
     nme=strcat(initval.inpath,'No',num2str(decimalarray(ii)),'.tif');
     im3=double(imread(nme)+1);    
     msk=im3(:,:,1); msk=msk/max(msk(:));   
-    lox=ceil(0.5*w0)+1+(ii-1)*w0;
+    %lox=ceil(0.5*w0)+1+(ii-1)*w0;
     lox=1+(ii-1)*w0;
     hix=lox+w0-1;
     loy=1; hiy=h0;   
@@ -46,28 +46,31 @@ blanco=0*numbered_field+max(numbered_field(:));
 blanco_top=repmat(blanco,3,1);
 blanco_bot=zeros(ceil(hb/10),wb)+max(numbered_field(:));
 
-numbered_field=Scale_it([blanco_top; numbered_field ; blanco_bot],cc,hh);
+%current image meant to cover one strip unit
+pre_im_onestrip=[blanco_top; numbered_field ; blanco_bot];
+
+if stripunits>1
+    blanco=0*pre_im_onestrip+max(pre_im_onestrip(:));
+    blancostack=repmat(blanco, (stripunits-1),1);
+    pre_im=[blancostack; pre_im_onestrip];
+else
+    pre_im=pre_im_onestrip;
+end
+numbered_field=Scale_it_cat(pre_im,cc,hh);
+
 numbered_field=round(numbered_field/max(numbered_field(:)));
 [hhn,ccn]=size(numbered_field);
 [XX,YY]=meshgrid(1:ccn,1:hhn);
 sel=find(numbered_field==0);
 
 
-
-if whitetop
-        if stripunits>1
-        blanco=0*numbered_field+max(numbered_field(:));
-        blancostack=repmat(blanco, (stripunits-1),1);
-        numbered_field=[blancostack; numbered_field];
-        numbered_field=Scale_it(numbered_field,cc,hh);
-        end
-end
-
+%[hh_tot,cc_tot,hh_n,cc_n]=Calculate_number_size(hh,cc,no,stripunits);
 numbered_field=uint8(255*numbered_field - 1);
 
 if nargin<2
     subplot(1,2,2); pcolor(flipud(double(numbered_field)));
     shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
 end
+
 
 

@@ -1,10 +1,10 @@
-function allok=Find_FreePositions(XX,YY,placelist,Im_props,this_ix,hh,ww);
+function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,hh,ww);
     %find first proper coordinate by checking all occupied areas;
     [picno,~]=size(placelist); 
     allok=1*XX; okedges=0*XX;
         
     %size of eachimage is determined by # of lanes OR size
-    lanes_to_cover=Im_props.lanes_to_cover;
+    lanes_to_cover=DB_props.lanes_to_cover;
     
     striplengths=lanes_to_cover.*Im_props.aspectratios;   
     xhdist=(striplengths(this_ix))/2;
