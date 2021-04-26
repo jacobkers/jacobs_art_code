@@ -47,8 +47,9 @@ for vv=1:reps  %repeats to select the nicest one
         disp(['not_placed:', num2str(length(workset.not_placed.NameList))]);
           
         dum=1;
+        
         %% build the page!
-        if 1
+        if initval.buildpages
         [ArtDesign.PlacedImages,~]=size(placelist);
         block_choice=initval.block_choice;
         IM_props=workset.to_place.IM_props;
@@ -59,9 +60,9 @@ for vv=1:reps  %repeats to select the nicest one
             case 'realpics'
                 hgt=100; enh='MaxContrast';          
         end
-        switch 1
-            case 1, quality='designrun';
-            case 2, quality='photoprint';
+        switch initval.quality
+            case 'designrun', quality='designrun';
+            case 'photoprint', quality='photoprint';
                     hgt=180;
         end            
         Build_picture_from_blocks(dt,pg,...

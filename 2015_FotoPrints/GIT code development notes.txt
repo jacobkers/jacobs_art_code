@@ -3,7 +3,9 @@
 -split getting DB_props and IM-props as latter changes less and takes way more time
 	(combi-im calc later, as non-load approach 'virtual' approach to just calculate combi-size)
 -make numbers absolute, not per page(as otherwise, can't predict size)
--to do: separate catalogue write, needs sorting by cat index!
+-separate catalogue write, sorting by cat index
+-three path tries added
+-issue: scaling pics is suddenly off
 
 Catalogue works!
 24-4 working in 'workset' actions

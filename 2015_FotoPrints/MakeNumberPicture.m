@@ -1,4 +1,4 @@
-function numbered_field=MakeNumberPicture(inpic,no,stripunits)
+function numbered_field=MakeNumberPicture(inpic,no,stripunits,initval)
 %this function builds a number-picture from a specified number (max 3 digits), with a
 %specified height in pixels. JacobKers 2016. This number can then be used as a
 %black&white pixel mask to add numbers to a pixel map
@@ -43,7 +43,7 @@ for ii=1:Lno
 end
 blanco=0*numbered_field+max(numbered_field(:));
 [hb,wb]=size(blanco);
-blanco_top=repmat(blanco,3,1);
+blanco_top=repmat(blanco,(initval.numberfraction-1),1);
 blanco_bot=zeros(ceil(hb/10),wb)+max(numbered_field(:));
 
 %current image meant to cover one strip unit

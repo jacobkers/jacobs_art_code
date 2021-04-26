@@ -1,4 +1,4 @@
-function [hh_tot,cc_tot,hh_n,cc_n]=Calculate_number_size(hh,cc,no,stripunits);
+function [hh_tot,cc_tot,hh_n,cc_n]=Calculate_number_size(hh,cc,no,stripunits,initval);
     %calculate the augmented image size
     Lno=ceil(log10(no+0.01));
     h0=90;
@@ -7,8 +7,8 @@ function [hh_tot,cc_tot,hh_n,cc_n]=Calculate_number_size(hh,cc,no,stripunits);
     %number size ori
     preH0=h0;
     preW0=Lno*w0;
-    %added top and bottom white; one strip
-    preH1=(4*preH0+ceil(preH0/10));
+    %added top and bottom white; one strip    
+    preH1=((initval.numberfraction)*preH0+ceil(preH0/10));
     preW1=preW0;
     %added multi-strips
     preH2=stripunits*preH1;

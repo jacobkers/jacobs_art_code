@@ -8,7 +8,7 @@ function workset=worksetAdapt(workset,initval,ArtDesign,action,runsettings)
             L_pc=max([0 (L_hs-L_up)]);  %stock we need (can be 0)
             
             if L_pc>0
-                Lmax=min([L_st, L_hs]);  %how much to get from stock
+                Lmax=min([L_st, L_pc]);  %how much to get from stock
                 hand_ix=(1:Lmax)';
                 stock_ix=(Lmax+1:L_st)';
                 workset.hand=structAdapt_Nm_Im_Db(workset.stock,hand_ix);

@@ -1,7 +1,12 @@
 function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props,IM_props,option,pixperlane,enhanceoption,runtype,initval) 
     %Build a picture based on picture list using only size&color info.
     %Since coordinates are in units of 'strip height', image is blown up
-    %somehwat. Result is saved. JacobKers15    
+    %somehwat. Result is saved. JacobKers15  
+    
+    cat_dir_outname=strcat(initval.outpath, 'Catalogue_',initval.catalogue,'_made',dt,'\');
+    if ~isfolder(cat_dir_outname),mkdir(cat_dir_outname); end
+    cat_outname=strcat('Cat_',initval.catalogue,'_page',num2str(pg,'%03.0f'));
+    
     blowup=pixperlane;
     ImageInlanes_to_cover=hh;
     totalpic=ones(round(blowup*hh),round(blowup*ww),3)+1;     
@@ -22,16 +27,9 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
         line_halfwidth=0;
     end
     
+    %% place imags
     [picno,~]=size(placelist);
     striplengths=DB_props.lanes_to_cover.*IM_props.aspectratios;
-    
-    %set up diary
-    clc;
-    cat_dir_outname=strcat(initval.outpath, 'Catalogue_',initval.catalogue,'_made',dt,'\');
-    if ~isfolder(cat_dir_outname),mkdir(cat_dir_outname); end
-    cat_outname=strcat('Catalogue_',initval.catalogue,'_page',num2str(pg,'%04.0f'),'_made',dt);
-    diary(strcat(cat_dir_outname,cat_outname, runtype ,'.txt')); 
-    
     for imno=1:picno         
         placed_idx=placelist(imno,3);  
         cat_index=IM_props.cat_index(placed_idx);
@@ -62,8 +60,8 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
             loadim=imread(strcat(pth,picname)); 
             if initval.use_numbers
                 [hh,ww,dd]=size(loadim);
-                extrainfo.wasitsold=1;
-                loadim= Build_CombiIm(cat_index,loadim,hh,lanes_to_cover,extrainfo);
+                extrainfo.wasitsold=(strcmp(char(DB_props.Sold(placed_idx)),'y'));
+                loadim= Build_CombiIm(cat_index,loadim,hh,lanes_to_cover,extrainfo,initval);
             end
 
             loadim=Deform_it(loadim,hixb-loxb+1,hiyb-loyb+1);          
@@ -88,14 +86,28 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
             pause(0.1);
         end
         
-    catline=Write_catalogue_line(cat_index,DB_props,placed_idx);
-    disp(catline);
+    end    
+    %% set up diary
+    %sort by placed cat indices per page
+    clc;
+
+    diary(strcat(cat_dir_outname,cat_outname, runtype ,'.txt'));
+    placed=placelist(:,3);
+    
+    [~,show_order]=sort(IM_props.cat_index(placed));    
+    for ii=1:picno
+        show_idx=show_order(ii);    
+        placed_idx=placed(show_idx);  
+        cat_index=IM_props.cat_index(placed_idx);
+        catline=Write_catalogue_line(cat_index,DB_props,placed_idx);
+        disp(catline);
+        dum=1;
     end
     diary off;
-      
-    totalim = uint8(round(totalpic - 1));
-    outname=strcat(cat_outname,runtype);
+    dum=1;
     
+    totalim = uint8(round(totalpic - 1));
+    outname=strcat(cat_outname,runtype);   
     figure(2);
     switch runtype
         case 'designrun',  

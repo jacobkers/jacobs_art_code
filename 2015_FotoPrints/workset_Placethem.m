@@ -10,19 +10,27 @@ placelist=[];   %first one in center
 placed=[];
 not_placed=[];
 for jj=1:N_to_tryplacing; 
-        [XX,YY]=BuildRandomWalk(IM_props,DB_props,hh,ww,jj,ArtDesign.startpos) ;
-        allok=Find_FreePositions(XX,YY,placelist,IM_props,DB_props,jj,hh,ww);
-        firstok=min(find(allok==1)); %place that fits
-        if ~isempty(firstok);
-            CX=XX(1:firstok);
-            CY=YY(1:firstok); 
-            placed=[placed ; jj];
-            placelist=[placelist; [CY(firstok) CX(firstok) jj]];
-            %placedNames=[placedNames ; IM_props.names(jj)];
-        else
-            not_placed=[not_placed ; jj];
-            %notplacedNames=[notplacedNames ; IM_props.names(jj)];   
+        placing_succes=0;
+        %we try at max three routes
+        for try_i=1:3
+            if ~placing_succes
+                [XX,YY]=BuildRandomWalk(IM_props,DB_props,hh,ww,jj,ArtDesign.startpos);
+                allok=Find_FreePositions(XX,YY,placelist,IM_props,DB_props,jj,hh,ww);
+                firstok=min(find(allok==1)); %place that fits
+                if ~isempty(firstok);
+                    placing_succes=1;
+                    CX=XX(1:firstok);
+                    CY=YY(1:firstok);
+                end
+            end
         end
+        if placing_succes
+                placed=[placed ; jj];
+                placelist=[placelist; [CY(firstok) CX(firstok) jj]];
+        else
+            not_placed=[not_placed ; jj];  
+        end
+        
 end
 
 function [hh,ww]=SetImageSize(IM_props,DB_props,ArtDesign, initval)

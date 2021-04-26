@@ -49,7 +49,7 @@ switch ArtDesign.Type
         end
     case 'QuickTest'       
         %global image layout
-        ArtDesign.AspectRatioImage=2*1.618;  %as it says; >1 is landscape       
+        ArtDesign.AspectRatioImage=2.42;%  *1.618;  %as it says; >1 is landscape       
         ArtDesign.BackGroundColor=[255 255 255];  %white
         ArtDesign.startpos='BM';  %bottom middle
         ArtDesign.place_order='PMF';  %M=multi;P=pano; F=filler
@@ -68,7 +68,7 @@ switch ArtDesign.Type
                 ArtDesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
                 ArtDesign.FSkips=0;        %randomly 'decimated' designs; 0=full  
              case 'catalogue'
-                ArtDesign.lanes_per_page=13;  %includes margins
+                ArtDesign.lanes_per_page=initval.cat_presetlanes;  %includes margins
                 ArtDesign.Nmulti=10000;      %multilane, of ~40
                 ArtDesign.Npano=20000;       %panos, of 302
                 ArtDesign.Nfillers=30000;    %small ones, of 206

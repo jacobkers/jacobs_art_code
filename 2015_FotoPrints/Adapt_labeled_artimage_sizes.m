@@ -8,7 +8,7 @@ if initval.use_numbers
         ww=IM_props.widths(imno);
         hh=IM_props.heights(imno);
         stripunits=DB_props.lanes_to_cover(imno);
-        [hh_tot,ww_tot,hh_n,ww_n]=Calculate_number_size(hh,ww,cat_index,stripunits);
+        [hh_tot,ww_tot,hh_n,ww_n]=Calculate_number_size(hh,ww,cat_index,stripunits,initval);
         IM_props.widths(imno,1)=ww_tot;
         IM_props.heights(imno,1)=hh_tot;
         IM_props.aspectratios(imno,1)=ww_tot/hh_tot;  

@@ -1,4 +1,4 @@
-function outim= Build_CombiIm(no, artim,targetheight, stripunits,extrainfo)
+function outim= Build_CombiIm(no, artim,targetheight, stripunits,extrainfo,initval)
     %build combined number%artwork
     if nargin < 2
     artim=zeros(80,800,3); artim(:,:,3)=90;
@@ -10,7 +10,7 @@ function outim= Build_CombiIm(no, artim,targetheight, stripunits,extrainfo)
     end
     
     artim=Scale_it_cat(artim,10E6,targetheight);  %scale it 
-    labelim=MakeNumberPicture(artim,no,stripunits);            
+    labelim=MakeNumberPicture(artim,no,stripunits,initval);            
     labelim=Scale_it_cat(labelim,10E6,targetheight);  %scale it           
     [rL,cL,~]=size(labelim);
     [~,cA, rgb2]=size(artim);
@@ -31,7 +31,7 @@ function outim= Build_CombiIm(no, artim,targetheight, stripunits,extrainfo)
             end
         end
     end
-    
+  dum=1;  
 if nargin<4
     imshow(outim);
     shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
