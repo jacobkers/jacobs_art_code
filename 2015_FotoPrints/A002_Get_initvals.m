@@ -39,7 +39,7 @@ switch catname
     case 'Quicknotes'       
         initval.handsize=200;      %setsize to work with per page
     case 'All'       
-        initval.handsize=250;      %setsize to work with per double page
+        initval.handsize=200;      %setsize to work with per double page
 end
 
 initval.catalogue=catname;

@@ -1,4 +1,4 @@
-function dum=ScrollArtDirectory
+function dum=artdir_ScrollArtDirectory
 %This stub loads *.jpg from my art directories and stores them in one
 %common directory. If they have 'DSC', 'IMAG' or a number (?) in their
 %name, they are presented for judgment. If art, they are stored with a

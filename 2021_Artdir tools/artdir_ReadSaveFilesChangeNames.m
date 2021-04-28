@@ -1,4 +1,4 @@
-function dum=A020_ReadSaveFilesChangeNames
+function dum=artdir_ReadSaveFilesChangeNames
 %This scripts reads and saves an alphabetic list of images just to make a specific order of dates
 
 %Jacob, 5-3-2013
