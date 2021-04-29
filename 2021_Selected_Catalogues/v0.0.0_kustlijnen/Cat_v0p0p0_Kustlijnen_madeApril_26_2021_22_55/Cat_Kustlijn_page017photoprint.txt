@@ -1,0 +1,11 @@
+{Index in position 2 exceeds array bounds.
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Build_picture_from_blocks', 'C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2015_FotoPrints\Build_picture_from_blocks.m', 95)" style="font-weight:bold">Build_picture_from_blocks</a> (<a href="matlab: opentoline('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2015_FotoPrints\Build_picture_from_blocks.m',95,0)">line 95</a>)
+    placed=placelist(:,3);
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('A010_FotoPrintMaker_RandomPicWalker', 'C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2015_FotoPrints\A010_FotoPrintMaker_RandomPicWalker.m', 68)" style="font-weight:bold">A010_FotoPrintMaker_RandomPicWalker</a> (<a href="matlab: opentoline('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2015_FotoPrints\A010_FotoPrintMaker_RandomPicWalker.m',68,0)">line 68</a>)
+        Build_picture_from_blocks(dt,pg,...
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('A000_RunShell_photoprints', 'C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2015_FotoPrints\A000_RunShell_photoprints.m', 19)" style="font-weight:bold">A000_RunShell_photoprints</a> (<a href="matlab: opentoline('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2015_FotoPrints\A000_RunShell_photoprints.m',19,0)">line 19</a>)
+if 1, A010_FotoPrintMaker_RandomPicWalker(initval); end
+} 
