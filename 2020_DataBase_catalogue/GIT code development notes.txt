@@ -1,7 +1,9 @@
-to do:
+30-4 Catalogue maker
+-runs with case 11, 11.1 to screen and clean DB
+(see sketchbook 119, ~p50
+-added '1' to excel ranking (ones to keep out)
+-runs to show 234-set, and 1s.
 
-(these run in : 2015_FotoPrints)
-tiling programs should then have option to run by list from within dir (current would be 'all')
 
 16-4 Cat001_KersCatalogueMaker II
 -setting up config file;

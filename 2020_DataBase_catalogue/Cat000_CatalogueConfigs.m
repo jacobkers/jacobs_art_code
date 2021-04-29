@@ -13,7 +13,12 @@ initval.ImageSourcePath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite
 initval.outpath=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2020_DataBase_catalogue\');
 initval=Add_defaults(initval);
 
-switch catalogue     
+switch catalogue
+     case 'All',            initval.buildcatno=11; 
+         initval.striplength=ceil(25*initval.stripwidth);   %2000;  64 fits nice
+     case 'All_Screen1',            initval.buildcatno=11.1; 
+         initval.striplength=ceil(25*initval.stripwidth);   %2000;  64 fits nice
+
      case 'Kunsthal',       initval.buildcatno=6;
      case 'AllSales',       initval.buildcatno=4;
      case 'Animals',        initval.buildcatno=7;
@@ -24,10 +29,8 @@ switch catalogue
      case 'Science',        initval.buildcatno=9;  
      case 'Public',         initval.buildcatno=10;
          initval.striplength=ceil(40*initval.stripwidth);   %2000;  64 fits nice
-     case 'All',            initval.buildcatno=11; 
-         initval.striplength=ceil(25*initval.stripwidth);   %2000;  64 fits nice
      case 'Weesp19',            initval.buildcatno=12; 
-         initval.striplength=ceil(13*initval.stripwidth);   %2000;  64 fits nice
+          initval.striplength=ceil(13*initval.stripwidth);   %2000;  64 fits nice
      case 'Bieb sGravezande',            initval.buildcatno=13; 
          initval.striplength=ceil(16*initval.stripwidth);   %2000;  64 fits nice   
      case 'ThisYear',            initval.buildcatno=14; 
@@ -47,6 +50,7 @@ end
 
 function initval=Add_defaults(initval);
 initval.stripwidth=165; %10;  %25 %165 max
+initval.stripwidth=25; %10;  %25 %165 max
 initval.number_rel_height=1/4;
 initval.addsold=1;
 initval.addprice=0;

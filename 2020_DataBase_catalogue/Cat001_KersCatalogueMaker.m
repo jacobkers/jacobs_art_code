@@ -10,7 +10,7 @@ function Cat001_KersCatalogueMaker
 
 close all; clc; clear all
 
-catalogue='All';
+catalogue='All_Screen1';
 
 initval=Cat000_CatalogueConfigs(catalogue);
 [Headers,catnumbers_sel,catstrings_sel,ori_row_indices,entries]=Cat100_GetSelectedCatalogue(initval);

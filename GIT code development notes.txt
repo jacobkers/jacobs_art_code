@@ -1,8 +1,20 @@
-28-4 Photoprints
--put selected catalogues (by tag name) in repo, including .mats, excluding jpgs. 
-	these can always be re-built
+turn numbers upright for constant width
 
-28-4 Photoprints
+
+
+29-4 Photoprints
+-removed now-obsolete A20 and A21
+
+
+pushed
+29-4 released catalogues
+-put selected catalogues (by tag name) in repo, 
+-these can always be re-built using Photoprints/B010
+-including .mats and txt, 
+-excluding jpgs. 
+	
+
+29-4 Photoprints
 -A10: /B010_Build_picture_from_blocks
 -added re-run option when run stand-alone (will replace A20)
 -re-run allows overrule & resave settings

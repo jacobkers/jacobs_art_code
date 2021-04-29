@@ -58,6 +58,9 @@ artnamelist=(fullartfilenamelist(2,:))';
         row_candidates=find(strcmp(entries.Public,'y'));
      case 11, %all
         row_candidates=find(~strcmp(entries.Technique,'Introduction'));
+      case 11.1, %all_screen1
+        row_candidates=find(~strcmp(entries.Technique,'Introduction')&...
+                                   (entries.Ranking==1));
      case 12, %expoWeesp
          col_ExpoWeesp=find(strcmp(Headers,'expo_Weesp2019')); %identify type column
          ExpoWeesp19=catnumbers(1:end,col_ExpoWeesp);
