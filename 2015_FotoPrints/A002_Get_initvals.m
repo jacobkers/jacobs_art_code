@@ -3,11 +3,11 @@ function initval=A002_Get_initvals(catname);
 %% runtime settings
 initval.shortset=10E6;
 initval.buildpages=1;
-switch 1
+switch 2
     case 1, initval.block_choice='realpics';  
     case 2, initval.block_choice='tiles';
 end
-switch 2
+switch 1
     case 1, initval.quality='designrun';   
     case 2, initval.quality='photoprint';
 end

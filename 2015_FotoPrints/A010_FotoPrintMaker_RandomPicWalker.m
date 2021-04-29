@@ -51,23 +51,20 @@ for vv=1:reps  %repeats to select the nicest one
         %% build the page!
         if initval.buildpages
         [ArtDesign.PlacedImages,~]=size(placelist);
-        block_choice=initval.block_choice;
         IM_props=workset.to_place.IM_props;
         DB_props=workset.to_place.DB_props;    
-        switch block_choice
+        switch initval.block_choice
             case 'tiles'
                 hgt=100; enh='AsIs';
             case 'realpics'
                 hgt=100; enh='MaxContrast';          
         end
         switch initval.quality
-            case 'designrun', quality='designrun';
-            case 'photoprint', quality='photoprint';
                     hgt=180;
         end            
-        Build_picture_from_blocks(dt,pg,...
+        B010_Build_picture_from_blocks(dt,pg,...
             ArtDesign,hh,ww,placelist,DB_props, IM_props,...  
-            block_choice, hgt,enh,quality,initval);
+            hgt,enh,initval);
         end 
     end
 end 

@@ -3,6 +3,9 @@ function dum=artdir_ScrollArtDirectory
 %common directory. If they have 'DSC', 'IMAG' or a number (?) in their
 %name, they are presented for judgment. If art, they are stored with a
 %proper name added.
+%2021 and far before
+
+
 
 %First, build a directory scroller
 initval.savethem=0;
@@ -67,21 +70,6 @@ disp('start scan....');
         lf=length(FileName);
         outim=imread(FileName);
         if rename_it
-                % 1994
-                % 12
-                % 31 
-                % Tekenles Groningen
-                % 1 uselabel
-                % 5 skipstart
-                % 0 skipend  (ex. extension)
-
-                  yr=(char(cat_info(1)));
-                  mm=(char(cat_info(2)));
-                  dd=(char(cat_info(3)));
-                  catlabel=char(cat_info(4));
-                  tt1=char(cat_info(5)); useoriname=str2num(tt1(1));
-                  tt2=char(cat_info(6)); skipstart=str2num(tt2(1)); %skiporifilname, if 0, don't use it 
-                  tt3=char(cat_info(7)); skipend=str2num(tt3(1)); %skiporifilname
                   if useoriname  %use ori name
                       filnam=FileName(1:lf-4);
                   else           %build name using label
@@ -90,8 +78,7 @@ disp('start scan....');
                       else
                           filnam=strcat(yr,'_',mm,'_',dd, ' ', catlabel, '_', FileName(skipstart:lf-4-skipend));
                       end
-                  end
-                  
+                  end                  
         else
             filnam=FileName(1:lf-4); 
         end

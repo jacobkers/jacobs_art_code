@@ -1,6 +1,6 @@
 function A000_RunShell_photoprints
 %run all main programns in specified order
-switch 8
+switch 1
     case 0, catname='ManualDir'; %use manual dir & DB_list 
     case 1, catname='Zutphen';  %use DB dir & DB_list
     case 2, catname='Ierland'; 

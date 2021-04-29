@@ -1,11 +1,46 @@
-function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props,IM_props,option,pixperlane,enhanceoption,runtype,initval) 
+function outim=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props,IM_props,pixperlane,enhanceoption,initval) 
     %Build a picture based on picture list using only size&color info.
     %Since coordinates are in units of 'strip height', image is blown up
     %somehwat. Result is saved. JacobKers15  
+      
+    if nargin ~=0  %first build-up       
+        %single-page, makes catname, save all inputs for this page:
+        cat_outname_path=strcat(initval.outpath, 'Catalogue_',initval.catalogue,'_made',dt,'\');
+        if ~isfolder(cat_outname_path),mkdir(cat_outname_path); end
+        cat_outname=strcat('Cat_',initval.catalogue,'_page',num2str(pg,'%03.0f'));
+        Np=1;
+        start_page=pg;
+        stop_page=pg;
+    else % optional batch re-run, just needs a name
+        %get_info
+        cur_path=pwd; cd ..; addpath([pwd, '\tools']);
+        cd ..; output_path=[pwd, '\matlab_art_output\2015_FotoPrints\Output\'];
+        cd(output_path);
+        cat_in_path=uigetdir('.mat', 'Load re-run dir');
+        cat_outname_path=[cat_in_path '_rerun\'];
+        if ~isfolder(cat_outname_path), mkdir(cat_outname_path); end
+        cd(cat_in_path);
+        pages=dir('*.mat');
+        start_page=1;
+        stop_page=length(pages);
+        cd (cur_path);
+    end
+  
     
-    cat_dir_outname=strcat(initval.outpath, 'Catalogue_',initval.catalogue,'_made',dt,'\');
-    if ~isfolder(cat_dir_outname),mkdir(cat_dir_outname); end
-    cat_outname=strcat('Cat_',initval.catalogue,'_page',num2str(pg,'%03.0f'));
+    
+    for pgi=start_page:stop_page
+    if nargin==0
+        load([cat_in_path, '\', pages(pgi).name]);
+        %add overruling settings here
+        initval.block_choice='realpics'; 
+        initval.quality='designrun';
+        pixperlane=30;
+    end       
+    %save all iputs, including possible overrules
+    outname=strcat(cat_outname,initval.quality);  
+    save([cat_outname_path outname,'.mat'], 'cat_outname',...
+            'dt','ArtDesign','hh','ww','placelist','DB_props','IM_props',...
+            'pixperlane','enhanceoption','initval');
     
     blowup=pixperlane;
     ImageInlanes_to_cover=hh;
@@ -48,7 +83,7 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
         hiyb=round(blowup*(yc+hpixy))-line_halfwidth ;       
         
         
-        switch option
+        switch initval.block_choice
             case 'tiles'
             outim=zeros(hiyb-loyb+1,hixb-loxb+1,3);
             outim(:,:,1)=outim(:,:,1)+IM_props.Red(placed_idx);
@@ -82,7 +117,7 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
         
         if (mod(imno-1,40)==0)&(blowup<101)
             figure(2); imshow(totalim); axis equal
-            title(num2str(pg));
+            title(num2str(pgi));
             pause(0.1);
         end
         
@@ -91,7 +126,7 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
     %sort by placed cat indices per page
     clc;
 
-    diary(strcat(cat_dir_outname,cat_outname, runtype ,'.txt'));
+    diary(strcat(cat_outname_path,cat_outname, initval.quality ,'.txt'));
     placed=placelist(:,3);
     
     [~,show_order]=sort(IM_props.cat_index(placed));    
@@ -106,16 +141,15 @@ function outim=Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_prop
     diary off;
     dum=1;
     
-    totalim = uint8(round(totalpic - 1));
-    outname=strcat(cat_outname,runtype);   
+    totalim = uint8(round(totalpic - 1)); 
     figure(2);
-    switch runtype
+    switch initval.quality
         case 'designrun',  
             imshow(totalim); axis equal
-            saveas(gcf, [cat_dir_outname outname, '.jpg'], 'jpg'); 
+            saveas(gcf, [cat_outname_path outname, '.jpg'], 'jpg'); 
         case 'photoprint'
             imshow(totalim); axis equal
-            imwrite(totalim, [cat_dir_outname outname, '.jpg'], 'jpg'); 
+            imwrite(totalim, [cat_outname_path outname, '.jpg'], 'jpg'); 
     end
-    save([cat_dir_outname outname,'.mat'], 'pg','hh','ww','placelist','IM_props','option','initval','DB_props');
+    end
     
