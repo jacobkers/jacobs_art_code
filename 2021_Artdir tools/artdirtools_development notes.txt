@@ -1,0 +1,7 @@
+30-4-2021 artdir_ReadSaveFilesChangeNames
+-revisiting, practicing on 'Ezeltje' dir
+
+-cleaning directory names of 'objects' archive
+-pre-cleaning contents
+-made exclusion dir list to exclude timelapse frames etc
+ -from ~14000 to ~1600!

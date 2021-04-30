@@ -1,4 +1,4 @@
-function pic_list=Scroll_ImageDirs(impth,templatestring)
+function [pic_list]=Scroll_ImageDirs(impth,templatestring)
      %This function generates a list of full_pathfilenames containing the right
      %string
      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
