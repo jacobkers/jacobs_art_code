@@ -1,4 +1,4 @@
-function numberpic=MakeNumberPicture(inpic,no,stripunits)
+function numberpic=MakeNumberPicture(inpic,no,stripunits,orientation)
 %this function builds a number-picture from a specified number with a
 %specified height in pixels. JacobKers 2016. This number can then be used as a
 %black&white pixel mask to add numbers to a pixel map
@@ -6,8 +6,9 @@ whitetop=1;
 if nargin < 2
     inpic=zeros(165,800,3);  inpic(:,:,3)=90;
     close all;
-    stripunits=6;
-    no=3567;     
+    stripunits=0;
+    no=2;   
+    orientation='vertical';
 end
 
 
@@ -35,16 +36,24 @@ end
 
 
 Lno=length(decimalarray);
-numberpic=ones(h0,ceil(w0*(Lno+0.5)));
+numberpic_width=4;  %digits
+numberpic=ones(h0,ceil(w0*(numberpic_width+0.5)));
 for ii=1:Lno
     nme=strcat(initval.inpath,'No',num2str(decimalarray(ii)),'.tif');
     im3=double(imread(nme)+1);    
     msk=im3(:,:,1); msk=msk/max(msk(:));   
-    lox=ceil(0.5*w0)+1+(ii-1)*w0; 
+    lox=ceil(0.0*w0)+1+(ii-1)*w0; 
     hix=lox+w0-1;
     loy=1; hiy=h0;   
     numberpic(loy:hiy,lox:hix)=msk;
 end
+
+switch orientation
+    case 'horizontal'
+    case 'vertical', numberpic=flipud((numberpic)');
+end
+
+
 
 numberpic=Scale_it_cat(numberpic,cc,hh);
 numberpic=round(numberpic/max(numberpic(:)));

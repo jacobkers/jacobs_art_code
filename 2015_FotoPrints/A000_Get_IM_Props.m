@@ -94,6 +94,7 @@ function NameList=getCatalogue(catname,entries)
  case 'Quicknotes',row_candidates=find(strcmp(entries.Type,'quicknotes'));
  case 'Katwijk',   row_candidates=find(strcmp(entries.Place,'Katwijk'));
  case 'All',       row_candidates=(1:length(entries.Place))';
+ case 'All_234',   row_candidates=(1:length(entries.Place))';
  case 'ManualDir', row_candidates=(1:length(entries.Place))';
  case 'Kustlijn',  places=[
     {'Bloemendaal'   }

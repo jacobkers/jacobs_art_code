@@ -30,8 +30,8 @@ function A025_Rankworks
 %------------------------------------------------------------------------
 clickit=1;
 close all;
-InPath='D:\jkerssemakers\My Documents\JK Art Recent\2016_11_16 WebsiteStuff\'
-ImageSourcePath='D:\jkerssemakers\My Documents\JK Art Recent\2016_11_16 WebsiteStuff\DataBase_Works\'
+InPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\'
+ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_Works\';
 
 %source database
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';

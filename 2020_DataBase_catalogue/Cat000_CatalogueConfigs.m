@@ -51,7 +51,7 @@ end
 function initval=Add_defaults(initval);
 initval.stripwidth=165; %10;  %25 %165 max
 initval.stripwidth=25; %10;  %25 %165 max
-initval.number_rel_height=1/4;
+initval.number_rel_height=1/1;
 initval.addsold=1;
 initval.addprice=0;
 initval.justify=0;

@@ -1,9 +1,19 @@
+to do:
+randomwalk: close_gap_walk
+numberpic upright
+thin lines
+test: 'good'&quicknotes
+
+
+7-5
+
+
+
 27-4 first Catprint, tag v0.0.0 'Kustlijnen'
 \matlab_art_output\2015_FotoPrints\Output\Kustlijn
 name Cat_v0p0p0_Kustlijnen_madeApril_26_2021_22_55
 -some small edits in naming etc
 -database corrections etc.
-
 
 
 25-4 Refinements

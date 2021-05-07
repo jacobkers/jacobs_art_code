@@ -40,6 +40,8 @@ switch catname
         initval.handsize=200;      %setsize to work with per page
     case 'All'       
         initval.handsize=200;      %setsize to work with per double page
+    case 'All_234'       
+        initval.handsize=200;      %setsize to work with per double page
 end
 
 initval.catalogue=catname;

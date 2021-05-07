@@ -1,3 +1,9 @@
+5-5 further screening
+-to continue screening, allow printing absolute index, not relative
+-allow invert printing order (via excel)
+
+
+
 30-4 Catalogue maker
 -runs with case 11, 11.1 to screen and clean DB
 (see sketchbook 119, ~p50

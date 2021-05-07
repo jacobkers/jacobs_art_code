@@ -41,17 +41,22 @@ page_list=[];
 disp(['Page:' num2str(pageno,'%02.0f')]);
  for ii=1:catcount;
     	ImIdx=ii;  %placement order
+        if strfind(catalogue, 'All_Screen'),
+            list_no=entries.FileIndex(ImIdx);  %original excel index
+        else
+            list_no=ImIdx;  %regular increase
+        end
         FileName=entries.FileNames(ii); % name in dir 
         page_list=[page_list; [pageno ori_row_indices(ii)]];
         extrainfo.wasitsold=strcmp(entries.Sold(ii),'y');
-        catline=Cat100_Write_catalogue_line(Headers,entries,ImIdx,initval);
+        catline=Cat100_Write_catalogue_line(Headers,entries,list_no,ii,initval);
         disp(catline);    
         
         %% load art
             if (entries.Lanes(ii)>1) stripunits=1/initval.number_rel_height*widelanefactor;
             else           stripunits=1/initval.number_rel_height;     end  %wider for more lanes
             artim=imread(strcat(initval.ImageSourcePath,char(FileName)));  
-            outim= Build_CombiIm(strip_im,artim,stripunits,initval,ii,extrainfo);
+            outim= Build_CombiIm(strip_im,artim,stripunits,initval,list_no,extrainfo);
                        
        %% paste label&image into a strip 
             [~,c,~]=size(outim);
@@ -94,7 +99,7 @@ disp(['Page:' num2str(pageno,'%02.0f')]);
                 %rebuild outim
                 if (entries.Lanes(ii)>1) stripunits=1/initval.number_rel_height*widelanefactor;
                 else           stripunits=1/initval.number_rel_height;     end  %wider for more lanes
-                outim= Build_CombiIm(strip_im,artim,stripunits,initval,ii,extrainfo);
+                outim= Build_CombiIm(strip_im,artim,stripunits,initval,list_no,extrainfo);
                 [~,c,~]=size(outim);
                 strip_im=Pastit(strip_im,outim,c0);
                 c0=c0+c;
@@ -132,7 +137,7 @@ function outim= Build_CombiIm(strip_im,artim,stripunits,initval,ii,extrainfo)
     %build combined number%artwork
     [rws,~]=size(strip_im);
     artim=Scale_it_cat(artim,10E6,rws);  %scale it 
-    labelim=MakeNumberPicture(artim,ii,stripunits);            
+    labelim=MakeNumberPicture(artim,ii,stripunits,'vertical');            
     labelim=Scale_it_cat(labelim,10E6,rws);  %scale it
     if initval.blanklabels, %erase label number
         labelim=initval.spacecolor+0*labelim;
