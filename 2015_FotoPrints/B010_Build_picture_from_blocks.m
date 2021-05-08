@@ -1,4 +1,4 @@
-function outim=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props,IM_props,pixperlane,enhanceoption,initval) 
+function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props,IM_props,pixperlane,enhanceoption,initval) 
     %Build a picture based on picture list using only size&color info.
     %Since coordinates are in units of 'strip height', image is blown up
     %somehwat. Result is saved. JacobKers15  
@@ -7,7 +7,8 @@ function outim=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB
         %single-page, makes catname, save all inputs for this page:
         cat_outname_path=strcat(initval.outpath, 'Catalogue_',initval.catalogue,'_made',dt,'\');
         if ~isfolder(cat_outname_path),mkdir(cat_outname_path); end
-        cat_outname=strcat('Cat_',initval.catalogue,'_page',num2str(pg,'%03.0f'));
+        cat_outname_mat=strcat('Cat_',initval.catalogue,'_page',num2str(pg,'%03.0f'));
+        cat_outname_txt=strcat('Cat_',initval.catalogue);
         Np=1;
         start_page=pg;
         stop_page=pg;
@@ -21,24 +22,31 @@ function outim=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB
         if ~isfolder(cat_outname_path), mkdir(cat_outname_path); end
         cd(cat_in_path);
         pages=dir('*.mat');
+        txtnames=dir('Cat*.txt'); cat_outname_txt=txtnames(1).name;
         start_page=1;
         stop_page=length(pages);
         cd (cur_path);
     end
-  
     
     
+    % start the diary
+    clc;
+    diary(strcat(cat_outname_path,cat_outname_txt,'.txt'));
+    
+    %% run pages
     for pgi=start_page:stop_page
     if nargin==0
-        load([cat_in_path, '\', pages(pgi).name]);
+        cat_outname_mat=pages(pgi).name;
+        load([cat_in_path, '\', cat_outname_mat]);
+       
         %add overruling settings here
         initval.block_choice='realpics'; 
         initval.quality='designrun';
-        pixperlane=30;
+        pixperlane=50;
     end       
     %save all iputs, including possible overrules
-    outname=strcat(cat_outname,initval.quality);  
-    save([cat_outname_path outname,'.mat'], 'cat_outname',...
+    outname=strcat(cat_outname_mat);  
+    save([cat_outname_path cat_outname_mat], 'cat_outname_mat','cat_outname_txt',...
             'dt','ArtDesign','hh','ww','placelist','DB_props','IM_props',...
             'pixperlane','enhanceoption','initval');
     
@@ -48,14 +56,15 @@ function outim=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB
     for CL=1:3,totalpic(:,:,CL)=ArtDesign.BackGroundColor(CL); end
     
     if ArtDesign.add_lines
-        line_halfwidth=max([1 round(blowup/40)]);   %linewidth 3pt
+        line_halfwidth=max([1 round(blowup/200)]);   %linewidth 3pt
+        line_halfwidth=1;   %linewidth 3pt
         for stripno=1:hh-1;
             %colorcode=(hh-0.5*stripno);
             colorcode=hh;
-            rowrange=pixperlane+(stripno-1)*pixperlane-line_halfwidth:pixperlane+(stripno-1)*pixperlane+line_halfwidth;
-            totalpic(rowrange,:,1)=round(200*(colorcode/hh));
-            totalpic(rowrange,:,2)=round(200*(colorcode/hh));
-            totalpic(rowrange,:,3)=round(255*(colorcode/hh));
+            rowrange=pixperlane+(stripno-1)*pixperlane-line_halfwidth:pixperlane+(stripno-1)*pixperlane+line_halfwidth;  
+            totalpic(rowrange,:,1)=round(1*(colorcode/hh));
+            totalpic(rowrange,:,2)=round(1*(colorcode/hh));
+            totalpic(rowrange,:,3)=round(1*(colorcode/hh));
             %totalpic(rowrange,:)=round(255*(imno)/hh);
         end
     else
@@ -119,14 +128,11 @@ function outim=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB
             figure(2); imshow(totalim); axis equal
             title(num2str(pgi));
             pause(0.1);
-        end
-        
+        end        
     end    
-    %% set up diary
+    %% write to diary
     %sort by placed cat indices per page
-    clc;
-
-    diary(strcat(cat_outname_path,cat_outname, initval.quality ,'.txt'));
+    %clc;
     placed=placelist(:,3);
     
     [~,show_order]=sort(IM_props.cat_index(placed));    
@@ -136,11 +142,8 @@ function outim=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB
         cat_index=IM_props.cat_index(placed_idx);
         catline=Write_catalogue_line(cat_index,DB_props,placed_idx);
         disp(catline);
-        dum=1;
     end
-    diary off;
-    dum=1;
-    
+
     totalim = uint8(round(totalpic - 1)); 
     figure(2);
     switch initval.quality
@@ -152,4 +155,5 @@ function outim=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB
             imwrite(totalim, [cat_outname_path outname, '.jpg'], 'jpg'); 
     end
     end
+    diary off;
     

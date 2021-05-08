@@ -1,11 +1,15 @@
-to do:
-randomwalk: close_gap_walk
-numberpic upright
-thin lines
 test: 'good'&quicknotes
+-issue: scaling off
 
+8-5 Layouting, lefthook-walk
+-numberpic now also has quick 'calculate' option
+-numberpic upright option
+-catalogue now one document
+-re-run option refined
+-shift pictures to left once free pos is found
+-black thin lines
+-test on 'Zutphen'
 
-7-5
 
 
 

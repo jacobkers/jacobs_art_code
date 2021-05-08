@@ -12,21 +12,27 @@ not_placed=[];
 for jj=1:N_to_tryplacing; 
         placing_succes=0;
         %we try at max three routes
-        for try_i=1:3
+        for try_i=1:2
             if ~placing_succes
-                [XX,YY]=BuildRandomWalk(IM_props,DB_props,hh,ww,jj,ArtDesign.startpos);
-                allok=Find_FreePositions(XX,YY,placelist,IM_props,DB_props,jj,hh,ww);
+                [RX,RY]=BuildRandomWalk(IM_props,DB_props,hh,ww,jj,ArtDesign.startpos);
+                allok=Find_FreePositions(RX,RY,placelist,IM_props,DB_props,jj,hh,ww);
                 firstok=min(find(allok==1)); %place that fits
                 if ~isempty(firstok);
-                    placing_succes=1;
-                    CX=XX(1:firstok);
-                    CY=YY(1:firstok);
+                    placing_succes=1;                   
+                    place_y=RY(firstok);
+                    place_x=RX(firstok);
+                    %try leftshift
+                    LX=(linspace(place_x,0,100))'; 
+                    LY=place_y*ones(100,1);
+                    leftok=Find_FreePositions(LX,LY,placelist,IM_props,DB_props,jj,hh,ww);
+                    leftmost_ok=max(find(leftok==1)); %leftmost place that fits
+                    place_x=LX(leftmost_ok);
                 end
             end
         end
         if placing_succes
                 placed=[placed ; jj];
-                placelist=[placelist; [CY(firstok) CX(firstok) jj]];
+                placelist=[placelist; [place_y place_x jj]];
         else
             not_placed=[not_placed ; jj];  
         end

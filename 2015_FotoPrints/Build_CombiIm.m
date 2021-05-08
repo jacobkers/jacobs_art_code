@@ -10,10 +10,11 @@ function outim= Build_CombiIm(no, artim,targetheight, stripunits,extrainfo,initv
     end
     
     artim=Scale_it_cat(artim,10E6,targetheight);  %scale it 
-    labelim=MakeNumberPicture(artim,no,stripunits,initval);            
+    [rA,cA, rgb2]=size(artim); 
+    [labelim,~,~]=MakeNumberPicture(rA,cA,no,stripunits,'vertical','loadnumbers'); %dry run
     labelim=Scale_it_cat(labelim,10E6,targetheight);  %scale it           
     [rL,cL,~]=size(labelim);
-    [~,cA, rgb2]=size(artim);
+    
     outim=zeros(rL,cL+cA,rgb2);
     for jj=1:3
         if rgb2==3 

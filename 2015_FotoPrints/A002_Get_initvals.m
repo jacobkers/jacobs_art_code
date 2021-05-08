@@ -1,5 +1,13 @@
 function initval=A002_Get_initvals(catname);
 
+
+cur_code_pth=pwd;
+cd ..
+main_code_path=pwd;
+addpath([main_code_path '\tools']);
+cd(cur_code_pth);
+
+
 %% runtime settings
 initval.shortset=10E6;
 initval.buildpages=1;
@@ -32,15 +40,19 @@ initval.inpath=[initval.DB_inpath 'DataBase_Works\'];
 %default
 initval.style='catalogue';  %place all, multiple fixed-size pages
 
+if strfind(catname,'All')
+    cat_type='type_All';
+else
+    cat_type=catname;
+end
+
 %specials
-switch catname
+switch cat_type
     case 'ManualDir'  %note the dir override
         initval.inpath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\LandScapeStock\';
     case 'Quicknotes'       
         initval.handsize=200;      %setsize to work with per page
-    case 'All'       
-        initval.handsize=200;      %setsize to work with per double page
-    case 'All_234'       
+    case 'type_All'       
         initval.handsize=200;      %setsize to work with per double page
 end
 

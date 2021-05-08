@@ -6,9 +6,8 @@ function A010_FotoPrintMaker_RandomPicWalker(initval)
 %Out: this same list, with the coordinates and sizes were to place it
 %JacobKers, 2015/16.-----------------------------------
 dt = datestr(now, 'mmmm_dd_yyyy_HH_MM');
-timestamp=datestr(now, 'HHMMSS');
 reps=initval.reps;
-for vv=1:reps  %repeats to select the nicest one
+for vv=1:reps  %repeats to select the nicest one   
     ArtDesign=A001_SetArtDesign(initval);
     close all 
     %collect the initial stock
@@ -22,7 +21,7 @@ for vv=1:reps  %repeats to select the nicest one
     disp(['to_place:', num2str(length(workset.to_place.NameList))]);
     disp(['placed:', num2str(length(workset.placed.NameList))]);
     disp(['not_placed:', num2str(length(workset.not_placed.NameList))]);
-    
+  
     while left_to_do>0
         pg=pg+1;
         %% placement sequence
@@ -54,19 +53,19 @@ for vv=1:reps  %repeats to select the nicest one
         IM_props=workset.to_place.IM_props;
         DB_props=workset.to_place.DB_props;    
         switch initval.block_choice
-            case 'tiles'
-                hgt=100; enh='AsIs';
-            case 'realpics'
-                hgt=100; enh='MaxContrast';          
+            case 'tiles'    ,enh='AsIs';
+            case 'realpics' ,enh='MaxContrast';          
         end
         switch initval.quality
-                    hgt=180;
+           case 'designrun',   hgt=70;   
+            case 'photoprint', hgt=180;
         end            
         B010_Build_picture_from_blocks(dt,pg,...
             ArtDesign,hh,ww,placelist,DB_props, IM_props,...  
             hgt,enh,initval);
         end 
     end
+    diary off;
 end 
 
 

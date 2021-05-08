@@ -1,4 +1,4 @@
-function outim=Scale_it(im,w,h);
+function outim=Scale_it_cat(im,w,h);
 % 'Use this section for a Quicksheet'
 %------------------------------------------------------------------
     %This function scales an image via interpolation
