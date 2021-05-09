@@ -1,5 +1,28 @@
-test: 'good'&quicknotes
--issue: scaling off
+to do
+-think vertical size low AR
+-screen quicknotes
+-screen 'mwah' -->2
+-shadow?
+-pagenumber
+-idea: add shadow lines by (vertical) size
+-repic 4798, 4403, 4402-
+-later: rem 3928, 3828, 1937, 1965 e.a. 'd', 
+-batchenhance whiteareas
+
+
+9-5 
+-made 'Cat_4SQ': good ones, solds, quicknotes
+-repic krab
+-multilane zonnebloemen, blikje
+-lefthook finer, absolute steps, 100 per strip unit width or so
+-adjust bouwkunde 1908 , 1898 maten, 
+-adjust 4126 frankendael boom, frankendaal poort
+-started 'context'
+
+8-5 4Q :'good'&quicknotes
+-first solved issue: scaling off
+-check catalogue no.(absolute is good for screening..)
+
 
 8-5 Layouting, lefthook-walk
 -numberpic now also has quick 'calculate' option
@@ -9,8 +32,6 @@ test: 'good'&quicknotes
 -shift pictures to left once free pos is found
 -black thin lines
 -test on 'Zutphen'
-
-
 
 
 27-4 first Catprint, tag v0.0.0 'Kustlijnen'

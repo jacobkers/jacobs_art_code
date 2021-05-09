@@ -19,9 +19,9 @@ NameList=NameList(1:fils);
 
 %% get DB image properties
 DB_props=Collect_DB_props(NameList,all_entries);
-try_lanes=(DB_props.lanes>1).*DB_props.lanes+...        %multi-lane
+try_lanes=(DB_props.lanes>1).*DB_props.lanes+...        %multi-lane    
           (DB_props.lanes==1).*(1+floor(DB_props.Height/initval.lanelimit));%large ones 
-%try_lanes(try_lanes>(initval.cat_presetlanes-2))=initval.cat_presetlanes-2;
+try_lanes(try_lanes>(initval.cat_presetlanes-2))=initval.cat_presetlanes-2;
 DB_props.lanes_to_cover=try_lanes; %limit              
                                            
 %% adapt non-DB 'IM' properties

@@ -22,8 +22,8 @@ for jj=1:N_to_tryplacing;
                     place_y=RY(firstok);
                     place_x=RX(firstok);
                     %try leftshift
-                    LX=(linspace(place_x,0,100))'; 
-                    LY=place_y*ones(100,1);
+                    LX=(linspace(place_x,0,100*place_x))';   %100 pe unit width
+                    LY=place_y*ones(length(LX),1);
                     leftok=Find_FreePositions(LX,LY,placelist,IM_props,DB_props,jj,hh,ww);
                     leftmost_ok=max(find(leftok==1)); %leftmost place that fits
                     place_x=LX(leftmost_ok);

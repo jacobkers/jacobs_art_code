@@ -6,12 +6,12 @@ function [pre_im,hh_out,cc_out]=MakeNumberPicture(hh_in,cc_in,no,stripunits,orie
 whitetop=1;  %add extra whitespace (within one-strip height
 if nargin < 2
     hh_in=165;
-    cc_in=800;
+    cc_in=100;
     close all;
     stripunits=1;
     no=5222;   
     orientation='vertical';
-    orientation='horizontal';
+    %orientation='horizontal';
     modus='calculate';
     modus='loadnumbers';
     tic
@@ -95,7 +95,7 @@ end
 %%% under construction--------------------------
 switch modus
     case 'loadnumbers' 
-        pre_im=Scale_it_cat(pre_im,cc_in,hh_in);
+        pre_im=Scale_it_cat(pre_im,10E6,hh_in);
         pre_im=round(pre_im/max(pre_im(:)));
         [hh_out,cc_out,~]=size(pre_im);
         pre_im=uint8(255*pre_im - 1);
@@ -108,7 +108,16 @@ switch modus
 end
 if nargin<2
     toc
-    pcolor(flipud(double(pre_im)));
+    fakim=100+ones(hh_in,cc_in);
+    switch modus
+        case 'loadnumbers'
+            total_im=[pre_im fakim];
+        case 'calculate'
+            total_im=[zeros(hh_out,cc_out) fakim];
+    end
+    
+    
+    pcolor(flipud(double(total_im)));
     shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
 end
 

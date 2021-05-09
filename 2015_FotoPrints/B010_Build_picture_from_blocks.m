@@ -20,9 +20,12 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props
         cat_in_path=uigetdir('.mat', 'Load re-run dir');
         cat_outname_path=[cat_in_path '_rerun\'];
         if ~isfolder(cat_outname_path), mkdir(cat_outname_path); end
+        cat_mat_path=strcat(cat_in_path, '\cat_mats\');
         cd(cat_in_path);
-        pages=dir('*.mat');
         txtnames=dir('Cat*.txt'); cat_outname_txt=txtnames(1).name;
+        cd(cat_mat_path);
+        pages=dir('*.mat');
+       
         start_page=1;
         stop_page=length(pages);
         cd (cur_path);
@@ -34,19 +37,22 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props
     diary(strcat(cat_outname_path,cat_outname_txt,'.txt'));
     
     %% run pages
+    global_i=0;
     for pgi=start_page:stop_page
     if nargin==0
         cat_outname_mat=pages(pgi).name;
-        load([cat_in_path, '\', cat_outname_mat]);
-       
+        load([cat_mat_path, '\', cat_outname_mat]);       
         %add overruling settings here
         initval.block_choice='realpics'; 
+         initval.block_choice='tiles';
         initval.quality='designrun';
-        pixperlane=50;
+        pixperlane=100;
     end       
     %save all iputs, including possible overrules
     outname=strcat(cat_outname_mat);  
-    save([cat_outname_path cat_outname_mat], 'cat_outname_mat','cat_outname_txt',...
+    cat_mat_save_path=strcat(cat_outname_path, '\cat_mats\');
+     if ~isfolder(cat_mat_save_path),mkdir(cat_mat_save_path); end
+    save([cat_mat_save_path cat_outname_mat],...
             'dt','ArtDesign','hh','ww','placelist','DB_props','IM_props',...
             'pixperlane','enhanceoption','initval');
     
@@ -73,10 +79,16 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props
     
     %% place imags
     [picno,~]=size(placelist);
+   global_place_index_thispage=[];
     striplengths=DB_props.lanes_to_cover.*IM_props.aspectratios;
-    for imno=1:picno         
+    for imno=1:picno 
+        global_i=global_i+1;
+        global_place_index_thispage(imno)=global_i;  %for re-use below
         placed_idx=placelist(imno,3);  
-        cat_index=IM_props.cat_index(placed_idx);
+        %cat_index=IM_props.cat_index(placed_idx);
+        %cat_index=global_i;
+        cat_index=DB_props.FileIndex(placed_idx);  %absolute count
+        
         picsize=striplengths(placed_idx);
         picsize_y=DB_props.lanes_to_cover(placed_idx);  
         picname=char(IM_props.names(placed_idx)); 
@@ -134,12 +146,13 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props
     %sort by placed cat indices per page
     %clc;
     placed=placelist(:,3);
-    
     [~,show_order]=sort(IM_props.cat_index(placed));    
     for ii=1:picno
         show_idx=show_order(ii);    
         placed_idx=placed(show_idx);  
-        cat_index=IM_props.cat_index(placed_idx);
+        %cat_index=IM_props.cat_index(placed_idx);
+        cat_index=DB_props.FileIndex(placed_idx);  %absolute count
+        %cat_index=global_place_index_thispage(ii);
         catline=Write_catalogue_line(cat_index,DB_props,placed_idx);
         disp(catline);
     end
