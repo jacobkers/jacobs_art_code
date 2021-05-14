@@ -141,12 +141,14 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props
             title(num2str(pgi));
             pause(0.1);
         end        
-    end    
+    end  
+    
     %% write to diary
     %sort by placed cat indices per page
     %clc;
     placed=placelist(:,3);
-    [~,show_order]=sort(IM_props.cat_index(placed));    
+    [~,show_order]=sort(IM_props.cat_index(placed));
+    disp(['page' blanks(1) num2str(pgi)]);
     for ii=1:picno
         show_idx=show_order(ii);    
         placed_idx=placed(show_idx);  
@@ -156,8 +158,14 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props
         catline=Write_catalogue_line(cat_index,DB_props,placed_idx);
         disp(catline);
     end
-
+    
+    [rr,cc,~]=size(totalim);   
+    close all;
+    totalpic = insertText(totalpic,[cc-pixperlane rr-3*pixperlane/4],...
+                           [num2str(pgi)],...
+       'FontSize',ceil(pixperlane/3), 'BoxOpacity',0.0);
     totalim = uint8(round(totalpic - 1)); 
+    imshow(totalim); axis equal
     figure(2);
     switch initval.quality
         case 'designrun',  

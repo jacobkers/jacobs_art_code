@@ -1,6 +1,6 @@
 function A000_RunShell_photoprints
 %run all main programns in specified order
-switch 10
+switch 7
     case 0, catname='ManualDir'; %use manual dir & DB_list 
     case 1, catname='Zutphen';  %use DB dir & DB_list
     case 2, catname='Ierland'; 
@@ -12,6 +12,7 @@ switch 10
     case 8, catname='All';  %check unique places
     case 9, catname='All_234';  %rejct bad ones
     case 10,catname='All_4SQ';  %good ones & sold & quicknotes
+    case 11,catname='All_4SQ';  %good ones & sold & quicknotes
         
 end
 initval=A002_Get_initvals(catname);

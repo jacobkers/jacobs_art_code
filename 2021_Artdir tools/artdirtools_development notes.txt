@@ -1,3 +1,8 @@
+10-5 
+-Full rename on 'Ezeltje' dir (~1000)
+-Full rename on objects (~1400)
+
+
 30-4-2021 artdir_ReadSaveFilesChangeNames
 -revisiting, practicing on 'Ezeltje' dir
 

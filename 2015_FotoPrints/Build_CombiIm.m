@@ -23,10 +23,9 @@ function outim= Build_CombiIm(no, artim,targetheight, stripunits,extrainfo,initv
             outim(:,:,jj)=[labelim  squeeze(artim(:,:))];
             
         end
-        if extrainfo.wasitsold
+        if extrainfo.wasitsold  %add red dot
                 [rL,cL,~]=size(labelim);
-                %outim(1:ceil(rL/10),ceil(cL*(1-1/10)):cL,2:3)=0;
-                outim(1:3,cL-3:cL,2:3)=0;  %red dot 3x3 pix
+                outim(1:ceil(cL/2),ceil(cL*(1-1/2)):cL,2:3)=0;  
         end
      end
 

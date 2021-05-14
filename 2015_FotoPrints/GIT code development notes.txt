@@ -1,16 +1,28 @@
 to do
 -think vertical size low AR
--screen quicknotes
+-make a yes/no screener and screen quicknotes in 2 and 3 (now all 3)
 -screen 'mwah' -->2
--shadow?
--pagenumber
--idea: add shadow lines by (vertical) size
 -repic 4798, 4403, 4402-
 -later: rem 3928, 3828, 1937, 1965 e.a. 'd', 
 -batchenhance whiteareas
+-expand enhance 'makenumberpicture' with 60x90 Letters A-Z!
+-merge data bases
+-make an 'excluder' option for fine-tuned selection via txt list per catalogue
+
+later
+-add 'diffusion barriers', for example shape echos?
+-exclude clicker on pages (use placeing list)
+-idea: add shadow lines by (vertical) size
 
 
-9-5 
+
+14-5  small bits
+-catalogue now with page number
+-added page number in pic
+-repaired 'sold' dot
+-re-run 'Kustlijnen' after this
+
+9-5 pushed
 -made 'Cat_4SQ': good ones, solds, quicknotes
 -repic krab
 -multilane zonnebloemen, blikje
