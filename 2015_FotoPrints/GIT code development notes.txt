@@ -1,22 +1,43 @@
 to do
--think vertical size low AR
--make a yes/no screener and screen quicknotes in 2 and 3 (now all 3)
+
+before next print:
+
 -screen 'mwah' -->2
--repic 4798, 4403, 4402-
--later: rem 3928, 3828, 1937, 1965 e.a. 'd', 
+-make an 'excluder' option for fine-tuned selection via txt list per catalogue
+-repic poppy paper, kilrelig wheather,visserijschool, blikjes
 -batchenhance whiteareas
+
+tedesign to initvals
+
+
+later:
+-think of expandable 'fillers' (add to hand, then remove, select by 'date span'
 -expand enhance 'makenumberpicture' with 60x90 Letters A-Z!
 -merge data bases
--make an 'excluder' option for fine-tuned selection via txt list per catalogue
-
-later
 -add 'diffusion barriers', for example shape echos?
 -exclude clicker on pages (use placeing list)
 -idea: add shadow lines by (vertical) size
+-later: rem 3928, 3828, 1937, 1965 e.a. 'd', 
+-think vertical size low AR
 
+
+
+16-5 Fit longest ones in
+open: long images get 2 lanes high?? 
+open:enhancer on non-numberpic only (some bug solving-put off)
+-work in max width adaptations for too long pictures in free pos findingand combi-im building
+-test on catalogue 'panoramas'
+
+
+15-5
+-made  DB025_Rankworks screener 1-2-3-4 
+-used it for ranking quicknotes and panorames; added to DB-excel
+-Select Kustlijnen rank 3 and 4
+-added gambia, marokko to kustlijnen
 
 
 14-5  small bits
+-cleaned up release v0.0.0
 -catalogue now with page number
 -added page number in pic
 -repaired 'sold' dot

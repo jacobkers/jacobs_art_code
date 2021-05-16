@@ -15,7 +15,7 @@ switch 1
     case 1, initval.block_choice='realpics';  
     case 2, initval.block_choice='tiles';
 end
-switch 2
+switch 1
     case 1, initval.quality='designrun';   
     case 2, initval.quality='photoprint';
 end

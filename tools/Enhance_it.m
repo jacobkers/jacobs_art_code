@@ -15,7 +15,7 @@ if nargin <6
 end
 hh=round(hh);
 ww=round(ww);
-
+[~,~,dd]=size(outim);
 
 %build weight factor
 mw=round(ww/2); mh=round(hh/2);
@@ -26,7 +26,7 @@ wgt=exp(-(RaRa/(0.5*mw)).^2);
 
 localwgt=wgt(ceil(yc),ceil(xc));
 
-ColorRanges=Get_ranges(outim);
+ColorRanges=Get_ranges((outim));
 
 colormin=min(ColorRanges(:,1)); %min of red/green/blue
 colormax=max(ColorRanges(:,3)); %max of red/green/blue
@@ -37,15 +37,15 @@ switch enhanceoption
     case 'AsIs'
         enhanceim=outim;
     case 'BrightEdges'; 
-        for jj=1:3 , 
+        for jj=1:dd , 
             enhanceim(:,:,jj)=255*(1-localwgt)+255*localwgt*(outim(:,:,jj)-colormin)/(colormax-colormin); 
         end  
     case 'MaxContrast'; 
-        for jj=1:3 , 
+        for jj=1:dd , 
             enhanceim(:,:,jj)=0+255*(outim(:,:,jj)-colormin)/(colormax-colormin); 
         end    
     case 'DarkEdges'; 
-        for jj=1:3 , 
+        for jj=1:dd , 
             enhanceim(:,:,jj)=200*(localwgt-0.5)+300*(outim(:,:,jj)-colormin)/(colormax-colormin); 
         end    
 end
@@ -60,9 +60,10 @@ if nargin < 5
 end;
 
 function ColorRanges=Get_ranges(outim);
-ColorRanges=zeros(3,4);
-for dd=1:3
-    CC=outim(:,:,dd);
-    ColorRanges(dd,:)=[min(CC(:)) median(CC(:)) max(CC(:)) 4*std(CC(:))];
+[~,~,dd]=size(outim);
+ColorRanges=zeros(dd,4);
+for jj=1:dd
+    CC=(outim(:,:,jj)+1);
+    ColorRanges(jj,:)=[min(CC(:)) median(CC(:)) max(CC(:)) 4*std(CC(:))];
     %lo med hi 95%
 end

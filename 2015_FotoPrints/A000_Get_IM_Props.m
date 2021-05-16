@@ -98,7 +98,8 @@ function NameList=getCatalogue(catname,entries)
  case 'All_4SQ',    row_candidates=find(strcmp(entries.Type,'quicknotes')|...
                                         strcmp(entries.Sold,'y')|...
                                    (entries.Ranking>3));
- case 'All_S',    row_candidates=find(strcmp(entries.Sold,'y'));
+ case 'panorama',  row_candidates=find(strcmp(entries.Type,'panorama')&...
+                                             (entries.Ranking>2));
  case 'ManualDir', row_candidates=(1:length(entries.Place))';
  case 'Kustlijn',  places=[
     {'Bloemendaal'   }
@@ -118,13 +119,16 @@ function NameList=getCatalogue(catname,entries)
     {'Nieuwkoop'     }
     {'Noordwijk'     }
     {'Noordzee'      }
+    {'Marokko'       }    
     {'San Sebastian' }
     {'Scheveningen'  }
     {'Scilly'        }
     {'Zandvoort'     }
     {'FrankrijkKust' }
+    {'The Gambia'    }
     {'Zeeland'       }];     
-                 row_candidates=find(ismember(entries.Place, places));
+                 row_candidates=find(ismember(entries.Place, places)&&...
+                                              (entries.Ranking>2));
  end
 NameList=entries.FileNames(row_candidates);
 dum=1;

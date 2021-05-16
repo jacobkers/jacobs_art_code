@@ -1,4 +1,4 @@
-function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,hh,ww);
+function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,canvas_h,canvas_w);
     %find first proper coordinate by checking all occupied areas;
     [picno,~]=size(placelist); 
     allok=1*XX; okedges=0*XX;
@@ -6,9 +6,14 @@ function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,hh,w
     %size of eachimage is determined by # of lanes OR size
     lanes_to_cover=DB_props.lanes_to_cover;
     
-    striplengths=lanes_to_cover.*Im_props.aspectratios;   
-    xhdist=(striplengths(this_ix))/2;
-    yhdist=(lanes_to_cover(this_ix))/2;
+    %an image cannot be extending beyond the canwvas width.
+    %That implies a max striplength (with some margin). This is also
+    %accounted for later when building the image       
+    striplengths=lanes_to_cover.*Im_props.aspectratios; 
+    this_striplength=min([floor(canvas_w) striplengths(this_ix)]);
+    this_lanes_to_cover=lanes_to_cover(this_ix);
+    xhdist=(this_striplength)/2; 
+    yhdist=(this_lanes_to_cover)/2;
     if ~isempty(placelist)
         %unflag all positions of the random walk that run through occupied
         %space
@@ -17,8 +22,8 @@ function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,hh,w
             xp=placelist(ii,2);
             yp=placelist(ii,1);
             placed_idx=placelist(ii,3);
-            xdist=(striplengths(placed_idx))/2+(striplengths(this_ix))/2;        
-            ydist=(lanes_to_cover(placed_idx))/2+(lanes_to_cover(this_ix))/2;
+            xdist=(striplengths(placed_idx))/2+xhdist;        
+            ydist=(lanes_to_cover(placed_idx))/2+yhdist/2;
             sel1=find(((XX<=xp-xdist|XX>=xp+xdist)|(YY<=yp-ydist|YY>=yp+ydist)));
             okfreespace(sel1)=1; 
             allok=allok&okfreespace;
@@ -29,9 +34,9 @@ function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,hh,w
 %                 (XX>xhdist+2)&...
 %                 (YY<(hh-yhdist-1))&...
 %                 (YY>=(yhdist+2)));
-     sel2=find(  (XX<(ww-xhdist))&...
+     sel2=find(  (XX<(canvas_w-xhdist))&...
                 (XX>xhdist)&...
-                (YY<(hh-yhdist))&...
+                (YY<(canvas_h-yhdist))&...
                 (YY>=(yhdist+1)));
     okedges(sel2)=1;
     allok=allok&okedges;  %these are all positions based on space

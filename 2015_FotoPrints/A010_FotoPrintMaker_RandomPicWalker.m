@@ -28,7 +28,7 @@ for vv=1:reps  %repeats to select the nicest one
         workset=worksetAdapt(workset, initval,ArtDesign,'pick hand');
         workset=worksetAdapt(workset, initval,ArtDesign,'shuffle hand');        
         workset=worksetAdapt(workset, initval,ArtDesign,'build what to place');      
-        [placed, not_placed, placelist,hh,ww]=workset_Placethem(workset,ArtDesign,initval);                       
+        [placed, not_placed, placelist,hh_canv_lns,ww_canv_lns]=workset_Placethem(workset,ArtDesign,initval);                       
         runsettings.placed=placed;
         runsettings.not_placed=not_placed;
         workset=worksetAdapt(workset, initval,ArtDesign,'store placed/not_placed',runsettings);
@@ -61,7 +61,7 @@ for vv=1:reps  %repeats to select the nicest one
             case 'photoprint', hgt=180;
         end            
         B010_Build_picture_from_blocks(dt,pg,...
-            ArtDesign,hh,ww,placelist,DB_props, IM_props,...  
+            ArtDesign,hh_canv_lns,ww_canv_lns,placelist,DB_props, IM_props,...  
             hgt,enh,initval);
         end 
     end

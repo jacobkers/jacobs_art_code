@@ -9,7 +9,6 @@ if initval.use_numbers
         hh=IM_props.heights(imno);
         stripunits=DB_props.lanes_to_cover(imno);
         [~,~,ww_num]=MakeNumberPicture(hh,ww,cat_index,stripunits,'vertical','calculate'); %dry run
-        %[~,~,~,ww_num]=Calculate_number_size(hh,ww,cat_index,stripunits,initval);
         ww_tot=ww+ww_num;
         IM_props.widths(imno,1)=ww_tot;
         IM_props.heights(imno,1)=hh;

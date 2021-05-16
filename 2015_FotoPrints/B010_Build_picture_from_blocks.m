@@ -1,4 +1,4 @@
-function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props,IM_props,pixperlane,enhanceoption,initval) 
+function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_lns,placelist,DB_props,IM_props,pixperlane,enhanceoption,initval) 
     %Build a picture based on picture list using only size&color info.
     %Since coordinates are in units of 'strip height', image is blown up
     %somehwat. Result is saved. JacobKers15  
@@ -53,24 +53,25 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props
     cat_mat_save_path=strcat(cat_outname_path, '\cat_mats\');
      if ~isfolder(cat_mat_save_path),mkdir(cat_mat_save_path); end
     save([cat_mat_save_path cat_outname_mat],...
-            'dt','ArtDesign','hh','ww','placelist','DB_props','IM_props',...
+            'dt','ArtDesign','hh_canvas_lns','ww_canvas_lns','placelist','DB_props','IM_props',...
             'pixperlane','enhanceoption','initval');
     
     blowup=pixperlane;
-    ImageInlanes_to_cover=hh;
-    totalpic=ones(round(blowup*hh),round(blowup*ww),3)+1;     
+    ImageInlanes_to_cover=hh_canvas_lns;
+    totalpic=ones(round(blowup*hh_canvas_lns),round(blowup*ww_canvas_lns),3)+1;  
+    [hh_canvas_px,ww_canvas_px]=size(totalpic);
     for CL=1:3,totalpic(:,:,CL)=ArtDesign.BackGroundColor(CL); end
     
     if ArtDesign.add_lines
         line_halfwidth=max([1 round(blowup/200)]);   %linewidth 3pt
         line_halfwidth=1;   %linewidth 3pt
-        for stripno=1:hh-1;
+        for stripno=1:hh_canvas_lns-1;
             %colorcode=(hh-0.5*stripno);
-            colorcode=hh;
+            colorcode=hh_canvas_lns;
             rowrange=pixperlane+(stripno-1)*pixperlane-line_halfwidth:pixperlane+(stripno-1)*pixperlane+line_halfwidth;  
-            totalpic(rowrange,:,1)=round(1*(colorcode/hh));
-            totalpic(rowrange,:,2)=round(1*(colorcode/hh));
-            totalpic(rowrange,:,3)=round(1*(colorcode/hh));
+            totalpic(rowrange,:,1)=round(1*(colorcode/hh_canvas_lns));
+            totalpic(rowrange,:,2)=round(1*(colorcode/hh_canvas_lns));
+            totalpic(rowrange,:,3)=round(1*(colorcode/hh_canvas_lns));
             %totalpic(rowrange,:)=round(255*(imno)/hh);
         end
     else
@@ -89,17 +90,21 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props
         %cat_index=global_i;
         cat_index=DB_props.FileIndex(placed_idx);  %absolute count
         
-        picsize=striplengths(placed_idx);
+       
+        picsize=min([floor(ww_canvas_lns) striplengths(placed_idx)]);
+        %note the max crop
+        %picsize=striplengths(placed_idx);
+        
         picsize_y=DB_props.lanes_to_cover(placed_idx);  
         picname=char(IM_props.names(placed_idx)); 
         lanes_to_cover=DB_props.lanes_to_cover(placed_idx);
-        hpix=(picsize)/2;
+        hpix_x=(picsize)/2;
         hpixy=(picsize_y)/2;
         xc=placelist(imno,2); 
         yc=placelist(imno,1);  
          
-        loxb=round(blowup*(xc-hpix)+1)+line_halfwidth;
-        hixb=round(blowup*(xc+hpix))-line_halfwidth    ;   
+        loxb=round(blowup*(xc-hpix_x)+1)+line_halfwidth;
+        hixb=round(blowup*(xc+hpix_x))-line_halfwidth    ;   
         loyb=round(blowup*(yc-hpixy)+1)+line_halfwidth;
         hiyb=round(blowup*(yc+hpixy))-line_halfwidth ;       
         
@@ -114,22 +119,27 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props
             case 'realpics'
             pth=initval.inpath;  
             loadim=imread(strcat(pth,picname)); 
-            if initval.use_numbers
-                [hh,ww,dd]=size(loadim);
-                extrainfo.wasitsold=(strcmp(char(DB_props.Sold(placed_idx)),'y'));
-                loadim= Build_CombiIm(cat_index,loadim,hh,lanes_to_cover,extrainfo,initval);
+            [hh_im,ww_im,dd]=size(loadim);
+            if dd>1
+               % loadim=Enhance_it(loadim,round(ww_im/2),round(hh_im/2),hh_im,ww_im,enhanceoption);
+            end
+            if initval.use_numbers                           
+                extrainfo.wasitsold=(strcmp(char(DB_props.Sold(placed_idx)),'y'));               
+                extrainfo.maxwidth=blowup*floor(ww_im);
+                extrainfo.RGB=[IM_props.Red(placed_idx) IM_props.Green(placed_idx) IM_props.Blue(placed_idx)];
+                loadim= Build_CombiIm(cat_index,loadim,hh_im,lanes_to_cover,extrainfo,initval);
             end
 
             loadim=Deform_it(loadim,hixb-loxb+1,hiyb-loyb+1);          
             loadim=double(loadim)+1; 
-            [rr,cc,dd]=size(loadim);   
+            [~,~,dd]=size(loadim);   
             if dd==1
                 outim=repmat(loadim,[1,1,3]);
             else
                 outim=loadim;
             end      
         end  
-        outim=Enhance_it(outim,xc,yc,hh,ww,enhanceoption);
+        
         
         totalpic(loyb:hiyb,loxb:hixb,1)=outim(:,:,1); 
         totalpic(loyb:hiyb,loxb:hixb,2)=outim(:,:,2);
@@ -164,15 +174,12 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh,ww,placelist,DB_props
     totalpic = insertText(totalpic,[cc-pixperlane rr-3*pixperlane/4],...
                            [num2str(pgi)],...
        'FontSize',ceil(pixperlane/3), 'BoxOpacity',0.0);
-    totalim = uint8(round(totalpic - 1)); 
-    imshow(totalim); axis equal
-    figure(2);
+    totalim = uint8(round(totalpic - 1));    
+    figure(2);   imshow(totalim); axis equal
     switch initval.quality
-        case 'designrun',  
-            imshow(totalim); axis equal
+        case 'designrun',             
             saveas(gcf, [cat_outname_path outname, '.jpg'], 'jpg'); 
         case 'photoprint'
-            imshow(totalim); axis equal
             imwrite(totalim, [cat_outname_path outname, '.jpg'], 'jpg'); 
     end
     end
