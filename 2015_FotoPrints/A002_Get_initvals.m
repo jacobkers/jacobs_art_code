@@ -15,7 +15,7 @@ switch 1
     case 1, initval.block_choice='realpics';  
     case 2, initval.block_choice='tiles';
 end
-switch 1
+switch 2
     case 1, initval.quality='designrun';   
     case 2, initval.quality='photoprint';
 end
@@ -27,7 +27,7 @@ end
 initval.reps=1;  %repeats to select the nicest one (say, 5)
 initval.use_numbers=1;
 initval.numbersize=[60 90];
-initval.lanelimit=35;  %in cm; everything larger will be allocated more lanes
+initval.lanelimit=42;  %in cm; everything larger will be allocated more lanes
 initval.cat_presetlanes=11;
 initval.handsize=100;      %setsize to work with per page
 initval.numberfraction=7;

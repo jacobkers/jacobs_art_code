@@ -43,10 +43,11 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
         cat_outname_mat=pages(pgi).name;
         load([cat_mat_path, '\', cat_outname_mat]);       
         %add overruling settings here
-        initval.block_choice='realpics'; 
-         initval.block_choice='tiles';
-        initval.quality='designrun';
-        pixperlane=100;
+%         initval.block_choice='realpics'; 
+%         initval.block_choice='tiles';
+%         initval.quality='designrun';
+        initval.quality='photoprint'
+        pixperlane=300;
     end       
     %save all iputs, including possible overrules
     outname=strcat(cat_outname_mat);  
@@ -63,7 +64,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     for CL=1:3,totalpic(:,:,CL)=ArtDesign.BackGroundColor(CL); end
     
     if ArtDesign.add_lines
-        line_halfwidth=max([1 round(blowup/200)]);   %linewidth 3pt
+        line_halfwidth=max([1 round(blowup/500)]);   %linewidth 3pt
         line_halfwidth=1;   %linewidth 3pt
         for stripno=1:hh_canvas_lns-1;
             %colorcode=(hh-0.5*stripno);
@@ -125,7 +126,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
             end
             if initval.use_numbers                           
                 extrainfo.wasitsold=(strcmp(char(DB_props.Sold(placed_idx)),'y'));               
-                extrainfo.maxwidth=blowup*floor(ww_im);
+                extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units
                 extrainfo.RGB=[IM_props.Red(placed_idx) IM_props.Green(placed_idx) IM_props.Blue(placed_idx)];
                 loadim= Build_CombiIm(cat_index,loadim,hh_im,lanes_to_cover,extrainfo,initval);
             end

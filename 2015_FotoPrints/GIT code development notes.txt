@@ -1,13 +1,10 @@
 to do
 
 before next print:
-
 -screen 'mwah' -->2
 -make an 'excluder' option for fine-tuned selection via txt list per catalogue
 -repic poppy paper, kilrelig wheather,visserijschool, blikjes
 -batchenhance whiteareas
-
-tedesign to initvals
 
 
 later:
@@ -21,8 +18,11 @@ later:
 -think vertical size low AR
 
 
+16-5 long ones solved
 
-16-5 Fit longest ones in
+
+pushed
+16-5 Fit longest ones in (I)
 open: long images get 2 lanes high?? 
 open:enhancer on non-numberpic only (some bug solving-put off)
 -work in max width adaptations for too long pictures in free pos findingand combi-im building

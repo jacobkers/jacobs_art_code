@@ -92,12 +92,14 @@ function NameList=getCatalogue(catname,entries)
  case 'Ierland',   row_candidates=find(strcmp(entries.Place,'Ireland')); 
  case 'Kenia',     row_candidates=find(strcmp(entries.Place,'Kenia'));
  case 'Quicknotes',row_candidates=find(strcmp(entries.Type,'quicknotes'));
- case 'Katwijk',   row_candidates=find(strcmp(entries.Place,'Katwijk'));
+ case 'Den Haag',   row_candidates=find(...
+         strcmp(entries.Place,'Den Haag')&(entries.Ranking>2));
  case 'All',       row_candidates=(1:length(entries.Place))';
  case 'All_234',   row_candidates=find((entries.Ranking>1));
- case 'All_4SQ',    row_candidates=find(strcmp(entries.Type,'quicknotes')|...
-                                        strcmp(entries.Sold,'y')|...
-                                   (entries.Ranking>3));
+ case 'All_4SQ',    row_candidates=find(...
+     (strcmp(entries.Type,'quicknotes')&(entries.Ranking>2))|...
+      strcmp(entries.Sold,'y')|...      %sold ones
+     (entries.Ranking>3));              %really good ones
  case 'panorama',  row_candidates=find(strcmp(entries.Type,'panorama')&...
                                              (entries.Ranking>2));
  case 'ManualDir', row_candidates=(1:length(entries.Place))';
@@ -127,8 +129,8 @@ function NameList=getCatalogue(catname,entries)
     {'FrankrijkKust' }
     {'The Gambia'    }
     {'Zeeland'       }];     
-                 row_candidates=find(ismember(entries.Place, places)&&...
-                                              (entries.Ranking>2));
+    row_candidates=find(...
+        ismember(entries.Place, places)&&(entries.Ranking>2.5));  %screened
  end
 NameList=entries.FileNames(row_candidates);
 dum=1;

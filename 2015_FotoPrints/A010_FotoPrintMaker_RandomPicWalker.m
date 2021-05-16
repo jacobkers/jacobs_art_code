@@ -57,7 +57,7 @@ for vv=1:reps  %repeats to select the nicest one
             case 'realpics' ,enh='MaxContrast';          
         end
         switch initval.quality
-           case 'designrun',   hgt=70;   
+            case 'designrun',   hgt=70;   
             case 'photoprint', hgt=180;
         end            
         B010_Build_picture_from_blocks(dt,pg,...
