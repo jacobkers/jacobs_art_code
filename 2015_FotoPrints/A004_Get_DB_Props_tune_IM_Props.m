@@ -1,4 +1,4 @@
-function A000_Get_DB_Props_tune_IM_Props(initval)
+function A004_Get_DB_Props_tune_IM_Props(initval)
 %this function checks image files in a directory, and collects properties
 %for later use
 

@@ -1,4 +1,4 @@
-function initval=A002_Get_initvals(catname);
+function initval=A001_Get_initvals(catname);
 
 
 cur_code_pth=pwd;
@@ -15,12 +15,10 @@ switch 1
     case 1, initval.block_choice='realpics';  
     case 2, initval.block_choice='tiles';
 end
-switch 2
+switch 1
     case 1, initval.quality='designrun';   
     case 2, initval.quality='photoprint';
 end
-
-
 
 
 %% defaults, specials below
@@ -67,5 +65,4 @@ cd ..
 main_code_path=pwd;
 addpath([main_code_path '\tools']);
 cd(cur_code_pth);
-
 

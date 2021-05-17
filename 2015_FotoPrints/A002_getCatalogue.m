@@ -1,0 +1,57 @@
+function A002_getCatalogue(initval)
+%Build Catalogue, based on choice criteria
+
+catname=initval.catalogue;
+
+%add fetch_entries here
+%% get detailed info from general database
+[catnumbers,catstrings]=xlsread(strcat(initval.DB_inpath,'Jacob KerssemakersArtDatabase.xlsx'));
+[~, ~,entries]=fetch_entries(catnumbers,catstrings);
+
+%two options to get the names:
+cur_code_pth=pwd; 
+if strcmp(initval.catalogue, 'ManualDir')   %raw mode: read all in buffer dir    
+    cd(initval.inpath);  %go to image directory
+    names_struct=dir('*.*g');
+    NameList=cell(length(names_struct),1);
+    for nmi=1:length(names_struct)
+        NameList{nmi,1}=names_struct(nmi).name;
+    end
+    cd(cur_code_pth);
+else %use DB
+     switch catname
+     case 'Zutphen',   row_candidates=find(strcmp(entries.Place,'Zutphen'));
+     case 'Ierland',   row_candidates=find(strcmp(entries.Place,'Ireland')); 
+     case 'Kenia',     row_candidates=find(strcmp(entries.Place,'Kenia'));
+     case 'Quicknotes',row_candidates=find(strcmp(entries.Type,'quicknotes'));
+     case 'All',       row_candidates=(1:length(entries.Place))';
+     case 'All_234',   row_candidates=find((entries.Ranking>1));         
+     case 'Den Haag',  row_candidates=find(...
+             strcmp(entries.Place,'Den Haag')&(entries.Ranking>2));
+     case 'All_4SQ',   row_candidates=find(...
+         (strcmp(entries.Type,'quicknotes')&(entries.Ranking>2))|...
+          strcmp(entries.Sold,'y')|...      %sold ones
+         (entries.Ranking>3));              %really good ones
+     case 'Panorama',  row_candidates=find(strcmp(entries.Type,'panorama')&...
+                                                 (entries.Ranking>2));
+     case 'Multilanes',row_candidates=find(entries.Lanes>1&(entries.Ranking>2));
+     case 'ManualDir', row_candidates=(1:length(entries.Place))';
+     case 'Kustlijn',  places=[
+        {'Bloemendaal'   };     {'Boston'        } ;     {'Cannes'        }
+        {'De Kaag'       };    {'Kenia'         };    {'IJmuiden'      }
+        {'Iceland'       };     {'Ireland'       };    {'Istanbul'      }
+        {'Katwijk'       };    {'Kenia'         };     {'Lanzarote'     }
+        {'Marker Wadden' };     {'Muiden'        };     {'Nieuwkoop'     }
+        {'Noordwijk'     };     {'Noordzee'      };     {'Marokko'       }    
+        {'San Sebastian' };     {'Scheveningen'  };     {'Scilly'        }
+        {'Zandvoort'     };     {'FrankrijkKust' };     {'The Gambia'    }
+        {'Zeeland'       }];     
+        row_candidates=find(...
+            ismember(entries.Place, places)&&(entries.Ranking>2.5));  %screened
+
+     end
+    NameList=entries.FileNames(row_candidates);
+end
+
+save([initval.outpath, 'ImageProps.mat'],'NameList');
+ 

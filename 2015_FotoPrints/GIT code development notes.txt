@@ -3,9 +3,10 @@ to do
 before next print:
 -screen 'mwah' -->2
 -make an 'excluder' option for fine-tuned selection via txt list per catalogue
--repic poppy paper, kilrelig wheather,visserijschool, blikjes
+-repic poppy paper,visserijschool, blikjes
 -batchenhance whiteareas
-
+issues:
+-multilanes overlaps
 
 later:
 -think of expandable 'fillers' (add to hand, then remove, select by 'date span'
@@ -17,9 +18,13 @@ later:
 -later: rem 3928, 3828, 1937, 1965 e.a. 'd', 
 -think vertical size low AR
 
+17-5
+-some re-organization of catalogue building
 
+pushed
 16-5 long ones solved
-
+-once a painting seems missing, last page?
+-some new cats
 
 pushed
 16-5 Fit longest ones in (I)

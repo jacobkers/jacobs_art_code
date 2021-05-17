@@ -46,7 +46,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
 %         initval.block_choice='realpics'; 
 %         initval.block_choice='tiles';
 %         initval.quality='designrun';
-        initval.quality='photoprint'
+        initval.quality='photoprint';
         pixperlane=300;
     end       
     %save all iputs, including possible overrules
