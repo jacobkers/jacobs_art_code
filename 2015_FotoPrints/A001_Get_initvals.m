@@ -11,9 +11,9 @@ cd(cur_code_pth);
 %% runtime settings
 initval.shortset=10E6;
 initval.buildpages=1;
-switch 1
-    case 1, initval.block_choice='realpics';  
-    case 2, initval.block_choice='tiles';
+switch 2
+    case 1, initval.block_choice='tiles';
+    case 2, initval.block_choice='realpics';     
 end
 switch 1
     case 1, initval.quality='designrun';   

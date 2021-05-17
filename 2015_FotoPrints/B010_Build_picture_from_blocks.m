@@ -40,14 +40,14 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     global_i=0;
     for pgi=start_page:stop_page
     if nargin==0
-        cat_outname_mat=pages(pgi).name;
-        load([cat_mat_path, '\', cat_outname_mat]);       
+       cat_outname_mat=pages(pgi).name(1:end-4);
+       load([cat_mat_path, '\', cat_outname_mat '.mat']);       
         %add overruling settings here
 %         initval.block_choice='realpics'; 
-%         initval.block_choice='tiles';
-%         initval.quality='designrun';
-        initval.quality='photoprint';
-        pixperlane=300;
+         initval.block_choice='tiles';
+         initval.quality='designrun';
+%         initval.quality='photoprint';
+%         pixperlane=300;
     end       
     %save all iputs, including possible overrules
     outname=strcat(cat_outname_mat);  

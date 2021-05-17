@@ -1,0 +1,15 @@
+to do
+-herken namen op  wildcard [jaartal [_*.]
+-meer namen bij zelfde stukje
+-schrijf text naar file
+-make it work on filename from DBs
+-THINK on text doc order
+-THINK on how to assemble
+
+17-5-2018
+cleaned dir, bring in matlab repo to develop
+
+21-12-2018
+-iets doen met dubbelingen ok
+-code werkt, tekst ok
+-dichterlijk?

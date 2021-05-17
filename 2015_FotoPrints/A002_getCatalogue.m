@@ -36,7 +36,8 @@ else %use DB
                                                  (entries.Ranking>2));
      case 'Multilanes',row_candidates=find(entries.Lanes>1&(entries.Ranking>2));
      case 'ManualDir', row_candidates=(1:length(entries.Place))';
-     case 'Kustlijn',  places=[
+     case 'Reis'  %kusten & alle goede panos
+         places=[
         {'Bloemendaal'   };     {'Boston'        } ;     {'Cannes'        }
         {'De Kaag'       };    {'Kenia'         };    {'IJmuiden'      }
         {'Iceland'       };     {'Ireland'       };    {'Istanbul'      }
@@ -47,7 +48,8 @@ else %use DB
         {'Zandvoort'     };     {'FrankrijkKust' };     {'The Gambia'    }
         {'Zeeland'       }];     
         row_candidates=find(...
-            ismember(entries.Place, places)&&(entries.Ranking>2.5));  %screened
+            (ismember(entries.Place, places)&(entries.Ranking>2.5))|...  
+            (strcmp(entries.Type,'panorama')&(entries.Ranking>3)));  
 
      end
     NameList=entries.FileNames(row_candidates);

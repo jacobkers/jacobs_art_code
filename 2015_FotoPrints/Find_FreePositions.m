@@ -23,7 +23,8 @@ function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,canv
             yp=placelist(ii,1);
             placed_idx=placelist(ii,3);
             xdist=(striplengths(placed_idx))/2+xhdist;        
-            ydist=(lanes_to_cover(placed_idx))/2+yhdist/2;
+            %ydist=(lanes_to_cover(placed_idx))/2+yhdist/2;
+            ydist=(lanes_to_cover(placed_idx))/2+yhdist;
             sel1=find(((XX<=xp-xdist|XX>=xp+xdist)|(YY<=yp-ydist|YY>=yp+ydist)));
             okfreespace(sel1)=1; 
             allok=allok&okfreespace;

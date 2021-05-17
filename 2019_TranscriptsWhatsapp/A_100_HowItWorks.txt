@@ -1,0 +1,10 @@
+1) schoon eigen nummer whatsapp op
+2) spreek Whatssap in op mijn eigen nummer
+3) doe een boodschap per schilderij of context
+4) export de chat 
+tip1: doe specifieke series of thema's
+tip2: doe via een namenlijst per dir oid
+5) corrigeer de gesproken text
+6) voeg de naam van schilderij of context toe
+7) hernoem met 'OK'
+8) A_100 zoekt of alle captions, of een specifieke naam.

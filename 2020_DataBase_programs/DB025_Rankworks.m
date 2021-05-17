@@ -47,10 +47,6 @@ artnamelist=(fullartfilenamelist(2,:))';
 
 %identify headers
 %% get deailed info for experiment
-
-
-
-  
  switch 2
         % case 1  %first tim: load from DB ; (erases earlier results!)
         % [catnumbers,catstrings]=xlsread(strcat(InPath,sourcefile));
@@ -64,8 +60,7 @@ artnamelist=(fullartfilenamelist(2,:))';
  end
  
 switch 1
- case 1,row_candidates=find((strcmp(out_types,'tableau')&...
-                                    (out_ranking==2.5))); 
+ case 1,row_candidates=find(out_ranking==2.5); 
 end
  
  LC=length(row_candidates);
