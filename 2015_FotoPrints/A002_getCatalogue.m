@@ -25,7 +25,7 @@ else %use DB
      case 'Kenia',     row_candidates=find(strcmp(entries.Place,'Kenia'));
      case 'Quicknotes',row_candidates=find(strcmp(entries.Type,'quicknotes'));
      case 'All',       row_candidates=(1:length(entries.Place))';
-     case 'All_234',   row_candidates=find((entries.Ranking>1));         
+     case 'All_34',    row_candidates=find((entries.Ranking>2));         
      case 'Den Haag',  row_candidates=find(...
              strcmp(entries.Place,'Den Haag')&(entries.Ranking>2));
      case 'All_4SQ',   row_candidates=find(...

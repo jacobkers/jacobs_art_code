@@ -1,9 +1,9 @@
-function enhanceim=Enhance_it(outim,xc,yc,hh,ww,enhanceoption);
+function Enhance_it(outim,xc,yc,hh,ww,enhanceoption);  %enhanceim=
 
 if nargin <6
     close all;
-    pth='D:\jkerssemakers\My Documents\JK Art Recent\2016_99 Art_Beelden\';
-    nme='2017_04_28 09 Scilly Ladies Vet Race Approaching.jpg';
+    pth='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_Works\';
+    nme='2015_04_02 Fietsenkettingen.jpg';
     ww=1000;
     hh=500;
     loadim=double(imread(strcat(pth,nme))+1);
@@ -13,6 +13,16 @@ if nargin <6
     yc=250;
     enhanceoption='MaxContrast';
 end
+
+%get bulk histogram
+%get edge histogram
+
+%check format
+%load_format(DB_info)
+%likely_BW
+%likely_Whitedges
+%likely_too_dark
+
 hh=round(hh);
 ww=round(ww);
 [~,~,dd]=size(outim);
