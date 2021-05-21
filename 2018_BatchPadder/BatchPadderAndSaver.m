@@ -1,4 +1,4 @@
-function BatchActionAndSaver;
+function BatchPadderAndSaver;
 % 'Use this section for a Quicksheet'
 %------------------------------------------------------------------
     %This functionperforms an user-chosen action on a directory of files

@@ -1,10 +1,10 @@
 to do
 
 before next print:
--screen 'mwah' 2.5-->2/3
 -make an 'excluder' option for fine-tuned selection via txt list per catalogue
 -repic poppy paper,visserijschool, blikjes
 -batchenhance whiteareas
+
 issues:
 
 
@@ -17,6 +17,12 @@ later:
 -idea: add shadow lines by (vertical) size
 -later: rem 3928, 3828, 1937, 1965 e.a. 'd', 
 -think vertical size low AR
+
+21-5
+-all screened
+-adding enhancement based on DB-props
+-halfway getting background image
+
 
 17-5 solved multilanes overlaps
 

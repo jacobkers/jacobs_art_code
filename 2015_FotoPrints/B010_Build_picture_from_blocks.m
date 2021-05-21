@@ -121,9 +121,14 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
             pth=initval.inpath;  
             loadim=imread(strcat(pth,picname)); 
             [hh_im,ww_im,dd]=size(loadim);
-            if dd>1
-               % loadim=Enhance_it(loadim,round(ww_im/2),round(hh_im/2),hh_im,ww_im,enhanceoption);
-            end
+            
+            %DBinfo
+            DB_props_thisim.Type=DB_props.Type(placed_idx);
+            DB_props_thisim.Technique=DB_props.Technique(placed_idx);
+            DB_props_thisim.Material=DB_props.Material(placed_idx);
+            
+            
+            loadim=Enhance_it_usingDB(loadim,round(ww_im/2),round(hh_im/2),hh_im,ww_im,enhanceoption,DB_props_thisim);
             if initval.use_numbers                           
                 extrainfo.wasitsold=(strcmp(char(DB_props.Sold(placed_idx)),'y'));               
                 extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units

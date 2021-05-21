@@ -30,6 +30,7 @@ function flatim0=Flatten_It(im00)
      flatim=0*im;
  squ=4;
  
+ %%make a four-corner based plane
  [XX,YY]=meshgrid(1:cc,1:rr);
  LT=mean(mean(im(end-squ:end,1:squ)));
  RT=mean(mean(im(end-squ:end,end-squ:end)));

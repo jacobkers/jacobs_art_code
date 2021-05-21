@@ -84,11 +84,7 @@ if ii==1
     else
         padim(:,:,ii)=PadChanim;
     end
-end
-% subplot(1,2,1); pcolor(Chanim); shading flat; colormap bone; axis equal
-% subplot(1,2,2); pcolor(PadChanim); shading flat; colormap bone; axis equal
-
-    
+end   
 
 padim=flipud(padim);
 padim = uint8(round(padim - 1));

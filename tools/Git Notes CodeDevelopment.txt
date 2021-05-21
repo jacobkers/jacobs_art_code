@@ -1,3 +1,7 @@
+20-5 enhancing
+-started Enhance it using props of DB
+-expanded fetch-entries
+
 6-5-21
 started a time-out ranking tool
 'timeout_screenResponse'

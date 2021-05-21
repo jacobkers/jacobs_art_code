@@ -46,6 +46,7 @@ function DB_props=Collect_DB_props(names,all_entries);
         DB_props.Type(ii,1)=all_entries.Type(idx);
         DB_props.Place(ii,1)=all_entries.Place(idx);
         DB_props.Technique(ii,1)=all_entries.Technique(idx);
+        DB_props.Material(ii,1)=all_entries.Material(idx);
         DB_props.FileNames(ii,1)=all_entries.FileNames(idx);
         DB_props.Ranking(ii,1)=all_entries.Ranking(idx);
         DB_props.Sold(ii,1)=all_entries.Sold(idx);
