@@ -33,19 +33,15 @@
     [XX,YY]=meshgrid(1:cc,1:rr);
     [XXi,YYi]=meshgrid(col_ipol,rws_ipol);
     
-    
-    
     %divide the image in near-equal parts
     for di=1:dd
         ipol_im=zeros(Lri,Lci);
         plne=im(:,:,di);
-        for ii = 1:Lri
-            
+        for ii = 1:Lri           
             for jj = 1:Lci            
             RR=((XX-XXi(ii,jj)).^2+(YY-YYi(ii,jj)).^2).^0.5;
             sel=find(RR<radius);
-            medsqu=median(plne(sel));
-            
+            medsqu=mean(plne(sel));
             ipol_im(ii,jj)=medsqu;
             end
         end

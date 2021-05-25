@@ -48,13 +48,13 @@ artnamelist=(fullartfilenamelist(2,:))';
 %identify headers
 %% get deailed info for experiment
  switch 2
-        % case 1  %first tim: load from DB ; (erases earlier results!)
-        % [catnumbers,catstrings]=xlsread(strcat(InPath,sourcefile));
-        % [~, ~,entries]=fetch_entries(catnumbers,catstrings);
-        % 
-        %   out_names=entries.FileNames;  %full-length list
-        %   out_ranking=entries.Ranking;
-        %   out_types=entries.Type;
+        case 1  %first tim: load from DB ; (erases earlier results!)
+%         [catnumbers,catstrings]=xlsread(strcat(InPath,sourcefile));
+%         [~, ~,entries]=fetch_entries(catnumbers,catstrings);
+%         
+%           out_names=entries.FileNames;  %full-length list
+%           out_ranking=entries.Ranking;
+%           out_types=entries.Type;
      case 2
         load([OutPath 'current_rankings.mat'], 'out_ranking', 'out_names', 'out_types');
  end
@@ -67,15 +67,17 @@ end
  [~,shuffle_idx]=sort(rand(1,LC));
  row_candidates=row_candidates(shuffle_idx);  %pick at random 
  
- clickbar=round(linspace(0.5, 4.5, 100));
+ clickbar=[1 2 3 4];
  clickmap=repmat(clickbar,5,1);
  figure(1);  subplot(2,1,2);
- pcolor(clickmap); colormap jet, shading flat;
- 
+ pcolor(clickmap); shading flat;
+ but=1;
  for  ii=1:LC
+     if but==1
      file_idx=row_candidates(ii);
      file_name=out_names(file_idx);
      disp(strcat('entry',num2str(ii),'of',num2str(LC)));
+     
      outim=imread(strcat(ImageSourcePath,char(out_names(file_idx))));
      outim=Scale_it(outim,800,500);
      
@@ -86,14 +88,19 @@ end
     % close(gcf);
      if clickit   
          figure(1); subplot(2,1,2);
+         %pcolor(clickmap), shading flat;
          [x,y,but]=ginput(1);
-         NewRank=round(0.5+(4*(round(x)/100)));  %click blocks        
+         NewRank=round(x);  %click blocks        
          out_ranking(file_idx)=NewRank;
+         %text(NewRank,3, num2str(NewRank));
+         disp([char(out_names(file_idx)) ':' num2str(NewRank)]);
+         pause(0.5);
      end 
      if ((mod(ii,5)==0) | (ii>LC-6))
          save([OutPath 'current_rankings.mat'], 'out_ranking', 'out_names', 'out_types');
          [histrank, histax]=hist(out_ranking);
          figure(2); bar(histax,histrank);
+     end
      end
  end
  
@@ -103,9 +110,6 @@ end
      xlswrite([OutPath 'current_rankings.xlsx'],out_names,'Sheet1','A2');
      xlswrite([OutPath 'current_rankings.xlsx'],out_types,'Sheet1','B2');
      xlswrite([OutPath 'current_rankings.xlsx'],out_ranking,'Sheet1','C2');
-     
-     'out_ranking',
-      'out_types'
  end
 dum=1;
 

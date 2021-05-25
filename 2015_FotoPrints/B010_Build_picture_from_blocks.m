@@ -128,12 +128,13 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
             DB_props_thisim.Material=DB_props.Material(placed_idx);
             
             
-            loadim=Enhance_it_usingDB(loadim,round(ww_im/2),round(hh_im/2),hh_im,ww_im,enhanceoption,DB_props_thisim);
+           
             if initval.use_numbers                           
                 extrainfo.wasitsold=(strcmp(char(DB_props.Sold(placed_idx)),'y'));               
                 extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units
                 extrainfo.RGB=[IM_props.Red(placed_idx) IM_props.Green(placed_idx) IM_props.Blue(placed_idx)];
-                loadim= Build_CombiIm(cat_index,loadim,hh_im,lanes_to_cover,extrainfo,initval);
+                
+                loadim= Build_CombiIm(cat_index,loadim,hh_im,lanes_to_cover,extrainfo);
             end
 
             loadim=Deform_it(loadim,hixb-loxb+1,hiyb-loyb+1);          

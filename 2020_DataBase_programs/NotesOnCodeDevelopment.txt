@@ -1,3 +1,7 @@
+25-5-20 image enhancement
+
+
+
 
 13-12
 made catalogmaker multi-page; some debugging

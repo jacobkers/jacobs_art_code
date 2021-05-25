@@ -1,4 +1,4 @@
-function outim= Build_CombiIm(no, artim,targetheight, stripunits,extrainfo,initval)
+function outim= Build_CombiIm(no, artim,targetheight, stripunits,extrainfo)
     %build combined number%artwork
     if nargin < 2
     artim=zeros(80,800,3); artim(:,:,3)=90;
