@@ -1,10 +1,10 @@
-function  enhanceim=Enhance_it_usingDB(outim,DB_props_thisim)  %enhanceim=
+function  Enhance_it_usingDB(outim,DB_props_thisim)  %enhanceim=
 
 if nargin ==0
     close all;
     pth='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite';
     
-    switch 1.1
+    switch 1.5
         case 1.1
             nme='\DataBase_Works\2015_04_02 Fietsenkettingen.jpg';  %BW in color
             DB_props_thisim.Type={'assembly'};
@@ -28,13 +28,19 @@ if nargin ==0
        case 1.6
             nme='\DataBase_Works\2021_05_13 Noorden ZevenHoven.jpg';  %pano  
             DB_props_thisim.Type={'panorama'};
-            DB_props_thisim.Technique={'Col.Drawing'};
-            DB_props_thisim.Material={'Water colour/Ink'};     
+            DB_props_thisim.Technique={'Col.Drawing'};     
        case 1.7
             nme='\DataBase_Works\2011_12_00 Lanzarote Casa Hilario.jpg';  %pano  
             DB_props_thisim.Type={'panorama'};
-            DB_props_thisim.Technique={'Col.Drawing'};
-            DB_props_thisim.Material={'Water colour/Ink'};         	
+            DB_props_thisim.Technique={'Col.Drawing'};  
+      case 1.8
+            nme='\DataBase_Works\2019_03_28 T1035 Bloeiende Kers.jpg';  %pano  
+            DB_props_thisim.Type={'quicknote'};
+            DB_props_thisim.Technique={'Col.Drawing'};   
+      case 1.9
+            nme='\DataBase_Works\2019_03_25 Kloostertuin Kers B.jpg';  %pano  
+            DB_props_thisim.Type={'drawing small/med'};
+            DB_props_thisim.Technique={'B/W Drawing'};                  
         case 2.1
             nme='\DataBase_Works\2013_06_22 Noordwijk Hobie Cat Loods.jpg';  %dark painting  
             DB_props_thisim.Type={'panorama'};
@@ -49,9 +55,9 @@ enhanceoption='MaxContrast';
 
  switch char(DB_props_thisim.Technique)
       case 'B/W Drawing'
-         enhanceoption='MaxContrastPaper'; 
+         enhanceoption='DuoTone'; 
          flatten_it=1;
-     case 'Col.Drawing'
+     case 'Col.Drawing'         
          enhanceoption='FlatLift';
          flatten_it=1;   
  end
@@ -60,53 +66,51 @@ enhanceoption='MaxContrast';
 
 %flatten it
 if flatten_it %strcmp(DB_props_thisim.Technique, 'B/W Drawing')
-    smooth_radius=mean([hh ww])/6;
-    im_paper=GetCanvasImage(outim,smooth_radius);
-    flatim=outim-im_paper+max(outim(:));    
+    smooth_radius=mean([hh ww])/4;
+    if 0 strcmp(char(DB_props_thisim.Type),'quicknote')
+        [flatim,~]=Flatten_It_fourCorners(outim);
+    else
+        im_paper=GetCanvasImage(outim,smooth_radius); 
+        flatim=outim-im_paper+200; %max(outim(:));  
+    end
+      
 else
     flatim=outim;
 end
 
-
+%for color
 ColorRanges=Get_ranges((flatim));
 colormin=min(ColorRanges(:,1)); %min of red/green/blue
 colormax=max(ColorRanges(:,3)); %max of red/green/blue
 
-
-avim=mean(flatim,3);
-avmax=max(avim(:));
-avmin=min(avim(:));
-
-[tonehist,binz]=hist(avim(:),100);
-[flag,cleanprf]=prf_outlier_flag(avim(:),2.5,0.7,'all',0);
-paperhist=hist(avim(flag==1),binz);
-[~,idx1]=max(paperhist); 
-papertone=binz(idx1);
-paperspread=std(avim(flag==1));
-inkhist=hist(avim((flag==0)&(avim(:)<papertone)),binz);
-[~,idx2]=max(inkhist); 
-inktone=binz(idx2);
-inkmin=colormin;
+%for duotone: paper(high) and ink(low)
+DuoTones=Get_tones(flatim);
+inkmin=min(DuoTones(:,1));
+inkmax=max(DuoTones(:,2));
 
 
 ink_damper=0.9;
 aq_damper=0.7;
 oil_damper=0.5;
+damper=0.8;
+
 enhanceim=0*flatim;
 switch enhanceoption
     case 'FlatLift'
          for jj=1:dd  
              %enhanceim(:,:,jj)=(flatim(:,:,jj)-papertone+(255)-paperspread);             
-             rangeblowup=(255)/(colormax-aq_damper*colormin);             
-             enhanceim(:,:,jj)=rangeblowup*(flatim(:,:,jj)-aq_damper*colormin); 
+             %rangeblowup=(255)/(colormax-aq_damper*colormin);             
+             %enhanceim(:,:,jj)=rangeblowup*(flatim(:,:,jj)-aq_damper*colormin); 
+             enhanceim(:,:,jj)=255*(flatim(:,:,jj)-damper*colormin)/(colormax-damper*colormin); 
         end     
-    case 'MaxContrastPaper' 
+    case 'DuoTone' 
         for jj=1:dd  
-            enhanceim(:,:,jj)=(255-paperspread/4)*(flatim(:,:,jj)-ink_damper*inkmin)/(papertone-ink_damper*inkmin); 
+            %enhanceim(:,:,jj)=(255-paperspread/4)*(flatim(:,:,jj)-ink_damper*inkmin)/(papertone-ink_damper*inkmin); 
+            enhanceim(:,:,jj)=255*(flatim(:,:,jj)-damper*inkmin)/(inkmax-damper*inkmin); 
         end     
     case 'MaxContrast' 
         for jj=1:dd  
-            enhanceim(:,:,jj)=255*(flatim(:,:,jj)-oil_damper*colormin)/(colormax-oil_damper*colormin); 
+            enhanceim(:,:,jj)=255*(flatim(:,:,jj)-damper*colormin)/(colormax-damper*colormin); 
         end     
 end
 
@@ -125,11 +129,7 @@ end
 outim = uint8(round(outim - 1)); 
 enhanceim = uint8(round(enhanceim - 1)); 
 
-if nargin ==0
-    figure(1);
-    bar(binz,tonehist,'r'); hold on;
-    bar(binz,inkhist,'b'); 
-    hold off
+if nargin ==0    
     figure(2); 
         subplot(2,1,1); imshow(uint8(round(outim - 1))); shading flat;
         %subplot(3,1,2); imshow(im_paper); shading flat;
@@ -147,9 +147,21 @@ for jj=1:dd
     CC=double((outim(:,:,jj)+1));
     CC_perc=sort(CC(:)); 
     LC=length(CC_perc); 
-    loperc=round(0.05*LC);
+    loperc=round(0.03*LC);
     hiperc=round(0.95*LC);
     CC_perc=CC_perc(loperc:hiperc);
     ColorRanges(jj,:)=[min(CC_perc) median(CC_perc) max(CC_perc)];
     %lo med hi 95%
+end
+
+function DuoTones=Get_tones(outim);
+[~,~,dd]=size(outim);
+DuoTones=zeros(dd,2);
+for jj=1:dd    
+    CC=double((outim(:,:,jj)+1));
+    midval=(max(CC)+min(CC))/2;
+    inkval=median(CC(CC<midval));
+    paperval=median(CC(CC>midval));
+ 
+    DuoTones(jj,:)=[inkval paperval];    
 end

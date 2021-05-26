@@ -44,8 +44,7 @@ function flatim0=Flatten_It(im00)
  flatim=im-backim+median(SquZZ(:));
  flatim0(:,:,di)=flatim;
  backim0(:,:,di)=backim;
- 
- 
+
  end
  
  

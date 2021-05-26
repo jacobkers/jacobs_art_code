@@ -37,11 +37,24 @@
     for di=1:dd
         ipol_im=zeros(Lri,Lci);
         plne=im(:,:,di);
+        
+        %some pre-cooking
+        midval=(max(plne(:))+min(plne(:)))/2;
+        plne(plne<midval)=midval;
+        
+        
+        [flag,cleanprf]=prf_outlier_flag(-plne(:),2.5,0.7,'positive',0);
+        [paperhist,binz]=hist(plne(flag==1),50);
+        [~,idx1]=max(paperhist); 
+        papertone=binz(idx1);
+        inkpixels=find(flag==0);
+        plne(inkpixels)=NaN;
+        
         for ii = 1:Lri           
             for jj = 1:Lci            
             RR=((XX-XXi(ii,jj)).^2+(YY-YYi(ii,jj)).^2).^0.5;
             sel=find(RR<radius);
-            medsqu=mean(plne(sel));
+            medsqu=nanmedian(plne(sel));
             ipol_im(ii,jj)=medsqu;
             end
         end
@@ -50,27 +63,3 @@
     end
     dum=1;
     
-function blur_matrix=JKD2_IM_smoothJK(matrixdata,w);
-    %blur a 2D matrix. JacobKers2013
-
-    if nargin<2
-        w=10;
-        matrixdata=ones(200,200);
-        matrixdata(50:150,50:150)=10;
-    end
-    if w>0
-        %make a kernel image
-        [X,Y]=meshgrid(1:6*w,1:6*w);
-        [r,c]=size(X);
-        R=((X-c/2).^2+(Y-r/2).^2).^0.5;
-        blur_kernel=(2^32-1)*exp(-(R.^2/w^2))./sum(sum(exp(-(R.^2/w^2)))); % make a gaussian blob kernel
-        blur_kernel=blur_kernel/sum(blur_kernel(:));
-        scale=(2^32-1)/range(matrixdata(:));
-        offz=min(matrixdata(:));
-        m1=round((matrixdata-offz)*scale);
-        im = uint32(round(m1' - 1));
-        blur_im=imfilter(im, blur_kernel,'replicate');
-        blur_matrix=(double(blur_im)+1)'/scale+offz; 
-    else
-        blur_matrix=matrixdata;
-end
