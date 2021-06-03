@@ -1,3 +1,12 @@
+2-6 Enhancing by corners, enhanced works dir
+-trying a bit enhancing
+-DB0251: only save enhanced files if they were removed
+-DB0251: includes a catlogue write to commnd window, handy for selections
+-make a spare ''enhanced dir'' that has right-of-loading above 'Works',
+-named: ''DataBase_Works_Enh34partial'' ;  fill gradually
+
+
+
 20-5 enhancing
 -started Enhance it using props of DB
 -expanded fetch-entries

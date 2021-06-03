@@ -25,19 +25,23 @@ function DB0251_ResaveWorkSelection
 % seaside
 % 3D
 %------------------------------------------------------------------------
+loadit=1;
 savit=1;
 shoit=0;
+enhance_it=1;
+write_cat=1;
 close all;
 
 sourcetype='Works';
-sourcetype='Examples';  %'Works'
+%sourcetype='Examples';  %'Works'
+%sourcetype='Manual';
 InPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
-
+curpath=pwd; cd ..,cd('tools'); addpath(pwd); addpath(curpath);
 
 switch sourcetype
     case 'Works', ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_Works\';
     case 'Examples', ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\Examples\';
-
+    case 'Manual', ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\Enhanced34\';
 end
 
 
@@ -69,7 +73,7 @@ if strcmp(sourcetype, 'Examples')   %raw mode: read all in buffer dir
 else %use DB
 
  switch 1
-    case 1, row_candidates=find(all_entries.Ranking>3); 
+    case 1, row_candidates=find(all_entries.Ranking>2); 
     case 2, row_candidates=find((strcmp(all_entries.Technique,'B/W Drawing')&(all_entries.Ranking>=3))); 
     case 5, row_candidates=find((strcmp(all_entries.Type,'panorama'))&(strcmp(Technique,'B/W Drawing')));             
     case 6, row_candidates=find((strcmp(all_entries.Type,'science'))); 
@@ -80,7 +84,10 @@ else %use DB
     case 11,row_candidates=find(strcmp(all_entries.Type,'portrait/model')&(Ranking==0)); 
     case 12,row_candidates=find(strcmp(all_entries.Type,'postcard')&(all_entries.Ranking>60)); 
     case 13, row_candidates=find((strcmp(all_entries.Type,'quicknotes'))&strcmp(all_entries.Place,'Frankrijk'));  
-    case 14, row_candidates=find((strcmp(Place,'Den Haag')));    
+    case 14, row_candidates=find((strcmp(all_entries.Place,'Den Haag'))&...
+                                 strcmp(all_entries.Type,'quicknotes')&...
+                                 all_entries.Length>20&...
+                                 all_entries.Ranking>2);    
  end
    NameList=all_entries.FileNames(row_candidates);  
  
@@ -89,34 +96,34 @@ end
  
  entries=Collect_DB_props(NameList,all_entries);
  LC=length(NameList);
- 
+ clc;
  
  for  idx=1:LC    
-     disp(strcat('entry',num2str(idx),'of',num2str(LC)));
+     
      FileName=char(entries.FileNames(idx));
      FileNameOut=char(FileName);
      outpathfilname=strcat(ImageOutPath,FileNameOut);
      %check if it already exists in outpath, i.e. was done
-     if ~isfile(outpathfilname)
-     outim=imread(strcat(ImageSourcePath,FileName));    
-     if 1
-    %DBinfo
-        DB_props_thisim.Type=entries.Type(idx);
-        DB_props_thisim.Technique=entries.Technique(idx); 
-        outim=Enhance_it_usingDB(double(outim),DB_props_thisim);
+     if loadit
+         if ~isfile(outpathfilname)
+             outim=imread(strcat(ImageSourcePath,FileName));    
+             if enhance_it
+            %DBinfo
+                DB_props_thisim.Type=entries.Type(idx);
+                DB_props_thisim.Technique=entries.Technique(idx); 
+                outim=Enhance_it_usingDB(double(outim),DB_props_thisim);
+             end
+
+             if shoit,          imshow(outim);    pause(0.2);    title(FileName)
+             end
+
+             if savit, imwrite(outim, outpathfilname, 'jpg','Quality',100);      
+             end
+         end
      end
-     
-     if shoit
-         imshow(outim);
-         pause(0.2);   
-         title(FileName)
-     end
-     
-     
-     disp(FileNameOut);  
-     if savit
-        imwrite(outim, outpathfilname, 'jpg','Quality',100);      
-     end
+     if write_cat, catline=Write_catalogue_line(idx,entries,idx);
+                   disp(catline);
+     else          disp(strcat(FileNameOut ,'_entry',num2str(idx),'of',num2str(LC)));
      end
  end
 dum=1;

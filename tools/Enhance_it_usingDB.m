@@ -1,16 +1,16 @@
-function  Enhance_it_usingDB(outim,DB_props_thisim)  %enhanceim=
+function  enhanceim=Enhance_it_usingDB(outim,DB_props_thisim)  %enhanceim=
 
 if nargin ==0
     close all;
     pth='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite';
     
-    switch 1.5
+    switch 1.3
         case 1.1
             nme='\DataBase_Works\2015_04_02 Fietsenkettingen.jpg';  %BW in color
             DB_props_thisim.Type={'assembly'};
             DB_props_thisim.Technique={'B/W Drawing'};
         case 1.2
-            nme='\DataBase_Works\2007_2008_00 Wackers1_VanAmstel_Lokatie_073.jpg';  %yellow drawing   
+            nme='\DataBase_Works\2019_03_25 Kloostertuin Kers A.jpg';  %yellow drawing   
             DB_props_thisim.Type={'drawing small/med'};
             DB_props_thisim.Technique={'B/W Drawing'};
         case 1.3
@@ -55,7 +55,7 @@ enhanceoption='MaxContrast';
 
  switch char(DB_props_thisim.Technique)
       case 'B/W Drawing'
-         enhanceoption='DuoTone'; 
+         enhanceoption='MaxContrast'; 
          flatten_it=1;
      case 'Col.Drawing'         
          enhanceoption='FlatLift';
@@ -67,7 +67,7 @@ enhanceoption='MaxContrast';
 %flatten it
 if flatten_it %strcmp(DB_props_thisim.Technique, 'B/W Drawing')
     smooth_radius=mean([hh ww])/4;
-    if 0 strcmp(char(DB_props_thisim.Type),'quicknote')
+    if  strcmp(char(DB_props_thisim.Type),'quicknote')
         [flatim,~]=Flatten_It_fourCorners(outim);
     else
         im_paper=GetCanvasImage(outim,smooth_radius); 
@@ -88,10 +88,6 @@ DuoTones=Get_tones(flatim);
 inkmin=min(DuoTones(:,1));
 inkmax=max(DuoTones(:,2));
 
-
-ink_damper=0.9;
-aq_damper=0.7;
-oil_damper=0.5;
 damper=0.8;
 
 enhanceim=0*flatim;

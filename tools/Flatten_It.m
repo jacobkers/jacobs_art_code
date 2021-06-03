@@ -47,7 +47,6 @@ function flatim0=Flatten_It(im00)
  
  end
  
- 
  flatim0=Enhance_it(flatim0,rr/2,cc/2,rr,cc,'MaxContrast');
  flatim0=Enhance_it(flatim0,rr/2,cc/2,rr,cc,'WhiteEdges');
  flatim0(flatim0>255)=255;
