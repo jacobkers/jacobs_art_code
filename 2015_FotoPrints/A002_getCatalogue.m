@@ -37,20 +37,82 @@ else %use DB
      case 'Multilanes',row_candidates=find(entries.Lanes>1&(entries.Ranking>2));
      case 'ManualDir', row_candidates=(1:length(entries.Place))';
      case 'Reis'  %kusten & alle goede panos
-         places=[
-        {'Bloemendaal'   };     {'Boston'        } ;     {'Cannes'        }
-        {'De Kaag'       };    {'Kenia'         };    {'IJmuiden'      }
-        {'Iceland'       };     {'Ireland'       };    {'Istanbul'      }
-        {'Katwijk'       };    {'Kenia'         };     {'Lanzarote'     }
-        {'Marker Wadden' };     {'Muiden'        };     {'Nieuwkoop'     }
-        {'Noordwijk'     };     {'Noordzee'      };     {'Marokko'       }    
-        {'San Sebastian' };     {'Scheveningen'  };     {'Scilly'        }
-        {'Zandvoort'     };     {'FrankrijkKust' };     {'The Gambia'    }
-        {'Zeeland'       }];     
+         places=[...
+    {'Alphen'        }
+    {'Amsterdam'     }
+    {'Apeldoorn'     }
+    {'Arnhem'        }
+    {'Bad Bentheim'  }
+    {'Belgie'        }
+    {'Berlijn'       }
+    {'Bloemendaal'   }
+    {'Boston'        }
+    {'Cannes'        }
+    {'De Kaag'       }
+    {'De Lutte'      }
+    {'Delft'         }
+    {'Den Haag'      }
+    {'Diemen'        }
+    {'Dresden'       }
+    {'Duivendrecht'  }
+    {'Eemdijk'       }
+    {'Engeland'      }
+    {'Frankrijk'     }
+    {'FrankrijkKust' }
+    {'Groningen'     }
+    {'Haarlem'       }
+    {'IJmuiden'      }
+    {'Iceland'       }
+    {'Ireland'       }
+    {'Istanbul'      }
+    {'Katwijk'       }
+    {'Kenia'         }
+    {'Lanzarote'     }
+    {'Leiden'        }
+    {'Magritte'      }
+    {'Marker Wadden' }
+    {'Marokko'       }
+    {'Middenweg'     }
+    {'Montreal'      }
+    {'Muiden'        }
+    {'Nederhorst'    }
+    {'Nederland'     }
+    {'Nieuwkoop'     }
+    {'Noorden'       }
+    {'Noordwijk'     }
+    {'Noordzee'      }
+    {'Oxford'        }
+    {'Penzance'      }
+    {'Portugal'      }
+    {'Rijswijk'      }
+    {'Roemenie'      }
+    {'Romania'       }
+    {'Rotterdam'     }
+    {'San Sebastian' }
+    {'Scheveningen'  }
+    {'Schiphol'      }
+    {'Scilly'        }
+    {'Sicily'        }
+    {'Spain'         }
+    {'The Gambia'    }
+    {'Togo'          }
+    {'UK'            }
+    {'Utrecht'       }
+    {'Veluwe'        }
+    {'Voorhout'      }
+    {'Warmond'       }
+    {'Weesp'         }
+    {'Zandvoort'     }
+    {'Zeeland'       }
+    {'Zelhem'        }
+    {'Zutphen'       }];     
         row_candidates=find(...
-            (ismember(entries.Place, places)&(entries.Ranking>2.5))|...  
-            (strcmp(entries.Type,'panorama')&(entries.Ranking>3)));  
-
+            (ismember(entries.Place, places)&(entries.Ranking>3))|...
+            (strcmp(entries.Type,'quicknotes')&(entries.Ranking>2))|...
+            (strcmp(entries.Type,'panorama')&(entries.Ranking>2))|...
+            (strcmp(entries.Type,'assembly')&(entries.Ranking>2))|...  
+            (strcmp(entries.Type,'tableau') &(entries.Ranking>2))|...
+            (strcmp(entries.Type,'sections')&(entries.Ranking>2)));
      end
     NameList=entries.FileNames(row_candidates);
 end

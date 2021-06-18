@@ -18,7 +18,9 @@ for imno=1:fils
     FileName=NameList{imno};         %Get file&dir
     DirName=initval.inpath;       
     NameList{imno}=FileName;
-    im=double(imread([DirName, FileName]));
+    
+    DirName1=Check_enhanced_version(DirName,FileName, initval);
+    im=double(imread([DirName1, FileName]));
     [hh,ww,dd]=size(im);
     Av_red=mean(mean(im(:,:,1)));
     Lo_red=min(min(im(:,:,1)));

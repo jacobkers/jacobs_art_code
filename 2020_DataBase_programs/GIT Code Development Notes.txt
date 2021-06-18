@@ -1,3 +1,15 @@
+to do DB040_theme_collector
+-find related location pics
+-build cat text
+-build placelist or other format to pass to photoprint
+
+
+
+18-6-21 DB040_theme_collector
+-set up theme collector via 'Zut20': 
+-now collects story, artwork, easels
+
+
 26-5 -enhancement edits
 
 25-5 Image Enhancement 2

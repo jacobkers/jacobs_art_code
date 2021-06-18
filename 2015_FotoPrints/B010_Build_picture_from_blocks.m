@@ -24,8 +24,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
         cd(cat_in_path);
         txtnames=dir('Cat*.txt'); cat_outname_txt=txtnames(1).name;
         cd(cat_mat_path);
-        pages=dir('*.mat');
-       
+        pages=dir('*.mat');      
         start_page=1;
         stop_page=length(pages);
         cd (cur_path);
@@ -43,11 +42,11 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
        cat_outname_mat=pages(pgi).name(1:end-4);
        load([cat_mat_path, '\', cat_outname_mat '.mat']);       
         %add overruling settings here
-%         initval.block_choice='realpics'; 
-         initval.block_choice='tiles';
-         initval.quality='designrun';
-%         initval.quality='photoprint';
-%         pixperlane=300;
+         initval.block_choice='realpics'; 
+         %initval.block_choice='tiles';
+         %initval.quality='designrun';
+         initval.quality='photoprint';
+         pixperlane=300;
     end       
     %save all iputs, including possible overrules
     outname=strcat(cat_outname_mat);  
@@ -118,8 +117,9 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
             outim(:,:,3)=outim(:,:,3)+IM_props.Blue(placed_idx);
                   
             case 'realpics'
-            pth=initval.inpath;  
-            loadim=imread(strcat(pth,picname)); 
+            pth=initval.inpath; 
+            pth1=Check_enhanced_version(pth,picname, initval);
+            loadim=imread(strcat(pth1,picname)); 
             [hh_im,ww_im,dd]=size(loadim);
             
             %DBinfo
@@ -146,8 +146,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
                 outim=loadim;
             end      
         end  
-        
-        
+  
         totalpic(loyb:hiyb,loxb:hixb,1)=outim(:,:,1); 
         totalpic(loyb:hiyb,loxb:hixb,2)=outim(:,:,2);
         totalpic(loyb:hiyb,loxb:hixb,3)=outim(:,:,3); 

@@ -34,6 +34,7 @@ initval.numberfraction=7;
 %DB for geenral image information
 initval.DB_inpath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
 initval.inpath=[initval.DB_inpath 'DataBase_Works\']; 
+initval.inpath_enh=[initval.DB_inpath 'DataBase_Works_Enh\']; 
 
 %default
 initval.style='catalogue';  %place all, multiple fixed-size pages
