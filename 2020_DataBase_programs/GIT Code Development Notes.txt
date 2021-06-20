@@ -1,7 +1,11 @@
-to do DB040_theme_collector
--find related location pics
+-to do: build placelist or other format to pass to photoprint
+
+
+20-6 DB040_theme_collector
+-finds related location pics, easles
 -build cat text
--build placelist or other format to pass to photoprint
+-saves info
+-works for Lanzarote & Zutphen
 
 
 

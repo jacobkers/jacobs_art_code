@@ -9,35 +9,184 @@ function DB040_theme_collector
 %it outputs a raw order of images
 %with name & location and type (A,L,B,P)
 
-themelist=[{'Zut20'}];
-searchdir=[1];  %to quickly search in recent or archive
+%How to set things up:
+%1 find project or dir
+%2 write a text file named 'Ctx_[Zut20]' with [] the context code. Keep it
+%preferably within a project archive
+%3 add this context code to the works in de DB excel
+%3a and to the excel: Jacob Kerssemakers Verhalen overzicht
+%4 add the used easels to these works
+%4a and (if not before) to the excel: Jacob Kerssemakers Ezels overzicht
+%5 choose some 'location pics and add the corresponding artwork name to it,
+%fllowed by an underscore (to distinguish it form the original). For
+%example, replace the letters 'imag'
+%6 optional: add context code to nice extra files in project dir
+
+
+
+showit=1;
+
+
+Book='Kladboek';
+switch Book
+    case 'Kladboek'
+        themelist=[{'Laz11'} {'Zut20'}];
+        searchdir=[1 2];  %to quickly search in recent or archive
+end
+%clc;
+outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_DB_theme_writer\');
+diary([outdir,Book '.txt']);    
+
+
+Themes=struct('theme',[]);  %for saving
 L_th=length(themelist);
 
-%% 1) get artwork links
-close all;
-DB_pth='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
+%% 1) links
+%close all;
+curpth=pwd; cd ..; cd 'tools\';, addpath(pwd); cd(curpth);
+DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
+DB_art_pth=[DB_pth 'DataBase_Works\'];
+DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];
 DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
-[catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
- [~, ~,entries]=fetch_entries(catnumbers,catstrings);
+Ez_xls='Jacob Kerssemakers Ezels overzicht.xlsx';
+Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
+Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\');
 
- %% 2) walk the themes
-for ii=1:L_th
-ctx=char(themelist{1});
-story_txt=[ctx '.txt'];
-story_dir=searchdir(ii);
+
+
+[~,all_story_entries]=xlsread(strcat(DB_pth,Sty_xls));
+
+%% 2) walk the themes
+for ti=1:L_th
+ctx=char(themelist{ti});
+story_dir=searchdir(ti);
 switch story_dir
-    case 1, ImageSourcePath=swap_path('Dropbox\JK_Art_recent\');
-    case 2, ImageSourcePath=swap_path('Dropbox\JK_Art_archive\');
+    case 1, ImageSourcePath=swap_path('Dropbox\JK_Art_archive\');
+    case 2, ImageSourcePath=swap_path('Dropbox\JK_Art_recent\');
+    
 end
-story_source=Scroll_ImageDirs(ImageSourcePath,story_txt);
 
+%% get story
+story_source=Scroll_ImageDirs(ImageSourcePath,['*' ctx '*.txt']);
+ptf=[story_source.dirname '\' story_source.filname];
+filecontent=textread(ptf, '%s', 'delimiter', '\n','whitespace', '');  
+this_story_info=get_story_info(ctx,all_story_entries);
+Themes(ti).story_name=this_story_info.titel;
+Themes(ti).story_filename=this_story_info.file;
+Themes(ti).story_project=this_story_info.project;
+Themes(ti).story_path=ptf;
+
+%% get related artwork
+[catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
+[~, ~,entries]=fetch_entries(catnumbers,catstrings);
 story_artidx=find((strcmp(entries.Context,ctx)));
-story_art=entries.FileNames(story_artidx);
-story_easels=unique(entries.Easel(story_artidx));
+story_artworks=entries.FileNames(story_artidx);
+Themes(ti).artworks_names=story_artworks;
+La=length(story_artworks);
+for ia=1:La
+    artpth_enh=[DB_art_pth_enh story_artworks{ia}]; 
+    if isfile(artpth_enh) %does enhanced version exist?
+        Themes(ti).artworks_paths{ia,1}=DB_art_pth_enh;
+    else
+        Themes(ti).artworks_paths{ia,1}=DB_art_pth;
+    end
+end
 
-%to do: fetch location pics via story_art
+
+%% get used easel
+[~,all_eazel_info]=xlsread(strcat(DB_pth,Ez_xls));
+story_easels=sort(unique(entries.Easel(story_artidx)));
+easel_entries=get_easel_info(story_easels,all_eazel_info);
+
+[we,~]=size(easel_entries.name);
+for ie=1:we
+    Themes(ti).easel_name{ie,1}=char(easel_entries.name{ie});
+    Themes(ti).easel_dir{ie,1}=char(easel_entries.path{ie});
+end
+
+%% find related non-artwork images
+story_extras=Scroll_ImageDirs(ImageSourcePath,[ctx '*.jpg']);
+[~,wx]=size(story_extras);
+for ix=1:wx
+    Themes(ti).extras_names{ix,1}=story_extras(ix).filname;
+    Themes(ti).extras_paths{ix,1}=story_extras(ix).dirname;
+end
+
+%% get location pics
+LA=length(story_artworks);
+cnt=0;
+for jj=1:LA
+    nme=story_artworks{jj};
+    art_template=[nme(1:end-4) '_*'];
+    loc_source=Scroll_ImageDirs(Loc_pth,art_template);
+        [~,ww]=size(loc_source);
+        for loc_i=1:ww
+            cnt=cnt+1;
+            Themes(ti).location_name{cnt,1}=char(loc_source(loc_i).filname);
+            Themes(ti).location_dir{cnt,1}=char(loc_source(loc_i).dirname);
+        end
+end
 %to do: write line by line (manualmaker style)
 %to do: save placelist to pass to photoprint
-dum=1;
+
+%% show summary
+
+if showit  
+    disp(' ');        
+    disp(char(Themes(ti).story_name));  
+    disp(' ');              
+    disp(char(filecontent));
+    disp(' '); 
+    disp('artworks:');     
+    disp(char(Themes(ti).artworks_names));
+    disp(' '); 
+    if isfield(Themes(ti),'extras_names')
+    disp('extras:');    
+    disp(char(Themes(ti).extras_names)); 
+    disp(' '); 
+    end
+    disp('gebruikt:');  
+    disp(char(Themes(ti).easel_name));
+    disp(' ');
+    if isfield(Themes(ti), 'location_name')
+    disp('lokatiefotos:');    
+    disp(char(Themes(ti).location_name));
+    disp('');
+    end
 end
 dum=1;
+end
+ 
+%save
+outname=[Book '.mat'];
+save([outdir Book '.mat'], 'Themes');
+diary off;
+
+function easel_entries=get_easel_info(story_easels,all_easel_entries);
+Headers=all_easel_entries(1,:);
+allentries=all_easel_entries(2:end,:);
+c1=find(strcmp(Headers,'code'));
+codelist=allentries(1:end,find(strcmp(Headers,'code')));
+LE=length(story_easels);
+for ii=1:LE
+    thiscode=(story_easels{ii});
+    easel_entries.code{ii,1}=thiscode;
+    idx=find(strcmp(codelist,thiscode));
+    easel_entries.name{ii,1}=allentries(idx,(strcmp(Headers,'naam')));
+    easel_entries.path{ii,1}=allentries(idx,(strcmp(Headers,'dir')));
+end
+
+
+function story_entries=get_story_info(story_code,all_story_entries);
+Headers=all_story_entries(1,:);
+allentries=all_story_entries(2:end,:);
+c1=find(strcmp(Headers,'code'));
+codelist=allentries(1:end,find(strcmp(Headers,'code')));
+story_entries.code=story_code;
+idx=find(strcmp(codelist,story_code));
+story_entries.code=allentries(idx,(strcmp(Headers,'code')));
+story_entries.file=allentries(idx,(strcmp(Headers,'filenaam')));
+story_entries.project=allentries(idx,(strcmp(Headers,'project')));
+story_entries.titel=allentries(idx,(strcmp(Headers,'titel')));
+
+
