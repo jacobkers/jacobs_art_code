@@ -5,20 +5,31 @@ function A003_Get_IM_Props(initval)
 %output: [idx filcode_a filcode_b #lanes width height Av_red Av_gre Av_blu aspectratios selector ]'
 %Jacob 20-1-2007/21 ----------------------------------
 
-load([initval.outpath, 'ImageProps.mat'],'NameList');
+load([initval.outpath, 'ImageProps.mat']);
+oldformat=~exist('DirList');
+if oldformat
+    LN=length(NameList);
+    DirList=repmat([{initval.inpath}],LN,1);
+    TypeList=repmat([{'A'}],LN,1);  %all art pics
+end
 
 %'names' is the list as it came from the catalogue
 %'proplist' is associated image properties
 fils=min([initval.shortset length(NameList)]);
-NameList=NameList(1:fils);               
+NameList=NameList(1:fils);
+DirList=DirList(1:fils);
+TypeList=TypeList(1:fils);
+
+
 IM_props.names=NameList;
+IM_props.dirs=DirList;
+IM_props.types=TypeList;
                               
 %% get non-DB 'IM' properties
 for imno=1:fils
     FileName=NameList{imno};         %Get file&dir
-    DirName=initval.inpath;       
-    NameList{imno}=FileName;
-    
+    DirName=DirList{imno};
+
     DirName1=Check_enhanced_version(DirName,FileName, initval);
     im=double(imread([DirName1, FileName]));
     [hh,ww,dd]=size(im);

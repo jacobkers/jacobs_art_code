@@ -7,7 +7,7 @@ if initval.use_numbers
         cat_index=IM_props.cat_index(imno);
         ww=IM_props.widths(imno);
         hh=IM_props.heights(imno);
-        stripunits=DB_props.lanes_to_cover(imno);
+        stripunits=DB_props.Lanes_to_cover(imno);
         [~,~,ww_num]=MakeNumberPicture(hh,ww,cat_index,stripunits,'vertical','calculate'); %dry run
         ww_tot=ww+ww_num;
         IM_props.widths(imno,1)=ww_tot;

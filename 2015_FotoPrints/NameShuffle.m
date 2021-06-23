@@ -8,8 +8,8 @@ function out_set=NameShuffle(in_set,ArtDesign);
     PSkips=ArtDesign.PSkips;        %randomly 'decimated' designs; 0=full  
     FSkips=ArtDesign.FSkips;        %randomly 'decimated' designs; 0=full            
 
-    %% 1) Get multi-lanes_to_cover; shuffle them
-    multi_sel=find(in_set.DB_props.lanes_to_cover>1);   
+    %% 1) Get multi-Lanes_to_cover; shuffle them
+    multi_sel=find(in_set.DB_props.Lanes_to_cover>1);   
     Nmulti=min([Nmulti length(multi_sel)]);
     multi_sel_shuffle=[];
     if 0
@@ -22,7 +22,7 @@ function out_set=NameShuffle(in_set,ArtDesign);
         end
     end
     else
-        [vals,sortidx]=sort(in_set.DB_props.lanes_to_cover(multi_sel), 'descend');
+        [vals,sortidx]=sort(in_set.DB_props.Lanes_to_cover(multi_sel), 'descend');
         multi_sel_shuffle=multi_sel(sortidx);
     end     
      if MSkips>1;
@@ -30,7 +30,7 @@ function out_set=NameShuffle(in_set,ArtDesign);
     end
 
     %% 2) Get random pick from panos, but not necesarily all
-    panos=find(in_set.DB_props.lanes_to_cover==1&in_set.IM_props.aspectratios>5);  %panoramic pictures
+    panos=find(in_set.DB_props.Lanes_to_cover==1&in_set.IM_props.aspectratios>5);  %panoramic pictures
     Npano=min([Npano length(panos)]);        
     switch 3
         case 1  %random picks
@@ -61,7 +61,7 @@ function out_set=NameShuffle(in_set,ArtDesign);
     
     
     %% 3) Get random pick from short ones ('fillers',    
-    fillers=find((in_set.DB_props.lanes_to_cover==1)&...
+    fillers=find((in_set.DB_props.Lanes_to_cover==1)&...
                  (in_set.IM_props.aspectratios<=5));  %small pictures
     Nfillers=min([Nfillers length(fillers)]);
     pick_fillers=[];

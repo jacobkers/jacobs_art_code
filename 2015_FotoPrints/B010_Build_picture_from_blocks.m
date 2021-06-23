@@ -57,7 +57,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
             'pixperlane','enhanceoption','initval');
     
     blowup=pixperlane;
-    ImageInlanes_to_cover=hh_canvas_lns;
+    ImageInLanes_to_cover=hh_canvas_lns;
     totalpic=ones(round(blowup*hh_canvas_lns),round(blowup*ww_canvas_lns),3)+1;  
     [hh_canvas_px,ww_canvas_px]=size(totalpic);
     for CL=1:3,totalpic(:,:,CL)=ArtDesign.BackGroundColor(CL); end
@@ -81,7 +81,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     %% place imags
     [picno,~]=size(placelist);
    global_place_index_thispage=[];
-    striplengths=DB_props.lanes_to_cover.*IM_props.aspectratios;
+    striplengths=DB_props.Lanes_to_cover.*IM_props.aspectratios;
     for imno=1:picno 
         global_i=global_i+1;
         global_place_index_thispage(imno)=global_i;  %for re-use below
@@ -95,9 +95,10 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
         %note the max crop
         %picsize=striplengths(placed_idx);
         
-        picsize_y=DB_props.lanes_to_cover(placed_idx);  
+        picsize_y=DB_props.Lanes_to_cover(placed_idx);  
         picname=char(IM_props.names(placed_idx)); 
-        lanes_to_cover=DB_props.lanes_to_cover(placed_idx);
+        dirname=char(IM_props.dirs(placed_idx));
+        Lanes_to_cover=DB_props.Lanes_to_cover(placed_idx);
         hpix_x=(picsize)/2;
         hpixy=(picsize_y)/2;
         xc=placelist(imno,2); 
@@ -117,9 +118,8 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
             outim(:,:,3)=outim(:,:,3)+IM_props.Blue(placed_idx);
                   
             case 'realpics'
-            pth=initval.inpath; 
-            pth1=Check_enhanced_version(pth,picname, initval);
-            loadim=imread(strcat(pth1,picname)); 
+            dir1=Check_enhanced_version(dirname,picname, initval);
+            loadim=imread(strcat(dir1,picname)); 
             [hh_im,ww_im,dd]=size(loadim);
             
             %DBinfo
@@ -134,7 +134,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
                 extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units
                 extrainfo.RGB=[IM_props.Red(placed_idx) IM_props.Green(placed_idx) IM_props.Blue(placed_idx)];
                 
-                loadim= Build_CombiIm(cat_index,loadim,hh_im,lanes_to_cover,extrainfo);
+                loadim= Build_CombiIm(cat_index,loadim,hh_im,Lanes_to_cover,extrainfo);
             end
 
             loadim=Deform_it(loadim,hixb-loxb+1,hiyb-loyb+1);          

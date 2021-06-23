@@ -4,16 +4,16 @@ function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,canv
     allok=1*XX; okedges=0*XX;
         
     %size of eachimage is determined by # of lanes OR size
-    lanes_to_cover=DB_props.lanes_to_cover;
+    Lanes_to_cover=DB_props.Lanes_to_cover;
     
     %an image cannot be extending beyond the canwvas width.
     %That implies a max striplength (with some margin). This is also
     %accounted for later when building the image       
-    striplengths=lanes_to_cover.*Im_props.aspectratios; 
+    striplengths=Lanes_to_cover.*Im_props.aspectratios; 
     this_striplength=min([floor(canvas_w) striplengths(this_ix)]);
-    this_lanes_to_cover=lanes_to_cover(this_ix);
+    this_Lanes_to_cover=Lanes_to_cover(this_ix);
     xhdist=(this_striplength)/2; 
-    yhdist=(this_lanes_to_cover)/2;
+    yhdist=(this_Lanes_to_cover)/2;
     if ~isempty(placelist)
         %unflag all positions of the random walk that run through occupied
         %space
@@ -23,8 +23,8 @@ function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,canv
             yp=placelist(ii,1);
             placed_idx=placelist(ii,3);
             xdist=(striplengths(placed_idx))/2+xhdist;        
-            %ydist=(lanes_to_cover(placed_idx))/2+yhdist/2;
-            ydist=(lanes_to_cover(placed_idx))/2+yhdist;
+            %ydist=(Lanes_to_cover(placed_idx))/2+yhdist/2;
+            ydist=(Lanes_to_cover(placed_idx))/2+yhdist;
             sel1=find(((XX<=xp-xdist|XX>=xp+xdist)|(YY<=yp-ydist|YY>=yp+ydist)));
             okfreespace(sel1)=1; 
             allok=allok&okfreespace;

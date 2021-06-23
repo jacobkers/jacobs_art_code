@@ -4,19 +4,19 @@ before next print:
 -make an 'excluder' option for fine-tuned selection via txt list per catalogue
 -repic poppy paper,visserijschool, blikjes
 -batchenhance whiteareas
-
-issues:
-
-
 later:
--think of expandable 'fillers' (add to hand, then remove, select by 'date span'
+-think of expendable 'fillers' (add to hand, then remove)
 -expand enhance 'makenumberpicture' with 60x90 Letters A-Z!
 -merge data bases
 -add 'diffusion barriers', for example shape echos?
--exclude clicker on pages (use placeing list)
 -idea: add shadow lines by (vertical) size
 -later: rem 3928, 3828, 1937, 1965 e.a. 'd', 
--think vertical size low AR
+
+
+
+23-6 Preparing for handling 'Books'
+-specifying directory and type (now, 'A') per image
+-building mostly empty fields in DB props for these (to be tested)
 
 21-5
 -all screened

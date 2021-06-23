@@ -5,7 +5,7 @@ function [placed, not_placed, placelist,hh_canvas_lns,ww_canvas_lns]=workset_Pla
 IM_props=workset.to_place.IM_props;
 DB_props=workset.to_place.DB_props;                  
 [hh_canvas_lns,ww_canvas_lns]=SetImageSize(IM_props,DB_props,ArtDesign,initval);                
-N_to_tryplacing=length(DB_props.lanes_to_cover);
+N_to_tryplacing=length(DB_props.Lanes_to_cover);
 placelist=[];   %first one in center
 placed=[];
 not_placed=[];
@@ -46,7 +46,7 @@ function [hh,ww]=SetImageSize(IM_props,DB_props,ArtDesign, initval)
      %2  'catalogue': fixed size, multiple pages will be made
    
      im_AR=ArtDesign.AspectRatioImage;
-     lanes_to_cover=DB_props.lanes_to_cover;  %serves as stripheight
+     Lanes_to_cover=DB_props.Lanes_to_cover;  %serves as stripheight
      switch initval.style
         case 'artwork' 
             
@@ -55,7 +55,7 @@ function [hh,ww]=SetImageSize(IM_props,DB_props,ArtDesign, initval)
 
             aspectratios=IM_props.aspectratios; 
          
-            normlength=sum(aspectratios.*(lanes_to_cover^2));  %surface of pictures in stripheight units
+            normlength=sum(aspectratios.*(Lanes_to_cover^2));  %surface of pictures in stripheight units
             AA=normlength/fillfract;  %surface to offer (sets margins)
 
             %final page size

@@ -132,26 +132,28 @@ end
 %% show summary
 
 if showit  
+    [timeslot,artwork_lines]=make_art_lines(Themes(ti).artworks_names); 
     disp(' ');        
-    disp(char(Themes(ti).story_name));  
-    disp(' ');              
-    disp(char(filecontent));
-    disp(' '); 
-    disp('artworks:');     
-    disp(char(Themes(ti).artworks_names));
-    disp(' '); 
+    disp(char(Themes(ti).story_name));  disp(' ');              
+    disp(char(filecontent));            disp(' '); 
+    
+    disp('werken:');           
+    disp(timeslot);                     disp(' ');
+    disp(artwork_lines);                disp(' '); 
     if isfield(Themes(ti),'extras_names')
     disp('extras:');    
     disp(char(Themes(ti).extras_names)); 
     disp(' '); 
     end
-    disp('gebruikt:');  
+    disp('gemaakt met:');  
     disp(char(Themes(ti).easel_name));
     disp(' ');
-    if isfield(Themes(ti), 'location_name')
-    disp('lokatiefotos:');    
-    disp(char(Themes(ti).location_name));
-    disp('');
+    if 0
+        if isfield(Themes(ti), 'location_name')
+        disp('lokatiefotos:');    
+        disp(char(Themes(ti).location_name));
+        disp('');
+        end
     end
 end
 dum=1;
@@ -189,4 +191,20 @@ story_entries.file=allentries(idx,(strcmp(Headers,'filenaam')));
 story_entries.project=allentries(idx,(strcmp(Headers,'project')));
 story_entries.titel=allentries(idx,(strcmp(Headers,'titel')));
 
-
+function [timeslot,artwork_lines]=make_art_lines(namelist);
+artwork_lines=[];
+LN=length(namelist);
+firstwork=char(namelist{LN}); 
+firstdate=firstwork(1:10);
+lastwork=char(namelist{1});
+lastdate=lastwork(1:10);
+timeslot=['periode van ', firstdate, ' tot ', lastdate];
+cols=3;
+rws=ceil(LN/cols);
+artwork_lines=cell(rws,3);
+for ii=1:LN
+    artname=char(namelist{ii}); 
+    artname_short=artname(12:end-4);
+    %artwork_lines=[artwork_lines ,artname_short, ' ; '];
+    artwork_lines{ii}=artname_short;
+end
