@@ -31,7 +31,7 @@ for imno=1:fils
     DirName=DirList{imno};
 
     DirName1=Check_enhanced_version(DirName,FileName, initval);
-    im=double(imread([DirName1, FileName]));
+    im=double(imread([DirName1, '\',FileName]));
     [hh,ww,dd]=size(im);
     Av_red=mean(mean(im(:,:,1)));
     Lo_red=min(min(im(:,:,1)));

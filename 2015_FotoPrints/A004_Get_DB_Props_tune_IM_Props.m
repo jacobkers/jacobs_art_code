@@ -53,18 +53,28 @@ function DB_props=Collect_DB_props(names,types,all_entries);
                 dum=1;
             case 'L' %location image, for now, empty fields
                 for fi=1:LE
-                    DB_props.(entryfields{fi})(ii,1)=[];
+                    if iscell(all_entries.(entryfields{fi})(1))
+                        DB_props.(entryfields{fi})(ii,1)=[{''}];
+                    else
+                        DB_props.(entryfields{fi})(ii,1)=0;
+                    end
                 end
-                DB_props.Lanes(ii,1)=1;
+                DB_props.Lanes(ii)=2;
+                %DB_props.Lanes_to_cover(ii,1)=1;
                 %later: find related art image and borrow properties
             case 'X' %extra info ('project') image;  %create empty fields 
                 for fi=1:LE
-                    DB_props.(entryfields{fi})(ii,1)=[];
+                   if iscell(all_entries.(entryfields{fi})(1))
+                        DB_props.(entryfields{fi})(ii,1)=[{''}];
+                    else
+                        DB_props.(entryfields{fi})(ii,1)=0;
+                    end
                 end
-                DB_props.Lanes(ii,1)=2;                
+                DB_props.Lanes(ii)=3;
+                %DB_props.Lanes_to_cover(ii,1)=2;
         end            
    end 
-
+dum=1;
                
             
 %             DB_props.FileIndex(ii,1)=all_entries.FileIndex(idx);

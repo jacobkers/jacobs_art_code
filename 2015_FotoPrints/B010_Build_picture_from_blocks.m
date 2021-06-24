@@ -119,7 +119,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
                   
             case 'realpics'
             dir1=Check_enhanced_version(dirname,picname, initval);
-            loadim=imread(strcat(dir1,picname)); 
+            loadim=imread(strcat(dir1,'\',picname)); 
             [hh_im,ww_im,dd]=size(loadim);
             
             %DBinfo
@@ -171,8 +171,11 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
         %cat_index=IM_props.cat_index(placed_idx);
         cat_index=DB_props.FileIndex(placed_idx);  %absolute count
         %cat_index=global_place_index_thispage(ii);
-        catline=Write_catalogue_line(cat_index,DB_props,placed_idx);
-        disp(catline);
+        artim=DB_props.FileIndex(placed_idx)~=0;
+        if artim
+            catline=Write_catalogue_line(cat_index,DB_props,placed_idx);
+            disp(catline);
+        end
     end
     
     [rr,cc,~]=size(totalim);   

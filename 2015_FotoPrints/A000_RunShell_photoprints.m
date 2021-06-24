@@ -12,11 +12,11 @@ switch 11
     case 8, catname='All';  %check unique places
     case 9, catname='All_34';  %reject bad and below-average ones
     case 10,catname='All_4SQ';  %good ones & sold & quicknotes
-    case 11,catname='Book_1';  %first book!
+    case 11,catname='Book_Klad';  %first book!
  
 end
 initval=A001_Get_initvals(catname);
-if 1, A002_getCatalogue(initval);end
+if 0, A002_getCatalogue(initval);end
 if 0, A003_Get_IM_Props(initval); end  %slow
-if 0, A004_Get_DB_Props_tune_IM_Props(initval); end
-if 0, A010_FotoPrintMaker_RandomPicWalker(initval); end
+if 1, A004_Get_DB_Props_tune_IM_Props(initval); end
+if 1, A010_FotoPrintMaker_RandomPicWalker(initval); end

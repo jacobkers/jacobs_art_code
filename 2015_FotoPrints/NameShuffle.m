@@ -86,6 +86,9 @@ function out_set=NameShuffle(in_set,ArtDesign);
         pick_idx=[multi_sel_shuffle ; pick_pano ; pick_fillers]  ;
         case 'PMF';  %M=multi;P=pano; O=other
         pick_idx=[pick_pano ; multi_sel_shuffle ; pick_fillers]  ;
+        case 'AsIs';  %M=multi;P=pano; O=other
+        LP=length(in_set.DB_props.Lanes_to_cover)
+        pick_idx=1:LP;
     end
 
     if 0  %put all in order of brighness and ignore above

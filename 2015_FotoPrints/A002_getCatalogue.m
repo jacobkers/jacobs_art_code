@@ -53,12 +53,10 @@ function [NameList,DirList,TypeList]=get_All(catname,entries,initval)
     TypeList=repmat([{'A'}],LN,1);  %all art pics
     
  function [NameList,DirList,TypeList]=get_Book(catname,entries,initval) 
-        switch catname
-            case 'Book_1' %add a reader here
-        end
-        NameList=[];
-        DirList=[];
-        TypeList=[];
+     bookdir='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\';
+     load([bookdir, catname, '.mat'],'NameList','DirList','TypeList'); %add a reader here
+
+        
         
         
  function [NameList,DirList,TypeList]=get_General(catname,entries,initval)

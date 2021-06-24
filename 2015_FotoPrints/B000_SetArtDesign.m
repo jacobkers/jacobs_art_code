@@ -52,7 +52,7 @@ switch ArtDesign.Type
         ArtDesign.AspectRatioImage=2.42;%  *1.618;  %as it says; >1 is landscape       
         ArtDesign.BackGroundColor=[255 255 255];  %white
         ArtDesign.startpos='BM';  %bottom middle
-        ArtDesign.place_order='PMF';  %M=multi;P=pano; F=filler
+        ArtDesign.place_order='AsIs';  %M=multi;P=pano; F=filler
         ArtDesign.add_lines=1;
         
         switch initval.style

@@ -1,5 +1,10 @@
 -to do: build placelist or other format to pass to photoprint
 
+24-6 DB040_theme_collector
+-saves now name, dir, type per file to pass to photoprints
+-types 'A', 'X', 'L'
+-Book_Klad
+
 
 20-6 DB040_theme_collector
 -finds related location pics, easles
