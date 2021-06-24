@@ -17,6 +17,7 @@ later:
 23-6 Preparing for handling 'Books'
 -specifying directory and type (now, 'A') per image
 -building mostly empty fields in DB props for these (to be tested)
+-setting up book reader
 
 21-5
 -all screened

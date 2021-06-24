@@ -27,15 +27,16 @@ function DB040_theme_collector
 showit=1;
 
 
-Book='Kladboek';
+Book='Book_Klad';
 switch Book
-    case 'Kladboek'
+    case 'Book_Klad'
         themelist=[{'Laz11'} {'Zut20'}];
-        searchdir=[1 2];  %to quickly search in recent or archive
+        searchdir=[1 2];  %search in recent or archive
 end
 %clc;
-outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_DB_theme_writer\');
-diary([outdir,Book '.txt']);    
+outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
+formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
+diary([outdir,'DB040_', Book , '_',datestr(now,formatOut),'.txt']);    
 
 
 Themes=struct('theme',[]);  %for saving
@@ -67,14 +68,15 @@ switch story_dir
 end
 
 %% get story
-story_source=Scroll_ImageDirs(ImageSourcePath,['*' ctx '*.txt']);
-ptf=[story_source.dirname '\' story_source.filname];
-filecontent=textread(ptf, '%s', 'delimiter', '\n','whitespace', '');  
 this_story_info=get_story_info(ctx,all_story_entries);
+
+story_source=Scroll_ImageDirs([ImageSourcePath char(this_story_info.prepath), '\', char(this_story_info.project), '\'],['*' ctx '*.txt']);
+ptf=[story_source.dirname '\' story_source.filname];
 Themes(ti).story_name=this_story_info.titel;
 Themes(ti).story_filename=this_story_info.file;
 Themes(ti).story_project=this_story_info.project;
 Themes(ti).story_path=ptf;
+filecontent=textread(ptf, '%s', 'delimiter', '\n','whitespace', '');  
 
 %% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
@@ -84,6 +86,7 @@ story_artworks=entries.FileNames(story_artidx);
 Themes(ti).artworks_names=story_artworks;
 La=length(story_artworks);
 for ia=1:La
+    Themes(ti).artworks_types{ia,1}='A';
     artpth_enh=[DB_art_pth_enh story_artworks{ia}]; 
     if isfile(artpth_enh) %does enhanced version exist?
         Themes(ti).artworks_paths{ia,1}=DB_art_pth_enh;
@@ -93,16 +96,6 @@ for ia=1:La
 end
 
 
-%% get used easel
-[~,all_eazel_info]=xlsread(strcat(DB_pth,Ez_xls));
-story_easels=sort(unique(entries.Easel(story_artidx)));
-easel_entries=get_easel_info(story_easels,all_eazel_info);
-
-[we,~]=size(easel_entries.name);
-for ie=1:we
-    Themes(ti).easel_name{ie,1}=char(easel_entries.name{ie});
-    Themes(ti).easel_dir{ie,1}=char(easel_entries.path{ie});
-end
 
 %% find related non-artwork images
 story_extras=Scroll_ImageDirs(ImageSourcePath,[ctx '*.jpg']);
@@ -110,6 +103,7 @@ story_extras=Scroll_ImageDirs(ImageSourcePath,[ctx '*.jpg']);
 for ix=1:wx
     Themes(ti).extras_names{ix,1}=story_extras(ix).filname;
     Themes(ti).extras_paths{ix,1}=story_extras(ix).dirname;
+    Themes(ti).extras_types{ix,1}='X';
 end
 
 %% get location pics
@@ -122,15 +116,27 @@ for jj=1:LA
         [~,ww]=size(loc_source);
         for loc_i=1:ww
             cnt=cnt+1;
-            Themes(ti).location_name{cnt,1}=char(loc_source(loc_i).filname);
-            Themes(ti).location_dir{cnt,1}=char(loc_source(loc_i).dirname);
+            Themes(ti).locations_names{cnt,1}=char(loc_source(loc_i).filname);
+            Themes(ti).locations_paths{cnt,1}=char(loc_source(loc_i).dirname);
+            Themes(ti).locations_types{cnt,1}='L';
         end
+end
+
+
+%% get used easel
+[~,all_eazel_info]=xlsread(strcat(DB_pth,Ez_xls));
+story_easels=sort(unique(entries.Easel(story_artidx)));
+easel_entries=get_easel_info(story_easels,all_eazel_info);
+
+[we,~]=size(easel_entries.name);
+for ie=1:we
+    Themes(ti).easel_name{ie,1}=char(easel_entries.name{ie});
+    Themes(ti).easel_path{ie,1}=char(easel_entries.path{ie});
 end
 %to do: write line by line (manualmaker style)
 %to do: save placelist to pass to photoprint
 
 %% show summary
-
 if showit  
     [timeslot,artwork_lines]=make_art_lines(Themes(ti).artworks_names); 
     disp(' ');        
@@ -158,11 +164,41 @@ if showit
 end
 dum=1;
 end
- 
+
+%% make and save the placelists
+NameList=[]; 
+DirList=[];
+TypeList=[];
+for ti=1:L_th
+    %collect and sort per story
+    ThisNameList=[      Themes(ti).artworks_names;... 
+                        Themes(ti).extras_names;...
+                        Themes(ti).locations_names];
+   ThisDirList=[        Themes(ti).artworks_paths;... 
+                        Themes(ti).extras_paths;...
+                        Themes(ti).locations_paths];  
+   ThisTypeList=[       Themes(ti).artworks_types;... 
+                        Themes(ti).extras_types;...
+                        Themes(ti).locations_types];   
+    [ThisNameList,idx]=sort(ThisNameList);
+    ThisDirList=ThisDirList(idx);
+    ThisTypeList=ThisTypeList(idx);
+    NameList=[NameList ; ThisNameList]; 
+    DirList=[DirList ; ThisDirList];
+    TypeList=[TypeList ; ThisTypeList];   
+end
+%remove multiple use; first placement counts, for now
+[NameList,uidx]=unique(NameList); 
+DirList=DirList(uidx);
+TypeList=TypeList(uidx);
+
 %save
-outname=[Book '.mat'];
-save([outdir Book '.mat'], 'Themes');
+outname=['DB040_' Book '.mat'];
+save([outdir Book '.mat'], 'Themes','NameList', 'DirList', 'TypeList');
 diary off;
+
+
+
 
 function easel_entries=get_easel_info(story_easels,all_easel_entries);
 Headers=all_easel_entries(1,:);
@@ -189,6 +225,7 @@ idx=find(strcmp(codelist,story_code));
 story_entries.code=allentries(idx,(strcmp(Headers,'code')));
 story_entries.file=allentries(idx,(strcmp(Headers,'filenaam')));
 story_entries.project=allentries(idx,(strcmp(Headers,'project')));
+story_entries.prepath=allentries(idx,(strcmp(Headers,'prepath')));
 story_entries.titel=allentries(idx,(strcmp(Headers,'titel')));
 
 function [timeslot,artwork_lines]=make_art_lines(namelist);
@@ -199,9 +236,9 @@ firstdate=firstwork(1:10);
 lastwork=char(namelist{1});
 lastdate=lastwork(1:10);
 timeslot=['periode van ', firstdate, ' tot ', lastdate];
-cols=3;
+cols=2;
 rws=ceil(LN/cols);
-artwork_lines=cell(rws,3);
+artwork_lines=cell(rws,cols);
 for ii=1:LN
     artname=char(namelist{ii}); 
     artname_short=artname(12:end-4);
