@@ -13,11 +13,16 @@ later:
 -later: rem 3928, 3828, 1937, 1965 e.a. 'd', 
 
 
-24-6 coupling Runshell to 'Books' (DB040 output)
+30-6 PhotoPrints Book
+Save Pagelist with names and indices for book use 
+
+
+24-6 Photoprints coupled to 'Books' (DB040 output)
 -case 11
 -A002,3 OK
 -A004 some adpatations to fill empty columns format-specific
--stuff here and there. Works! 
+-stuff here and there. 
+-Works! 
 
 
 23-6 Preparing for handling 'Books'

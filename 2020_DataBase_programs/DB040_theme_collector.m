@@ -7,7 +7,7 @@ function DB040_theme_collector
 %5) extras per related project ('P')
 
 %it outputs a raw order of images
-%with name & location and type (A,L,B,P)
+%with name & location and type (A,L,X)
 
 %How to set things up:
 %1 find project or dir
@@ -22,21 +22,27 @@ function DB040_theme_collector
 %example, replace the letters 'imag'
 %6 optional: add context code to nice extra files in project dir
 
-
-
 showit=1;
 
-
-Book='Book_Klad';
+Book='Book_All';
 switch Book
+    case 'Book_All'           
+            themelist=([{'Blos20_2'}   {'Klo21_1'}   {'Zut20_1'}...
+                         {'Laz11_2'}   {'Fra11_2'} ...
+                         {'IJs11_2'} {'Aru85_2'}]);
     case 'Book_Klad'
-        themelist=[{'Laz11'} {'Zut20'}];
-        searchdir=[1 2];  %search in recent or archive
+        themelist=[{'Blos20_2'}];
 end
 %clc;
+%Naming
+switch 2    
+    case 2
+        outname=['DB040_' Book];
+end
+
 outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
-diary([outdir,'DB040_', Book , '_',datestr(now,formatOut),'.txt']);    
+diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);    
 
 
 Themes=struct('theme',[]);  %for saving
@@ -59,11 +65,12 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
 
 %% 2) walk the themes
 for ti=1:L_th
-ctx=char(themelist{ti});
-story_dir=searchdir(ti);
+ctx_dir=char(themelist{ti}); 
+ctx=ctx_dir(1:end-2);
+story_dir=str2num(ctx_dir(end));
 switch story_dir
-    case 1, ImageSourcePath=swap_path('Dropbox\JK_Art_archive\');
-    case 2, ImageSourcePath=swap_path('Dropbox\JK_Art_recent\');
+    case 2, ImageSourcePath=swap_path('Dropbox\JK_Art_archive\');
+    case 1, ImageSourcePath=swap_path('Dropbox\JK_Art_recent\');
     
 end
 
@@ -81,7 +88,10 @@ filecontent=textread(ptf, '%s', 'delimiter', '\n','whitespace', '');
 %% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
 [~, ~,entries]=fetch_entries(catnumbers,catstrings);
-story_artidx=find((strcmp(entries.Context,ctx)));
+
+story_artidx=get_artwork(entries,ctx);
+
+
 story_artworks=entries.FileNames(story_artidx);
 Themes(ti).artworks_names=story_artworks;
 La=length(story_artworks);
@@ -170,16 +180,26 @@ NameList=[];
 DirList=[];
 TypeList=[];
 for ti=1:L_th
-    %collect and sort per story
-    ThisNameList=[      Themes(ti).artworks_names;... 
-                        Themes(ti).extras_names;...
-                        Themes(ti).locations_names];
-   ThisDirList=[        Themes(ti).artworks_paths;... 
-                        Themes(ti).extras_paths;...
-                        Themes(ti).locations_paths];  
-   ThisTypeList=[       Themes(ti).artworks_types;... 
-                        Themes(ti).extras_types;...
-                        Themes(ti).locations_types];   
+    ThisNameList=[];
+    ThisDirList=[];
+    ThisTypeList=[];
+    
+    %collect and sort per story   
+    if isfield(Themes(ti), 'artworks_names');
+        ThisNameList=[ThisNameList ; Themes(ti).artworks_names];
+        ThisDirList= [ThisDirList;   Themes(ti).artworks_paths];
+        ThisTypeList= [ThisTypeList;   Themes(ti).artworks_types];
+    end
+    if isfield(Themes(ti), 'extras_names');
+        ThisNameList=[ThisNameList ; Themes(ti).extras_names];
+        ThisDirList= [ThisDirList;   Themes(ti).extras_paths];
+        ThisTypeList= [ThisTypeList;   Themes(ti).extras_types];
+    end
+    if isfield(Themes(ti), 'locations_names');
+        ThisNameList=[ThisNameList ; Themes(ti).locations_names];
+        ThisDirList= [ThisDirList;   Themes(ti).locations_paths];
+        ThisTypeList= [ThisTypeList; Themes(ti).locations_types];
+    end
     [ThisNameList,idx]=sort(ThisNameList);
     ThisDirList=ThisDirList(idx);
     ThisTypeList=ThisTypeList(idx);
@@ -188,13 +208,23 @@ for ti=1:L_th
     TypeList=[TypeList ; ThisTypeList];   
 end
 %remove multiple use; first placement counts, for now
-[NameList,uidx]=unique(NameList); 
+[NameList,uidx]=unique(NameList,'stable'); 
 DirList=DirList(uidx);
 TypeList=TypeList(uidx);
 
 %save
-outname=['DB040_' Book '.mat'];
-save([outdir Book '.mat'], 'Themes','NameList', 'DirList', 'TypeList');
+
+switch 2
+    case 1
+        LC=length(themelist);
+        outname='DB040_';
+        for ii=1:LC
+            outname=[outname '_' char(themelist{ii})];
+        end      
+    case 2
+        outname=['DB040_' Book];
+end
+save([outdir outname '.mat'], 'Themes','NameList', 'DirList', 'TypeList');
 diary off;
 
 
@@ -245,3 +275,13 @@ for ii=1:LN
     %artwork_lines=[artwork_lines ,artname_short, ' ; '];
     artwork_lines{ii}=artname_short;
 end
+
+function story_artidx=get_artwork(entries,ctx);
+LE=length(entries.Context);
+matches=zeros(LE,1);
+for ii=1:LE
+    ctxi=char(entries.Context{ii});
+    rnki=entries.Ranking(ii);
+    matches(ii)=(contains(ctxi,ctx)&&rnki>2);
+end
+story_artidx=find(matches==1);

@@ -34,19 +34,26 @@ close all;
 
 sourcetype='Works';
 %sourcetype='Examples';  %'Works'
-%sourcetype='Manual';
+sourcetype='Manual';
 InPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
 curpath=pwd; cd ..,cd('tools'); addpath(pwd); addpath(curpath);
 
 switch sourcetype
-    case 'Works', ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_Works\';
+    case 'Works', 
+        ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_Works\';
+        ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
     case 'Examples', ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\Examples\';
-    case 'Manual', ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\Enhanced34\';
+        ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
+        ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
+    case 'Manual', 
+        ImageSourcePath=uigetdir('C:\Users\jkerssemakers\Dropbox\'); 
+        ImageSourcePath=[ImageSourcePath '\'];
+        ImageOutPath=[ImageSourcePath 'Enhanced\']; 
 end
 
 
-ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
-%if isdir(ImageOutPath), rmdir(ImageOutPath,'s');  end
+
+if isdir(ImageOutPath), rmdir(ImageOutPath,'s');  end
 mkdir(ImageOutPath);
 
 %source database

@@ -8,7 +8,7 @@ switch 2
     case 1, initval.block_choice='tiles';
     case 2, initval.block_choice='realpics';     
 end
-switch 1
+switch 2
     case 1, initval.quality='designrun';   
     case 2, initval.quality='photoprint';
 end
@@ -32,7 +32,7 @@ initval.numbersize=[60 90];
 initval.lanelimit=42;  %in cm; everything larger will be allocated more lanes
 initval.cat_presetlanes=11;
 initval.numberfraction=7;
-initval.handsize=50;      % setsize to work with per page
+initval.handsize=60;      % setsize to work with per page
 initval.style='catalogue';  %place all, multiple fixed-size pages
 
 cat_type='type_General';

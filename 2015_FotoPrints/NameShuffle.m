@@ -87,7 +87,7 @@ function out_set=NameShuffle(in_set,ArtDesign);
         case 'PMF';  %M=multi;P=pano; O=other
         pick_idx=[pick_pano ; multi_sel_shuffle ; pick_fillers]  ;
         case 'AsIs';  %M=multi;P=pano; O=other
-        LP=length(in_set.DB_props.Lanes_to_cover)
+        LP=length(in_set.DB_props.Lanes_to_cover);
         pick_idx=1:LP;
     end
 

@@ -1,4 +1,9 @@
--to do: build placelist or other format to pass to photoprint
+30-6 DB040_theme_collector with ranking
+-added ranking criterion>2
+-solved little sorting bug
+
+4-7 DB040_theme_collector
+-handles multiple context code in DB
 
 24-6 DB040_theme_collector
 -saves now name, dir, type per file to pass to photoprints

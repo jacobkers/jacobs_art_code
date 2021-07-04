@@ -11,6 +11,10 @@ inp='D:\jkerssemakers\My Documents\JK Art Recent\2017_05 Scillies\Works\NieuweFo
 inp='D:\jkerssemakers\My Documents\JK Art Recent\2017_11_18 MuseumKatwijk\PostcardSelection\';
 inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2020_11_22 Zutphen Bolwerck\Werken_Jacob_losseschetsjes\';
 inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2021_ArtDataBaseWebsite\DataBase_New2Upload\to pad\';
+inp='C:\Users\jkerssemakers\Dropbox\JK_Art_archive\Art_Projects 2020 and before\2019_11_15 Cill Rialaig\Quicknotes\';
+
+
+inp=uigetdir('C:\Users\jkerssemakers\Dropbox\'); inp=[inp '\']; 
 % inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2020_Selected_Works\';
 % inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2020_Selected_Works\';
 % inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2020_12 Paola Anthony\schetsjes\';

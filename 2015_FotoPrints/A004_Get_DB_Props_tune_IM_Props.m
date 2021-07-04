@@ -70,7 +70,7 @@ function DB_props=Collect_DB_props(names,types,all_entries);
                         DB_props.(entryfields{fi})(ii,1)=0;
                     end
                 end
-                DB_props.Lanes(ii)=3;
+                DB_props.Lanes(ii)=2;
                 %DB_props.Lanes_to_cover(ii,1)=2;
         end            
    end 

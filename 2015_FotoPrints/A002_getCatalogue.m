@@ -55,7 +55,7 @@ function [NameList,DirList,TypeList]=get_All(catname,entries,initval)
  function [NameList,DirList,TypeList]=get_Book(catname,entries,initval) 
      bookdir='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\';
      load([bookdir, catname, '.mat'],'NameList','DirList','TypeList'); %add a reader here
-
+dum=1;
         
         
         

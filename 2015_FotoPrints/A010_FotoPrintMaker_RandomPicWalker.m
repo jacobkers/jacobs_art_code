@@ -12,6 +12,9 @@ for vv=1:reps  %repeats to select the nicest one
     close all 
     %collect the initial stock
     runsettings=[];
+    PlacedPerPage=struct('PageIndices',{[]},...
+                         'NameList',{[]});
+    
     workset=worksetSetup(initval); 
     pg=0;
     left_to_do=length(workset.stock.NameList);
@@ -44,8 +47,16 @@ for vv=1:reps  %repeats to select the nicest one
         disp(['to_place:', num2str(length(workset.to_place.NameList))]);
         disp(['placed:', num2str(length(workset.placed.NameList))]);
         disp(['not_placed:', num2str(length(workset.not_placed.NameList))]);
-          
-        dum=1;
+        
+        L_nms=length(workset.placed.NameList);
+        PageIndices=[];
+        for ni=1:L_nms;
+            PageIndices=[PageIndices ;  {[num2str(pg) '.' num2str(ni)]}];
+        end
+        PlacedPerPage.NameList=[PlacedPerPage.NameList ; workset.placed.NameList];
+        PlacedPerPage.PageIndices=[PlacedPerPage.PageIndices ; PageIndices];
+        
+       
         
         %% build the page!
         if initval.buildpages
@@ -66,6 +77,11 @@ for vv=1:reps  %repeats to select the nicest one
         end 
     end
     diary off;
+    
+    %save the placelist for book use
+    savepath=strcat(initval.outpath, 'Catalogue_',initval.catalogue,'_made',dt,'\cat_mats\');
+    if ~isfolder(savepath),mkdir(savepath); end    
+    save([savepath 'PlacedPerPage.mat'],'PlacedPerPage');   
 end 
 
 

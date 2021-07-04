@@ -134,7 +134,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
                 extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units
                 extrainfo.RGB=[IM_props.Red(placed_idx) IM_props.Green(placed_idx) IM_props.Blue(placed_idx)];
                 
-                loadim= Build_CombiIm(cat_index,loadim,hh_im,Lanes_to_cover,extrainfo);
+                loadim= Build_CombiIm(imno,loadim,hh_im,Lanes_to_cover,extrainfo);
             end
 
             loadim=Deform_it(loadim,hixb-loxb+1,hiyb-loyb+1);          
@@ -162,6 +162,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     %% write to diary
     %sort by placed cat indices per page
     %clc;
+    if ~isempty(placelist)
     placed=placelist(:,3);
     [~,show_order]=sort(IM_props.cat_index(placed));
     disp(['page' blanks(1) num2str(pgi)]);
@@ -192,5 +193,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
             imwrite(totalim, [cat_outname_path outname, '.jpg'], 'jpg'); 
     end
     end
+    end
+    
     diary off;
     
