@@ -1,4 +1,4 @@
-function DB040_theme_collector
+function DB040_VerhalenVerzamelaar
 %this function builds a placelist of images from
 %1) 'themelist': stories by label 'Ctx'
 %2) art belonging to that story 'A'
@@ -27,11 +27,12 @@ showit=1;
 Book='Book_All';
 switch Book
     case 'Book_All'           
-            themelist=([{'Blos20_2'}   {'Klo21_1'}   {'Zut20_1'}...
-                         {'Laz11_2'}   {'Fra11_2'} ...
-                         {'IJs11_2'} {'Aru85_2'}]);
+            themelist=([ {'Blos20_2'}   {'Klo21_1'}   {'Zut20_1'}...
+                         {'IrCL19_2'},  {'KATW_1'}    {'NWS_2'}, ...
+                         {'Laz11_2'}    {'Fra11_2'},   {'IJs11_2'},...
+                         {'TIJG_2'}     {'Aru85_2'}]);
     case 'Book_Klad'
-        themelist=[{'Blos20_2'}];
+        themelist=[{'KATW_1'}];
 end
 %clc;
 %Naming
@@ -91,22 +92,39 @@ filecontent=textread(ptf, '%s', 'delimiter', '\n','whitespace', '');
 
 story_artidx=get_artwork(entries,ctx);
 
-
-story_artworks=entries.FileNames(story_artidx);
-Themes(ti).artworks_names=story_artworks;
-La=length(story_artworks);
-for ia=1:La
-    Themes(ti).artworks_types{ia,1}='A';
-    artpth_enh=[DB_art_pth_enh story_artworks{ia}]; 
-    if isfile(artpth_enh) %does enhanced version exist?
-        Themes(ti).artworks_paths{ia,1}=DB_art_pth_enh;
-    else
-        Themes(ti).artworks_paths{ia,1}=DB_art_pth;
+if ~isempty(story_artidx)
+    story_artworks=entries.FileNames(story_artidx);
+    Themes(ti).artworks_names=story_artworks;
+    La=length(story_artworks);
+    for ia=1:La
+        Themes(ti).artworks_types{ia,1}='A';
+        artpth_enh=[DB_art_pth_enh story_artworks{ia}]; 
+        if isfile(artpth_enh) %does enhanced version exist?
+            Themes(ti).artworks_paths{ia,1}=DB_art_pth_enh;
+        else
+            Themes(ti).artworks_paths{ia,1}=DB_art_pth;
+        end
     end
-end
+    %% get location pics
+    LA=length(story_artworks);
 
-
-
+    cnt=0;
+    for jj=1:LA
+        nme=story_artworks{jj};
+        art_template=[nme(1:end-4) '_*'];
+        loc_source=Scroll_ImageDirs(Loc_pth,art_template);
+            [~,ww]=size(loc_source);
+            for loc_i=1:ww
+                cnt=cnt+1;
+                Themes(ti).locations_names{cnt,1}=char(loc_source(loc_i).filname);
+                Themes(ti).locations_paths{cnt,1}=char(loc_source(loc_i).dirname);
+                Themes(ti).locations_types{cnt,1}='L';
+            end
+    end    
+end    
+    
+    
+    
 %% find related non-artwork images
 story_extras=Scroll_ImageDirs(ImageSourcePath,[ctx '*.jpg']);
 [~,wx]=size(story_extras);
@@ -116,21 +134,7 @@ for ix=1:wx
     Themes(ti).extras_types{ix,1}='X';
 end
 
-%% get location pics
-LA=length(story_artworks);
-cnt=0;
-for jj=1:LA
-    nme=story_artworks{jj};
-    art_template=[nme(1:end-4) '_*'];
-    loc_source=Scroll_ImageDirs(Loc_pth,art_template);
-        [~,ww]=size(loc_source);
-        for loc_i=1:ww
-            cnt=cnt+1;
-            Themes(ti).locations_names{cnt,1}=char(loc_source(loc_i).filname);
-            Themes(ti).locations_paths{cnt,1}=char(loc_source(loc_i).dirname);
-            Themes(ti).locations_types{cnt,1}='L';
-        end
-end
+
 
 
 %% get used easel
@@ -148,28 +152,31 @@ end
 
 %% show summary
 if showit  
-    [timeslot,artwork_lines]=make_art_lines(Themes(ti).artworks_names); 
+    
     disp(' ');        
     disp(char(Themes(ti).story_name));  disp(' ');              
     disp(char(filecontent));            disp(' '); 
     
-    disp('werken:');           
-    disp(timeslot);                     disp(' ');
-    disp(artwork_lines);                disp(' '); 
+     if isfield(Themes(ti),'artworks_names')
+        [timeslot,artwork_lines]=make_art_lines(Themes(ti).artworks_names);           
+        disp(timeslot);                     disp(' ');
+        disp(['werken: ' artwork_lines]);                disp(' '); 
+     end
+     
     if isfield(Themes(ti),'extras_names')
-    disp('extras:');    
-    disp(char(Themes(ti).extras_names)); 
+        extras_lines=make_list2lines(Themes(ti).extras_names);
+    disp(['extras: ' extras_lines]);     
     disp(' '); 
     end
-    disp('gemaakt met:');  
-    disp(char(Themes(ti).easel_name));
-    disp(' ');
-    if 0
-        if isfield(Themes(ti), 'location_name')
+    if isfield(Themes(ti), 'easel_name')
+        easel_lines=make_list2lines(Themes(ti).easel_name);
+        disp(['gemaakt met:' easel_lines]);  
+        disp(' ');
+    end
+    if 0 & isfield(Themes(ti), 'location_name')
         disp('lokatiefotos:');    
         disp(char(Themes(ti).location_name));
         disp('');
-        end
     end
 end
 dum=1;
@@ -212,6 +219,8 @@ end
 DirList=DirList(uidx);
 TypeList=TypeList(uidx);
 
+
+disp('aantal:'); disp(length(NameList));
 %save
 
 switch 2
@@ -236,6 +245,7 @@ allentries=all_easel_entries(2:end,:);
 c1=find(strcmp(Headers,'code'));
 codelist=allentries(1:end,find(strcmp(Headers,'code')));
 LE=length(story_easels);
+easel_entries=struct('name',{[]});
 for ii=1:LE
     thiscode=(story_easels{ii});
     easel_entries.code{ii,1}=thiscode;
@@ -258,22 +268,62 @@ story_entries.project=allentries(idx,(strcmp(Headers,'project')));
 story_entries.prepath=allentries(idx,(strcmp(Headers,'prepath')));
 story_entries.titel=allentries(idx,(strcmp(Headers,'titel')));
 
+function name_lines=make_list2lines(namelist);
+name_lines=[];
+
+LN=length(namelist);
+if LN>0
+cols=2;
+rws=ceil(LN/cols);
+
+typo='line';
+switch typo
+    case 'block'; name_lines=cell(rws,cols);  %block
+    case 'line'; name_lines=[]; %line
+end
+for ii=1:LN
+    artname=char(namelist{ii}); 
+    artname_short=artname(12:end-4);
+    
+    switch typo
+        case 'block',name_lines{ii}=artname_short;
+        case 'line', name_lines=[name_lines ,artname, ' ; '];
+    end
+end
+end
+
+
+
 function [timeslot,artwork_lines]=make_art_lines(namelist);
 artwork_lines=[];
+timeslot=[];
+
 LN=length(namelist);
+if LN>0
 firstwork=char(namelist{LN}); 
 firstdate=firstwork(1:10);
 lastwork=char(namelist{1});
 lastdate=lastwork(1:10);
-timeslot=['periode van ', firstdate, ' tot ', lastdate];
+timeslot=['periode: van ', firstdate, ' tot ', lastdate];
 cols=2;
 rws=ceil(LN/cols);
-artwork_lines=cell(rws,cols);
+
+typo='line';
+switch typo
+    case 'block'; artwork_lines=cell(rws,cols);  %block
+    case 'line'; artwork_lines=[]; %line
+end
 for ii=1:LN
     artname=char(namelist{ii}); 
     artname_short=artname(12:end-4);
-    %artwork_lines=[artwork_lines ,artname_short, ' ; '];
-    artwork_lines{ii}=artname_short;
+    artname_date=artname(1:10);
+    switch typo
+        case 'block',artwork_lines{ii}=artname_short;
+        case 'line', 
+            thisartname=['[' num2str(ii),'] ', artname_short, '(' ,artname_date , '); '];
+            artwork_lines=[artwork_lines ,thisartname];
+    end
+end
 end
 
 function story_artidx=get_artwork(entries,ctx);
