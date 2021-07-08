@@ -1,4 +1,4 @@
-function DB040_VerhalenVerzamelaar
+function A000_Pre_VerhalenVerzamelaar
 %this function builds a placelist of images from
 %1) 'themelist': stories by label 'Ctx'
 %2) art belonging to that story 'A'
@@ -27,12 +27,13 @@ showit=1;
 Book='Book_All';
 switch Book
     case 'Book_All'           
-            themelist=([ {'Blos20_2'}   {'Klo21_1'}   {'Zut20_1'}...
-                         {'IrCL19_2'},  {'KATW_1'}    {'NWS_2'}, ...
-                         {'Laz11_2'}    {'Fra11_2'},   {'IJs11_2'},...
+            themelist=([ {'Blos20_2'},   {'Zut20_1'}, {'Klo21_1'}...
+                         {'IrCL19_2'},  {'KATW_1'},    {'NWS_2'}, ...
+                         {'Vor16_2'},...
+                         {'Laz11_2'},    {'Fra11_2'},   {'IJs11_2'},...
                          {'TIJG_2'}     {'Aru85_2'}]);
     case 'Book_Klad'
-        themelist=[{'KATW_1'}];
+        themelist=[{'Vor16_2'}];
 end
 %clc;
 %Naming
@@ -186,6 +187,9 @@ end
 NameList=[]; 
 DirList=[];
 TypeList=[];
+ParagraphList=[];
+ParagraphTitleList=[];
+
 for ti=1:L_th
     ThisNameList=[];
     ThisDirList=[];
@@ -212,12 +216,20 @@ for ti=1:L_th
     ThisTypeList=ThisTypeList(idx);
     NameList=[NameList ; ThisNameList]; 
     DirList=[DirList ; ThisDirList];
-    TypeList=[TypeList ; ThisTypeList];   
+    TypeList=[TypeList ; ThisTypeList]; 
+    LN=length(ThisNameList);
+    ParagraphList=[ParagraphList  ; ti+zeros(LN,1)];
+    ParagraphTitleList=[ParagraphTitleList  ; repmat(Themes(ti).story_name, LN,1)];
 end
 %remove multiple use; first placement counts, for now
 [NameList,uidx]=unique(NameList,'stable'); 
 DirList=DirList(uidx);
 TypeList=TypeList(uidx);
+ParagraphList=ParagraphList(uidx);
+ParagraphTitleList=ParagraphTitleList(uidx);
+
+OtherLists.paragraph_numbers=ParagraphList;
+OtherLists.paragraph_titles=ParagraphTitleList;
 
 
 disp('aantal:'); disp(length(NameList));
@@ -233,7 +245,10 @@ switch 2
     case 2
         outname=['DB040_' Book];
 end
-save([outdir outname '.mat'], 'Themes','NameList', 'DirList', 'TypeList');
+
+
+
+save([outdir outname '.mat'], 'Themes','NameList', 'DirList', 'TypeList','OtherLists');
 diary off;
 
 

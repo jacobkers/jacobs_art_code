@@ -27,7 +27,7 @@ if ~isfolder(initval.outpath), mkdir(initval.outpath); end
 
 %% defaults, specials below
 initval.reps=1;  %repeats to select the nicest one (say, 5)
-initval.use_numbers=1;
+initval.annotate=1;
 initval.numbersize=[60 90];
 initval.lanelimit=42;  %in cm; everything larger will be allocated more lanes
 initval.cat_presetlanes=11;

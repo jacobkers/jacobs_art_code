@@ -16,12 +16,15 @@ switch initval.catalogue_type
     case 'type_Man',     [NameList,DirList,TypeList]=get_Manual(initval);          
     case 'type_All'  ,   [NameList,DirList,TypeList]=get_All(catname,entries,initval);  
     case 'type_General', [NameList,DirList,TypeList]=get_General(catname,entries,initval);
-    case 'type_Book',    [NameList,DirList,TypeList]=get_Book(catname,entries,initval);     
+    case 'type_Book',    [NameList,DirList,TypeList,OtherLists]=get_Book(catname,entries,initval);     
            
 end
 
 %% save the file sources for later use
 save([initval.outpath, 'ImageProps.mat'],'NameList', 'DirList', 'TypeList');
+if exist('OtherLists') 
+    save([initval.outpath,'ImageProps.mat'], 'OtherLists', '-append'); 
+end
 
 
 function [NameList,DirList,TypeList]=get_All(catname,entries,initval)
@@ -52,9 +55,9 @@ function [NameList,DirList,TypeList]=get_All(catname,entries,initval)
     DirList=repmat([{initval.inpath}],LN,1);
     TypeList=repmat([{'A'}],LN,1);  %all art pics
     
- function [NameList,DirList,TypeList]=get_Book(catname,entries,initval) 
+ function [NameList,DirList,TypeList,OtherLists]=get_Book(catname,entries,initval) 
      bookdir='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\';
-     load([bookdir, catname, '.mat'],'NameList','DirList','TypeList'); %add a reader here
+     load([bookdir, catname, '.mat'],'NameList','DirList','TypeList','OtherLists'); %add a reader here
 dum=1;
         
         

@@ -1,0 +1,108 @@
+function [pre_im,hh_out,cc_out]=MakeAnnotationPicture(hh_in,cc_in,annot,stripunits,orientation,modus)
+%this function builds a number-picture from a specified number with a
+%specified height in pixels. JacobKers 2016. This number can then be used as a
+%black&white pixel mask to add numbers to a pixel map
+
+Lstr=22;
+
+whitetop=0;  %add extra whitespace (within one-strip height
+if nargin < 2
+    hh_in=350;
+    cc_in=800;
+    close all;
+    stripunits=1;
+    annot='5.Voronoi Vakjes 8.99';     
+    orientation='vertical';
+    %orientation='horizontal';
+    modus='calculate';
+    modus='writetext';
+    tic
+end
+
+%generalize to text
+if isnumeric(annot)
+    annot=num2str(annot);
+end
+
+%Lstr=length(annot);
+
+%2 load corresponding pictures
+%per_character space, estimated
+h0=90;
+w0=40;
+
+
+numberpic_width=Lstr;  
+numbered_field=ones(h0,ceil(w0*(numberpic_width)));
+if strcmp(modus, 'writetext')  %build real output
+         numbered_field = insertText(numbered_field,[1, -ceil(0.5*h0/2)],...
+                       annot,...
+        'FontSize',ceil(0.8*h0), 'BoxOpacity',0.0,...
+        'AnchorPoint','LeftTop'); 
+        %imshow(numbered_field)
+        numbered_field =numbered_field(:,:,1);
+end    
+
+%build image meant to cover one strip unit
+switch orientation
+    case 'horizontal'
+        blanco=0*numbered_field+max(numbered_field(:));
+        [hb,wb]=size(blanco);
+        blanco_top=zeros(ceil(hb/2),wb)+max(numbered_field(:));
+        blanco_bot=zeros(ceil(hb/10),wb)+max(numbered_field(:));
+        pre_im=[blanco_top; numbered_field ; blanco_bot];       
+    case 'vertical', 
+        blanco=0*numbered_field+max(numbered_field(:));
+        [hb,wb]=size(blanco);
+        blanco_top=zeros(ceil(hb/2),wb)+max(numbered_field(:));
+        blanco_bot=zeros(ceil(hb/10),wb)+max(numbered_field(:));
+        numbered_field=[blanco_top; numbered_field ; blanco_bot];      
+        numbered_field=flipud((numbered_field)');
+        pre_im=numbered_field;
+end
+if whitetop>0
+    blanco=0*pre_im+max(pre_im(:));
+    blanco=repmat(blanco, whitetop,1);
+    pre_im_onestrip=[blanco; pre_im];    
+else
+    pre_im_onestrip=pre_im;  
+end
+
+
+%add strips for multilanes
+if stripunits>1
+    blanco=0*pre_im_onestrip+max(pre_im_onestrip(:));
+    blancostack=repmat(blanco, (stripunits-1),1);
+    pre_im=[blancostack; pre_im_onestrip];
+else
+    pre_im=pre_im_onestrip;
+end
+
+%%% under construction--------------------------
+switch modus
+    case 'writetext' 
+        pre_im=Scale_it_cat(pre_im,10E6,hh_in);
+        pre_im=round(pre_im/max(pre_im(:)));
+        [hh_out,cc_out,~]=size(pre_im);
+        pre_im=uint8(255*pre_im - 1);
+    case 'calculate'
+        [hh_pre,cc_pre]=size(pre_im);
+        pre_im=[];
+        scalar=hh_pre/hh_in;
+        hh_out=round(hh_pre/scalar);
+        cc_out=round(cc_pre/scalar);
+end
+if nargin<2
+    toc
+    fakim=100+ones(hh_in,cc_in);
+    switch modus
+        case 'writetext'
+            total_im=[pre_im fakim];
+        case 'calculate'
+            total_im=[zeros(hh_out,cc_out) fakim];
+    end
+    
+    pcolor(flipud(double(total_im)));
+    shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
+end
+

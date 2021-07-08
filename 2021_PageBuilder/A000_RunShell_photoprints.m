@@ -12,7 +12,7 @@ switch 12
     case 8, catname='All';  %check unique places
     case 9, catname='All_34';  %reject bad and below-average ones
     case 10,catname='All_4SQ';  %good ones & sold & quicknotes
-    case 11,catname='Book_Klad';  %first book!
+    case 11,catname='DB040_Book_Klad';  %first book!
     case 12,catname='DB040_Book_All';  %first book!
 end
 initval=A001_Get_initvals(catname);

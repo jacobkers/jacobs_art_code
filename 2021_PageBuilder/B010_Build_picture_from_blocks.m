@@ -109,32 +109,28 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
         loyb=round(blowup*(yc-hpixy)+1)+line_halfwidth;
         hiyb=round(blowup*(yc+hpixy))-line_halfwidth ;       
         
+         DB_props_thisim=structAdapt(DB_props, placed_idx); 
+         IM_props_thisim=structAdapt(IM_props, placed_idx); 
         
         switch initval.block_choice
             case 'tiles'
             outim=zeros(hiyb-loyb+1,hixb-loxb+1,3);
-            outim(:,:,1)=outim(:,:,1)+IM_props.Red(placed_idx);
-            outim(:,:,2)=outim(:,:,2)+IM_props.Green(placed_idx);
-            outim(:,:,3)=outim(:,:,3)+IM_props.Blue(placed_idx);
+            outim(:,:,1)=outim(:,:,1)+IM_props_thisim.Red;
+            outim(:,:,2)=outim(:,:,2)+IM_props_thisim.Green;
+            outim(:,:,3)=outim(:,:,3)+IM_props_thisim.Blue;
                   
             case 'realpics'
             dir1=Check_enhanced_version(dirname,picname, initval);
             loadim=imread(strcat(dir1,'\',picname)); 
             [hh_im,ww_im,dd]=size(loadim);
             
-            %DBinfo
-            DB_props_thisim.Type=DB_props.Type(placed_idx);
-            DB_props_thisim.Technique=DB_props.Technique(placed_idx);
-            DB_props_thisim.Material=DB_props.Material(placed_idx);
-            
-            
-           
-            if initval.use_numbers                           
-                extrainfo.wasitsold=(strcmp(char(DB_props.Sold(placed_idx)),'y'));               
+            if initval.annotate                           
+                extrainfo.wasitsold=(strcmp(char(DB_props_thisim.Sold),'y'));               
                 extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units
-                extrainfo.RGB=[IM_props.Red(placed_idx) IM_props.Green(placed_idx) IM_props.Blue(placed_idx)];
+                extrainfo.RGB=[IM_props_thisim.Red IM_props_thisim.Green IM_props_thisim.Blue];
                 
-                loadim= Build_CombiIm(imno,loadim,hh_im,Lanes_to_cover,extrainfo);
+                annot=buildAnnotation(imno,pgi,DB_props_thisim,IM_props_thisim);
+                loadim= Build_CombiIm(annot,loadim,hh_im,Lanes_to_cover,extrainfo);
             end
 
             loadim=Deform_it(loadim,hixb-loxb+1,hiyb-loyb+1);          
@@ -169,10 +165,8 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     for ii=1:picno
         show_idx=show_order(ii);    
         placed_idx=placed(show_idx);  
-        %cat_index=IM_props.cat_index(placed_idx);
-        cat_index=DB_props.FileIndex(placed_idx);  %absolute count
-        %cat_index=global_place_index_thispage(ii);
-        artim=DB_props.FileIndex(placed_idx)~=0;
+        cat_index=IM_props.cat_index(placed_idx);;
+        artim=strcmp(IM_props.types(placed_idx),'A');
         if artim
             catline=Write_catalogue_line(cat_index,DB_props,placed_idx);
             disp(catline);
@@ -196,4 +190,6 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     end
     
     diary off;
+    
+    
     

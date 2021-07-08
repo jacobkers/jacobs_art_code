@@ -1,17 +1,20 @@
-function outim= Build_CombiIm(no, artim,targetheight, stripunits,extrainfo)
+function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo)
     %build combined number%artwork
     if nargin < 2
-    artim=zeros(80,800,3); artim(:,:,3)=90;
+    artim=zeros(80,800,3); 
+    artim(:,:,3)=90;  %'sold'
     close all;
-    stripunits=4;
-    no=567; 
+    stripunits=0;
+    annot='8.1 H5: Lanzarote'; 
     targetheight=165;
     extrainfo.wasitsold=1;
+    extrainfo.maxwidth=10000;
     end
     
     artim=Scale_it_cat(artim,10E6,targetheight);  %scale it   
     [rA,cA, ~]=size(artim); 
-    [labelim,~,~]=MakeNumberPicture(rA,cA,no,stripunits,'vertical','loadnumbers'); %dry run
+    %[labelim,~,~]=MakeNumberPicture(rA,cA,no,stripunits,'vertical','loadnumbers'); 
+    [labelim,~,~]=MakeAnnotationPicture(rA,cA,annot,stripunits,'vertical','writetext'); 
     labelim=Scale_it_cat(labelim,10E6,targetheight);  %scale it           
     [rL,cL,~]=size(labelim);
     label_width_in_stripunits=(cL/rL);

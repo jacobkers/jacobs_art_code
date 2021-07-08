@@ -3,29 +3,40 @@ function [pre_im,hh_out,cc_out]=MakeNumberPicture(hh_in,cc_in,no,stripunits,orie
 %specified height in pixels. JacobKers 2016. This number can then be used as a
 %black&white pixel mask to add numbers to a pixel map
 
+
+
 whitetop=2;  %add extra whitespace (within one-strip height
 if nargin < 2
     hh_in=165;
     cc_in=800;
     close all;
     stripunits=1;
-    no=5222;   
+    no_str='5222'; 
+    Lstr=length(no_str);
+    no=str2num(no_str);   
     orientation='vertical';
     %orientation='horizontal';
     modus='calculate';
     modus='loadnumbers';
+    %modus='writetext';
     tic
 end
 
 %1) split the number
-decimals=ceil(log10(no+0.01));
-peelno=no;
-decimalarray=zeros(1,decimals);
-for jj=1:decimals
-    peel=peelno-10^jj*floor(no/10^jj);
-    peelno=peelno-peel;
-    decimalarray(decimals-jj+1)=round(peel/10^(jj-1));
+if isnumeric(no)
+    decimals=ceil(log10(no+0.01));
+    peelno=no;
+    decimalarray=zeros(1,decimals);
+    for jj=1:decimals
+        peel=peelno-10^jj*floor(no/10^jj);
+        peelno=peelno-peel;
+        decimalarray(decimals-jj+1)=round(peel/10^(jj-1));
+    end
+else
+    
 end
+
+
 
 %2 load corresponding pictures
 
@@ -34,10 +45,10 @@ switch modus
         cur_code_pth=pwd; cd .., main_code_path=pwd;
         toolpath=[main_code_path '\tools\'];
         cd(cur_code_pth);
-    numberpath=[toolpath '\Numberlist_SingleMask\'];
-    cd(numberpath); filnames=dir('*.tif'); cd(cur_code_pth);
-    firstim=double(imread(strcat(numberpath,filnames(1).name)));
-    [h0,w0,~]=size(firstim);
+        numberpath=[toolpath '\Numberlist_SingleMask\'];
+        cd(numberpath); filnames=dir('*.tif'); cd(cur_code_pth);
+        firstim=double(imread(strcat(numberpath,filnames(1).name)));
+        [h0,w0,~]=size(firstim);
     case 'calculate'
     h0=90;
     w0=60;

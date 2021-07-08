@@ -13,6 +13,25 @@ later:
 -later: rem 3928, 3828, 1937, 1965 e.a. 'd', 
 
 
+
+
+
+8-7 Annotation story per work
+-preparing for general annotation
+-new: MakeAnnotationPicture
+-pass optional chapter info per pic
+-add story referral per picture!
+-works!
+
+8-7 A000_Pre_VerhalenVerzamelaar
+-now saves paragraph number per pic
+
+
+7-7 Reorganization
+-combined 'Verhalen maker' met photprint dir
+
+
+
 30-6 PhotoPrints Book
 Save Pagelist with names and indices for book use 
 

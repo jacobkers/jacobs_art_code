@@ -1,6 +1,6 @@
 function IM_props=Adapt_labeled_artimage_sizes(IM_props,DB_props,initval);
 %when using numbers, image space is different
-if initval.use_numbers
+if initval.annotate
     fils=length(IM_props.widths);
     for imno=1:fils
         msg=strcat('file ', int2str(imno), ' from ',int2str(fils)); disp(msg);
