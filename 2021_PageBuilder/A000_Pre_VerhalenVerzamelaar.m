@@ -61,9 +61,11 @@ Ez_xls='Jacob Kerssemakers Ezels overzicht.xlsx';
 Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
 Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\');
 
-
-
 [~,all_story_entries]=xlsread(strcat(DB_pth,Sty_xls));
+
+%% get related artwork
+[catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
+[~, ~,entries]=fetch_entries(catnumbers,catstrings);
 
 %% 2) walk the themes
 for ti=1:L_th
@@ -87,9 +89,7 @@ Themes(ti).story_project=this_story_info.project;
 Themes(ti).story_path=ptf;
 filecontent=textread(ptf, '%s', 'delimiter', '\n','whitespace', '');  
 
-%% get related artwork
-[catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
-[~, ~,entries]=fetch_entries(catnumbers,catstrings);
+
 
 story_artidx=get_artwork(entries,ctx);
 

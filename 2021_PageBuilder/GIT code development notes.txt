@@ -1,19 +1,21 @@
 to do
 
 before next print:
--make an 'excluder' option for fine-tuned selection via txt list per catalogue
--repic poppy paper,visserijschool, blikjes
--batchenhance whiteareas
+-slightly shorter titles
+-format text?
+-add length, width to works
+-split Festival stories
+-remove story-specific works in title ('Noordwijk')
+-remove day in title
+
 later:
--think of expendable 'fillers' (add to hand, then remove)
--expand enhance 'makenumberpicture' with 60x90 Letters A-Z!
--merge data bases
--add 'diffusion barriers', for example shape echos?
--idea: add shadow lines by (vertical) size
--later: rem 3928, 3828, 1937, 1965 e.a. 'd', 
+-repic poppy paper,visserijschool, blikjes
+- rem 3928, 3828, 1937, 1965 e.a. 'd', 
 
 
-
+12-7 A100_Post_VerhalenVerzamelaar
+-combines story as saved with DB040 with final placelist
+-outputs a file that refers to figure numbers!
 
 
 8-7 Annotation story per work
