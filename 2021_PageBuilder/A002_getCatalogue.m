@@ -7,7 +7,7 @@ catname=initval.catalogue;
 
 %add fetch_entries hereo
 %% get detailed info from general database
-[catnumbers,catstrings]=xlsread(strcat(initval.DB_inpath,'Jacob KerssemakersArtDatabase.xlsx'));
+[catnumbers,catstrings]=xlsread(strcat(swap_path(initval.DB_inpath),'Jacob KerssemakersArtDatabase.xlsx'));
 [~, ~,entries]=fetch_entries(catnumbers,catstrings);
 
 %three options to get the names:
@@ -56,7 +56,7 @@ function [NameList,DirList,TypeList]=get_All(catname,entries,initval)
     TypeList=repmat([{'A'}],LN,1);  %all art pics
     
  function [NameList,DirList,TypeList,OtherLists]=get_Book(catname,entries,initval) 
-     bookdir='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\';
+     bookdir=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
      load([bookdir, catname, '.mat'],'NameList','DirList','TypeList','OtherLists'); %add a reader here
 dum=1;
         

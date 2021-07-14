@@ -22,26 +22,24 @@ function A000_Pre_VerhalenVerzamelaar
 %example, replace the letters 'imag'
 %6 optional: add context code to nice extra files in project dir
 
+
+
+
 Book='Book_All';
 switch Book
     case 'Book_All'           
-            themelist=([ {'Blos20_2'},   {'Zut20_1'}, {'Klo21_1'}...
+            chapter(1).sectionlist=([ {'Blos20_2'},   {'Zut20_1'}, {'Klo21_1'}...
                          {'IrCL19_2'},  {'KATW_1'},    {'NWS_2'}, ...
-                         {'VELO_1'},    {'Vor16_2'},    {'SCIL_2'}...
+                        {'SCIL_2'}, ...
                          {'Laz11_2'},    {'Fra11_2'},   {'IJs11_2'}]);
+            chapter(2).sectionlist=([{'VELO_1'}, {'Vor16_2'}]);
+            chapter(3).sectionlist=([{'TIJG_2'}     {'Aru85_2'}]);
+            %last chapter not used
     case 'Book_Klad'
-        themelist=[{'VELO_1'}, {'SCIL_2'}];
+           chapter(1).sectionlist=[{'VELO_1'}, {'SCIL_2'}];
 end
 
-%not used: {'TIJG_2'}     {'Aru85_2'}
-
-switch 2    
-    case 2
-        outname=['DB040_' Book];
-end
-
-%Themes=struct('theme',[]);  %for saving
-L_th=length(themelist);
+outname=['DB040_' Book];
 
 %% 1) links
 %close all;
@@ -55,87 +53,96 @@ Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
 Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\Ezeltje');
 ImageSourcePath=swap_path('Dropbox\');
 
+%% get related info
 [~,all_story_entries]=xlsread(strcat(DB_pth,Sty_xls));
-
-%% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
 [~, ~,entries]=fetch_entries(catnumbers,catstrings);
 
+
+
+[~,L_chapter]=size(chapter);
+
+
+
+
 %% 2) walk the themes
-for ti=1:L_th
-disp(L_th-ti); pause(0.3);
-ctx_dir=char(themelist{ti}); 
-ctx=ctx_dir(1:end-2);
+for ch_i=1:L_chapter-1
+    L_sections=length(chapter(ch_i).sectionlist);
+for sc_i=1:L_sections
+    disp(L_sections-sc_i); pause(0.3);
+    ctx_dir=char(chapter(ch_i).sectionlist{sc_i}); 
+    ctx=ctx_dir(1:end-2);
 
-%% get story
-this_story_info=get_story_info(ctx,all_story_entries);
-scrollpath=[ImageSourcePath char(this_story_info.prepath), '\', char(this_story_info.project), '\'];
-story_source=Scroll_ImageDirs(scrollpath,['Ctx_' ctx '*.txt']);
-ptf=[story_source.dirname '\' story_source.filname];
-Themes(ti).story_code=ctx;
-Themes(ti).story_name=this_story_info.titel;
-Themes(ti).story_filename=this_story_info.file;
-Themes(ti).story_project=this_story_info.project;
-Themes(ti).story_path=ptf;
- 
-story_artidx=get_artwork(entries,ctx);
+    %% get story
+    this_story_info=get_story_info(ctx,all_story_entries);
+    scrollpath=[ImageSourcePath char(this_story_info.prepath), '\', char(this_story_info.project), '\'];
+    story_source=Scroll_ImageDirs(scrollpath,['Ctx_' ctx '*.txt']);
+    ptf=[story_source.dirname '\' story_source.filname];
+    Chapters(ch_i).Sections(sc_i).story_code=ctx;
+    Chapters(ch_i).Sections(sc_i).story_name=this_story_info.titel;
+    Chapters(ch_i).Sections(sc_i).story_filename=this_story_info.file;
+    Chapters(ch_i).Sections(sc_i).story_project=this_story_info.project;
+    Chapters(ch_i).Sections(sc_i).story_path=ptf;
 
-if ~isempty(story_artidx)
-    story_artworks=entries.FileNames(story_artidx);
-    Themes(ti).artworks_names=story_artworks;
-    La=length(story_artworks);
-    for ia=1:La
-        Themes(ti).artworks_types{ia,1}='A';
-        artpth_enh=[DB_art_pth_enh story_artworks{ia}]; 
-        if isfile(artpth_enh) %does enhanced version exist?
-            Themes(ti).artworks_paths{ia,1}=DB_art_pth_enh;
-        else
-            Themes(ti).artworks_paths{ia,1}=DB_art_pth;
-        end
-    end
-    %% get location pics
-    LA=length(story_artworks);
+    story_artidx=get_artwork(entries,ctx);
 
-    cnt=0;
-    for jj=1:LA
-        nme=story_artworks{jj};
-        art_template=[nme(1:end-4) '_*'];
-        thisLoc_pth=[Loc_pth, ' ', art_template(1:4), '\'];
-        loc_source=Scroll_ImageDirs(thisLoc_pth,art_template);
-            [~,ww]=size(loc_source);
-            for loc_i=1:ww
-                cnt=cnt+1;
-                Themes(ti).locations_names{cnt,1}=char(loc_source(loc_i).filname);
-                Themes(ti).locations_paths{cnt,1}=char(loc_source(loc_i).dirname);
-                Themes(ti).locations_types{cnt,1}='L';
+    if ~isempty(story_artidx)
+        story_artworks=entries.FileNames(story_artidx);
+        Chapters(ch_i).Sections(sc_i).artworks_names=story_artworks;
+        La=length(story_artworks);
+        for ia=1:La
+            Chapters(ch_i).Sections(sc_i).artworks_types{ia,1}='A';
+            artpth_enh=[DB_art_pth_enh story_artworks{ia}]; 
+            if isfile(artpth_enh) %does enhanced version exist?
+                Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=DB_art_pth_enh;
+            else
+                Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=DB_art_pth;
             end
+        end
+        %% get location pics
+        LA=length(story_artworks);
+
+        cnt=0;
+        for jj=1:LA
+            nme=story_artworks{jj};
+            art_template=[nme(1:end-4) '_*'];
+            thisLoc_pth=[Loc_pth, ' ', art_template(1:4), '\'];
+            loc_source=Scroll_ImageDirs(thisLoc_pth,art_template);
+                [~,ww]=size(loc_source);
+                for loc_i=1:ww
+                    cnt=cnt+1;
+                    Chapters(ch_i).Sections(sc_i).locations_names{cnt,1}=char(loc_source(loc_i).filname);
+                    Chapters(ch_i).Sections(sc_i).locations_paths{cnt,1}=char(loc_source(loc_i).dirname);
+                    Chapters(ch_i).Sections(sc_i).locations_types{cnt,1}='L';
+                end
+        end    
     end    
-end    
-    
-    
-    
-%% find related non-artwork images
-story_extras=Scroll_ImageDirs(scrollpath,[ctx '*.jpg']);
-[~,wx]=size(story_extras);
-for ix=1:wx
-    Themes(ti).extras_names{ix,1}=story_extras(ix).filname;
-    Themes(ti).extras_paths{ix,1}=story_extras(ix).dirname;
-    Themes(ti).extras_types{ix,1}='X';
-end
+
+
+
+    %% find related non-artwork images
+    story_extras=Scroll_ImageDirs(scrollpath,[ctx '*.jpg']);
+    [~,wx]=size(story_extras);
+    for ix=1:wx
+        Chapters(ch_i).Sections(sc_i).extras_names{ix,1}=story_extras(ix).filname;
+        Chapters(ch_i).Sections(sc_i).extras_paths{ix,1}=story_extras(ix).dirname;
+        Chapters(ch_i).Sections(sc_i).extras_types{ix,1}='X';
+    end
 
 
 
 
-%% get used easel
-[~,all_eazel_info]=xlsread(strcat(DB_pth,Ez_xls));
-story_easels=sort(unique(entries.Easel(story_artidx)));
-easel_entries=get_easel_info(story_easels,all_eazel_info);
+    %% get used easel
+    [~,all_eazel_info]=xlsread(strcat(DB_pth,Ez_xls));
+    story_easels=sort(unique(entries.Easel(story_artidx)));
+    easel_entries=get_easel_info(story_easels,all_eazel_info);
 
-[we,~]=size(easel_entries.name);
-for ie=1:we
-    Themes(ti).easel_name{ie,1}=char(easel_entries.name{ie});
-    Themes(ti).easel_path{ie,1}=char(easel_entries.path{ie});
-end
+    [we,~]=size(easel_entries.name);
+    for ie=1:we
+        Chapters(ch_i).Sections(sc_i).easel_name{ie,1}=char(easel_entries.name{ie});
+        Chapters(ch_i).Sections(sc_i).easel_path{ie,1}=char(easel_entries.path{ie});
+    end
+    end
 end
 
 %% show summary
@@ -143,32 +150,37 @@ clc
  outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
  formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
 diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);   
-for ti=1:L_th
-    filecontent=textread(Themes(ti).story_path, '%s', 'delimiter', '\n','whitespace', ''); 
-    disp(' ');        
-    disp(char(Themes(ti).story_name));  disp(' ');              
-    disp(char(filecontent));            disp(' '); 
-    
-     if isfield(Themes(ti),'artworks_names')
-        [timeslot,artwork_lines]=make_art_lines(Themes(ti).artworks_names);           
-        disp(timeslot);                     disp(' ');
-        disp(['werken: ' artwork_lines]);                disp(' '); 
-     end
-     
-    if isfield(Themes(ti),'extras_names')
-        extras_lines=make_list2lines(Themes(ti).extras_names);
-    disp(['extras: ' extras_lines]);     
-    disp(' '); 
-    end
-    if isfield(Themes(ti), 'easel_name')
-        easel_lines=make_list2lines(Themes(ti).easel_name);
-        disp(['gemaakt met:' easel_lines]);  
-        disp(' ');
-    end
-    if 0 & isfield(Themes(ti), 'location_name')
-        disp('lokatiefotos:');    
-        disp(char(Themes(ti).location_name));
-        disp('');
+
+[~,L_Chapt]=size(Chapters);
+for ch_i=1:L_Chapt
+    L_sections=length(Chapters(ch_i).Sections);
+    for sc_i=1:L_sections
+        filecontent=textread(Chapters(ch_i).Sections(sc_i).story_path, '%s', 'delimiter', '\n','whitespace', ''); 
+        disp(' ');        
+        disp(char(Chapters(ch_i).Sections(sc_i).story_name));  disp(' ');              
+        disp(char(filecontent));            disp(' '); 
+
+         if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
+            [timeslot,artwork_lines]=make_art_lines(Chapters(ch_i).Sections(sc_i).artworks_names);           
+            disp(timeslot);                     disp(' ');
+            disp(['werken: ' artwork_lines]);                disp(' '); 
+         end
+
+        if isfield(Chapters(ch_i).Sections(sc_i),'extras_names')
+            extras_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).extras_names);
+        disp(['extras: ' extras_lines]);     
+        disp(' '); 
+        end
+        if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
+            easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
+            disp(['gemaakt met:' easel_lines]);  
+            disp(' ');
+        end
+        if 0 & isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
+            disp('lokatiefotos:');    
+            disp(char(Chapters(ch_i).Sections(sc_i).location_name));
+            disp('');
+        end
     end
 end
 
@@ -178,37 +190,40 @@ DirList=[];
 TypeList=[];
 ParagraphList=[];
 ParagraphTitleList=[];
+[~,L_Chapt]=size(Chapters);
+for ch_i=1:L_Chapt
+    L_sections=length(Chapters(ch_i).Sections);
+    for sc_i=1:L_sections
+        ThisNameList=[];
+        ThisDirList=[];
+        ThisTypeList=[];
 
-for ti=1:L_th
-    ThisNameList=[];
-    ThisDirList=[];
-    ThisTypeList=[];
-    
-    %collect and sort per story   
-    if isfield(Themes(ti), 'artworks_names');
-        ThisNameList=[ThisNameList ; Themes(ti).artworks_names];
-        ThisDirList= [ThisDirList;   Themes(ti).artworks_paths];
-        ThisTypeList= [ThisTypeList;   Themes(ti).artworks_types];
+        %collect and sort per story   
+        if isfield(Chapters(ch_i).Sections(sc_i), 'artworks_names');
+            ThisNameList=[ThisNameList ; Chapters(ch_i).Sections(sc_i).artworks_names];
+            ThisDirList= [ThisDirList;   Chapters(ch_i).Sections(sc_i).artworks_paths];
+            ThisTypeList= [ThisTypeList;   Chapters(ch_i).Sections(sc_i).artworks_types];
+        end
+        if isfield(Chapters(ch_i).Sections(sc_i), 'extras_names');
+            ThisNameList=[ThisNameList ; Chapters(ch_i).Sections(sc_i).extras_names];
+            ThisDirList= [ThisDirList;   Chapters(ch_i).Sections(sc_i).extras_paths];
+            ThisTypeList= [ThisTypeList;   Chapters(ch_i).Sections(sc_i).extras_types];
+        end
+        if isfield(Chapters(ch_i).Sections(sc_i), 'locations_names');
+            ThisNameList=[ThisNameList ; Chapters(ch_i).Sections(sc_i).locations_names];
+            ThisDirList= [ThisDirList;   Chapters(ch_i).Sections(sc_i).locations_paths];
+            ThisTypeList= [ThisTypeList; Chapters(ch_i).Sections(sc_i).locations_types];
+        end
+        [ThisNameList,idx]=sort(ThisNameList);
+        ThisDirList=ThisDirList(idx);
+        ThisTypeList=ThisTypeList(idx);
+        NameList=[NameList ; ThisNameList]; 
+        DirList=[DirList ; ThisDirList];
+        TypeList=[TypeList ; ThisTypeList]; 
+        LN=length(ThisNameList);
+        ParagraphList=[ParagraphList  ; sc_i+zeros(LN,1)];
+        ParagraphTitleList=[ParagraphTitleList  ; repmat(Chapters(ch_i).Sections(sc_i).story_name, LN,1)];
     end
-    if isfield(Themes(ti), 'extras_names');
-        ThisNameList=[ThisNameList ; Themes(ti).extras_names];
-        ThisDirList= [ThisDirList;   Themes(ti).extras_paths];
-        ThisTypeList= [ThisTypeList;   Themes(ti).extras_types];
-    end
-    if isfield(Themes(ti), 'locations_names');
-        ThisNameList=[ThisNameList ; Themes(ti).locations_names];
-        ThisDirList= [ThisDirList;   Themes(ti).locations_paths];
-        ThisTypeList= [ThisTypeList; Themes(ti).locations_types];
-    end
-    [ThisNameList,idx]=sort(ThisNameList);
-    ThisDirList=ThisDirList(idx);
-    ThisTypeList=ThisTypeList(idx);
-    NameList=[NameList ; ThisNameList]; 
-    DirList=[DirList ; ThisDirList];
-    TypeList=[TypeList ; ThisTypeList]; 
-    LN=length(ThisNameList);
-    ParagraphList=[ParagraphList  ; ti+zeros(LN,1)];
-    ParagraphTitleList=[ParagraphTitleList  ; repmat(Themes(ti).story_name, LN,1)];
 end
 %remove multiple use; first placement counts, for now
 [NameList,uidx]=unique(NameList,'stable'); 
@@ -226,15 +241,15 @@ disp('aantal:'); disp(length(NameList));
 
 switch 2
     case 1
-        LC=length(themelist);
+        LC=length(Chapters(ch_i).sectionlist);
         outname='DB040_';
         for ii=1:LC
-            outname=[outname '_' char(themelist{ii})];
+            outname=[outname '_' char(Chapters(ch_i).sectionlist{ii})];
         end      
     case 2
         outname=['DB040_' Book];
 end
-save([outdir outname '.mat'], 'Themes','NameList', 'DirList', 'TypeList','OtherLists');
+save([outdir outname '.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
 diary off;
 
 
@@ -274,23 +289,23 @@ name_lines=[];
 
 LN=length(namelist);
 if LN>0
-cols=2;
-rws=ceil(LN/cols);
+    cols=2;
+    rws=ceil(LN/cols);
 
-typo='line';
-switch typo
-    case 'block'; name_lines=cell(rws,cols);  %block
-    case 'line'; name_lines=[]; %line
-end
-for ii=1:LN
-    artname=char(namelist{ii}); 
-    artname_short=artname(12:end-4);
-    
+    typo='line';
     switch typo
-        case 'block',name_lines{ii}=artname_short;
-        case 'line', name_lines=[name_lines ,artname, ' ; '];
+        case 'block'; name_lines=cell(rws,cols);  %block
+        case 'line'; name_lines=[]; %line
     end
-end
+    for ii=1:LN
+        artname=char(namelist{ii}); 
+        artname_short=artname(12:end-4);
+
+        switch typo
+            case 'block',name_lines{ii}=artname_short;
+            case 'line', name_lines=[name_lines ,artname, ' ; '];
+        end
+    end
 end
 
 

@@ -6,7 +6,7 @@ function A004_Get_DB_Props_tune_IM_Props(initval)
 
 %add fetch_entries here
 %% get detailed info from general database
-[catnumbers,catstrings]=xlsread(strcat(initval.DB_inpath,'Jacob KerssemakersArtDatabase.xlsx'));
+[catnumbers,catstrings]=xlsread(strcat(swap_path(initval.DB_inpath),'Jacob KerssemakersArtDatabase.xlsx'));
 [~, ~,all_entries]=fetch_entries(catnumbers,catstrings);
 curpath=pwd;
 load([initval.outpath, 'ImageProps.mat']);

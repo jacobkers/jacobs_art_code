@@ -5,7 +5,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
       
     if nargin ~=0  %first build-up       
         %single-page, makes catname, save all inputs for this page:
-        cat_outname_path=strcat(initval.outpath, 'Catalogue_',initval.catalogue,'_made',dt,'\');
+        cat_outname_path=strcat(swap_path(initval.outpath), 'Catalogue_',initval.catalogue,'_made',dt,'\');
         if ~isfolder(cat_outname_path),mkdir(cat_outname_path); end
         cat_outname_mat=strcat('Cat_',initval.catalogue,'_page',num2str(pg,'%03.0f'));
         cat_outname_txt=strcat('Cat_',initval.catalogue);
