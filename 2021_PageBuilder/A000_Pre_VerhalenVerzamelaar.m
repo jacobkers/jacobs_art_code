@@ -22,32 +22,25 @@ function A000_Pre_VerhalenVerzamelaar
 %example, replace the letters 'imag'
 %6 optional: add context code to nice extra files in project dir
 
-showit=1;
-
 Book='Book_All';
 switch Book
     case 'Book_All'           
             themelist=([ {'Blos20_2'},   {'Zut20_1'}, {'Klo21_1'}...
                          {'IrCL19_2'},  {'KATW_1'},    {'NWS_2'}, ...
-                         {'Vor16_2'},...
-                         {'Laz11_2'},    {'Fra11_2'},   {'IJs11_2'},...
-                         {'TIJG_2'}     {'Aru85_2'}]);
+                         {'VELO_1'},    {'Vor16_2'},    {'SCIL_2'}...
+                         {'Laz11_2'},    {'Fra11_2'},   {'IJs11_2'}]);
     case 'Book_Klad'
-        themelist=[{'Vor16_2'}];
+        themelist=[{'VELO_1'}, {'SCIL_2'}];
 end
-%clc;
-%Naming
+
+%not used: {'TIJG_2'}     {'Aru85_2'}
+
 switch 2    
     case 2
         outname=['DB040_' Book];
 end
 
-outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
-formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
-diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);    
-
-
-Themes=struct('theme',[]);  %for saving
+%Themes=struct('theme',[]);  %for saving
 L_th=length(themelist);
 
 %% 1) links
@@ -59,7 +52,8 @@ DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];
 DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
 Ez_xls='Jacob Kerssemakers Ezels overzicht.xlsx';
 Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
-Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\');
+Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\Ezeltje');
+ImageSourcePath=swap_path('Dropbox\');
 
 [~,all_story_entries]=xlsread(strcat(DB_pth,Sty_xls));
 
@@ -69,28 +63,21 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
 
 %% 2) walk the themes
 for ti=1:L_th
+disp(L_th-ti); pause(0.3);
 ctx_dir=char(themelist{ti}); 
 ctx=ctx_dir(1:end-2);
-story_dir=str2num(ctx_dir(end));
-switch story_dir
-    case 2, ImageSourcePath=swap_path('Dropbox\JK_Art_archive\');
-    case 1, ImageSourcePath=swap_path('Dropbox\JK_Art_recent\');
-    
-end
 
 %% get story
 this_story_info=get_story_info(ctx,all_story_entries);
-
-story_source=Scroll_ImageDirs([ImageSourcePath char(this_story_info.prepath), '\', char(this_story_info.project), '\'],['*' ctx '*.txt']);
+scrollpath=[ImageSourcePath char(this_story_info.prepath), '\', char(this_story_info.project), '\'];
+story_source=Scroll_ImageDirs(scrollpath,['Ctx_' ctx '*.txt']);
 ptf=[story_source.dirname '\' story_source.filname];
+Themes(ti).story_code=ctx;
 Themes(ti).story_name=this_story_info.titel;
 Themes(ti).story_filename=this_story_info.file;
 Themes(ti).story_project=this_story_info.project;
 Themes(ti).story_path=ptf;
-filecontent=textread(ptf, '%s', 'delimiter', '\n','whitespace', '');  
-
-
-
+ 
 story_artidx=get_artwork(entries,ctx);
 
 if ~isempty(story_artidx)
@@ -113,7 +100,8 @@ if ~isempty(story_artidx)
     for jj=1:LA
         nme=story_artworks{jj};
         art_template=[nme(1:end-4) '_*'];
-        loc_source=Scroll_ImageDirs(Loc_pth,art_template);
+        thisLoc_pth=[Loc_pth, ' ', art_template(1:4), '\'];
+        loc_source=Scroll_ImageDirs(thisLoc_pth,art_template);
             [~,ww]=size(loc_source);
             for loc_i=1:ww
                 cnt=cnt+1;
@@ -127,7 +115,7 @@ end
     
     
 %% find related non-artwork images
-story_extras=Scroll_ImageDirs(ImageSourcePath,[ctx '*.jpg']);
+story_extras=Scroll_ImageDirs(scrollpath,[ctx '*.jpg']);
 [~,wx]=size(story_extras);
 for ix=1:wx
     Themes(ti).extras_names{ix,1}=story_extras(ix).filname;
@@ -148,12 +136,15 @@ for ie=1:we
     Themes(ti).easel_name{ie,1}=char(easel_entries.name{ie});
     Themes(ti).easel_path{ie,1}=char(easel_entries.path{ie});
 end
-%to do: write line by line (manualmaker style)
-%to do: save placelist to pass to photoprint
+end
 
 %% show summary
-if showit  
-    
+clc
+ outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
+ formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
+diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);   
+for ti=1:L_th
+    filecontent=textread(Themes(ti).story_path, '%s', 'delimiter', '\n','whitespace', ''); 
     disp(' ');        
     disp(char(Themes(ti).story_name));  disp(' ');              
     disp(char(filecontent));            disp(' '); 
@@ -179,8 +170,6 @@ if showit
         disp(char(Themes(ti).location_name));
         disp('');
     end
-end
-dum=1;
 end
 
 %% make and save the placelists
@@ -245,9 +234,6 @@ switch 2
     case 2
         outname=['DB040_' Book];
 end
-
-
-
 save([outdir outname '.mat'], 'Themes','NameList', 'DirList', 'TypeList','OtherLists');
 diary off;
 

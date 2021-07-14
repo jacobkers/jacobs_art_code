@@ -3,14 +3,16 @@ to do
 before next print:
 -slightly shorter titles
 -format text?
--add length, width to works
--split Festival stories
--remove story-specific works in title ('Noordwijk')
--remove day in title
+-split Festival stories in 'vroege jaren' 'late jaren' oid
+-add stories-per-page onderaan links
+-sub-stories by filenam, system 'extras'
 
 later:
 -repic poppy paper,visserijschool, blikjes
 - rem 3928, 3828, 1937, 1965 e.a. 'd', 
+
+12-7 A100_Post_VerhalenVerzamelaar
+-started making output compatible with Latex (Overleaf); works!
 
 
 12-7 A100_Post_VerhalenVerzamelaar
