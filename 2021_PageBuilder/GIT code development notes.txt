@@ -11,6 +11,10 @@ later:
 -repic poppy paper,visserijschool, blikjes
 - rem 3928, 3828, 1937, 1965 e.a. 'd', 
 
+14-7 A100_Post_VerhalenVerzamelaar_Latex
+-building chapterstructure, 
+-formatting latex
+
 12-7 A100_Post_VerhalenVerzamelaar
 -started making output compatible with Latex (Overleaf); works!
 

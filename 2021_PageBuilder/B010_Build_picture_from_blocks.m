@@ -97,7 +97,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
         
         picsize_y=DB_props.Lanes_to_cover(placed_idx);  
         picname=char(IM_props.names(placed_idx)); 
-        dirname=char(IM_props.dirs(placed_idx));
+        dirname=swap_path(char(IM_props.dirs(placed_idx)));
         Lanes_to_cover=DB_props.Lanes_to_cover(placed_idx);
         hpix_x=(picsize)/2;
         hpixy=(picsize_y)/2;

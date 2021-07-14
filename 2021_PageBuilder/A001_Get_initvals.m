@@ -18,10 +18,10 @@ cur_code_pth=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools'])
 cd(cur_code_pth);
 
 %Excel DB for general Art ('A') image information. 
-initval.DB_inpath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
+initval.DB_inpath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 initval.inpath=[initval.DB_inpath 'DataBase_Works\']; 
 initval.inpath_enh=[initval.DB_inpath 'DataBase_Works_Enh\']; 
-initval.outpath=['C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\Output\' catname, '\'];
+initval.outpath=swap_path(['Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\Output\' catname, '\']);
 if ~isfolder(initval.outpath), mkdir(initval.outpath); end
 
 

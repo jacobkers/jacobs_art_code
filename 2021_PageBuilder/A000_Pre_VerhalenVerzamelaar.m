@@ -27,12 +27,15 @@ function A000_Pre_VerhalenVerzamelaar
 
 Book='Book_All';
 switch Book
-    case 'Book_All'           
+    case 'Book_All' 
+            Chapters(1).Name='Op reis';           
             chapter(1).sectionlist=([ {'Blos20_2'},   {'Zut20_1'}, {'Klo21_1'}...
                          {'IrCL19_2'},  {'KATW_1'},    {'NWS_2'}, ...
                         {'SCIL_2'}, ...
                          {'Laz11_2'},    {'Fra11_2'},   {'IJs11_2'}]);
+            Chapters(2).Name='Thema"s';
             chapter(2).sectionlist=([{'VELO_1'}, {'Vor16_2'}]);
+            
             chapter(3).sectionlist=([{'TIJG_2'}     {'Aru85_2'}]);
             %last chapter not used
     case 'Book_Klad'

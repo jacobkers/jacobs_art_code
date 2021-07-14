@@ -1,4 +1,4 @@
-function A100_Post_VerhalenVerzamelaar
+function A100_Post_VerhalenVerzamelaar_Latex
 %this function loads:
 % -a 'theme' structure that was used to place images
 % -a placelist output from the 'Runshell'
@@ -33,7 +33,7 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
 % paths to photoprint output to use
 bookname='Book_All';
 photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\Output\');
-bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeJuly_14_2021_11_31\'];
+bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeJuly_14_2021_16_51\'];
 bookmatdir=[bookdir '\cat_mats\'];
 
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
@@ -42,7 +42,7 @@ diary([bookdir,'A100_',bookname , '_final_',datestr(now,formatOut),'.txt']);
 
 
 load([bookmatdir,'PlacedPerPage.mat'],'PlacedPerPage');
-load([story_indir 'DB040_Book_All.mat'], 'Themes','NameList', 'DirList', 'TypeList','OtherLists');
+load([story_indir 'DB040_Book_All.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
 
 %% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
@@ -51,45 +51,65 @@ DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});
 
 
 
+%%starting formats Latex
+disp('\documentclass{book}');
+disp('\usepackage[utf8]{inputenc}');
+disp('\title{Verhalen}');
+disp('\author{Jacob Kerssemakers }');
+disp('\date{}');
+disp('\renewcommand*\contentsname{Inhoud}');
+disp('\usepackage{natbib}');
+disp('\usepackage{graphicx}');
+disp('\begin{document}');
+disp('\maketitle');
+disp('\tableofcontents');
+%disp('\newpage');
+
+
 %% 2) walk the themes
-[~,L_th]=size(Themes);
+[~,L_Chapt]=size(Chapters);
+for ch_i=1:L_Chapt
+    thischapter=['\chapter{', char(Chapters(ch_i).Name), '}'];
+     disp(thischapter);  disp(' ');   
+    L_sections=length(Chapters(ch_i).Sections);
+    for sc_i=1:L_sections        
+        filecontent=textread(Chapters(ch_i).Sections(sc_i).story_path, '%s', 'delimiter', '\n','whitespace', '');    
+        this_section=['\section{', char(Chapters(ch_i).Sections(sc_i).story_name), '}'];
+        disp(this_section);  disp(' ');              
+        disp(char(filecontent));            
+        disp('\\');
+        disp('\\'); 
+         if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
+            [timeslot,artwork_lines]=make_extended_art_lines(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props);           
+            disp(timeslot);                     
+            disp('\\');
+            disp('\\');
+            disp('\textbf{werken}');
+            disp(artwork_lines);                
+            disp('\\');
+            disp('\\');
+         end
 
-for ti=1:L_th
-    filecontent=textread(Themes(ti).story_path, '%s', 'delimiter', '\n','whitespace', '');    
-    this_section=['\section{', char(Themes(ti).story_name), '}'];
-    disp(this_section);  disp(' ');              
-    disp(char(filecontent));            
-    disp('\\');
-    disp('\\'); 
-     if isfield(Themes(ti),'artworks_names')
-        [timeslot,artwork_lines]=make_extended_art_lines(Themes(ti),PlacedPerPage,DB_props);           
-        disp(timeslot);                     
-        disp('\\');
-        disp('\\');
-        disp('\textbf{werken}');
-        disp(artwork_lines);                
-        disp('\\');
-        disp('\\');
-     end
-     
-    if 0&isfield(Themes(ti),'extras_names')
-        extras_lines=make_list2lines(Themes(ti).extras_names);
-    disp(['extras: ' extras_lines]);     
-    disp(' '); 
-    end
-    if isfield(Themes(ti), 'easel_name')
-        easel_lines=make_list2lines(Themes(ti).easel_name);
-        disp('\textbf{gemaakt met: }');
-        disp(easel_lines);  
+        if 0&isfield(Chapters(ch_i).Sections(sc_i),'extras_names')
+            extras_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).extras_names);
+        disp(['extras: ' extras_lines]);     
+        disp(' '); 
+        end
+        if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
+            easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
+            disp('\textbf{gemaakt met: }');
+            disp(easel_lines);  
+
+        end
+        if 0 & isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
+            disp('lokatiefotos:');    
+            disp(char(Chapters(ch_i).Sections(sc_i).location_name));
+            disp('');
+        end
 
     end
-    if 0 & isfield(Themes(ti), 'location_name')
-        disp('lokatiefotos:');    
-        disp(char(Themes(ti).location_name));
-        disp('');
-    end
-dum=1;
 end
+disp('\end{document}');
 diary off;
 
 
@@ -256,8 +276,10 @@ switch thistheme.story_code
 end
 Lw=length(rmWords);
 for ii=1:Lw
-    rm_pattern=char(rmWords{ii}); L_rm=length(rm_pattern);
-    rp_pattern= char(rpWords{ii}); L_rp=length(rm_pattern);
+    rm_pattern=char(rmWords{ii}); 
+    L_rm=length(rm_pattern);
+    rp_pattern= char(rpWords{ii}); 
+    L_rp=length(rm_pattern);
     k = strfind(artname,rm_pattern);
     if ~isempty(k)
         if k>1
