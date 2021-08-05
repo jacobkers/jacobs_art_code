@@ -2,14 +2,17 @@ to do
 
 before next print:
 -slightly shorter titles
--format text?
 -split Festival stories in 'vroege jaren' 'late jaren' oid
--add stories-per-page onderaan links
--sub-stories by filenam, system 'extras'
+
 
 later:
 -repic poppy paper,visserijschool, blikjes
 - rem 3928, 3828, 1937, 1965 e.a. 'd', 
+
+5-8-21 A100_Post_VerhalenVerzamelaar_Latex
+-added box around side stories
+-debugs
+
 
 14-7 A100_Post_VerhalenVerzamelaar_Latex
 -building chapterstructure, 

@@ -23,23 +23,34 @@ function A000_Pre_VerhalenVerzamelaar
 %6 optional: add context code to nice extra files in project dir
 
 
-
-
 Book='Book_All';
 switch Book
     case 'Book_All' 
-            Chapters(1).Name='Op reis';           
-            chapter(1).sectionlist=([ {'Blos20_2'},   {'Zut20_1'}, {'Klo21_1'}...
-                         {'IrCL19_2'},  {'KATW_1'},    {'NWS_2'}, ...
-                        {'SCIL_2'}, ...
-                         {'Laz11_2'},    {'Fra11_2'},   {'IJs11_2'}]);
-            Chapters(2).Name='Thema"s';
-            chapter(2).sectionlist=([{'VELO_1'}, {'Vor16_2'}]);
+            Chapters(1).Name='Op pad';           
+            init_chapter(1).sectionlist=([ {'Blos20'},   {'Zut20'}, {'Klo21'}...
+                         {'IrCL19'},  {'KATW'},    {'NWS'}, ...
+                        {'SCIL'}, {'KEN13'}, {'KEN14'},...
+                         {'Laz11'},    {'Fra11'},   {'IJs11'}]);
+            Chapters(2).Name='Benaderingen';
+            init_chapter(2).sectionlist=([{'VELO'}, {'Vor16'}, {'Kano14'}]);
             
-            chapter(3).sectionlist=([{'TIJG_2'}     {'Aru85_2'}]);
+            Chapters(3).Name='Hoe en Waarmee';
+            init_chapter(3).sectionlist=([{'B_Aqm12'}, {'B_SupE1'}, {'B_Kano14'}]);
+            
+%             Chapters(4).Name='Not used';
+%             init_chapter(4).sectionlist=([{'TIJG_2'}     {'Aru85_2'}]);
             %last chapter not used
     case 'Book_Klad'
-           chapter(1).sectionlist=[{'VELO_1'}, {'SCIL_2'}];
+            Chapters(1).Name='Op pad';           
+            init_chapter(1).sectionlist=[{'KEN13'}, {'KEN14'},{'Kano14'}];
+            
+            Chapters(2).Name='Onderwerpen';
+            %init_chapter(2).sectionlist=([{'VELO'}]);
+            
+            Chapters(3).Name='Hoe en Waarmee';
+            init_chapter(3).sectionlist=([{'B_Kano14'}]);           
+%             Chapters(4).Name='Not used';
+%             init_chapter(4).sectionlist=([{'TIJG_2'}     {'Aru85_2'}]);
 end
 
 outname=['DB040_' Book];
@@ -62,30 +73,29 @@ ImageSourcePath=swap_path('Dropbox\');
 [~, ~,entries]=fetch_entries(catnumbers,catstrings);
 
 
+[~,L_chapter]=size(init_chapter);
 
-[~,L_chapter]=size(chapter);
-
-
+curpth=pwd;
 
 
 %% 2) walk the themes
-for ch_i=1:L_chapter-1
-    L_sections=length(chapter(ch_i).sectionlist);
+for ch_i=1:L_chapter
+    L_sections=length(init_chapter(ch_i).sectionlist);
 for sc_i=1:L_sections
     disp(L_sections-sc_i); pause(0.3);
-    ctx_dir=char(chapter(ch_i).sectionlist{sc_i}); 
-    ctx=ctx_dir(1:end-2);
+    ctx=char(init_chapter(ch_i).sectionlist{sc_i}); 
 
     %% get story
     this_story_info=get_story_info(ctx,all_story_entries);
     scrollpath=[ImageSourcePath char(this_story_info.prepath), '\', char(this_story_info.project), '\'];
-    story_source=Scroll_ImageDirs(scrollpath,['Ctx_' ctx '*.txt']);
-    ptf=[story_source.dirname '\' story_source.filname];
+    cd(scrollpath); story_source=dir(['Ctx_' ctx '*.txt']); cd(curpth);
+    ptf=[story_source.folder '\' story_source.name];
     Chapters(ch_i).Sections(sc_i).story_code=ctx;
     Chapters(ch_i).Sections(sc_i).story_name=this_story_info.titel;
     Chapters(ch_i).Sections(sc_i).story_filename=this_story_info.file;
     Chapters(ch_i).Sections(sc_i).story_project=this_story_info.project;
     Chapters(ch_i).Sections(sc_i).story_path=ptf;
+    Chapters(ch_i).Sections(sc_i).story_path_only=[story_source.folder '\'];
 
     story_artidx=get_artwork(entries,ctx);
 
@@ -102,38 +112,48 @@ for sc_i=1:L_sections
                 Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=DB_art_pth;
             end
         end
-        %% get location pics
+        %% get location pics and extra text
         LA=length(story_artworks);
-
-        cnt=0;
+        cnt_pic=0;
+        cnt_txt=0;
         for jj=1:LA
             nme=story_artworks{jj};
-            art_template=[nme(1:end-4) '_*'];
+            % collect location pics
+            art_template=[nme(1:end-4) '_*'];  %pic, note the underscore
             thisLoc_pth=[Loc_pth, ' ', art_template(1:4), '\'];
             loc_source=Scroll_ImageDirs(thisLoc_pth,art_template);
-                [~,ww]=size(loc_source);
+            [~,ww]=size(loc_source);
                 for loc_i=1:ww
-                    cnt=cnt+1;
-                    Chapters(ch_i).Sections(sc_i).locations_names{cnt,1}=char(loc_source(loc_i).filname);
-                    Chapters(ch_i).Sections(sc_i).locations_paths{cnt,1}=char(loc_source(loc_i).dirname);
-                    Chapters(ch_i).Sections(sc_i).locations_types{cnt,1}='L';
+                    cnt_pic=cnt_pic+1;
+                    Chapters(ch_i).Sections(sc_i).locations_names{cnt_pic,1}=char(loc_source(loc_i).filname);
+                    Chapters(ch_i).Sections(sc_i).locations_paths{cnt_pic,1}=char(loc_source(loc_i).dirname);
+                    Chapters(ch_i).Sections(sc_i).locations_types{cnt_pic,1}='L';
                 end
-        end    
+             %check related story 'toelichting'
+             text_template=[nme(1:end-4) '.txt'];  %txt, name identical
+             thisText_pth=Chapters(ch_i).Sections(sc_i).story_path_only;
+             extratext_source=[thisText_pth,text_template];
+             if strcmp(text_template, '2020_06_18 Zutphen Schoonschrift.txt')
+                 dum=1;
+             end
+             if isfile(extratext_source);
+                    cnt_txt=cnt_txt+1;
+                    Chapters(ch_i).Sections(sc_i).extratext_names{cnt_txt,1}={text_template};
+                    Chapters(ch_i).Sections(sc_i).extratext_paths{cnt_txt,1}={thisText_pth};
+             end
+        end
     end    
 
 
 
     %% find related non-artwork images
-    story_extras=Scroll_ImageDirs(scrollpath,[ctx '*.jpg']);
-    [~,wx]=size(story_extras);
+    cd(scrollpath); story_extras=dir([ctx '*.jpg']); cd(curpth);
+    [wx,~]=size(story_extras);
     for ix=1:wx
-        Chapters(ch_i).Sections(sc_i).extras_names{ix,1}=story_extras(ix).filname;
-        Chapters(ch_i).Sections(sc_i).extras_paths{ix,1}=story_extras(ix).dirname;
+        Chapters(ch_i).Sections(sc_i).extras_names{ix,1}=story_extras(ix).name;
+        Chapters(ch_i).Sections(sc_i).extras_paths{ix,1}=story_extras(ix).folder;
         Chapters(ch_i).Sections(sc_i).extras_types{ix,1}='X';
     end
-
-
-
 
     %% get used easel
     [~,all_eazel_info]=xlsread(strcat(DB_pth,Ez_xls));
@@ -158,7 +178,8 @@ diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);
 for ch_i=1:L_Chapt
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections
-        filecontent=textread(Chapters(ch_i).Sections(sc_i).story_path, '%s', 'delimiter', '\n','whitespace', ''); 
+        storyfile=Chapters(ch_i).Sections(sc_i).story_path;
+        filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
         disp(' ');        
         disp(char(Chapters(ch_i).Sections(sc_i).story_name));  disp(' ');              
         disp(char(filecontent));            disp(' '); 
@@ -174,6 +195,18 @@ for ch_i=1:L_Chapt
         disp(['extras: ' extras_lines]);     
         disp(' '); 
         end
+        if isfield(Chapters(ch_i).Sections(sc_i), 'extratext_names')
+            disp('toelichting:');
+            L_et=length(Chapters(ch_i).Sections(sc_i).extratext_names);
+            for jj=1:L_et  
+                art_text_name=char(Chapters(ch_i).Sections(sc_i).extratext_names{jj});
+                art_text_dir=char(Chapters(ch_i).Sections(sc_i).extratext_paths{jj});
+                disp(art_text_name(1:end-4));
+                disp('');
+                art_text_content=textread([art_text_dir, '\',art_text_name], '%s', 'delimiter', '\n','whitespace', '');         
+                disp(char(art_text_content));
+            end
+        end
         if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
             easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
             disp(['gemaakt met:' easel_lines]);  
@@ -181,9 +214,10 @@ for ch_i=1:L_Chapt
         end
         if 0 & isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
             disp('lokatiefotos:');    
-            disp(char(Chapters(ch_i).Sections(sc_i).location_name));
+            disp(char(Chapters(ch_i).Sections(sc_i).extratext_names));
             disp('');
         end
+        
     end
 end
 

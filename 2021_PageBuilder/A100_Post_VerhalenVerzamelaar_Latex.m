@@ -5,7 +5,7 @@ function A100_Post_VerhalenVerzamelaar_Latex
 % ...and combines these to make a text body with proper figure references
 % 
 % In 'themes we find:
-% %1) 'themelist': stories by label 'Ctx'
+% %1) 'themelist': stories by label 'Chiertx'
 % %2) art belonging to that story 'A'
 % %3) locations per artwok ('L', direct name link)
 % %4) easel  or other 'bouwsel' per artwork ('B')
@@ -31,9 +31,19 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
  
 
 % paths to photoprint output to use
-bookname='Book_All';
-photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\Output\');
-bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeJuly_14_2021_16_51\'];
+switch 1
+    case 1
+        bookname='Book_All';
+        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\Output\');
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeJuly_15_2021_01_24\'];
+    case 2
+        bookname='Book_Klad';
+        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\Output\');
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeJuly_15_2021_00_28\'];
+  
+end
+
+
 bookmatdir=[bookdir '\cat_mats\'];
 
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
@@ -42,7 +52,7 @@ diary([bookdir,'A100_',bookname , '_final_',datestr(now,formatOut),'.txt']);
 
 
 load([bookmatdir,'PlacedPerPage.mat'],'PlacedPerPage');
-load([story_indir 'DB040_Book_All.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
+load([story_indir 'DB040_',bookname,'.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
 
 %% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
@@ -54,17 +64,31 @@ DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});
 %%starting formats Latex
 disp('\documentclass{book}');
 disp('\usepackage[utf8]{inputenc}');
-disp('\title{Verhalen}');
-disp('\author{Jacob Kerssemakers }');
-disp('\date{}');
+disp('\usepackage[framemethod=TikZ]{mdframed}');
+
+disp('\title{\Huge Cat0.0.1 Veslag}');
+disp('\author{\Large Jacob Kerssemakers }');
+disp('\date{Juli 2021}');
 disp('\renewcommand*\contentsname{Inhoud}');
+disp('\renewcommand*\chaptername{Hoofdstuk}');
 disp('\usepackage{natbib}');
 disp('\usepackage{graphicx}');
 disp('\begin{document}');
 disp('\maketitle');
 disp('\tableofcontents');
 %disp('\newpage');
-
+disp('\renewcommand*\chaptername{Hoofdstuk}');
+disp('');
+disp('\mdfdefinestyle{MyFrame}{%');
+disp('linecolor=black,');   
+disp('outerlinewidth=0.5pt,');
+disp('roundcorner=10pt,');
+disp('innertopmargin=\baselineskip,');
+disp('innerbottommargin=\baselineskip,');
+disp('innerrightmargin=20pt,');
+disp(' innerleftmargin=20pt,');   
+%disp('backgroundcolor=gray!50!white}');    
+disp('backgroundcolor=white}');
 
 %% 2) walk the themes
 [~,L_Chapt]=size(Chapters);
@@ -79,28 +103,56 @@ for ch_i=1:L_Chapt
         disp(char(filecontent));            
         disp('\\');
         disp('\\'); 
+         
          if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
-            [timeslot,artwork_lines]=make_extended_art_lines(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props);           
+            [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props);           
             disp(timeslot);                     
             disp('\\');
             disp('\\');
-            disp('\textbf{werken}');
-            disp(artwork_lines);                
-            disp('\\');
-            disp('\\');
+            if ~isempty(artwork_lines_primary)
+                disp('\textbf{grote werken}');
+                disp(artwork_lines_primary);                
+                disp('\\');
+                disp('\\');
+            end
+            if ~isempty(artwork_lines_secondary)
+                disp('\textbf{kleine werken}');
+                disp(artwork_lines_secondary);                
+                disp('\\');
+                disp('\\');
+            end
          end
-
-        if 0&isfield(Chapters(ch_i).Sections(sc_i),'extras_names')
-            extras_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).extras_names);
-        disp(['extras: ' extras_lines]);     
-        disp(' '); 
-        end
-        if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
+         
+          if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
             easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
             disp('\textbf{gemaakt met: }');
-            disp(easel_lines);  
-
+            disp(easel_lines); 
+            disp('\\');
+            disp('\\');
         end
+
+         if isfield(Chapters(ch_i).Sections(sc_i), 'extratext_names')          
+            L_et=length(Chapters(ch_i).Sections(sc_i).extratext_names);
+%             if L_et>0
+%                 disp('\textbf{toelichting}');
+%                 disp('\\');
+%             end
+            for jj=1:L_et  
+                art_text_name=char(Chapters(ch_i).Sections(sc_i).extratext_names{jj});
+                art_text_dir=char(Chapters(ch_i).Sections(sc_i).extratext_paths{jj});
+                art_text_content=textread([art_text_dir, '\',art_text_name], '%s', 'delimiter', '\n','whitespace', '');         
+                %the printing of the text, in a frame:
+                disp('\begin{mdframed}[style=MyFrame]');
+                titl=Replace_underscores((art_text_name(1:end-4)));
+                disp(['\textit{' titl '}']);
+                disp('\\');
+                disp(Replace_underscores((char(art_text_content))));
+                disp('\end{mdframed}');
+                disp('\\');
+            end
+         end
+        
+       
         if 0 & isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
             disp('lokatiefotos:');    
             disp(char(Chapters(ch_i).Sections(sc_i).location_name));
@@ -144,7 +196,6 @@ function story_entries=get_story_info(story_code,all_story_entries);
 
 function name_lines=make_list2lines(namelist);
 name_lines=[];
-
 LN=length(namelist);
 if LN>0
 cols=2;
@@ -167,12 +218,30 @@ end
 end
 name_lines=Replace_underscores(name_lines);
 
+function name_lines=extra_info_lines(namelist,thistheme,PlacedPerPage,DB_props);
+L_th=length(thistheme.story_code);
+name_lines=[];
+LN=length(namelist);
+if LN>0
+
+for ii=1:LN
+    artname=char(namelist{ii}); 
+    %get figure number
+    idx1=find(strcmp(artname, PlacedPerPage.NameList));
+    artname_figno=char(PlacedPerPage.PageIndices(idx1));
+    artname_short=['Fig.', artname_figno,blanks(1), artname(L_th+1:end-4)];
+    artname_short=Replace_underscores(artname_short);
+    name_lines{ii}=artname_short;    
+end
+end
 
 
-function [timeslot,artwork_lines]=make_extended_art_lines(thistheme,PlacedPerPage,DB_props);
+
+function [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(thistheme,PlacedPerPage,DB_props);
 namelist=thistheme.artworks_names;
 
-artwork_lines=[];
+artwork_lines_primary=[];
+artwork_lines_secondary=[];
 timeslot=[];
 
 LN=length(namelist);
@@ -182,14 +251,9 @@ firstdate=firstwork(1:10);
 lastwork=char(namelist{1});
 lastdate=lastwork(1:10);
 timeslot=Replace_underscores(['\textbf{periode:} van ', firstdate, ' tot ', lastdate]);
-cols=2;
-rws=ceil(LN/cols);
 
-typo='line';
-switch typo
-    case 'block'; artwork_lines=cell(rws,cols);  %block
-    case 'line'; artwork_lines=[]; %line
-end
+artwork_lines_primary=[]; %line
+
 for ii=1:LN
     artname=char(namelist{ii}); 
     artname_short=artname(12:end-4);
@@ -199,21 +263,29 @@ for ii=1:LN
     idx1=find(strcmp(namelist{ii}, PlacedPerPage.NameList));
     artname_figno=char(PlacedPerPage.PageIndices(idx1));
     %get DB properties
-    idx2=find(strcmp(namelist{ii}, DB_props.FileNames));
-      
+    idx2=find(strcmp(namelist{ii}, DB_props.FileNames));     
     DB_props_thisart=structAdapt(DB_props,idx2);
+    
+    if DB_props_thisart.Length>25
+        type_of_art='primary';
+    else
+        type_of_art='secondary';
+    end
     width=num2str(DB_props_thisart.Length);
     height=num2str(DB_props_thisart.Height);
     tech=char(DB_props_thisart.Technique);
   
     
-    switch typo
-        case 'block',artwork_lines{ii}=artname_short;
-        case 'line' 
-            catline=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
+    switch type_of_art
+        case 'primary' 
+            catline_1=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
              tech,blanks(1), width, 'x',height,'cm', blanks(1),...
              '(',artname_date,');',blanks(1),]);
-            artwork_lines=[artwork_lines ,catline];
+            artwork_lines_primary=[artwork_lines_primary ,catline_1];
+        case 'secondary'
+            catline_2=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
+                blanks(1),';',blanks(1),]);
+            artwork_lines_secondary=[artwork_lines_secondary ,catline_2];
     end
 end
 end
@@ -228,66 +300,4 @@ for ii=1:LE
 end
 story_artidx=find(matches==1);
 
-function artname=clean_artname(artname, thistheme);
-%remove specific words from name
-switch thistheme.story_code
-    case 'Blos20'  
-        rmWords=[{''}];
-        rpWords=[{''}];  
-    case'Zut20'   
-        rmWords=[{'Zutphen'}];
-        rpWords=[{''}];  
-    case 'Klo21'    
-        rmWords=[{'Kloostertuin'}]; 
-        rpWords=[{''}];  
-    case 'IrCL19'  
-        rmWords=[{'Kilrelig'}];
-        rpWords=[{''}];  
-    case 'KATW'    
-        rmWords=[{'Katwijk'}];   
-        rpWords=[{''}];  
-    case 'NWS'     
-        rmWords=[{'Noordwijk'},{'Schilderfestival_'}];
-        rpWords=[{''},{''}];  
-    case 'Vor16'   
-        rmWords=[{''}];
-        rpWords=[{''}];  
-    case 'Laz11' 
-        rmWords=[{'Lanzarote'}];
-        rpWords=[{''}];  
-    case 'Fra11'
-        rmWords=[{'France'}];
-        rpWords=[{''}];  
-    case 'IJs11'
-        rmWords=[{'Iceland'}];
-        rpWords=[{''}];  
-    case 'TIJG'   
-        rmWords=[{''}];
-        rpWords=[{''}];  
-    case 'Aru85'
-        rmWords=[{''}];
-        rpWords=[{''}];  
-    case 'SCIL'
-        rmWords=[{'Scilly'}];
-        rpWords=[{''}]; 
-    case 'VELO'
-        rmWords=[{''}];
-        rpWords=[{''}];  
-end
-Lw=length(rmWords);
-for ii=1:Lw
-    rm_pattern=char(rmWords{ii}); 
-    L_rm=length(rm_pattern);
-    rp_pattern= char(rpWords{ii}); 
-    L_rp=length(rm_pattern);
-    k = strfind(artname,rm_pattern);
-    if ~isempty(k)
-        if k>1
-            artname=[artname(1:k-1) rp_pattern artname(k+L_rm+1:end)];
-        else
-            artname=[rp_pattern artname(k+L_rm+1:end)];
-        end
-    dum=1;   
-    end
-    
-end
+

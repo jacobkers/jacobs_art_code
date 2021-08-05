@@ -16,7 +16,7 @@ switch 12
     case 12,catname='DB040_Book_All';  %first book!
 end
 initval=A001_Get_initvals(catname);
-if 0, A002_getCatalogue(initval);end
-if 0, A003_Get_IM_Props(initval); end  %slow
+if 1, A002_getCatalogue(initval);end
+if 1, A003_Get_IM_Props(initval); end  %slow
 if 1, A004_Get_DB_Props_tune_IM_Props(initval); end
 if 1, A010_FotoPrintMaker_RandomPicWalker(initval); end
