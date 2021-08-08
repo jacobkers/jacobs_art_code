@@ -23,6 +23,7 @@ Headers=catstrings(1,:);
  colno.length=find(strcmp(Headers,'length')); %identify type column
  colno.height=find(strcmp(Headers,'height')); %identify type column
  colno.context=find(strcmp(Headers,'context')); %identify type column
+ colno.context_use=find(strcmp(Headers,'context_use')); %identify type column
  colno.easel=find(strcmp(Headers,'made with')); %identify type column
  
 %Define some columns for selection
@@ -47,6 +48,7 @@ Headers=catstrings(1,:);
  entries.Length=catnumbers(1:end,colno.length);
  entries.Height=catnumbers(1:end,colno.height);
  entries.Context=catstrings(2:end,colno.context);
+ entries.Context_UseIt=catnumbers(1:end,colno.context_use);
  entries.Easel=catstrings(2:end,colno.easel);
  
 

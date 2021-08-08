@@ -26,31 +26,30 @@ function A000_Pre_VerhalenVerzamelaar
 Book='Book_All';
 switch Book
     case 'Book_All' 
-            Chapters(1).Name='Op pad';           
-            init_chapter(1).sectionlist=([ {'Blos20'},   {'Zut20'}, {'Klo21'}...
-                         {'IrCL19'},  {'KATW'},    {'NWS'}, ...
-                        {'SCIL'}, {'KEN13'}, {'KEN14'},...
-                         {'Laz11'},    {'Fra11'},   {'IJs11'}]);
-            Chapters(2).Name='Benaderingen';
-            init_chapter(2).sectionlist=([{'VELO'}, {'Vor16'}, {'Kano14'}]);
+            Chapters(1).Name='Dichtbij';           
+            init_chapter(1).sectionlist=([{'Klo21'}, {'Blos20'},  {'DH'}, ...
+                         {'HV'}]);
+            Chapters(2).Name='Verderop';           
+            init_chapter(2).sectionlist=([{'Zut20'}, ...
+                        {'KATW'},    {'NWS'}, ...
+                        {'Kano14'}, {'AMS'}, {'NL'}]);
+            Chapters(3).Name='Ver Weg';           
+            init_chapter(3).sectionlist=([
+                         {'IrCL19'}, {'SCIL'}, {'KEN13'}, {'KEN14'},...
+                         {'Laz11'},    {'Fra'},   {'IJs11'},{'IJs13'},{'GLOB'}]);
+                     
+            Chapters(4).Name='Trucjes en Maniertjes';
+            init_chapter(4).sectionlist=([{'ROLT'},{'VELO'}, {'NotaB'}, {'Vor16'} {'FRAM'}, {'ZFS'}]);
             
-            Chapters(3).Name='Hoe en Waarmee';
-            init_chapter(3).sectionlist=([{'B_Aqm12'}, {'B_SupE1'}, {'B_Kano14'}]);
+            Chapters(5).Name='Knutselarij';
+            init_chapter(5).sectionlist=([{'B_Aqm12'}, {'B_SupE1'}, {'B_Kano14'},{'B_HoogSt'},{'B_SPRTZ'}]);
             
 %             Chapters(4).Name='Not used';
 %             init_chapter(4).sectionlist=([{'TIJG_2'}     {'Aru85_2'}]);
             %last chapter not used
     case 'Book_Klad'
-            Chapters(1).Name='Op pad';           
-            init_chapter(1).sectionlist=[{'KEN13'}, {'KEN14'},{'Kano14'}];
-            
-            Chapters(2).Name='Onderwerpen';
-            %init_chapter(2).sectionlist=([{'VELO'}]);
-            
-            Chapters(3).Name='Hoe en Waarmee';
-            init_chapter(3).sectionlist=([{'B_Kano14'}]);           
-%             Chapters(4).Name='Not used';
-%             init_chapter(4).sectionlist=([{'TIJG_2'}     {'Aru85_2'}]);
+            Chapters(1).Name='Test';           
+            init_chapter(1).sectionlist=[{'FRAM'}];
 end
 
 outname=['DB040_' Book];
@@ -133,9 +132,6 @@ for sc_i=1:L_sections
              text_template=[nme(1:end-4) '.txt'];  %txt, name identical
              thisText_pth=Chapters(ch_i).Sections(sc_i).story_path_only;
              extratext_source=[thisText_pth,text_template];
-             if strcmp(text_template, '2020_06_18 Zutphen Schoonschrift.txt')
-                 dum=1;
-             end
              if isfile(extratext_source);
                     cnt_txt=cnt_txt+1;
                     Chapters(ch_i).Sections(sc_i).extratext_names{cnt_txt,1}={text_template};
@@ -143,8 +139,6 @@ for sc_i=1:L_sections
              end
         end
     end    
-
-
 
     %% find related non-artwork images
     cd(scrollpath); story_extras=dir([ctx '*.jpg']); cd(curpth);
@@ -268,7 +262,6 @@ DirList=DirList(uidx);
 TypeList=TypeList(uidx);
 ParagraphList=ParagraphList(uidx);
 ParagraphTitleList=ParagraphTitleList(uidx);
-
 OtherLists.paragraph_numbers=ParagraphList;
 OtherLists.paragraph_titles=ParagraphTitleList;
 
@@ -328,7 +321,6 @@ LN=length(namelist);
 if LN>0
     cols=2;
     rws=ceil(LN/cols);
-
     typo='line';
     switch typo
         case 'block'; name_lines=cell(rws,cols);  %block
@@ -353,9 +345,9 @@ timeslot=[];
 
 LN=length(namelist);
 if LN>0
-firstwork=char(namelist{LN}); 
+firstwork=char(namelist{1}); 
 firstdate=firstwork(1:10);
-lastwork=char(namelist{1});
+lastwork=char(namelist{LN});
 lastdate=lastwork(1:10);
 timeslot=['periode: van ', firstdate, ' tot ', lastdate];
 cols=2;
@@ -382,9 +374,17 @@ end
 function story_artidx=get_artwork(entries,ctx);
 LE=length(entries.Context);
 matches=zeros(LE,1);
+ranklimit=4;
 for ii=1:LE
     ctxi=char(entries.Context{ii});
     rnki=entries.Ranking(ii);
-    matches(ii)=(contains(ctxi,ctx)&&rnki>2);
+    ctxi_useit=entries.Context_UseIt(ii);
+    %quality limit, note that use-it overrules that
+    switch 2 %strict, about 500
+        case 1 
+            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit&&ctxi_useit==1));
+        case 2  %about 1000
+            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
+    end
 end
 story_artidx=find(matches==1);

@@ -34,11 +34,11 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
 switch 1
     case 1
         bookname='Book_All';
-        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeJuly_15_2021_01_24\'];
+        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeAugust_08_2021_18_05\'];
     case 2
         bookname='Book_Klad';
-        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\Output\');
+        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
         bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeJuly_15_2021_00_28\'];
   
 end
@@ -47,7 +47,7 @@ end
 bookmatdir=[bookdir '\cat_mats\'];
 
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
-diary([bookdir,'A100_',bookname , '_final_',datestr(now,formatOut),'.txt']);
+diary([bookdir,'A100_Latex_',bookname , '_',datestr(now,formatOut),'.txt']);
 
 
 
@@ -66,9 +66,9 @@ disp('\documentclass{book}');
 disp('\usepackage[utf8]{inputenc}');
 disp('\usepackage[framemethod=TikZ]{mdframed}');
 
-disp('\title{\Huge Cat0.0.1 Veslag}');
+disp('\title{\Huge Cat0.0.1 Verslag}');
 disp('\author{\Large Jacob Kerssemakers }');
-disp('\date{Juli 2021}');
+disp('\date{Augustus 2021}');
 disp('\renewcommand*\contentsname{Inhoud}');
 disp('\renewcommand*\chaptername{Hoofdstuk}');
 disp('\usepackage{natbib}');
@@ -96,14 +96,15 @@ for ch_i=1:L_Chapt
     thischapter=['\chapter{', char(Chapters(ch_i).Name), '}'];
      disp(thischapter);  disp(' ');   
     L_sections=length(Chapters(ch_i).Sections);
-    for sc_i=1:L_sections        
+    for sc_i=1:L_sections 
+        %% write the story
         filecontent=textread(Chapters(ch_i).Sections(sc_i).story_path, '%s', 'delimiter', '\n','whitespace', '');    
         this_section=['\section{', char(Chapters(ch_i).Sections(sc_i).story_name), '}'];
         disp(this_section);  disp(' ');              
         disp(char(filecontent));            
         disp('\\');
         disp('\\'); 
-         
+        %% write the artwork
          if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
             [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props);           
             disp(timeslot);                     
@@ -122,28 +123,31 @@ for ch_i=1:L_Chapt
                 disp('\\');
             end
          end
-         
-          if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
+        %% write the easels 
+        if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
             easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
-            disp('\textbf{gemaakt met: }');
-            disp(easel_lines); 
-            disp('\\');
-            disp('\\');
+            if length(easel_lines)>0
+                disp('\textbf{gemaakt met: }');
+                disp(easel_lines); 
+                disp('\\');
+                disp('\\');
+            end
         end
-
+        
+        %% write the box texts
          if isfield(Chapters(ch_i).Sections(sc_i), 'extratext_names')          
             L_et=length(Chapters(ch_i).Sections(sc_i).extratext_names);
-%             if L_et>0
-%                 disp('\textbf{toelichting}');
-%                 disp('\\');
-%             end
-            for jj=1:L_et  
+            for jj=1:L_et 
+                thistheme=Chapters(ch_i).Sections(sc_i);
+                thisartwork=Chapters(ch_i).Sections(sc_i).extratext_names{jj};
+                artwork_lines=make_single_art_line(thisartwork,thistheme,PlacedPerPage,DB_props);
+                
                 art_text_name=char(Chapters(ch_i).Sections(sc_i).extratext_names{jj});
                 art_text_dir=char(Chapters(ch_i).Sections(sc_i).extratext_paths{jj});
                 art_text_content=textread([art_text_dir, '\',art_text_name], '%s', 'delimiter', '\n','whitespace', '');         
                 %the printing of the text, in a frame:
                 disp('\begin{mdframed}[style=MyFrame]');
-                titl=Replace_underscores((art_text_name(1:end-4)));
+                titl=Replace_underscores(artwork_lines);
                 disp(['\textit{' titl '}']);
                 disp('\\');
                 disp(Replace_underscores((char(art_text_content))));
@@ -151,7 +155,17 @@ for ch_i=1:L_Chapt
                 disp('\\');
             end
          end
-        
+        %% write one or more captions of the extra figures
+        if isfield(Chapters(ch_i).Sections(sc_i),'extras_names')
+            captionlist=Chapters(ch_i).Sections(sc_i).extras_names;
+            thistheme=Chapters(ch_i).Sections(sc_i);
+            caption_list=build_extra_captions(captionlist,thistheme,PlacedPerPage);
+            L_cp=length(caption_list);
+            for jj=1:L_cp  
+                disp(Replace_underscores(char(caption_list{jj})));     
+                disp('\\'); 
+            end
+        end
        
         if 0 & isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
             disp('lokatiefotos:');    
@@ -198,106 +212,130 @@ function name_lines=make_list2lines(namelist);
 name_lines=[];
 LN=length(namelist);
 if LN>0
-cols=2;
-rws=ceil(LN/cols);
-
-typo='line';
-switch typo
-    case 'block'; name_lines=cell(rws,cols);  %block
-    case 'line'; name_lines=[]; %line
-end
-for ii=1:LN
-    artname=char(namelist{ii}); 
-    artname_short=artname(12:end-4);
-    
+    cols=2;
+    rws=ceil(LN/cols);
+    typo='line';
     switch typo
-        case 'block',name_lines{ii}=artname_short;
-        case 'line', name_lines=[name_lines ,artname, '; '];
+        case 'block'; name_lines=cell(rws,cols);  %block
+        case 'line'; name_lines=[]; %line
     end
-end
+    for ii=1:LN
+        artname=char(namelist{ii}); 
+        artname_short=artname(12:end-4);
+        switch typo
+            case 'block',name_lines{ii}=artname_short;
+            case 'line', name_lines=[name_lines ,artname, '; '];
+        end
+    end
 end
 name_lines=Replace_underscores(name_lines);
 
-function name_lines=extra_info_lines(namelist,thistheme,PlacedPerPage,DB_props);
+function name_lines=build_extra_captions(namelist,thistheme,PlacedPerPage);
+%this function builds a column-style list of extras_captions
 L_th=length(thistheme.story_code);
 name_lines=[];
 LN=length(namelist);
 if LN>0
+    for ii=1:LN
+        artname=char(namelist{ii}); 
+        %get figure number
+        idx1=find(strcmp(artname, PlacedPerPage.NameList));
+        artname_figno=char(PlacedPerPage.PageIndices(idx1));
+        artname_short=['Fig.', artname_figno,blanks(1), artname(L_th+2:end-4)];
+        artname_short=Replace_underscores(artname_short);
+        name_lines{ii}=artname_short;    
+    end
+end
 
-for ii=1:LN
-    artname=char(namelist{ii}); 
-    %get figure number
-    idx1=find(strcmp(artname, PlacedPerPage.NameList));
-    artname_figno=char(PlacedPerPage.PageIndices(idx1));
-    artname_short=['Fig.', artname_figno,blanks(1), artname(L_th+1:end-4)];
-    artname_short=Replace_underscores(artname_short);
-    name_lines{ii}=artname_short;    
-end
-end
+function artwork_lines=make_single_art_line(artcellname,thistheme,PlacedPerPage,DB_props);
+%this function builds a  description for a given painting name
+%story; includes cleaning
+artname=char(artcellname);
+artname=[artname(1:end-4) '.jpg'];  %force the jpg extension
+artname_short=artname(12:end-4);
+artname_short=clean_artname(artname_short, thistheme);
+artname_date=Replace_underscores(artname(1:7));
+%get figure number
+idx1=find(strcmp(artname, PlacedPerPage.NameList));
+artname_figno=char(PlacedPerPage.PageIndices(idx1));
+%get DB properties
+idx2=find(strcmp(artname, DB_props.FileNames));     
+DB_props_thisart=structAdapt(DB_props,idx2);
+width=num2str(DB_props_thisart.Length);
+height=num2str(DB_props_thisart.Height);
+tech=char(DB_props_thisart.Technique);
+artwork_lines=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
+tech,blanks(1), width, 'x',height,'cm', blanks(1),...
+'(',artname_date,');',blanks(1),]);
+
+
+
+
+
+
+
+
+
 
 
 
 function [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(thistheme,PlacedPerPage,DB_props);
+%this function builds a compact list of paintings descriptions for a given
+%story
 namelist=thistheme.artworks_names;
-
 artwork_lines_primary=[];
 artwork_lines_secondary=[];
 timeslot=[];
-
 LN=length(namelist);
 if LN>0
-firstwork=char(namelist{LN}); 
-firstdate=firstwork(1:10);
-lastwork=char(namelist{1});
-lastdate=lastwork(1:10);
-timeslot=Replace_underscores(['\textbf{periode:} van ', firstdate, ' tot ', lastdate]);
+    firstwork=char(namelist{1}); 
+    firstdate=firstwork(1:10);
+    lastwork=char(namelist{LN});
+    lastdate=lastwork(1:10);
+    timeslot=Replace_underscores(['\textbf{periode:} van ', firstdate, ' tot ', lastdate]);
+    artwork_lines_primary=[]; %line
+    for ii=1:LN
+        artname=char(namelist{ii}); 
+        artname_short=artname(12:end-4);
+        artname_short=clean_artname(artname_short, thistheme);
+        artname_date=Replace_underscores(artname(1:7));
+        %get figure number
+        idx1=find(strcmp(namelist{ii}, PlacedPerPage.NameList));
+        artname_figno=char(PlacedPerPage.PageIndices(idx1));
+        %get DB properties
+        idx2=find(strcmp(namelist{ii}, DB_props.FileNames));     
+        DB_props_thisart=structAdapt(DB_props,idx2);
 
-artwork_lines_primary=[]; %line
-
-for ii=1:LN
-    artname=char(namelist{ii}); 
-    artname_short=artname(12:end-4);
-    artname_short=clean_artname(artname_short, thistheme);
-    artname_date=Replace_underscores(artname(1:7));
-    %get figure number
-    idx1=find(strcmp(namelist{ii}, PlacedPerPage.NameList));
-    artname_figno=char(PlacedPerPage.PageIndices(idx1));
-    %get DB properties
-    idx2=find(strcmp(namelist{ii}, DB_props.FileNames));     
-    DB_props_thisart=structAdapt(DB_props,idx2);
-    
-    if DB_props_thisart.Length>25
-        type_of_art='primary';
-    else
-        type_of_art='secondary';
-    end
-    width=num2str(DB_props_thisart.Length);
-    height=num2str(DB_props_thisart.Height);
-    tech=char(DB_props_thisart.Technique);
-  
-    
-    switch type_of_art
-        case 'primary' 
-            catline_1=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
-             tech,blanks(1), width, 'x',height,'cm', blanks(1),...
-             '(',artname_date,');',blanks(1),]);
-            artwork_lines_primary=[artwork_lines_primary ,catline_1];
-        case 'secondary'
-            catline_2=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
-                blanks(1),';',blanks(1),]);
-            artwork_lines_secondary=[artwork_lines_secondary ,catline_2];
+        if DB_props_thisart.Length>25
+            type_of_art='primary';
+        else
+            type_of_art='secondary';
+        end
+        width=num2str(DB_props_thisart.Length);
+        height=num2str(DB_props_thisart.Height);
+        tech=char(DB_props_thisart.Technique);
+        switch type_of_art
+            case 'primary' 
+                catline_1=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
+                 tech,blanks(1), width, 'x',height,'cm', blanks(1),...
+                 '(',artname_date,');',blanks(1),]);
+                artwork_lines_primary=[artwork_lines_primary ,catline_1];
+            case 'secondary'
+                catline_2=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
+                    blanks(1),';',blanks(1),]);
+                artwork_lines_secondary=[artwork_lines_secondary ,catline_2];
+        end
     end
 end
-end
 
-function story_artidx=get_artwork(entries,ctx);
-LE=length(DB_props_thisart.Context);
-matches=zeros(LE,1);
-for ii=1:LE
-    ctxi=char(DB_props_thisart.Context{ii});
-    rnki=DB_props_thisart.Ranking(ii);
-    matches(ii)=(contains(ctxi,ctx)&&rnki>2);
-end
-story_artidx=find(matches==1);
+% function story_artidx=get_artwork(entries,ctx);
+% LE=length(DB_props_thisart.Context);
+% matches=zeros(LE,1);
+% for ii=1:LE
+%     ctxi=char(DB_props_thisart.Context{ii});
+%     rnki=DB_props_thisart.Ranking(ii);
+%     matches(ii)=(contains(ctxi,ctx)&&rnki>2);
+% end
+% story_artidx=find(matches==1);
 
 

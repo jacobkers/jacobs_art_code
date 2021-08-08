@@ -21,7 +21,7 @@ cd(cur_code_pth);
 initval.DB_inpath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 initval.inpath=[initval.DB_inpath 'DataBase_Works\']; 
 initval.inpath_enh=[initval.DB_inpath 'DataBase_Works_Enh\']; 
-initval.outpath=swap_path(['Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\Output\' catname, '\']);
+initval.outpath=swap_path(['Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\' catname, '\']);
 if ~isfolder(initval.outpath), mkdir(initval.outpath); end
 
 
@@ -32,7 +32,10 @@ initval.numbersize=[60 90];
 initval.lanelimit=42;  %in cm; everything larger will be allocated more lanes
 initval.cat_presetlanes=11;
 initval.numberfraction=7;
-initval.handsize=90;      % setsize to work with per page
+initval.handsize=80;    %90  
+% setsize to work with per page. Larger means better packing but more spread 
+
+
 initval.style='catalogue';  %place all, multiple fixed-size pages
 
 cat_type='type_General';

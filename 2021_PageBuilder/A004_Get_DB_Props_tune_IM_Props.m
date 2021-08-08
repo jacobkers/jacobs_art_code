@@ -60,8 +60,6 @@ function DB_props=Collect_DB_props(names,types,all_entries);
                     end
                 end
                 DB_props.Lanes(ii)=2;
-                %DB_props.Lanes_to_cover(ii,1)=1;
-                %later: find related art image and borrow properties
             case 'X' %extra info ('project') image;  %create empty fields 
                 for fi=1:LE
                    if iscell(all_entries.(entryfields{fi})(1))
@@ -70,8 +68,7 @@ function DB_props=Collect_DB_props(names,types,all_entries);
                         DB_props.(entryfields{fi})(ii,1)=0;
                     end
                 end
-                DB_props.Lanes(ii)=2;
-                %DB_props.Lanes_to_cover(ii,1)=2;
+                DB_props.Lanes(ii)=3;
         end            
    end 
 dum=1;
