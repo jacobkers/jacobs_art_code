@@ -23,16 +23,16 @@ function A000_Pre_VerhalenVerzamelaar
 %6 optional: add context code to nice extra files in project dir
 
 
-Book='Book_All';
-switch Book
+BookName='Book_All';
+switch BookName          
     case 'Book_All' 
-            Chapters(1).Name='Dichtbij';           
-            init_chapter(1).sectionlist=([{'Klo21'}, {'Blos20'},  {'DH'}, ...
+            Chapters(1).Name='In de Buurt';           
+            init_chapter(1).sectionlist=([{'Klo21'},  {'DH'}, ...
                          {'HV'}]);
             Chapters(2).Name='Verderop';           
             init_chapter(2).sectionlist=([{'Zut20'}, ...
                         {'KATW'},    {'NWS'}, ...
-                        {'Kano14'}, {'AMS'}, {'NL'}]);
+                        {'Kano14'}, {'AMS'}, {'NL_LND'}, {'NL_H2O'}]);
             Chapters(3).Name='Ver Weg';           
             init_chapter(3).sectionlist=([
                          {'IrCL19'}, {'SCIL'}, {'KEN13'}, {'KEN14'},...
@@ -47,12 +47,27 @@ switch Book
 %             Chapters(4).Name='Not used';
 %             init_chapter(4).sectionlist=([{'TIJG_2'}     {'Aru85_2'}]);
             %last chapter not used
+            
+            
+            case 'Book_Quick' 
+            Chapters(1).Name='Dichtbij';           
+            init_chapter(1).sectionlist=([{'Klo21'},  {'DH'}, ...
+                         {'HV'}]);
+            Chapters(2).Name='Verderop';           
+            init_chapter(2).sectionlist=([{'Zut20'}, ...
+                        {'KATW'},    {'NWS'}, ...
+                        {'AMS'}, {'NL_LND'}, {'NL_H2O'}]);
+            Chapters(3).Name='Ver Weg';           
+            init_chapter(3).sectionlist=([
+                         {'IrCL19'}, {'SCIL'},...
+                         {'Fra'},   {'IJs11'},{'IJs13'},{'GLOB'}]);
+          
     case 'Book_Klad'
             Chapters(1).Name='Test';           
             init_chapter(1).sectionlist=[{'FRAM'}];
 end
 
-outname=['DB040_' Book];
+outname=['DB040_' BookName];
 
 %% 1) links
 %close all;
@@ -96,7 +111,7 @@ for sc_i=1:L_sections
     Chapters(ch_i).Sections(sc_i).story_path=ptf;
     Chapters(ch_i).Sections(sc_i).story_path_only=[story_source.folder '\'];
 
-    story_artidx=get_artwork(entries,ctx);
+    story_artidx=get_artwork(BookName,entries,ctx);
 
     if ~isempty(story_artidx)
         story_artworks=entries.FileNames(story_artidx);
@@ -211,7 +226,6 @@ for ch_i=1:L_Chapt
             disp(char(Chapters(ch_i).Sections(sc_i).extratext_names));
             disp('');
         end
-        
     end
 end
 
@@ -252,6 +266,7 @@ for ch_i=1:L_Chapt
         DirList=[DirList ; ThisDirList];
         TypeList=[TypeList ; ThisTypeList]; 
         LN=length(ThisNameList);
+        disp([char(Chapters(ch_i).Sections(sc_i).story_name), '_aantal:' num2str(LN)]);
         ParagraphList=[ParagraphList  ; sc_i+zeros(LN,1)];
         ParagraphTitleList=[ParagraphTitleList  ; repmat(Chapters(ch_i).Sections(sc_i).story_name, LN,1)];
     end
@@ -266,7 +281,7 @@ OtherLists.paragraph_numbers=ParagraphList;
 OtherLists.paragraph_titles=ParagraphTitleList;
 
 
-disp('aantal:'); disp(length(NameList));
+disp('totaal aantal:'); disp(length(NameList));
 %save
 
 switch 2
@@ -277,7 +292,7 @@ switch 2
             outname=[outname '_' char(Chapters(ch_i).sectionlist{ii})];
         end      
     case 2
-        outname=['DB040_' Book];
+        outname=['DB040_' BookName];
 end
 save([outdir outname '.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
 diary off;
@@ -371,20 +386,30 @@ for ii=1:LN
 end
 end
 
-function story_artidx=get_artwork(entries,ctx);
+function story_artidx=get_artwork(BookName,entries,ctx);
+%Seelction criteria for finding art!
 LE=length(entries.Context);
 matches=zeros(LE,1);
-ranklimit=4;
+
 for ii=1:LE
     ctxi=char(entries.Context{ii});
     rnki=entries.Ranking(ii);
     ctxi_useit=entries.Context_UseIt(ii);
-    %quality limit, note that use-it overrules that
-    switch 2 %strict, about 500
-        case 1 
-            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit&&ctxi_useit==1));
-        case 2  %about 1000
-            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
+    mainother=char(entries.Type{ii});
+    switch BookName
+        case 'Book_All' 
+            ranklimit=4;  %quality limit, note that use-it overrules that   
+            switch 2 
+            case 1 %strict, about 500
+                matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit&&ctxi_useit==1));
+            case 2  %about 1000
+                matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
+            end
+        case 'Book_Quick'
+            ranklimit=3;  %quality limit, note that use-it overrules that  
+            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit)&&strcmp(mainother,'quicknotes'));
     end
 end
 story_artidx=find(matches==1);
+
+dum=1;

@@ -40,7 +40,15 @@ switch thistheme.story_code
         rpWords=[{''}]; 
     case 'VELO'
         rmWords=[{'Vrij_Werk_Postkaarten_Kl'}];
-        rpWords=[{''}];  
+        rpWords=[{''}];
+    case 'NL'
+        rmWords=[{'Kunst-In-DeParken-Apeldoorn'},...
+                 {'Brand-BouwKunde-Delft'},...
+                 {'0 Wackers3-Vorstman-LokatieAtelier'},...
+                 {'DelftDrawings-2011 Delft'}];
+             
+             
+        rpWords=[{'KaP'},{'Bouwkunde'},{'WRV'},{'Delft'}];
 end
 Lw=length(rmWords);
 for ii=1:Lw

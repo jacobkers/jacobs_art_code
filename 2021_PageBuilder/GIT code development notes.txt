@@ -1,15 +1,15 @@
-before next print:
+ next print:
 - meer technieken
 - probeer kleurkaders om figuren & legenda, idee: gemiddelde kleur van een hoofdstuk
-- meer kadertekst mag wel
 - maak ook een quicknote versie!
--
+- repic poppy paper,- rem 3928, 3828, 1937, 1965 e.a., 
 
-later:
-- repic poppy paper,
-- rem 3928, 3828, 1937, 1965 e.a., 
 
-8-8 finalizations
+
+12-8 finalizations print2
+-more stories
+
+8-8 finalizations print2
 - changed output directory to '2021 verhalen'
 - boxes complete caption
 

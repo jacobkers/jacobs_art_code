@@ -35,7 +35,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeAugust_08_2021_18_05\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeAugust_10_2021_19_49\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -63,9 +63,12 @@ DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});
 
 %%starting formats Latex
 disp('\documentclass{book}');
+
 disp('\usepackage[utf8]{inputenc}');
 disp('\usepackage[framemethod=TikZ]{mdframed}');
-
+%disp('\usepackage{lscape}');
+%disp('\usepackage{multicol}');
+disp('\setlength{\columnsep}{1cm}');
 disp('\title{\Huge Cat0.0.1 Verslag}');
 disp('\author{\Large Jacob Kerssemakers }');
 disp('\date{Augustus 2021}');
@@ -74,21 +77,27 @@ disp('\renewcommand*\chaptername{Hoofdstuk}');
 disp('\usepackage{natbib}');
 disp('\usepackage{graphicx}');
 disp('\begin{document}');
+%disp('\begin{landscape}');
 disp('\maketitle');
 disp('\tableofcontents');
 %disp('\newpage');
+
+
 disp('\renewcommand*\chaptername{Hoofdstuk}');
 disp('');
 disp('\mdfdefinestyle{MyFrame}{%');
 disp('linecolor=black,');   
-disp('outerlinewidth=0.5pt,');
-disp('roundcorner=10pt,');
+disp('outerlinewidth=0.25pt,');
+disp('roundcorner=5pt,');
 disp('innertopmargin=\baselineskip,');
 disp('innerbottommargin=\baselineskip,');
-disp('innerrightmargin=20pt,');
-disp(' innerleftmargin=20pt,');   
+disp('innerrightmargin=10pt,');
+disp(' innerleftmargin=10pt,');   
 %disp('backgroundcolor=gray!50!white}');    
 disp('backgroundcolor=white}');
+
+%disp('\begin{multicols}{2}');
+
 
 %% 2) walk the themes
 [~,L_Chapt]=size(Chapters);
@@ -98,43 +107,14 @@ for ch_i=1:L_Chapt
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections 
         %% write the story
-        filecontent=textread(Chapters(ch_i).Sections(sc_i).story_path, '%s', 'delimiter', '\n','whitespace', '');    
+        filecontent=textread(swap_path(Chapters(ch_i).Sections(sc_i).story_path), '%s', 'delimiter', '\n','whitespace', '');    
         this_section=['\section{', char(Chapters(ch_i).Sections(sc_i).story_name), '}'];
         disp(this_section);  disp(' ');              
         disp(char(filecontent));            
         disp('\\');
         disp('\\'); 
-        %% write the artwork
-         if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
-            [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props);           
-            disp(timeslot);                     
-            disp('\\');
-            disp('\\');
-            if ~isempty(artwork_lines_primary)
-                disp('\textbf{grote werken}');
-                disp(artwork_lines_primary);                
-                disp('\\');
-                disp('\\');
-            end
-            if ~isempty(artwork_lines_secondary)
-                disp('\textbf{kleine werken}');
-                disp(artwork_lines_secondary);                
-                disp('\\');
-                disp('\\');
-            end
-         end
-        %% write the easels 
-        if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
-            easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
-            if length(easel_lines)>0
-                disp('\textbf{gemaakt met: }');
-                disp(easel_lines); 
-                disp('\\');
-                disp('\\');
-            end
-        end
         
-        %% write the box texts
+                %% write the box texts
          if isfield(Chapters(ch_i).Sections(sc_i), 'extratext_names')          
             L_et=length(Chapters(ch_i).Sections(sc_i).extratext_names);
             for jj=1:L_et 
@@ -143,18 +123,25 @@ for ch_i=1:L_Chapt
                 artwork_lines=make_single_art_line(thisartwork,thistheme,PlacedPerPage,DB_props);
                 
                 art_text_name=char(Chapters(ch_i).Sections(sc_i).extratext_names{jj});
+                
+                %
                 art_text_dir=char(Chapters(ch_i).Sections(sc_i).extratext_paths{jj});
-                art_text_content=textread([art_text_dir, '\',art_text_name], '%s', 'delimiter', '\n','whitespace', '');         
+                art_text_content=textread(swap_path([art_text_dir, '\',art_text_name]), '%s', 'delimiter', '\n','whitespace', '');         
                 %the printing of the text, in a frame:
+                %disp('\begin{samepage}');
                 disp('\begin{mdframed}[style=MyFrame]');
-                titl=Replace_underscores(artwork_lines);
-                disp(['\textit{' titl '}']);
+                disp('\begin{small}');
+                workname=Replace_underscores(artwork_lines);
+                disp(['\textit{' workname '}']);
                 disp('\\');
                 disp(Replace_underscores((char(art_text_content))));
+                disp('\end{small}');
                 disp('\end{mdframed}');
-                disp('\\');
+                %disp('\end{samepage}');
+                %disp('\\');
             end
          end
+               
         %% write one or more captions of the extra figures
         if isfield(Chapters(ch_i).Sections(sc_i),'extras_names')
             captionlist=Chapters(ch_i).Sections(sc_i).extras_names;
@@ -166,7 +153,44 @@ for ch_i=1:L_Chapt
                 disp('\\'); 
             end
         end
-       
+                       
+        %% write the artwork
+         if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
+            [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props);           
+            disp('\begin{small}');
+            disp(timeslot); 
+            disp('\end{small}');
+            disp('\\');
+            disp('\\');
+            disp('\begin{footnotesize}');
+            %disp('\begin{flushleft}');
+            if ~isempty(artwork_lines_primary)
+                disp('\textbf{grote werken}');
+                disp(artwork_lines_primary);                
+                %disp('\\');
+                disp('\\');
+            end
+            if ~isempty(artwork_lines_secondary)
+                disp('\textbf{kleine werken}');             
+                disp(artwork_lines_secondary);                
+                %disp('\\');
+                disp('\\');
+            end
+            %disp('\end{flushleft}')
+            disp('\end{footnotesize}');
+         end
+         
+         %% write the easels 
+        if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
+            easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
+            if length(easel_lines)>0
+                disp('\textbf{gemaakt met: }');
+                disp(easel_lines); 
+                disp('\\');
+                disp('\\');
+            end
+        end       
+        
         if 0 & isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
             disp('lokatiefotos:');    
             disp(char(Chapters(ch_i).Sections(sc_i).location_name));
@@ -175,6 +199,9 @@ for ch_i=1:L_Chapt
 
     end
 end
+
+%disp('\end{multicols}{2}');
+%disp('\end{landscape}');
 disp('\end{document}');
 diary off;
 
@@ -269,20 +296,9 @@ tech,blanks(1), width, 'x',height,'cm', blanks(1),...
 '(',artname_date,');',blanks(1),]);
 
 
-
-
-
-
-
-
-
-
-
-
 function [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(thistheme,PlacedPerPage,DB_props);
 %this function builds a compact list of paintings descriptions for a given
-%story
-namelist=thistheme.artworks_names;
+%story. namelist=thistheme.artworks_names;
 artwork_lines_primary=[];
 artwork_lines_secondary=[];
 timeslot=[];
@@ -292,7 +308,7 @@ if LN>0
     firstdate=firstwork(1:10);
     lastwork=char(namelist{LN});
     lastdate=lastwork(1:10);
-    timeslot=Replace_underscores(['\textbf{periode:} van ', firstdate, ' tot ', lastdate]);
+    timeslot=Replace_underscores(['\textit{', 'van ', firstdate, ' tot ', lastdate, '}']);
     artwork_lines_primary=[]; %line
     for ii=1:LN
         artname=char(namelist{ii}); 
@@ -322,7 +338,7 @@ if LN>0
                 artwork_lines_primary=[artwork_lines_primary ,catline_1];
             case 'secondary'
                 catline_2=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
-                    blanks(1),';',blanks(1),]);
+                    ';',blanks(1),]);
                 artwork_lines_secondary=[artwork_lines_secondary ,catline_2];
         end
     end

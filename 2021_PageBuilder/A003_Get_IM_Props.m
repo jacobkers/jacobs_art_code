@@ -30,8 +30,10 @@ end
 
 %% get non-DB 'IM' properties
 for imno=1:fils
+    msg=strcat('file ', int2str(imno), ' from ',int2str(fils)); 
+    disp(msg); pause(0.2);
     FileName=NameList{imno};         %Get file&dir
-    DirName=DirList{imno};
+    DirName=swap_path(DirList{imno});
 
     DirName1=Check_enhanced_version(DirName,FileName, initval);
     im=double(imread([DirName1, '\',FileName]));
@@ -67,10 +69,8 @@ for imno=1:fils
     IM_props.Blue_Lo(imno,1)=Lo_blu;
     IM_props.Red_Hi(imno,1)=Hi_red; 
     IM_props.Green_Hi(imno,1)=Hi_gre;
-    IM_props.Blue_Hi(imno,1)=Hi_blu;
-    
+    IM_props.Blue_Hi(imno,1)=Hi_blu;   
     clear im;
-    msg=strcat('file ', int2str(imno), ' from ',int2str(fils)); disp(msg);
 end
 
 

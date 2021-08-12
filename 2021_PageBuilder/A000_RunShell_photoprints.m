@@ -14,6 +14,7 @@ switch 12
     case 10,catname='All_4SQ';  %good ones & sold & quicknotes
     case 11,catname='DB040_Book_Klad';  %first book!
     case 12,catname='DB040_Book_All';  %first book!
+    case 13,catname='DB040_Book_Quick';  %first book!
 end
 initval=A001_Get_initvals(catname);
 if 1, A002_getCatalogue(initval);end
