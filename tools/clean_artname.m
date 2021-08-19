@@ -50,6 +50,7 @@ switch thistheme.story_code
              
         rpWords=[{'KaP'},{'Bouwkunde'},{'WRV'},{'Delft'}];
 end
+
 Lw=length(rmWords);
 for ii=1:Lw
     rm_pattern=char(rmWords{ii}); 

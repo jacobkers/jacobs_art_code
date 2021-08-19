@@ -28,9 +28,9 @@ if ~isfolder(initval.outpath), mkdir(initval.outpath); end
 %% defaults, specials below
 initval.reps=1;  %repeats to select the nicest one (say, 5)
 initval.annotate=1;
-initval.numbersize=[60 90];
+initval.numbersize=[40 120];
 initval.lanelimit=42;  %in cm; everything larger will be allocated more lanes
-initval.cat_presetlanes=11;
+initval.cat_presetlanes=10; %9; %11;
 initval.numberfraction=7;
 initval.handsize=60;    %80  good for ratio 2.4; 60 for 1.6
 % setsize to work with per page. Larger means better packing but more spread 

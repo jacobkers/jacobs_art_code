@@ -69,7 +69,7 @@ for vv=1:reps  %repeats to select the nicest one
         end
         switch initval.quality
             case 'designrun',   hgt=70;   
-            case 'photoprint', hgt=180;
+            case 'photoprint', hgt=300;
         end            
         B010_Build_picture_from_blocks(dt,pg,...
             ArtDesign,hh_canv_lns,ww_canv_lns,placelist,DB_props, IM_props,...  

@@ -1,4 +1,4 @@
-function [pre_im,hh_out,cc_out]=MakeAnnotationPicture(hh_in,cc_in,annot,stripunits,orientation,modus)
+function [pre_im,hh_out,cc_out]=MakeAnnotationPicture(hh_in,cc_in,annot,stripunits,orientation,modus,initval)
 %this function builds a number-picture from a specified number with a
 %specified height in pixels. JacobKers 2016. This number can then be used as a
 %black&white pixel mask to add numbers to a pixel map
@@ -7,11 +7,12 @@ Lstr=22;
 
 whitetop=0;  %add extra whitespace (within one-strip height
 if nargin < 2
+    initval.numbersize=1*[40 90];
     hh_in=350;
     cc_in=800;
     close all;
     stripunits=1;
-    annot='5.Voronoi Vakjes 8.99';     
+    annot=[{'Hfst.11.5-Fig.5.33'}];     
     orientation='vertical';
     %orientation='horizontal';
     modus='calculate';
@@ -28,16 +29,20 @@ end
 
 %2 load corresponding pictures
 %per_character space, estimated
-h0=90;
-w0=40;
+h0=initval.numbersize(2);  
+w0=initval.numbersize(1);
+%2 lines
+lnes=1;
 
-
+% pos=[[1, -ceil(0.35*h0/2)];...
+%      [1, -ceil(0.35*h0/2)+1*h0/2]]; 
+pos=[1, -ceil(0.35*h0/2)];
 numberpic_width=Lstr;  
 numbered_field=ones(h0,ceil(w0*(numberpic_width)));
 if strcmp(modus, 'writetext')  %build real output
-         numbered_field = insertText(numbered_field,[1, -ceil(0.5*h0/2)],...
+         numbered_field = insertText(numbered_field,pos,...
                        annot,...
-        'FontSize',ceil(0.8*h0), 'BoxOpacity',0.0,...
+        'FontSize',ceil(0.9*h0/lnes), 'BoxOpacity',0.0,...
         'AnchorPoint','LeftTop'); 
         %imshow(numbered_field)
         numbered_field =numbered_field(:,:,1);
@@ -48,13 +53,13 @@ switch orientation
     case 'horizontal'
         blanco=0*numbered_field+max(numbered_field(:));
         [hb,wb]=size(blanco);
-        blanco_top=zeros(ceil(hb/2),wb)+max(numbered_field(:));
+        blanco_top=zeros(ceil(hb/10),wb)+max(numbered_field(:));
         blanco_bot=zeros(ceil(hb/10),wb)+max(numbered_field(:));
         pre_im=[blanco_top; numbered_field ; blanco_bot];       
     case 'vertical', 
         blanco=0*numbered_field+max(numbered_field(:));
         [hb,wb]=size(blanco);
-        blanco_top=zeros(ceil(hb/2),wb)+max(numbered_field(:));
+        blanco_top=zeros(ceil(hb/5),wb)+max(numbered_field(:));
         blanco_bot=zeros(ceil(hb/10),wb)+max(numbered_field(:));
         numbered_field=[blanco_top; numbered_field ; blanco_bot];      
         numbered_field=flipud((numbered_field)');

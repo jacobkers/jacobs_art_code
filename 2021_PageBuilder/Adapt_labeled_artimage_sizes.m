@@ -8,7 +8,7 @@ if initval.annotate
         ww=IM_props.widths(imno);
         hh=IM_props.heights(imno);
         stripunits=DB_props.Lanes_to_cover(imno);
-        [~,~,ww_num]=MakeNumberPicture(hh,ww,cat_index,stripunits,'vertical','calculate'); %dry run
+        [~,~,ww_num]=MakeNumberPicture(hh,ww,cat_index,stripunits,'vertical','calculate',initval); %dry run
         ww_tot=ww+ww_num;
         IM_props.widths(imno,1)=ww_tot;
         IM_props.heights(imno,1)=hh;

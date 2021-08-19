@@ -24,6 +24,7 @@ IM_props.names=NameList;  %name image
 IM_props.dirs=DirList;    %directory to find it
 IM_props.types=TypeList;  %type: art, location or extra
 if exist('OtherLists') 
+    IM_props.chapter_numbers=OtherLists.chapter_numbers(1:fils);  %index of related story
     IM_props.paragraph_numbers=OtherLists.paragraph_numbers(1:fils);  %index of related story
     IM_props.paragraph_titles=OtherLists.paragraph_titles(1:fils);  %index of related story
 end    

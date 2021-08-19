@@ -5,7 +5,7 @@ function A100_Post_VerhalenVerzamelaar_Latex
 % ...and combines these to make a text body with proper figure references
 % 
 % In 'themes we find:
-% %1) 'themelist': stories by label 'Chiertx'
+% %1) 'themelist': stories by label 'Ctx'
 % %2) art belonging to that story 'A'
 % %3) locations per artwok ('L', direct name link)
 % %4) easel  or other 'bouwsel' per artwork ('B')
@@ -16,6 +16,7 @@ function A100_Post_VerhalenVerzamelaar_Latex
 
 
 showit=1;
+max_page=10E6;  %to cut last partial page; be sure it is only filled with 'art' types
 
 %% 1) links
 %close all;
@@ -35,14 +36,13 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeAugust_10_2021_19_49\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_8 strips\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeJuly_15_2021_00_28\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeAugust_13_2021_15_00\'];
   
 end
-
 
 bookmatdir=[bookdir '\cat_mats\'];
 
@@ -58,12 +58,8 @@ load([story_indir 'DB040_',bookname,'.mat'], 'Chapters','NameList', 'DirList', '
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
 [~, ~,DB_props]=fetch_entries(catnumbers,catstrings);
 DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});
-
-
-
 %%starting formats Latex
-disp('\documentclass{book}');
-
+disp('\documentclass[oneside]{book}');
 disp('\usepackage[utf8]{inputenc}');
 disp('\usepackage[framemethod=TikZ]{mdframed}');
 %disp('\usepackage{lscape}');
@@ -76,6 +72,10 @@ disp('\renewcommand*\contentsname{Inhoud}');
 disp('\renewcommand*\chaptername{Hoofdstuk}');
 disp('\usepackage{natbib}');
 disp('\usepackage{graphicx}');
+disp('\usepackage{babel}');
+%disp('\setdefaultlanguage{dutch}');
+
+
 disp('\begin{document}');
 %disp('\begin{landscape}');
 disp('\maketitle');
@@ -120,28 +120,30 @@ for ch_i=1:L_Chapt
             for jj=1:L_et 
                 thistheme=Chapters(ch_i).Sections(sc_i);
                 thisartwork=Chapters(ch_i).Sections(sc_i).extratext_names{jj};
-                artwork_lines=make_single_art_line(thisartwork,thistheme,PlacedPerPage,DB_props);
-                
-                art_text_name=char(Chapters(ch_i).Sections(sc_i).extratext_names{jj});
-                
-                %
-                art_text_dir=char(Chapters(ch_i).Sections(sc_i).extratext_paths{jj});
-                art_text_content=textread(swap_path([art_text_dir, '\',art_text_name]), '%s', 'delimiter', '\n','whitespace', '');         
+                box_artline=make_single_art_line(thisartwork,thistheme,PlacedPerPage,DB_props);               
+                box_text_name=char(Chapters(ch_i).Sections(sc_i).extratext_names{jj});
+                box_text_dir=char(Chapters(ch_i).Sections(sc_i).extratext_paths{jj});
+                box_text_title=char(Chapters(ch_i).Sections(sc_i).extratext_titles{jj});
+                box_text_content=textread(swap_path([box_text_dir, '\',box_text_name]), '%s', 'delimiter', '\n','whitespace', '');         
                 %the printing of the text, in a frame:
                 %disp('\begin{samepage}');
                 disp('\begin{mdframed}[style=MyFrame]');
                 disp('\begin{small}');
-                workname=Replace_underscores(artwork_lines);
-                disp(['\textit{' workname '}']);
+                workname=Replace_underscores(box_artline);
+                disp(['\textbf{' box_text_title '}']);
                 disp('\\');
-                disp(Replace_underscores((char(art_text_content))));
+                disp(Replace_underscores((char(box_text_content))));
+                disp('\\');
+                disp(['\textit{' workname '}']);
                 disp('\end{small}');
                 disp('\end{mdframed}');
                 %disp('\end{samepage}');
                 %disp('\\');
             end
          end
-               
+        
+         disp('\begin{footnotesize}');
+         
         %% write one or more captions of the extra figures
         if isfield(Chapters(ch_i).Sections(sc_i),'extras_names')
             captionlist=Chapters(ch_i).Sections(sc_i).extras_names;
@@ -153,43 +155,43 @@ for ch_i=1:L_Chapt
                 disp('\\'); 
             end
         end
-                       
+         
+        
+        
         %% write the artwork
          if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
-            [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props);           
-            disp('\begin{small}');
-            disp(timeslot); 
-            disp('\end{small}');
-            disp('\\');
-            disp('\\');
-            disp('\begin{footnotesize}');
+            [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props, max_page);                         
             %disp('\begin{flushleft}');
             if ~isempty(artwork_lines_primary)
-                disp('\textbf{grote werken}');
+                disp('\textbf{grote werken:}');
                 disp(artwork_lines_primary);                
-                %disp('\\');
+                disp('\\');
                 disp('\\');
             end
             if ~isempty(artwork_lines_secondary)
-                disp('\textbf{kleine werken}');             
+                disp('\textbf{kleine werken:}');             
                 disp(artwork_lines_secondary);                
-                %disp('\\');
+                disp('\\');
                 disp('\\');
             end
-            %disp('\end{flushleft}')
-            disp('\end{footnotesize}');
+           disp(['\textbf{periode:}' , timeslot]); 
+           disp('\\');
+           disp('\\');
          end
          
+
+        
          %% write the easels 
         if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
             easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
             if length(easel_lines)>0
-                disp('\textbf{gemaakt met: }');
+                disp('\textbf{gemaakt met:}');
                 disp(easel_lines); 
                 disp('\\');
                 disp('\\');
             end
-        end       
+        end
+        disp('\end{footnotesize}');
         
         if 0 & isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
             disp('lokatiefotos:');    
@@ -236,12 +238,12 @@ function story_entries=get_story_info(story_code,all_story_entries);
     story_DB_props_thisart.titel=allentries(idx,(strcmp(Headers,'titel')));
 
 function name_lines=make_list2lines(namelist);
+typo='line';
 name_lines=[];
 LN=length(namelist);
 if LN>0
     cols=2;
     rws=ceil(LN/cols);
-    typo='line';
     switch typo
         case 'block'; name_lines=cell(rws,cols);  %block
         case 'line'; name_lines=[]; %line
@@ -256,6 +258,9 @@ if LN>0
     end
 end
 name_lines=Replace_underscores(name_lines);
+switch typo
+    case 'line', name_lines=name_lines(1:end-1);
+ end
 
 function name_lines=build_extra_captions(namelist,thistheme,PlacedPerPage);
 %this function builds a column-style list of extras_captions
@@ -293,22 +298,26 @@ height=num2str(DB_props_thisart.Height);
 tech=char(DB_props_thisart.Technique);
 artwork_lines=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
 tech,blanks(1), width, 'x',height,'cm', blanks(1),...
-'(',artname_date,');',blanks(1),]);
+'(',artname_date,')']);
 
 
-function [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(thistheme,PlacedPerPage,DB_props);
+function [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(thistheme,PlacedPerPage,DB_props, max_page);
 %this function builds a compact list of paintings descriptions for a given
 %story. namelist=thistheme.artworks_names;
+namelist=thistheme.artworks_names;
 artwork_lines_primary=[];
 artwork_lines_secondary=[];
 timeslot=[];
 LN=length(namelist);
 if LN>0
-    firstwork=char(namelist{1}); 
+    firstwork=char(namelist{1});
+    %firstwork=clean_artname(firstwork, thistheme);
     firstdate=firstwork(1:10);
+    
     lastwork=char(namelist{LN});
+    %lastwork=clean_artname(lastwork, thistheme);
     lastdate=lastwork(1:10);
-    timeslot=Replace_underscores(['\textit{', 'van ', firstdate, ' tot ', lastdate, '}']);
+    timeslot=Replace_underscores([' van ', firstdate, ' tot ', lastdate]);
     artwork_lines_primary=[]; %line
     for ii=1:LN
         artname=char(namelist{ii}); 
@@ -318,30 +327,36 @@ if LN>0
         %get figure number
         idx1=find(strcmp(namelist{ii}, PlacedPerPage.NameList));
         artname_figno=char(PlacedPerPage.PageIndices(idx1));
-        %get DB properties
-        idx2=find(strcmp(namelist{ii}, DB_props.FileNames));     
-        DB_props_thisart=structAdapt(DB_props,idx2);
+        
+        page_no=round(str2num(artname_figno));
+        if page_no<=max_page  %cut last partial page if wished
+            %get DB properties
+            idx2=find(strcmp(namelist{ii}, DB_props.FileNames));     
+            DB_props_thisart=structAdapt(DB_props,idx2);
 
-        if DB_props_thisart.Length>25
-            type_of_art='primary';
-        else
-            type_of_art='secondary';
-        end
-        width=num2str(DB_props_thisart.Length);
-        height=num2str(DB_props_thisart.Height);
-        tech=char(DB_props_thisart.Technique);
-        switch type_of_art
-            case 'primary' 
-                catline_1=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
-                 tech,blanks(1), width, 'x',height,'cm', blanks(1),...
-                 '(',artname_date,');',blanks(1),]);
-                artwork_lines_primary=[artwork_lines_primary ,catline_1];
-            case 'secondary'
-                catline_2=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
-                    ';',blanks(1),]);
-                artwork_lines_secondary=[artwork_lines_secondary ,catline_2];
+            if DB_props_thisart.Length>25
+                type_of_art='primary';
+            else
+                type_of_art='secondary';
+            end
+            width=num2str(DB_props_thisart.Length);
+            height=num2str(DB_props_thisart.Height);
+            tech=char(DB_props_thisart.Technique);
+            switch type_of_art
+                case 'primary' 
+                    catline_1=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
+                     tech,blanks(1), width, 'x',height,'cm', blanks(1),...
+                     '(',artname_date,');',blanks(1)]);
+                    artwork_lines_primary=[artwork_lines_primary ,catline_1];
+                case 'secondary'
+                    catline_2=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
+                        ';',blanks(1)]);
+                    artwork_lines_secondary=[artwork_lines_secondary ,catline_2];
+            end
         end
     end
+    artwork_lines_primary=artwork_lines_primary(1:end-2);
+    artwork_lines_secondary=artwork_lines_secondary(1:end-2); 
 end
 
 % function story_artidx=get_artwork(entries,ctx);

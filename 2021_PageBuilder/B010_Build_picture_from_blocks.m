@@ -82,7 +82,9 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     [picno,~]=size(placelist);
    global_place_index_thispage=[];
     striplengths=DB_props.Lanes_to_cover.*IM_props.aspectratios;
+    annot_imno=[];
     for imno=1:picno 
+        annot_imno(imno)=imno;
         global_i=global_i+1;
         global_place_index_thispage(imno)=global_i;  %for re-use below
         placed_idx=placelist(imno,3);  
@@ -129,8 +131,10 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
                 extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units
                 extrainfo.RGB=[IM_props_thisim.Red IM_props_thisim.Green IM_props_thisim.Blue];
                 
+                %build annotation
                 annot=buildAnnotation(imno,pgi,DB_props_thisim,IM_props_thisim);
-                loadim= Build_CombiIm(annot,loadim,hh_im,Lanes_to_cover,extrainfo);
+                
+                loadim= Build_CombiIm(annot,loadim,hh_im,Lanes_to_cover,extrainfo,initval);
             end
 
             loadim=Deform_it(loadim,hixb-loxb+1,hiyb-loyb+1);          
@@ -163,12 +167,13 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     [~,show_order]=sort(IM_props.cat_index(placed));
     disp(['page' blanks(1) num2str(pgi)]);
     for ii=1:picno
+        annotno=annot_imno(ii);
         show_idx=show_order(ii);    
         placed_idx=placed(show_idx);  
         cat_index=IM_props.cat_index(placed_idx);;
         artim=strcmp(IM_props.types(placed_idx),'A');
         if artim
-            catline=Write_catalogue_line(cat_index,DB_props,placed_idx);
+            catline=Write_catalogue_line(annotno,DB_props,placed_idx);
             disp(catline);
         end
     end

@@ -1,4 +1,4 @@
-function ArtDesign=A001_SetArtDesign(initval)
+function ArtDesign=B000_SetArtDesign(initval)
 %This function collects the 'rules for a certain design of my RandomWalks
 %These rules are written as text to the trial run version
 %Jacob Kers 2017.

@@ -1,4 +1,4 @@
-function [pre_im,hh_out,cc_out]=MakeNumberPicture(hh_in,cc_in,no,stripunits,orientation,modus)
+function [pre_im,hh_out,cc_out]=MakeNumberPicture(hh_in,cc_in,no,stripunits,orientation,modus,initval)
 %this function builds a number-picture from a specified number with a
 %specified height in pixels. JacobKers 2016. This number can then be used as a
 %black&white pixel mask to add numbers to a pixel map
@@ -17,7 +17,7 @@ if nargin < 2
     orientation='vertical';
     %orientation='horizontal';
     modus='calculate';
-    modus='loadnumbers';
+    %modus='loadnumbers';
     %modus='writetext';
     tic
 end
@@ -50,8 +50,8 @@ switch modus
         firstim=double(imread(strcat(numberpath,filnames(1).name)));
         [h0,w0,~]=size(firstim);
     case 'calculate'
-    h0=90;
-    w0=60;
+    h0=initval.numbersize(2);
+    w0=initval.numbersize(1);
 end
 
 
