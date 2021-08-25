@@ -23,13 +23,13 @@ function A000_Pre_VerhalenVerzamelaar
 %6 optional: add context code to nice extra files in project dir
 
 
-BookName='Book_Klad';
+BookName='Book_All';
 switch BookName          
     case 'Book_All' 
              Chapters(1).Name='Inleiding';           
-            init_chapter(1).sectionlist=([{'INTRO'}]);
+            init_chapter(1).sectionlist=([{'INTRO'}, {'LEGENDA'}]);
             Chapters(2).Name='In de Buurt';           
-            init_chapter(2).sectionlist=([{'Klo21'}, {'Blos20'}, {'DH'}, ...
+            init_chapter(2).sectionlist=([{'Klo21'}, {'DH'}, ...
                          {'HV'}]);
             Chapters(3).Name='Verderop';           
             init_chapter(3).sectionlist=([{'Zut20'}, ...
@@ -38,7 +38,7 @@ switch BookName
             Chapters(4).Name='Ver Weg';           
             init_chapter(4).sectionlist=([
                          {'IrCL19'}, {'SCIL'}, {'KEN13'}, {'KEN14'},...
-                         {'Laz11'},    {'Fra11'},   {'IJs11'},{'IJs13'},{'GLOB'}]);
+                         {'Laz11'},    {'Fra11'}, {'IJsL'},{'GLOB'}]);
                      
             Chapters(5).Name='Trucjes en Maniertjes';
             init_chapter(5).sectionlist=([{'VELO'}, {'NotaB'}, {'Vor16'} {'FRAM'}, {'HerH'}, {'ZFS'}]);
@@ -46,8 +46,8 @@ switch BookName
             Chapters(6).Name='Knutselarij';
             init_chapter(6).sectionlist=([{'ROLT'}, {'B_SupE1'}, {'B_Kano14'},{'B_HoogSt'},{'B_SPRTZ'},{'B_Aqm12'}]);
 
-            Chapters(7).Name='Colofon';
-            init_chapter(7).sectionlist=([{'NERD'}]);
+            Chapters(7).Name='Hoe';
+            init_chapter(7).sectionlist=([{'NERD'}, {'Slot'}]);
  
 %             Chapters(4).Name='Not used';
 %             init_chapter(4).sectionlist=([{'TIJG_2'}     {'Aru85_2'}]);
@@ -69,14 +69,13 @@ switch BookName
           
     case 'Book_Klad'
             Chapters(1).Name='Inleiding';           
-            init_chapter(1).sectionlist=([{'INTRO'}]);
+            init_chapter(1).sectionlist=([{'INTRO'},{'LEGENDA'}]);
             Chapters(2).Name='Verderop';    
-            init_chapter(2).sectionlist=([{'Kano14'}]);
-            Chapters(3).Name='Knutselarij';
-            init_chapter(3).sectionlist=([{'ROLT'}, {'B_SupE1'},{'B_Aqm12'}]);
+            init_chapter(2).sectionlist=([{'B_Aqm12'}]);
+%             Chapters(3).Name='Knutselarij';
+%             init_chapter(3).sectionlist=([{'B_SupE1'},{'Slot'}]);
 
 end
-
 outname=['DB040_' BookName];
 
 %% 1) links
@@ -123,12 +122,14 @@ for sc_i=1:L_sections
     Chapters(ch_i).Sections(sc_i).story_path=ptf;
     Chapters(ch_i).Sections(sc_i).story_path_only=[story_source.folder '\'];
     
+    
     %% find selection of associated artworks
     story_artidx=get_artwork(BookName,entries,ctx);
     if ~isempty(story_artidx)
         story_artworks=entries.FileNames(story_artidx);
-        Chapters(ch_i).Sections(sc_i).artworks_names=story_artworks;
         La=length(story_artworks);
+        Chapters(ch_i).Sections(sc_i).artworks_names=story_artworks;       
+        Chapters(ch_i).Sections(sc_i).artworks_hasbox=repmat({0},La,1);        
         for ia=1:La
             Chapters(ch_i).Sections(sc_i).artworks_types{ia,1}='A';
             artpth_enh=[DB_art_pth_enh story_artworks{ia}]; 
@@ -138,30 +139,31 @@ for sc_i=1:L_sections
                 Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=DB_art_pth;
             end
         end
-        
-        
+                
         %% get location pics and extra text
-        LA=length(story_artworks);
         cnt_pic=0;
-        cnt_txt=0;
-        for jj=1:LA
+        cnt_txt=0;        
+        for jj=1:La
             nme=story_artworks{jj};
             % collect location pics
             art_template=[nme(1:end-4) '_*'];  %pic, note the underscore
             thisLoc_pth=[Loc_pth, ' ', art_template(1:4), '\'];
             loc_source=Scroll_ImageDirs(thisLoc_pth,art_template);
-            [~,ww]=size(loc_source);
-                for loc_i=1:ww
-                    cnt_pic=cnt_pic+1;
-                    Chapters(ch_i).Sections(sc_i).locations_names{cnt_pic,1}=char(loc_source(loc_i).filname);
-                    Chapters(ch_i).Sections(sc_i).locations_paths{cnt_pic,1}=char(loc_source(loc_i).dirname);
-                    Chapters(ch_i).Sections(sc_i).locations_types{cnt_pic,1}='L';
-                end
+            [~,Wloc]=size(loc_source);
+            for loc_i=1:Wloc
+                cnt_pic=cnt_pic+1;
+                Chapters(ch_i).Sections(sc_i).locations_names{cnt_pic,1}=char(loc_source(loc_i).filname);
+                Chapters(ch_i).Sections(sc_i).locations_paths{cnt_pic,1}=char(loc_source(loc_i).dirname);
+                Chapters(ch_i).Sections(sc_i).locations_types{cnt_pic,1}='L';
+                Chapters(ch_i).Sections(sc_i).locations_hasbox{cnt_pic,1}=0;
+            end
              %% check if a box story exists
              box_name=nme(1:end-4);
              text_template=[box_name '.txt'];  %txt, name identical to file name
              extratext_source=[DB_txt_pth,text_template];
-             if isfile(extratext_source);
+             hasbox=isfile(extratext_source);
+             Chapters(ch_i).Sections(sc_i).artworks_hasbox{jj,1}=1.0*hasbox;
+             if hasbox %a 'box' exists!'                   
                     cnt_txt=cnt_txt+1;
                     box_info=get_box_info(box_name,all_box_entries);
                     Chapters(ch_i).Sections(sc_i).extratext_titles{cnt_txt,1}={char(box_info.titel)};
@@ -169,12 +171,14 @@ for sc_i=1:L_sections
                     Chapters(ch_i).Sections(sc_i).extratext_paths{cnt_txt,1}={char(box_info.pathname)};
              end
         end
+        
     end    
 
     %% find related non-artwork images
     cd(scrollpath); story_extras=dir([ctx '*.jpg']); cd(curpth);
-    [wx,~]=size(story_extras);
-    for ix=1:wx
+    [Wx,~]=size(story_extras);
+    Chapters(ch_i).Sections(sc_i).extras_hasbox=repmat({0},Wx,1);
+    for ix=1:Wx
         Chapters(ch_i).Sections(sc_i).extras_names{ix,1}=story_extras(ix).name;
         Chapters(ch_i).Sections(sc_i).extras_paths{ix,1}=story_extras(ix).folder;
         Chapters(ch_i).Sections(sc_i).extras_types{ix,1}='X';
@@ -249,6 +253,7 @@ end
 NameList=[]; 
 DirList=[];
 TypeList=[];
+HasBoxList=[];
 ChapterList=[];
 ParagraphList=[];
 ParagraphTitleList=[];
@@ -259,31 +264,46 @@ for ch_i=1:L_Chapt
         ThisNameList=[];
         ThisDirList=[];
         ThisTypeList=[];
+        ThisHasBoxList=[];
 
-        %collect and sort per story   
-       if isfield(Chapters(ch_i).Sections(sc_i), 'extras_names');
-            ThisNameList=[ThisNameList ; Chapters(ch_i).Sections(sc_i).extras_names];
-            ThisDirList= [ThisDirList;   Chapters(ch_i).Sections(sc_i).extras_paths];
-            ThisTypeList= [ThisTypeList;   Chapters(ch_i).Sections(sc_i).extras_types];
-        end
-        if isfield(Chapters(ch_i).Sections(sc_i), 'artworks_names');
+        %collect and sort per story 
+       %extra figures
+       
+       
+        if isfield(Chapters(ch_i).Sections(sc_i), 'artworks_names')
             ThisNameList=[ThisNameList ; Chapters(ch_i).Sections(sc_i).artworks_names];
             ThisDirList= [ThisDirList;   Chapters(ch_i).Sections(sc_i).artworks_paths];
             ThisTypeList= [ThisTypeList;   Chapters(ch_i).Sections(sc_i).artworks_types];
+            ThisHasBoxList=[ThisHasBoxList; Chapters(ch_i).Sections(sc_i).artworks_hasbox];
         end
-        if isfield(Chapters(ch_i).Sections(sc_i), 'locations_names');
+        if isfield(Chapters(ch_i).Sections(sc_i), 'locations_names')
             ThisNameList=[ThisNameList ; Chapters(ch_i).Sections(sc_i).locations_names];
             ThisDirList= [ThisDirList;   Chapters(ch_i).Sections(sc_i).locations_paths];
             ThisTypeList= [ThisTypeList; Chapters(ch_i).Sections(sc_i).locations_types];
+            ThisHasBoxList=[ThisHasBoxList; Chapters(ch_i).Sections(sc_i).locations_hasbox];
         end
-        [ThisNameList,idx]=sort(ThisNameList);
-        ThisDirList=ThisDirList(idx);
-        ThisTypeList=ThisTypeList(idx);
+        [ThisNameList,sortidx]=sort(ThisNameList);
+        ThisDirList=ThisDirList(sortidx);
+        ThisTypeList=ThisTypeList(sortidx);
+        ThisHasBoxList=ThisHasBoxList(sortidx);
+        
+        %note: we put the extras in front per section
+        if isfield(Chapters(ch_i).Sections(sc_i), 'extras_names');
+            ThisNameList=[Chapters(ch_i).Sections(sc_i).extras_names; ThisNameList];
+            ThisDirList= [Chapters(ch_i).Sections(sc_i).extras_paths; ThisDirList];
+            ThisTypeList= [Chapters(ch_i).Sections(sc_i).extras_types; ThisTypeList];
+            ThisHasBoxList=[Chapters(ch_i).Sections(sc_i).extras_hasbox; ThisHasBoxList];
+        end
+        
+        %expand the list with the result of this section
         NameList=[NameList ; ThisNameList]; 
         DirList=[DirList ; ThisDirList];
-        TypeList=[TypeList ; ThisTypeList]; 
+        TypeList=[TypeList ; ThisTypeList];
+        HasBoxList=[HasBoxList; ThisHasBoxList];
+        
         LN=length(ThisNameList);
         disp([char(Chapters(ch_i).Sections(sc_i).story_name), '_aantal:' num2str(LN)]);
+        
         ChapterList=[ChapterList  ; ch_i+zeros(LN,1)];
         ParagraphList=[ParagraphList  ; sc_i+zeros(LN,1)];
         ParagraphTitleList=[ParagraphTitleList  ; repmat(Chapters(ch_i).Sections(sc_i).story_name, LN,1)];
@@ -293,10 +313,12 @@ end
 [NameList,uidx]=unique(NameList,'stable'); 
 DirList=DirList(uidx);
 TypeList=TypeList(uidx);
+HasBoxList=HasBoxList(uidx);
 ChapterList=ChapterList(uidx);
 ParagraphList=ParagraphList(uidx);
 ParagraphTitleList=ParagraphTitleList(uidx);
 
+OtherLists.hasboxstory=HasBoxList;
 OtherLists.chapter_numbers=ChapterList;
 OtherLists.paragraph_numbers=ParagraphList;
 OtherLists.paragraph_titles=ParagraphTitleList;

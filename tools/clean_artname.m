@@ -45,10 +45,11 @@ switch thistheme.story_code
         rmWords=[{'Kunst-In-DeParken-Apeldoorn'},...
                  {'Brand-BouwKunde-Delft'},...
                  {'0 Wackers3-Vorstman-LokatieAtelier'},...
-                 {'DelftDrawings-2011 Delft'}];
-             
-             
+                 {'DelftDrawings-2011 Delft'}];      
         rpWords=[{'KaP'},{'Bouwkunde'},{'WRV'},{'Delft'}];
+    case 'B_Aqm12'  
+        rmWords=[{'Vrij_Werk_Postkaarten_Kl'}, {'Sketch-Crawls-Sketchcrawl'}];
+        rpWords=[{''}, {'SC'}];
 end
 
 Lw=length(rmWords);

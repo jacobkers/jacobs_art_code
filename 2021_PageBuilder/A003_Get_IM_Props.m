@@ -27,6 +27,7 @@ if exist('OtherLists')
     IM_props.chapter_numbers=OtherLists.chapter_numbers(1:fils);  %index of related story
     IM_props.paragraph_numbers=OtherLists.paragraph_numbers(1:fils);  %index of related story
     IM_props.paragraph_titles=OtherLists.paragraph_titles(1:fils);  %index of related story
+    IM_props.hasboxstory=OtherLists.hasboxstory(1:fils);  %index of related story
 end    
 
 %% get non-DB 'IM' properties

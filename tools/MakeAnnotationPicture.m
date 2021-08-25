@@ -1,4 +1,4 @@
-function [pre_im,hh_out,cc_out]=MakeAnnotationPicture(hh_in,cc_in,annot,stripunits,orientation,modus,initval)
+function [pre_im,hh_out,cc_out]=MakeAnnotationPicture(hh_in,cc_in,annot,stripunits,orientation,modus,initval,extrainfo)
 %this function builds a number-picture from a specified number with a
 %specified height in pixels. JacobKers 2016. This number can then be used as a
 %black&white pixel mask to add numbers to a pixel map
@@ -17,7 +17,7 @@ if nargin < 2
     %orientation='horizontal';
     modus='calculate';
     modus='writetext';
-    tic
+    extrainfo.hasboxstory=1;
 end
 
 %generalize to text
@@ -40,30 +40,39 @@ pos=[1, -ceil(0.35*h0/2)];
 numberpic_width=Lstr;  
 numbered_field=ones(h0,ceil(w0*(numberpic_width)));
 if strcmp(modus, 'writetext')  %build real output
-         numbered_field = insertText(numbered_field,pos,...
+    switch extrainfo.hasboxstory
+        case 0,
+             numbered_field = insertText(numbered_field,pos,...
                        annot,...
-        'FontSize',ceil(0.9*h0/lnes), 'BoxOpacity',0.0,...
-        'AnchorPoint','LeftTop'); 
-        %imshow(numbered_field)
-        numbered_field =numbered_field(:,:,1);
+            'FontSize',ceil(0.9*h0/lnes), 'BoxOpacity',0.0,...
+            'AnchorPoint','LeftTop', 'TextColor','black'); 
+        case 1, 
+            numbered_field = insertText(numbered_field,pos,...
+                       annot,...
+            'FontSize',ceil(0.9*h0/lnes),...
+            'AnchorPoint','LeftTop', 'TextColor','black','BoxColor','yellow');
+    end
 end    
-
+[~,~,dd]=size(numbered_field);
 %build image meant to cover one strip unit
 switch orientation
     case 'horizontal'
         blanco=0*numbered_field+max(numbered_field(:));
-        [hb,wb]=size(blanco);
-        blanco_top=zeros(ceil(hb/10),wb)+max(numbered_field(:));
-        blanco_bot=zeros(ceil(hb/10),wb)+max(numbered_field(:));
+        [hb,wb,dd]=size(blanco);
+        blanco_top=zeros(ceil(hb/10),wb,dd)+max(numbered_field(:));
+        blanco_bot=zeros(ceil(hb/10),wb,dd)+max(numbered_field(:));
         pre_im=[blanco_top; numbered_field ; blanco_bot];       
     case 'vertical', 
         blanco=0*numbered_field+max(numbered_field(:));
-        [hb,wb]=size(blanco);
-        blanco_top=zeros(ceil(hb/5),wb)+max(numbered_field(:));
-        blanco_bot=zeros(ceil(hb/10),wb)+max(numbered_field(:));
-        numbered_field=[blanco_top; numbered_field ; blanco_bot];      
-        numbered_field=flipud((numbered_field)');
-        pre_im=numbered_field;
+        [hb,wb,dd]=size(blanco);
+        blanco_top=zeros(ceil(hb/5),wb,dd)+max(numbered_field(:));
+        blanco_bot=zeros(ceil(hb/10),wb,dd)+max(numbered_field(:));
+        numbered_field=[blanco_top; numbered_field ; blanco_bot];
+
+        for ii=1:dd
+            buf(:,:,ii)=flipud((numbered_field(:,:,ii))');
+        end
+        pre_im=buf;
 end
 if whitetop>0
     blanco=0*pre_im+max(pre_im(:));
@@ -99,15 +108,14 @@ switch modus
 end
 if nargin<2
     toc
-    fakim=100+ones(hh_in,cc_in);
+    fakim=100+ones(hh_in,cc_in,dd);
     switch modus
         case 'writetext'
             total_im=[pre_im fakim];
         case 'calculate'
             total_im=[zeros(hh_out,cc_out) fakim];
     end
-    
-    pcolor(flipud(double(total_im)));
+    imshow((double(total_im)));
     shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
 end
 

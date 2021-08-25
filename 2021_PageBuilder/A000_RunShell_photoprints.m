@@ -1,6 +1,6 @@
 function A000_RunShell_photoprints
 %run all main programns in specified order
-switch 11
+switch 12
     case 0, catname='ManualDir'; %use manual dir & DB_list 
     case 1, catname='Zutphen';  %use DB dir & DB_list 
     case 2, catname='Kenia';  %use DB dir & DB_list     
@@ -17,7 +17,7 @@ switch 11
     case 13,catname='DB040_Book_Quick';  %first book!
 end
 initval=A001_Get_initvals(catname);
-if 0, A002_getCatalogue(initval);end
-if 0, A003_Get_IM_Props(initval); end  %slow
-if 0, A004_Get_DB_Props_tune_IM_Props(initval); end
+if 1, A002_getCatalogue(initval);end
+if 1, A003_Get_IM_Props(initval); end  %slow
+if 1, A004_Get_DB_Props_tune_IM_Props(initval); end
 if 1, A010_FotoPrintMaker_RandomPicWalker(initval); end

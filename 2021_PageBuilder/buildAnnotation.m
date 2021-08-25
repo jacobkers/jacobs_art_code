@@ -6,6 +6,5 @@ if isfield(IM_props_thisim, 'paragraph_numbers')
 else
     annot_story=[];
 end
-
 annot={[annot_pg_imno, '-', annot_story]};
 dum=1;

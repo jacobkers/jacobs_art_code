@@ -130,7 +130,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
                 extrainfo.wasitsold=(strcmp(char(DB_props_thisim.Sold),'y'));               
                 extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units
                 extrainfo.RGB=[IM_props_thisim.Red IM_props_thisim.Green IM_props_thisim.Blue];
-                
+                extrainfo.hasboxstory=IM_props_thisim.hasboxstory{1};
                 %build annotation
                 annot=buildAnnotation(imno,pgi,DB_props_thisim,IM_props_thisim);
                 
@@ -180,9 +180,11 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     
     [rr,cc,~]=size(totalim);   
     close all;
-    totalpic = insertText(totalpic,[cc-pixperlane rr-3*pixperlane/4],...
-                           [num2str(pgi)],...
-       'FontSize',ceil(pixperlane/3), 'BoxOpacity',0.0);
+    pagelabel=['Jacob Kerssemakers - Blad ',num2str(pgi)];
+    labelposx=cc-3*pixperlane;
+    totalpic = insertText(totalpic,[labelposx rr-3*pixperlane/4],...
+                           pagelabel,...
+       'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
     totalim = uint8(round(totalpic - 1));    
     figure(2);   imshow(totalim); axis equal
     switch initval.quality

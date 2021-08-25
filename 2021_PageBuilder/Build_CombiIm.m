@@ -14,7 +14,7 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
     artim=Scale_it_cat(artim,10E6,targetheight);  %scale it   
     [rA,cA, ~]=size(artim); 
     %[labelim,~,~]=MakeNumberPicture(rA,cA,no,stripunits,'vertical','loadnumbers'); 
-    [labelim,~,~]=MakeAnnotationPicture(rA,cA,annot,stripunits,'vertical','writetext',initval); 
+    [labelim,~,~]=MakeAnnotationPicture(rA,cA,annot,stripunits,'vertical','writetext',initval,extrainfo); 
     labelim=Scale_it_cat(labelim,10E6,targetheight);  %scale it           
     [rL,cL,~]=size(labelim);
     label_width_in_stripunits=(cL/rL);
@@ -24,14 +24,14 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
     outim=zeros(rL,cL+cA,rgb2);
     for jj=1:3  %color
         if rgb2==3 
-            outim(:,:,jj)=[labelim  squeeze(artim(:,:,jj))];           
+            outim(:,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:,jj))];           
         else %BW
-            outim(:,:,jj)=[labelim  squeeze(artim(:,:))];
+            outim(:,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
             
         end
         if extrainfo.wasitsold  %add red dot
                 [rL,cL,~]=size(labelim);
-                outim(1:ceil(cL/2),ceil(cL*(1-1/2)):cL,2:3)=0;  
+                outim(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2:3)=0;  
         end
      end
 

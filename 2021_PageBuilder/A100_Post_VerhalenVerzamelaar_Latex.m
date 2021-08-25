@@ -16,7 +16,7 @@ function A100_Post_VerhalenVerzamelaar_Latex
 
 
 showit=1;
-max_page=10E6;  %to cut last partial page; be sure it is only filled with 'art' types
+max_page=54;  %to cut last partial page; be sure it is only filled with 'art' types
 
 %% 1) links
 %close all;
@@ -36,11 +36,11 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_8 strips\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeAugust_22_2021_22_52\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeAugust_13_2021_15_00\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeAugust_21_2021_13_21\'];
   
 end
 
@@ -155,6 +155,8 @@ for ch_i=1:L_Chapt
                 disp('\\'); 
             end
         end
+        disp('\\'); 
+        disp('\\'); 
          
         
         
@@ -313,10 +315,14 @@ if LN>0
     firstwork=char(namelist{1});
     %firstwork=clean_artname(firstwork, thistheme);
     firstdate=firstwork(1:10);
+    firstdate=clean_date(firstdate);
     
     lastwork=char(namelist{LN});
-    %lastwork=clean_artname(lastwork, thistheme);
+    
+    
     lastdate=lastwork(1:10);
+    lastdate=clean_date(lastdate);
+    
     timeslot=Replace_underscores([' van ', firstdate, ' tot ', lastdate]);
     artwork_lines_primary=[]; %line
     for ii=1:LN
