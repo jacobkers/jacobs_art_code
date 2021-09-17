@@ -5,23 +5,30 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
     artim=100+ones(80,800,3); 
     artim(:,:,1)=0;
     close all;
-    stripunits=0;
+    stripunits=1;
     annot='Fig.4.18-Hfst.5 '; 
     targetheight=165;
+    
     extrainfo.hasboxstory=1;
     extrainfo.wasitsold=1;
-    extrainfo.maxwidth=10000;
+    extrainfo.truesize_cm=[30 255];
+    extrainfo.technique='Oil/Acrylic';    
+    extainfo.type={'A'};
+    extrainfo.RGB=[195.95 175.72 166.31];
+    extrainfo.maxwidth=5;  %in stripunits!
+    
     end
     
     artim=Scale_it_cat(artim,10E6,targetheight);  %scale it   
     [rA,cA, ~]=size(artim); 
     %[labelim,~,~]=MakeNumberPicture(rA,cA,no,stripunits,'vertical','loadnumbers'); 
-    [labelim,~,~]=MakeAnnotationPicture(rA,cA,annot,stripunits,'vertical','writetext',initval,extrainfo); 
+    [labelim,~,~]=MakeAnnotationPicture(targetheight,annot,stripunits,'vertical','writetext',initval,extrainfo); 
     labelim=Scale_it_cat(labelim,10E6,targetheight);  %scale it           
     [rL,cL,~]=size(labelim);
     label_width_in_stripunits=(cL/rL);
     w_lim=extrainfo.maxwidth-label_width_in_stripunits;  %spare max room in stripunits
-    artim=check_oversize(artim,w_lim,stripunits,extrainfo);  %adapt if too long 
+    [artim,trueheightadapt_factor]=check_oversize(artim,w_lim,stripunits,extrainfo);  
+    %adapt artimage if too long; factor possibly needed for scalebar
     [rA,cA, rgb2]=size(artim); %re-check
     outim=zeros(rL,cL+cA,rgb2);
     for jj=1:3  %color
@@ -38,7 +45,7 @@ if nargin<4
     shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
 end
 
-function artim=check_oversize(artim,w_lim,stripunits,extrainfo);  
+function [artim,trueheightadapt_factor]=check_oversize(artim,w_lim,stripunits,extrainfo);  
 %adapt if too long 
 %wlim=max width in strip units
 %height picture=stripunits
@@ -60,7 +67,10 @@ if ww_eff>w_lim-0.5 %it will not fit at intended strip height
         topstrip(:,:,cLi)=extrainfo.RGB(cLi);
         botstrip(:,:,cLi)=extrainfo.RGB(cLi);
     end   
+
     artim=[topstrip; artim; botstrip];
+    [rr_stack, ~,~]=size(artim);
+    trueheightadapt_factor=rr_stack/hh;
     artim=Scale_it_cat(artim,10E6,hh);  %scale it to original height
 else artim=artim;
 end

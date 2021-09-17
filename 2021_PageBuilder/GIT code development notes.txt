@@ -11,8 +11,8 @@
 17-9 setting up for 'caption field'
 -check re-run --> ok
 -organize combi-im, annot
-
-
+-take too long images into account (use length for scale bar)
+-prepping to add technique color-code
 
 
 

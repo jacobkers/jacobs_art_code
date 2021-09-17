@@ -3,8 +3,6 @@ function [pre_im,hh_out,cc_out]=MakeNumberPicture(hh_in,cc_in,no,stripunits,orie
 %specified height in pixels. JacobKers 2016. This number can then be used as a
 %black&white pixel mask to add numbers to a pixel map
 
-
-
 whitetop=2;  %add extra whitespace (within one-strip height
 if nargin < 2
     hh_in=165;

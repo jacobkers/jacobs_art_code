@@ -1,4 +1,4 @@
-function [pre_im,hh_out,cc_out]=MakeAnnotationPicture(hh_in,cc_in,annot,stripunits,orientation,modus,initval,extrainfo)
+function [pre_im,hh_out,cc_out]=MakeAnnotationPicture(targetheight,annot,stripunits,orientation,modus,initval,extrainfo)
 %this function builds a grapical caption field
 %Jacob 2016-2021
 
@@ -6,17 +6,26 @@ Lstr=22;
 whitetop=0;  %add extra whitespace (within one-strip height
 if nargin < 2
     initval.numbersize=1*[40 90];
-    hh_in=350;
+    targetheight=350;
     cc_in=800;
     close all;
     stripunits=1;
-    annot=[{'Hfst.11.5-Fig.5.33'}];     
+    annot=[{'Fig.99.33 Hfst.11.5'}];     
     orientation='vertical';
     %orientation='horizontal';
     modus='calculate';
     modus='writetext';
+    
+    
     extrainfo.hasboxstory=1;
     extrainfo.wasitsold=1;
+    extrainfo.truesize_cm=[30 255];
+    extrainfo.technique='Oil/Acrylic';    
+    extainfo.type={'A'};
+    extrainfo.RGB=[195.95 175.72 166.31];
+
+    
+    
 end
 
 %generalize to text
@@ -36,6 +45,7 @@ lnes=1;
 % pos=[[1, -ceil(0.35*h0/2)];...
 %      [1, -ceil(0.35*h0/2)+1*h0/2]]; 
 pos=[1, -ceil(0.35*h0/2)];
+pos=[1, -ceil(0.35*h0/2)];
 numberpic_width=Lstr;  
 numbered_field=ones(h0,ceil(w0*(numberpic_width)));
 if strcmp(modus, 'writetext')  %build real output
@@ -43,13 +53,13 @@ if strcmp(modus, 'writetext')  %build real output
         case 0,
              numbered_field = insertText(numbered_field,pos,...
                        annot,...
-            'FontSize',ceil(0.9*h0/lnes), 'BoxOpacity',0.0,...
+            'FontSize',ceil(0.8*h0/lnes), 'BoxOpacity',0.0,...
             'AnchorPoint','LeftTop', 'TextColor','black'); 
         case 1, 
             numbered_field = insertText(numbered_field,pos,...
                        annot,...
-            'FontSize',ceil(0.9*h0/lnes),...
-            'AnchorPoint','LeftTop', 'TextColor','black','BoxColor','yellow');
+            'FontSize',ceil(0.8*h0/lnes),...
+            'AnchorPoint','LeftTop', 'TextColor','white','BoxColor','blue');
     end
 end    
 [~,~,dd]=size(numbered_field);
@@ -81,12 +91,27 @@ else
     pre_im_onestrip=pre_im;  
 end
 
-% if extrainfo.wasitsold  %add red dot
-%         [rL,cL,~]=size(labelim);
-%         outim(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2:3)=0;  
-% end
+%add red dot to top right
+ if extrainfo.wasitsold  
+         [rL,cL,~]=size(pre_im_onestrip);
+         pre_im_onestrip(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2:3)=0;  
+ end
+ 
+ %add scale bar
+ if ~isempty(extrainfo.truesize_cm)
+     
+ end
+ 
+ %add technique
+ if ~isempty(extrainfo.technique)
+     switch extrainfo.technique
+         
+     end    
+ end
+ 
+ 
 
-%add strips for multilanes
+%add strips for multi-lanes
 if stripunits>1
     blanco=0*pre_im_onestrip+max(pre_im_onestrip(:));
     blancostack=repmat(blanco, (stripunits-1),1);
@@ -103,19 +128,19 @@ end
 %%% under construction--------------------------
 switch modus
     case 'writetext' 
-        pre_im=Scale_it_cat(pre_im,10E6,hh_in);
+        pre_im=Scale_it_cat(pre_im,10E6,targetheight);
         pre_im=round(pre_im/max(pre_im(:)));
         [hh_out,cc_out,~]=size(pre_im);
         pre_im=uint8(255*pre_im - 1);
     case 'calculate'
         [hh_pre,cc_pre]=size(pre_im);
         pre_im=[];
-        scalar=hh_pre/hh_in;
+        scalar=hh_pre/targetheight;
         hh_out=round(hh_pre/scalar);
         cc_out=round(cc_pre/scalar);
 end
 if nargin<2
-    fakim=100+ones(hh_in,cc_in,dd);
+    fakim=100+ones(targetheight,cc_in,dd);
     fakim(:,:,1)=0;
     switch modus
         case 'writetext'

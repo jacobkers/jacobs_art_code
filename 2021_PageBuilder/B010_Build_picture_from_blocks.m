@@ -126,15 +126,18 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
             loadim=imread(strcat(dir1,'\',picname)); 
             [hh_im,ww_im,dd]=size(loadim);
             
+            %collect info to define caption field
             if initval.annotate  
                 %build annotation
                 annot=buildAnnotation(imno,pgi,DB_props_thisim,IM_props_thisim);  %build caption text
                 %add info to build graphics label
+                extrainfo.type=IM_props_thisim.types;
                 extrainfo.wasitsold=(strcmp(char(DB_props_thisim.Sold),'y'));               
                 extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units
                 extrainfo.RGB=[IM_props_thisim.Red IM_props_thisim.Green IM_props_thisim.Blue];
                 extrainfo.hasboxstory=IM_props_thisim.hasboxstory{1};
-                
+                extrainfo.truesize_cm=[DB_props_thisim.Height DB_props_thisim.Length];
+                extrainfo.technique=char(DB_props_thisim.Technique);
                 loadim= Build_CombiIm(annot,loadim,hh_im,Lanes_to_cover,extrainfo,initval);
             end
 
