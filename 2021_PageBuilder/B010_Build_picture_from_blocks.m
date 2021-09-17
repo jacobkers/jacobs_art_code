@@ -15,7 +15,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     else % optional batch re-run, just needs a name
         %get_info
         cur_path=pwd; cd ..; addpath([pwd, '\tools']);
-        cd ..; output_path=[pwd, '\matlab_art_output\2015_FotoPrints\Output\'];
+        cd ..; output_path=[pwd, '\matlab_art_output\2021_Verhalen\Output\'];
         cd(output_path);
         cat_in_path=uigetdir('.mat', 'Load re-run dir');
         cat_outname_path=[cat_in_path '_rerun\'];
@@ -78,7 +78,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
         line_halfwidth=0;
     end
     
-    %% place imags
+    %% place images
     [picno,~]=size(placelist);
    global_place_index_thispage=[];
     striplengths=DB_props.Lanes_to_cover.*IM_props.aspectratios;
@@ -126,13 +126,14 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
             loadim=imread(strcat(dir1,'\',picname)); 
             [hh_im,ww_im,dd]=size(loadim);
             
-            if initval.annotate                           
+            if initval.annotate  
+                %build annotation
+                annot=buildAnnotation(imno,pgi,DB_props_thisim,IM_props_thisim);  %build caption text
+                %add info to build graphics label
                 extrainfo.wasitsold=(strcmp(char(DB_props_thisim.Sold),'y'));               
                 extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units
                 extrainfo.RGB=[IM_props_thisim.Red IM_props_thisim.Green IM_props_thisim.Blue];
                 extrainfo.hasboxstory=IM_props_thisim.hasboxstory{1};
-                %build annotation
-                annot=buildAnnotation(imno,pgi,DB_props_thisim,IM_props_thisim);
                 
                 loadim= Build_CombiIm(annot,loadim,hh_im,Lanes_to_cover,extrainfo,initval);
             end

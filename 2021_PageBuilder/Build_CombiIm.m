@@ -1,12 +1,14 @@
 function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,initval)
     %build combined number%artwork
     if nargin < 2
-    artim=zeros(80,800,3); 
-    artim(:,:,3)=90;  %'sold'
+    initval.numbersize=1*[40 90];
+    artim=100+ones(80,800,3); 
+    artim(:,:,1)=0;
     close all;
     stripunits=0;
     annot='Fig.4.18-Hfst.5 '; 
     targetheight=165;
+    extrainfo.hasboxstory=1;
     extrainfo.wasitsold=1;
     extrainfo.maxwidth=10000;
     end
@@ -28,11 +30,7 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
         else %BW
             outim(:,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
             
-        end
-        if extrainfo.wasitsold  %add red dot
-                [rL,cL,~]=size(labelim);
-                outim(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2:3)=0;  
-        end
+        end    
      end
 
 if nargin<4

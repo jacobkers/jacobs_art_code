@@ -1,16 +1,24 @@
  next print:
 - meer technieken
 - probeer kleurkaders om figuren & legenda, idee: gemiddelde kleur van een hoofdstuk
-- maak ook een quicknote versie!
 - repic poppy paper,- rem 3928, 3828, 1937, 1965 e.a., 
 
-
-nog doen:
--semicolon achter 'Alerlei''
--minder wit '\\'
+-scale bars!
+-top page: titels, maten, tekst?
 
 
-23-8 finalization print 2
+
+17-9 setting up for 'caption field'
+-check re-run --> ok
+-organize combi-im, annot
+
+
+
+
+
+CAT0.0.1--------------------------------
+23-8 Version to Bro
+-finalization print 2
 -lots of small things
 
 

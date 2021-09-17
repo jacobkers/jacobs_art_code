@@ -1,10 +1,8 @@
 function [pre_im,hh_out,cc_out]=MakeAnnotationPicture(hh_in,cc_in,annot,stripunits,orientation,modus,initval,extrainfo)
-%this function builds a number-picture from a specified number with a
-%specified height in pixels. JacobKers 2016. This number can then be used as a
-%black&white pixel mask to add numbers to a pixel map
+%this function builds a grapical caption field
+%Jacob 2016-2021
 
 Lstr=22;
-
 whitetop=0;  %add extra whitespace (within one-strip height
 if nargin < 2
     initval.numbersize=1*[40 90];
@@ -18,6 +16,7 @@ if nargin < 2
     modus='calculate';
     modus='writetext';
     extrainfo.hasboxstory=1;
+    extrainfo.wasitsold=1;
 end
 
 %generalize to text
@@ -82,6 +81,10 @@ else
     pre_im_onestrip=pre_im;  
 end
 
+% if extrainfo.wasitsold  %add red dot
+%         [rL,cL,~]=size(labelim);
+%         outim(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2:3)=0;  
+% end
 
 %add strips for multilanes
 if stripunits>1
@@ -91,6 +94,11 @@ if stripunits>1
 else
     pre_im=pre_im_onestrip;
 end
+
+
+
+
+
 
 %%% under construction--------------------------
 switch modus
@@ -107,8 +115,8 @@ switch modus
         cc_out=round(cc_pre/scalar);
 end
 if nargin<2
-    toc
     fakim=100+ones(hh_in,cc_in,dd);
+    fakim(:,:,1)=0;
     switch modus
         case 'writetext'
             total_im=[pre_im fakim];
