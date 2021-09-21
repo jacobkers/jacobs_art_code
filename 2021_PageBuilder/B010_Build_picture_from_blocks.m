@@ -138,6 +138,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
                 extrainfo.hasboxstory=IM_props_thisim.hasboxstory{1};
                 extrainfo.truesize_cm=[DB_props_thisim.Height DB_props_thisim.Length];
                 extrainfo.technique=char(DB_props_thisim.Technique);
+                extrainfo.place=DB_props_thisim.Place;
                 loadim= Build_CombiIm(annot,loadim,hh_im,Lanes_to_cover,extrainfo,initval);
             end
 

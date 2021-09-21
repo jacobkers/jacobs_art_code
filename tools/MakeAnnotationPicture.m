@@ -1,4 +1,4 @@
-function [pre_im,hh_out,cc_out]=MakeAnnotationPicture(targetheight,annot,stripunits,orientation,modus,initval,extrainfo)
+function [pre_im,hh_out,cc_out,scalebar]=MakeAnnotationPicture(targetheight,art_width_pix,annot,stripunits,orientation,modus,initval,extrainfo)
 %this function builds a grapical caption field
 %Jacob 2016-2021
 
@@ -6,8 +6,8 @@ Lstr=22;
 whitetop=0;  %add extra whitespace (within one-strip height
 if nargin < 2
     initval.numbersize=1*[40 90];
-    targetheight=350;
-    cc_in=800;
+    targetheight=165;
+    art_width_pix=800;
     close all;
     stripunits=1;
     annot=[{'Fig.99.33 Hfst.11.5'}];     
@@ -15,17 +15,16 @@ if nargin < 2
     %orientation='horizontal';
     modus='calculate';
     modus='writetext';
-    
-    
+        
     extrainfo.hasboxstory=1;
     extrainfo.wasitsold=1;
     extrainfo.truesize_cm=[30 255];
     extrainfo.technique='Oil/Acrylic';    
-    extainfo.type={'A'};
-    extrainfo.RGB=[195.95 175.72 166.31];
-
-    
-    
+    extrainfo.type={'A'};
+    extrainfo.RGB=[195.95 175.72 166.31]; 
+    if ~isfield(extrainfo, 'trueheightadapt_factor')
+        extrainfo.trueheightadapt_factor=1;
+    end
 end
 
 %generalize to text
@@ -91,26 +90,12 @@ else
     pre_im_onestrip=pre_im;  
 end
 
+[rL,cL,~]=size(pre_im_onestrip);
 %add red dot to top right
- if extrainfo.wasitsold  
-         [rL,cL,~]=size(pre_im_onestrip);
+ if extrainfo.wasitsold          
          pre_im_onestrip(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2:3)=0;  
  end
  
- %add scale bar
- if ~isempty(extrainfo.truesize_cm)
-     
- end
- 
- %add technique
- if ~isempty(extrainfo.technique)
-     switch extrainfo.technique
-         
-     end    
- end
- 
- 
-
 %add strips for multi-lanes
 if stripunits>1
     blanco=0*pre_im_onestrip+max(pre_im_onestrip(:));
@@ -120,27 +105,52 @@ else
     pre_im=pre_im_onestrip;
 end
 
-
-
-
-
-
 %%% under construction--------------------------
 switch modus
-    case 'writetext' 
+    case 'writetext'        
+        %build scale bar
+         if ~isempty(extrainfo.truesize_cm)
+             [rp,cp,dp]=size(pre_im);
+             art_width_cm=extrainfo.truesize_cm(2);
+             pix_per_cm=art_width_pix/art_width_cm;
+             isart=strcmp(char(extrainfo.type),{'A'});
+             issize=art_width_cm>20;
+             L_unit=10; reps=floor(art_width_cm/6/L_unit);
+             L_bar=reps*L_unit;
+             if isart&issize&reps>0   
+                 scalebar_bw=(Make_scalebar(targetheight, stripunits,pix_per_cm,L_bar,L_unit)); 
+                 [rs,cs, ds]=size(scalebar_bw); %re-check
+                 cropit=min([cs ceil(art_width_pix/2)]);
+                 scalebar_bw=scalebar_bw(:,1:cropit);
+                 scalebar=repmat(scalebar_bw,1,1,dp);
+             else
+                 scalebar=[];
+             end
+         end
+
+         %add technique
+         if ~isempty(extrainfo.technique)
+             switch extrainfo.technique
+                  %UNDER CONSTRUCTION
+             end    
+         end
+        
+        %finalize
         pre_im=Scale_it_cat(pre_im,10E6,targetheight);
         pre_im=round(pre_im/max(pre_im(:)));
         [hh_out,cc_out,~]=size(pre_im);
         pre_im=uint8(255*pre_im - 1);
     case 'calculate'
-        [hh_pre,cc_pre]=size(pre_im);
+        [hh_pre,cc_pre,~]=size(pre_im);
         pre_im=[];
-        scalar=hh_pre/targetheight;
+        scalebar=[];
+        scalar=hh_pre/targetheight/stripunits;
         hh_out=round(hh_pre/scalar);
         cc_out=round(cc_pre/scalar);
 end
+
 if nargin<2
-    fakim=100+ones(targetheight,cc_in,dd);
+    fakim=100+ones(targetheight,art_width_pix,dd);
     fakim(:,:,1)=0;
     switch modus
         case 'writetext'
@@ -152,3 +162,20 @@ if nargin<2
     shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
 end
 
+ function  scalebar=Make_scalebar(targetheight,stripunits,pix_per_cm,Lcm,units);
+     %L,units in cm
+     Lpix=round(Lcm*pix_per_cm);     
+     Lpix_units=round(units*pix_per_cm);
+     Wpix=round(max([1 ceil(targetheight/stripunits/20)]));
+     Wpix_str=round(max([1 Lpix_units/100]));
+     reps=ceil(Lcm/(2*units));  %scale bar
+     yinyang=[zeros(Wpix,Lpix_units) zeros(Wpix,Lpix_units)+254];
+     scalebar=repmat(yinyang,1,reps,1);
+     [~,Ls,~]=size( scalebar);
+     if 0      Lc=min([Ls Lpix]); else
+               Lc=Ls; 
+     end
+     scalebar=[zeros(Wpix_str,Lc);scalebar(:,1:Lc,:);zeros(Wpix_str,Lc)];  
+     scalebar(1:end,1,:)=0; 
+     scalebar(1:end,end,:)=0;
+     dum=1;
