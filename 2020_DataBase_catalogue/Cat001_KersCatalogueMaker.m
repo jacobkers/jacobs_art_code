@@ -10,7 +10,7 @@ function Cat001_KersCatalogueMaker
 
 close all; clc; clear all
 
-catalogue='All_Screen1';
+catalogue='Bolwerck';
 
 initval=Cat000_CatalogueConfigs(catalogue);
 [Headers,catnumbers_sel,catstrings_sel,ori_row_indices,entries]=Cat100_GetSelectedCatalogue(initval);
@@ -137,7 +137,8 @@ function outim= Build_CombiIm(strip_im,artim,stripunits,initval,ii,extrainfo)
     %build combined number%artwork
     [rws,~]=size(strip_im);
     artim=Scale_it_cat(artim,10E6,rws);  %scale it 
-    labelim=MakeNumberPicture(artim,ii,stripunits,'vertical');            
+    [hh_in,cc_in,dd_in]=size(artim);
+    labelim=MakeNumberPicture(hh_in,cc_in,ii,stripunits,'horizontal','loadnumbers',initval);            
     labelim=Scale_it_cat(labelim,10E6,rws);  %scale it
     if initval.blanklabels, %erase label number
         labelim=initval.spacecolor+0*labelim;

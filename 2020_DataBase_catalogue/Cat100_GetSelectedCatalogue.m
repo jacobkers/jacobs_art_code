@@ -86,7 +86,7 @@ artnamelist=(fullartfilenamelist(2,:))';
 %           sortcol=Lanes(row_candidates);
 %          [vals,idxes]=sort(sortcol,'descend');
 %          row_candidates=row_candidates(idxes);
- case 18 %Kunsthal
+ case 18 %Beatrix
          col_Beatrix=find(strcmp(Headers,'Beatrix')); %identify type column
          Expo_Beatrix=catnumbers(1:end,col_Beatrix);
          row_candidates=find(Expo_Beatrix>=1);
@@ -94,6 +94,12 @@ artnamelist=(fullartfilenamelist(2,:))';
          row_candidates=row_candidates(idxes);
   case 19 %Kenia
          row_candidates=find((strcmp(entries.Place,'Kenia')&strcmp(entries.Sold,'y')));
+  case 20 %Bolwerck
+         col_Bolwerck=find(strcmp(Headers,'Bolwerck')); %identify type column
+         Expo_Bolwerck=catnumbers(1:end,col_Bolwerck);
+         row_candidates=find(Expo_Bolwerck>=1);
+         sortcol=entries.Height(row_candidates); [vals,idxes]=sort(sortcol,'descend');
+         row_candidates=row_candidates(idxes);
  end
  
  LC=length(row_candidates);

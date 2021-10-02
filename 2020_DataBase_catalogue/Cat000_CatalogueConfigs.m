@@ -46,6 +46,8 @@ switch catalogue
          initval.striplength=ceil(17*initval.stripwidth);   %2000;  64 fits nice
      case 'Kenia',            initval.buildcatno=19; 
          initval.striplength=ceil(17*initval.stripwidth);   %2000;  64 fits nice
+     case 'Bolwerck',            initval.buildcatno=20; 
+         initval.striplength=ceil(17*initval.stripwidth);   %2000;  64 fits nice
 end
 
 function initval=Add_defaults(initval);

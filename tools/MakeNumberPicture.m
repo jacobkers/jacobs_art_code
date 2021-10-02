@@ -54,7 +54,7 @@ end
 
 
 Lno=length(decimalarray);
-numberpic_width=4;  %digits
+numberpic_width=1;  %digits
 numbered_field=ones(h0,ceil(w0*(numberpic_width)));
 for ii=1:Lno
     switch modus
