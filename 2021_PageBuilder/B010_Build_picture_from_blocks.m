@@ -183,13 +183,35 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
         end
     end
     
+    
+    %finalize
     [rr,cc,~]=size(totalim);   
     close all;
+    %write legenda
+    scalebar=Make_scalebar(pixperlane,1,10,100,10);
+    [rs,cs,~]=size(scalebar);
+    
+    scalebarx=round(0.5*pixperlane);
+    scalebary=rr-1*pixperlane/2;
+    totalpic(scalebary:scalebary+rs-1, scalebarx:scalebarx+cs-1,:)=repmat(scalebar,1,1,3);
+    totalpic = insertText(totalpic,[scalebarx, rr-3*pixperlane/4],...
+                           '10 cm',...
+       'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
+    
+   totalpic = insertText(totalpic,[scalebarx+cs, scalebary],...
+                           '1m',...
+       'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
+    
+    
+    %write pagelabel
     pagelabel=['Jacob Kerssemakers - Blad ',num2str(pgi)];
     labelposx=cc-3*pixperlane;
-    totalpic = insertText(totalpic,[labelposx rr-3*pixperlane/4],...
+    labelposy=rr-3*pixperlane/4;
+    totalpic = insertText(totalpic,[labelposx, labelposy],...
                            pagelabel,...
        'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
+   
+   %finalize
     totalim = uint8(round(totalpic - 1));    
     figure(2);   imshow(totalim); axis equal
     switch initval.quality

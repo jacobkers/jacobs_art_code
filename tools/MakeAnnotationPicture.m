@@ -114,9 +114,17 @@ switch modus
              art_width_cm=extrainfo.truesize_cm(2);
              pix_per_cm=art_width_pix/art_width_cm;
              isart=strcmp(char(extrainfo.type),{'A'});
-             issize=art_width_cm>20;
-             L_unit=10; reps=floor(art_width_cm/6/L_unit);
-             L_bar=reps*L_unit;
+             
+             %build the scalebar
+             issize=art_width_cm>20;  %no scale bar for small work
+             
+             L_unit=10; %in cm
+             
+             reps_default=floor(art_width_cm/6/L_unit); %default length
+             if reps_default>0, reps=reps_default; else reps=1;end; %lower limit
+             L_bar=reps*L_unit;  %in cm
+             
+             if L_bar>art_width_cm/2; L_bar=0;end  %no bar for small works
              if isart&issize&reps>0   
                  scalebar_bw=(Make_scalebar(targetheight, stripunits,pix_per_cm,L_bar,L_unit)); 
                  [rs,cs, ds]=size(scalebar_bw); %re-check
@@ -162,20 +170,4 @@ if nargin<2
     shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
 end
 
- function  scalebar=Make_scalebar(targetheight,stripunits,pix_per_cm,Lcm,units);
-     %L,units in cm
-     Lpix=round(Lcm*pix_per_cm);     
-     Lpix_units=round(units*pix_per_cm);
-     Wpix=round(max([1 ceil(targetheight/stripunits/20)]));
-     Wpix_str=round(max([1 Lpix_units/100]));
-     reps=ceil(Lcm/(2*units));  %scale bar
-     yinyang=[zeros(Wpix,Lpix_units) zeros(Wpix,Lpix_units)+254];
-     scalebar=repmat(yinyang,1,reps,1);
-     [~,Ls,~]=size( scalebar);
-     if 0      Lc=min([Ls Lpix]); else
-               Lc=Ls; 
-     end
-     scalebar=[zeros(Wpix_str,Lc);scalebar(:,1:Lc,:);zeros(Wpix_str,Lc)];  
-     scalebar(1:end,1,:)=0; 
-     scalebar(1:end,end,:)=0;
-     dum=1;
+ 

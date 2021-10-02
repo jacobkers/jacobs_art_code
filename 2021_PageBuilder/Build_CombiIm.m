@@ -2,7 +2,7 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
     %build combined number%artwork
     if nargin < 2
         
-    extrainfo.truesize_cm=[30 400];
+    extrainfo.truesize_cm=[30 55];
     initval.numbersize=1*[40 90];
     artim=100+ones(extrainfo.truesize_cm(1),extrainfo.truesize_cm(2),3); 
     artim(:,:,1)=0;
@@ -13,14 +13,15 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
     
     extrainfo.hasboxstory=1;
     extrainfo.wasitsold=1;
-    extrainfo.place='Amsterdam';
+    extrainfo.place='Rottum';
     extrainfo.technique='Oil/Acrylic';    
     extrainfo.type={'A'};
     extrainfo.RGB=[195.95 175.72 166.31];
-    extrainfo.maxwidth=100;  %in stripunits!    
+    extrainfo.maxwidth=5;  %in stripunits!    
     end
     
-    artim=Scale_it_cat(artim,10E6,targetheight);  %scale it    
+    artim=Scale_it_cat(artim,10E6,targetheight);  %scale it 
+    
     [~,cA,~]=size(artim);
     %pre-check size taken by label image
     [~, rL,cL,~]=MakeAnnotationPicture(targetheight,cA,annot,stripunits,'vertical','calculate',initval,extrainfo);  
@@ -47,35 +48,54 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
             outim(:,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
                    end    
     end
+    [rout,cout, ~]=size(outim); %re-check
     
     %% add info
     isart=strcmp(char(extrainfo.type),{'A'});
-    issize=min(extrainfo.truesize_cm)>20;
-    isscaled=~isempty(scalebar)
+    issize=extrainfo.truesize_cm(2)>20;
+    isscaled=~isempty(scalebar);
     if isart&issize&isscaled
         stripheight=round(targetheight/stripunits); %in pixels
         %1) paste size_text
         pos_sizetext=[cL, rA];
-        txt_fnt=min([3*rs 200]);
+        txt_fnt=round(min([2*rs 200]));
         true_size_str=[num2str(extrainfo.truesize_cm(1)), 'x'... 
                        num2str(extrainfo.truesize_cm(2))];
         outim = insertText(outim,pos_sizetext,...
                        true_size_str,...
             'FontSize',txt_fnt, 'BoxOpacity',0.0,...
-            'AnchorPoint','LeftBottom', 'TextColor','black');  
-        %paste scalebar
-        shift=0.9*stripheight;  
-        ypos=rL-2*rs+1;
-        xpos=cL+shift;
-        outim(ypos:ypos-1+rs,xpos:xpos+cs-1,:)=scalebar;
+            'AnchorPoint','LeftBottom', 'TextColor','blue');  
         
-        %paste place
-        txt_L=length(extrainfo.place);
-        pos_place=[cL+cs+1.1*shift,rA];
-        outim = insertText(outim,pos_place,...
-                       extrainfo.place,...
-            'FontSize',txt_fnt, 'BoxOpacity',0.0,...
-            'AnchorPoint','LeftBottom', 'TextColor','black');   
+        
+        %paste scalebar, if it fits
+         %check that scalebar doe not exceed 0.9*imagelength
+        shift=0.5*stripheight;  
+        ypos=rL-2*rs+1;
+        xpos_startbar=cL+shift;
+        spaceforbar=floor(0.9*cout-xpos_startbar);
+        if spaceforbar>=cs
+             xpos_endbar=xpos_startbar+cs-1;
+        else
+            xpos_endbar=xpos_startbar+spaceforbar-1;
+            scalebar=scalebar(:,1:spaceforbar,:);
+        end
+        
+       
+        
+        outim(ypos:ypos-1+rs,xpos_startbar:xpos_endbar,:)=scalebar;
+        
+        %paste location-text if space allows
+        txt_L=length(extrainfo.place);  %in letters
+        txt_L_pts=0.7*txt_fnt*txt_L;  %estimate
+        startpos_loc=cL+cs+1.1*shift;
+        endpos_txt=startpos_loc+txt_L_pts;
+        if endpos_txt<cout
+            pos_place=[startpos_loc,rA];
+            outim = insertText(outim,pos_place,...
+                           extrainfo.place,...
+                'FontSize',txt_fnt, 'BoxOpacity',0.0,...
+                'AnchorPoint','LeftBottom', 'TextColor','blue');
+        end
     end
 
 if nargin<4
