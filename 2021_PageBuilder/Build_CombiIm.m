@@ -15,12 +15,17 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
     extrainfo.wasitsold=1;
     extrainfo.place='Rottum';
     extrainfo.technique='Oil/Acrylic';    
-    extrainfo.type={'A'};
+    extrainfo.type={'X'};
     extrainfo.RGB=[195.95 175.72 166.31];
     extrainfo.maxwidth=5;  %in stripunits!    
     end
     
     artim=Scale_it_cat(artim,10E6,targetheight);  %scale it 
+    
+    if strcmp(char(extrainfo.type),'X')
+        edge_width=8;
+        artim=add_borderline(artim,edge_width);       
+    end
     
     [~,cA,~]=size(artim);
     %pre-check size taken by label image
@@ -69,7 +74,7 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
         
         %paste scalebar, if it fits
          %check that scalebar doe not exceed 0.9*imagelength
-        shift=0.5*stripheight;  
+        shift=0.6*stripheight;  
         ypos=rL-2*rs+1;
         xpos_startbar=cL+shift;
         spaceforbar=floor(0.9*cout-xpos_startbar);
@@ -134,3 +139,15 @@ if ww_eff>w_lim-0.5 %it will not fit at intended strip height
 else artim=artim;
 end
     
+
+
+function artim=add_borderline(artim,edge_width)
+artim(1:edge_width,:,1)=255; %top
+artim(end-edge_width+1:end,:,1)=255; %bot
+artim(:,end-edge_width+1:end,1)=255; %right
+artim(:,1:edge_width,1)=255; %left
+
+artim(1:edge_width,:,2:3)=0; %top
+artim(end-edge_width+1:end,:,2:3)=0; %bot
+artim(:,end-edge_width+1:end,2:3)=0; %right
+artim(:,1:edge_width,2:3)=0; %left
