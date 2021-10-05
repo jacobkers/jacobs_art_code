@@ -14,16 +14,17 @@ if nargin < 2
     orientation='vertical';
     %orientation='horizontal';
     modus='calculate';
-    modus='writetext';
-        
-    extrainfo.hasboxstory=1;
-    extrainfo.wasitsold=1;
-    extrainfo.truesize_cm=[30 255];
-    extrainfo.technique='Oil/Acrylic';    
-    extrainfo.type={'A'};
-    extrainfo.RGB=[195.95 175.72 166.31]; 
-    if ~isfield(extrainfo, 'trueheightadapt_factor')
-        extrainfo.trueheightadapt_factor=1;
+    %modus='writetext';
+    if  strcmp(modus, 'writetext')  %build real output    
+        extrainfo.hasboxstory=1;
+        extrainfo.wasitsold=1;
+        extrainfo.truesize_cm=[30 255];
+        extrainfo.technique='Oil/Acrylic';    
+        extrainfo.type={'A'};
+        extrainfo.RGB=[195.95 175.72 166.31]; 
+        if ~isfield(extrainfo, 'trueheightadapt_factor')
+            extrainfo.trueheightadapt_factor=1;
+        end
     end
 end
 
@@ -91,10 +92,13 @@ else
 end
 
 [rL,cL,~]=size(pre_im_onestrip);
-%add red dot to top right
- if extrainfo.wasitsold          
-         pre_im_onestrip(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2:3)=0;  
- end
+
+if strcmp(modus, 'writetext')  %build real output
+    %add red dot to top right
+     if extrainfo.wasitsold          
+             pre_im_onestrip(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2:3)=0;  
+     end
+end
  
 %add strips for multi-lanes
 if stripunits>1
@@ -136,13 +140,6 @@ switch modus
              end
          end
 
-         %add technique
-         if ~isempty(extrainfo.technique)
-             switch extrainfo.technique
-                  %UNDER CONSTRUCTION
-             end    
-         end
-        
         %finalize
         pre_im=Scale_it_cat(pre_im,10E6,targetheight);
         pre_im=round(pre_im/max(pre_im(:)));

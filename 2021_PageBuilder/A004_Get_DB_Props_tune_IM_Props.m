@@ -32,6 +32,9 @@ DB_props.Lanes_to_cover=try_lanes; %limit
 %esquence adapts affective image size to that with number label included. 
 %Apply this change after setting placement order list and just before placement to get the definite index numbers
 IM_props=Adapt_labeled_artimage_sizes(IM_props,DB_props,initval);
+
+
+ADAPT THIS SO IT IS ONLY DONE ONCE
 save([initval.outpath 'ImageProps.mat'],'NameList','IM_props','DB_props','-append');
 disp('DB_done');
 
