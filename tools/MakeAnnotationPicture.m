@@ -149,9 +149,10 @@ switch modus
         [hh_pre,cc_pre,~]=size(pre_im);
         pre_im=[];
         scalebar=[];
-        scalar=hh_pre/targetheight/stripunits;
+        scalar=stripunits*hh_pre/targetheight;
         hh_out=round(hh_pre/scalar);
         cc_out=round(cc_pre/scalar);
+        dum=1;
 end
 
 if nargin<2

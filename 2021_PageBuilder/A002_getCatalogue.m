@@ -20,6 +20,15 @@ switch initval.catalogue_type
            
 end
 
+%shorten selection
+
+if initval.shortset<length(NameList)
+    NameList=NameList(1:initval.shortset);
+    DirList=DirList(1:initval.shortset);
+    TypeList=TypeList(1:initval.shortset);
+    OtherLists=structAdapt(OtherLists, 1:initval.shortset);
+end
+
 %% save the file sources for later use
 save([initval.outpath, 'ImageProps.mat'],'NameList', 'DirList', 'TypeList');
 if exist('OtherLists') 
@@ -146,8 +155,9 @@ dum=1;
                     (strcmp(entries.Type,'assembly')&(entries.Ranking>2))|...  
                     (strcmp(entries.Type,'tableau') &(entries.Ranking>2))|...
                     (strcmp(entries.Type,'sections')&(entries.Ranking>2)));
-             end 
-             NameList=entries.FileNames(row_candidates);
+             end                          
+             
+             NameList=entries.FileNames(row_candidates(1:cropit));
              LN=length(NameList);
              DirList=repmat([{initval.inpath}],LN,1);
              TypeList=repmat([{'A'}],LN,1);  %all art pics

@@ -2,7 +2,7 @@ function initval=A001_Get_initvals(catname);
 
 
 %% runtime settings
-initval.shortset=10E6;
+initval.shortset=20;
 initval.buildpages=1;
 switch 2
     case 1, initval.block_choice='tiles';
@@ -54,6 +54,9 @@ switch catname
         initval.inpath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\LandScapeStock\';     
     case 'QuickNotes', initval.handsize=200;  
 end
+
+%adapt for testing
+initval.handsize=min([initval.shortset-1 initval.handsize]);
 
 initval.catalogue=catname;
 initval.catalogue_type=cat_type;
