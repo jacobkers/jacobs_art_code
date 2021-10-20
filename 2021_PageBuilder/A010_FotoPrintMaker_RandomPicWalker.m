@@ -12,8 +12,10 @@ for vv=1:reps  %repeats to select the nicest one
     close all 
     %collect the initial stock
     runsettings=[];
-    PlacedPerPage=struct('PageIndices',{[]},...
-                         'NameList',{[]});
+    PlacedPerPage=struct(   'PageIndices',{[]},...
+                            'PageNos_num',{[]},...
+                            'FigNos_num',{[]},...
+                            'NameList',{[]});
     
     workset=worksetSetup(initval); 
     pg=0;
@@ -49,15 +51,19 @@ for vv=1:reps  %repeats to select the nicest one
         disp(['not_placed:', num2str(length(workset.not_placed.NameList))]);
         
         L_nms=length(workset.placed.NameList);
-        PageIndices=[];
+        PageIndices=[];    
+        PageNo_num=[];
+        FigNo_num=[];
         for ni=1:L_nms;
             PageIndices=[PageIndices ;  {[num2str(pg) '.' num2str(ni)]}];
+            PageNo_num(ni,1)=pg;
+            FigNo_num(ni,1)=ni;
         end
-        PlacedPerPage.NameList=[PlacedPerPage.NameList ; workset.placed.NameList];
+        PlacedPerPage.NameList=   [PlacedPerPage.NameList ;    workset.placed.NameList];
         PlacedPerPage.PageIndices=[PlacedPerPage.PageIndices ; PageIndices];
-        
-       
-        
+        PlacedPerPage.PageNos_num=[PlacedPerPage.PageNos_num ; PageNo_num];
+        PlacedPerPage.FigNos_num= [PlacedPerPage.FigNos_num;   FigNo_num];
+             
         %% build the page!
         if initval.buildpages
         [ArtDesign.PlacedImages,~]=size(placelist);

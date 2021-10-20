@@ -1,8 +1,8 @@
 function initval=A001_Get_initvals(catname);
 
-
+initval.versionname='Catalogus 0.0.2';
 %% runtime settings
-initval.shortset=20;
+initval.shortset=20E6;
 initval.buildpages=1;
 switch 2
     case 1, initval.block_choice='tiles';

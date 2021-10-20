@@ -184,32 +184,49 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     end
     
     
-    %finalize
+    %% finalize the page with annotations etc---------------------------------------------
     [rr,cc,~]=size(totalim);   
     close all;
-    %write legenda
-    scalebar=Make_scalebar(pixperlane,1,10,100,10);
-    [rs,cs,~]=size(scalebar);
     
-    scalebarx=round(0.5*pixperlane);
-    scalebary=rr-1*pixperlane/2;
-    totalpic(scalebary:scalebary+rs-1, scalebarx:scalebarx+cs-1,:)=repmat(scalebar,1,1,3);
-    totalpic = insertText(totalpic,[scalebarx, rr-3*pixperlane/4],...
-                           '10 cm',...
-       'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
-    
-   totalpic = insertText(totalpic,[scalebarx+cs, scalebary],...
-                           '1m',...
-       'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
+    % LEFT side
     
     
+
     %write pagelabel
-    pagelabel=['Jacob Kerssemakers - Blad ',num2str(pgi)];
-    labelposx=cc-3*pixperlane;
+    pagelabel=['Jacob Kerssemakers ',initval.versionname,' - Blad ',num2str(pgi)];
+   
+    labelposx=round(0.5*pixperlane);
     labelposy=rr-3*pixperlane/4;
     totalpic = insertText(totalpic,[labelposx, labelposy],...
                            pagelabel,...
        'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
+   
+   %write places on this page
+    Places_text=Build_places_text(DB_props,placed);
+    placesposx=round(0.5*pixperlane);;
+    placesposy=rr-2*pixperlane/4;
+    totalpic = insertText(totalpic,[placesposx, placesposy],...
+                           Places_text,...
+       'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
+   
+   %RIGHT side
+    %write scalebar&legenda
+    scalebar=Make_scalebar(pixperlane,1,10,100,10);
+    [rs,cs,~]=size(scalebar);    
+    
+    scalebarx= cc-4*pixperlane;;    
+    
+    scalebary=rr-1*pixperlane/2;
+    totalpic(scalebary:scalebary+rs-1, scalebarx:scalebarx+cs-1,:)=repmat(scalebar,1,1,3);
+    totalpic = insertText(totalpic,[scalebarx, rr-3*pixperlane/4],...
+                           '10 cm',...
+       'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);   
+    totalpic = insertText(totalpic,[scalebarx+cs, scalebary],...
+                           '1m',...
+       'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
+   
+   
+   
    
    %finalize
     totalim = uint8(round(totalpic - 1));    

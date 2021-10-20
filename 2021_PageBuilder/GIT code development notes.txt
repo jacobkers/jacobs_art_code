@@ -1,10 +1,18 @@
  next print:
-- meer technieken
-- probeer kleurkaders om figuren & legenda, idee: gemiddelde kleur van een hoofdstuk
+ idee: gemiddelde kleur van een hoofdstuk
 - repic poppy paper,- rem 3928, 3828, 1937, 1965 e.a., 
 
--scale bars!
--top page: titels, maten, tekst?
+v0.0.3
+-try whitespace
+-text: add the stats (#paintings, lengths, area)
+
+v0.0.2
+-sorteer works by figure no.
+
+20-10
+-A10: added storage of numeric pages and figure numbers
+for sorting later on
+-A100 use these numbers to sort (plus handle non-paced ims)
 
 
 

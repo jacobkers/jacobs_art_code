@@ -16,7 +16,7 @@ function A100_Post_VerhalenVerzamelaar_Latex
 
 
 showit=1;
-max_page=54;  %to cut last partial page; be sure it is only filled with 'art' types
+max_page=53;  %to cut last partial page; be sure it is only filled with 'art' types
 
 %% 1) links
 %close all;
@@ -36,7 +36,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeAugust_22_2021_22_52\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_Print3_V0.0.2\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -65,9 +65,15 @@ disp('\usepackage[framemethod=TikZ]{mdframed}');
 %disp('\usepackage{lscape}');
 %disp('\usepackage{multicol}');
 disp('\setlength{\columnsep}{1cm}');
-disp('\title{\Huge Cat0.0.1 Verslag}');
+
+
+
+disp('\title{\Huge Catalogus 0.0.2}');
 disp('\author{\Large Jacob Kerssemakers }');
-disp('\date{Augustus 2021}');
+disp('\date{Oktober 2021}');
+
+
+
 disp('\renewcommand*\contentsname{Inhoud}');
 disp('\renewcommand*\chaptername{Hoofdstuk}');
 disp('\usepackage{natbib}');
@@ -315,25 +321,40 @@ if LN>0
     firstwork=char(namelist{1});
     %firstwork=clean_artname(firstwork, thistheme);
     firstdate=firstwork(1:10);
-    firstdate=clean_date(firstdate);
-    
+    firstdate=clean_date(firstdate);   
     lastwork=char(namelist{LN});
-    
-    
     lastdate=lastwork(1:10);
-    lastdate=clean_date(lastdate);
-    
+    lastdate=clean_date(lastdate);   
     timeslot=Replace_underscores([' van ', firstdate, ' tot ', lastdate]);
     artwork_lines_primary=[]; %line
+    %first, find the figure numbers for this page
+    fig_nos_per_page=[];
+    page_nos_per_page=[];
+    if 1
     for ii=1:LN
+        idx1=find(strcmp(namelist{ii}, PlacedPerPage.NameList));
+        if ~isempty(idx1)
+            fig_nos_per_page(ii,1)=PlacedPerPage.FigNos_num(idx1);
+            page_nos_per_page(ii,1)=PlacedPerPage.PageNos_num(idx1);
+        else
+            fig_nos_per_page(ii,1)=NaN; %not placed
+            page_nos_per_page(ii,1)=NaN;
+        end
+    end
+    fullfigno=page_nos_per_page+fig_nos_per_page/1000;
+    [total_sorted,listorder]=sort(fullfigno);
+    end
+    for ii_nonsort=1:LN
+        ii=listorder(ii_nonsort);
         artname=char(namelist{ii}); 
         artname_short=artname(12:end-4);
         artname_short=clean_artname(artname_short, thistheme);
         artname_date=Replace_underscores(artname(1:7));
-        %get figure number
-        idx1=find(strcmp(namelist{ii}, PlacedPerPage.NameList));
-        artname_figno=char(PlacedPerPage.PageIndices(idx1));
         
+        %get figure number (it can be empty)
+        idx1=find(strcmp(namelist{ii}, PlacedPerPage.NameList));
+        
+        artname_figno=char(PlacedPerPage.PageIndices(idx1));
         page_no=round(str2num(artname_figno));
         if page_no<=max_page  %cut last partial page if wished
             %get DB properties
