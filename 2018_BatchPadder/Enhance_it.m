@@ -49,13 +49,16 @@ switch enhanceoption
     case 'WhiteEdges';
         for jj=1:dd  
             %1 lift image until edge is bright
+            whitelimit=0.99;
             plane=255*(outim(:,:,jj)-colormin)/(colormax-colormin);  
-            edge_value=Get_edge_color(plane);
+            edge_value=Get_edge_color(plane,whitelimit);
             enhanceim(:,:,jj)=plane-edge_value+255;
         end  
     case 'MaxContrast'; 
-        for jj=1:dd , 
-            enhanceim(:,:,jj)=0+255*(outim(:,:,jj)-colormin)/(colormax-colormin); 
+        for jj=1:dd 
+            pushdarklow=1.1;;
+            colormin_adapt=round(pushdarklow*colormin);
+            enhanceim(:,:,jj)=0+255*(outim(:,:,jj)-colormin_adapt)/(colormax-pushdarklow*colormin_adapt); 
         end    
     case 'DarkEdges'; 
         for jj=1:dd , 
@@ -84,7 +87,7 @@ for jj=1:dd
     %lo med hi 95%
 end
 
-function edge_value=Get_edge_color(plane);
+function edge_value=Get_edge_color(plane,whitelimit);
 
 [rr,cc]=size(plane);
 top=plane(1,:);
@@ -92,6 +95,6 @@ bot=plane(rr,:);
 left=plane(:,1);
 right=plane(:,cc);
 brightrow=sort([top bot left' right']);
-val_idx=round(0.97*length(brightrow));  %95% and higher is white
+val_idx=round(whitelimit*length(brightrow));  %95% and higher is white
 edge_value=brightrow(val_idx);
 dum=1;

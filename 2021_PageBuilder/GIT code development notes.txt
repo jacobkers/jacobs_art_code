@@ -2,7 +2,7 @@
  idee: gemiddelde kleur van een hoofdstuk
 - repic poppy paper,- rem 3928, 3828, 1937, 1965 e.a., 
 
-v0.0.3
+set v0.0.2
 -try whitespace
 -text: add the stats (#paintings, lengths, area)
 

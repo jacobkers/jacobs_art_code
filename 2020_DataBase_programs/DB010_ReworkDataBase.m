@@ -1,4 +1,4 @@
-function A001_GetImagesFromDataBase
+function DB010_ReworkDataBase
 %This function reads my full art database for further actions
 %Jacob Kers 2017
 
