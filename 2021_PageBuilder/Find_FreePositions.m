@@ -1,4 +1,4 @@
-function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,canvas_h,canvas_w);
+function allok=Find_FreePositions(XX,YY,placelist,Im_field,DB_props,this_ix,canvas_h,canvas_w);
     %find first proper coordinate by checking all occupied areas;
     [picno,~]=size(placelist); 
     allok=1*XX; okedges=0*XX;
@@ -9,7 +9,7 @@ function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,canv
     %an image cannot be extending beyond the canwvas width.
     %That implies a max striplength (with some margin). This is also
     %accounted for later when building the image       
-    striplengths=Lanes_to_cover.*Im_props.aspectratios; 
+    striplengths=Lanes_to_cover.*Im_field.aspectratios; 
     this_striplength=min([floor(canvas_w) striplengths(this_ix)]);
     this_Lanes_to_cover=Lanes_to_cover(this_ix);
     xhdist=(this_striplength)/2; 
@@ -31,10 +31,6 @@ function allok=Find_FreePositions(XX,YY,placelist,Im_props,DB_props,this_ix,canv
         end
     end
     %Then, check for edges
-%     sel2=find(  (XX<(ww-xhdist-1))&...
-%                 (XX>xhdist+2)&...
-%                 (YY<(hh-yhdist-1))&...
-%                 (YY>=(yhdist+2)));
      sel2=find(  (XX<(canvas_w-xhdist))&...
                 (XX>xhdist)&...
                 (YY<(canvas_h-yhdist))&...

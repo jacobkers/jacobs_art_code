@@ -1,57 +1,87 @@
-function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,initval)
+function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props_thisim,IM_field_thisim,IM_props_thisim,initval)
     %build combined number%artwork
     if nargin < 2
         
-    extrainfo.truesize_cm=[30 55];
-    initval.numbersize=1*[40 90];
-    artim=100+ones(extrainfo.truesize_cm(1),extrainfo.truesize_cm(2),3); 
-    artim(:,:,1)=0;
-    close all;
-    stripunits=1;
-    annot='Fig.4.18-Hfst.5 '; 
-    targetheight=300;
+        DB_props_thisim.Height=30;
+        DB_props_thisim.Length=255;
+
+        initval.numbersize=1*[40 90];
+
+        load_im=100+ones(DB_props_thisim.Height,DB_props_thisim.Length,3); 
+        load_im(:,:,1)=0;
+        close all;
+        annot='Fig.1.1-H2.1'; 
+        pixperlane=300;
+
+        IM_props_thisim.hasboxstory={0};
+        DB_props_thisim.Sold=1;
+        DB_props_thisim.Place='Den Haag';
+        DB_props_thisim.Technique='Oil/Acrylic'; 
+        DB_props_thisim.Lanes_to_cover=1;
+        IM_props_thisim.types={'A'};
+        IM_props_thisim.Red=195.95;
+        IM_props_thisim.Green=175.72;
+        IM_props_thisim.Blue=166.31;
+        ww_canvas_lns=16.6;  %in stripunits! 
+        
+        IM_field_thisim.widths_art= 7767;
+        IM_field_thisim.heights_art= 896;
+        IM_field_thisim.widths_annot= 159;
+        IM_field_thisim.heights_annot = 896;
+        IM_field_thisim.heights_framestrip = 90;
+        IM_field_thisim.aspectratios = 7.3662;
+        IM_field_thisim.heights = 1076;
+        IM_field_thisim.widths = 7926;
+        
+    end 
     
-    extrainfo.hasboxstory=1;
-    extrainfo.wasitsold=1;
-    extrainfo.place='Rottum';
-    extrainfo.technique='Oil/Acrylic';    
-    extrainfo.type={'X'};
-    extrainfo.RGB=[195.95 175.72 166.31];
-    extrainfo.maxwidth=5;  %in stripunits!    
-    end
+    %add info to build graphics label
+    extrainfo.type=IM_props_thisim.types;
+    extrainfo.wasitsold=(strcmp(char(DB_props_thisim.Sold),'y'));               
+    extrainfo.maxwidth=floor(ww_canvas_lns);  %in strip height units
+    extrainfo.RGB=[IM_props_thisim.Red IM_props_thisim.Green IM_props_thisim.Blue];
+    extrainfo.hasboxstory=IM_props_thisim.hasboxstory{1};
+    extrainfo.truesize_cm=[DB_props_thisim.Height DB_props_thisim.Length];
+    extrainfo.technique=char(DB_props_thisim.Technique);
+    extrainfo.place=DB_props_thisim.Place;
+    stripunits=DB_props_thisim.Lanes_to_cover;    
     
-    artim=Scale_it_cat(artim,10E6,targetheight);  %scale it 
+    [hh_im,ww_im,dd]=size(load_im);
+    artim=Scale_it_cat(load_im,10E6,stripunits*pixperlane);  %scale it to final size
     
     if strcmp(char(extrainfo.type),'X')
-        edge_width=8;
+        edge_width=5;
         artim=add_borderline(artim,edge_width);       
     end
     
-    [~,cA,~]=size(artim);
-    %pre-check size taken by label image
-    [~, rL,cL,~]=MakeAnnotationPicture(targetheight,cA,annot,stripunits,'vertical','calculate',initval,extrainfo);  
-    %labelim=Scale_it_cat(labelim,10E6,targetheight);  %scale it           
-    %[rL,cL,~]=size(labelim);
-    label_width_in_stripunits=(cL/targetheight);
-    w_lim=extrainfo.maxwidth-label_width_in_stripunits;  %spare max room in stripunits 
+    w_lim=extrainfo.maxwidth-IM_field_thisim.widths_annot_norm;  %spare max room in stripunits 
     
-    %adapt artimage if too long; factor needed for scalebar
+    %adapt artimage if too long; factor is needed for scalebar
     [artim,trueheightadapt_factor]=adapt_oversize(artim,w_lim,stripunits,extrainfo);  
     [~,cA,~]=size(artim);
     extrainfo.trueheightadapt_factor=trueheightadapt_factor; 
-    [labelim, ~,~,scalebar]=MakeAnnotationPicture(targetheight, cA,annot,stripunits,'vertical','writetext',initval,extrainfo); 
+    
+    %make a -scaled- annotation picture
+    [labelim, ~,~,scalebar]=MakeAnnotationPicture(pixperlane, cA,annot,stripunits,'vertical','writetext',initval,extrainfo); 
      
     %combine the label image, the art image and the scalebar
     [rL,cL, dL]=size(labelim); %re-check
     [rs,cs, ds]=size(scalebar); %re-check
     [rA,cA, rgb2]=size(artim); %re-check
-    outim=zeros(rL,cL+cA,rgb2);
+    
+    strw=ceil(rA*IM_field_thisim.heights_framestrip/IM_field_thisim.heights_art);
+    outim=zeros(rL+2*strw,cL+cA,rgb2)+255;
     for jj=1:3  %color
         if rgb2==3 
-            outim(:,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:,jj))];    
+            outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:,jj))];
+%             outim(strw+1,:,jj)=0;
+%             outim(strw+rA,:,jj)=0;
         else %BW
-            outim(:,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
-                   end    
+            outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
+%             outim(strw+1,:,jj)=0;
+%             outim(strw+rA,:,jj)=0;
+        end 
+        
     end
     [rout,cout, ~]=size(outim); %re-check
     
@@ -60,7 +90,9 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
     issize=extrainfo.truesize_cm(2)>20;
     isscaled=~isempty(scalebar);
     if isart&issize&isscaled
-        stripheight=round(targetheight/stripunits); %in pixels
+         
+        stripheight=round(pixperlane/stripunits); %in pixels
+        shift=0.6*stripheight; 
         %1) paste size_text
         pos_sizetext=[cL, rA];
         txt_fnt=round(min([2*rs 200]));
@@ -72,27 +104,27 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
             'AnchorPoint','LeftBottom', 'TextColor','blue');  
         
         
-        %paste scalebar, if it fits
-         %check that scalebar doe not exceed 0.9*imagelength
-        shift=0.6*stripheight;  
-        ypos=rL-2*rs+1;
-        xpos_startbar=cL+shift;
-        spaceforbar=floor(0.9*cout-xpos_startbar);
-        if spaceforbar>=cs
-             xpos_endbar=xpos_startbar+cs-1;
-        else
-            xpos_endbar=xpos_startbar+spaceforbar-1;
-            scalebar=scalebar(:,1:spaceforbar,:);
+        if initval.add_scalebar
+            %paste scalebar, if it fits
+             %check that scalebar doe not exceed 0.9*imagelength
+            
+            ypos=rL-2*rs+1;
+            xpos_startbar=cL+shift;
+            spaceforbar=floor(0.9*cout-xpos_startbar);
+            if spaceforbar>=cs
+                 xpos_endbar=xpos_startbar+cs-1;
+            else
+                xpos_endbar=xpos_startbar+spaceforbar-1;
+                scalebar=scalebar(:,1:spaceforbar,:);
+            end
+            outim(ypos:ypos-1+rs,xpos_startbar:xpos_endbar,:)=scalebar;   
         end
         
-       
-        
-        outim(ypos:ypos-1+rs,xpos_startbar:xpos_endbar,:)=scalebar;
-        
+             
         %paste location-text if space allows
         txt_L=length(extrainfo.place);  %in letters
         txt_L_pts=0.7*txt_fnt*txt_L;  %estimate
-        startpos_loc=cL+cs+1.1*shift;
+        startpos_loc=cL+initval.add_scalebar*cs+1.1*shift;
         endpos_txt=startpos_loc+txt_L_pts;
         if endpos_txt<cout
             pos_place=[startpos_loc,rA];
@@ -102,12 +134,17 @@ function outim= Build_CombiIm(annot, artim,targetheight, stripunits,extrainfo,in
                 'AnchorPoint','LeftBottom', 'TextColor','blue');
         end
     end
-
-if nargin<4
-    imshow(outim);
-    shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
+    
+%if 0
+if strcmp(IM_props_thisim.names,'2020_08_06 Zutphen IJsselbrug.jpg') %nargin<4
+    close all;
+    sho_im = uint8(round(outim - 1));
+    imshow(sho_im);
+    [~]=ginput(1);
+    dum=1;
+    %shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
 end
-dum=1;
+
 
 function [artim,trueheightadapt_factor]=adapt_oversize(artim,w_lim,stripunits,extrainfo);  
 %adapt if too long 

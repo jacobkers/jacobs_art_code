@@ -23,25 +23,4 @@ function workset=worksetAdapt(workset,initval,ArtDesign,action,runsettings)
              workset.placed=structAdapt_Nm_Im_Db(workset.to_place,runsettings.placed);
              workset.not_placed=structAdapt_Nm_Im_Db(workset.to_place,runsettings.not_placed);
      end
-     if 0   
-     %current stock
-     workset.stock.NameList=NameList;
-     workset.stock.IM_props=IM_props;
-     workset.stock.DB_props=DB_props;
-     %current hand (number picked from stock)
-     workset.hand.NameList=[];
-     workset.hand.IM_props=[];
-     workset.hand.DB_props=[];
-     %set that is going to be placed (inludes leftovers former round)
-     workset.to_place.NameList=[];
-     workset.to_place.IM_props=[];
-     workset.to_place.DB_props=[];
-     %succesfully placed, use for page building
-     workset.placed.NameList=[];
-     workset.placed.IM_props=[];
-     workset.placed.DB_props=[];
-     %not placed, use for next placing
-     workset.not_placed.NameList=[];
-     workset.not_placed.IM_props=[];
-     workset.not_placed.DB_props=[];
-     end
+    

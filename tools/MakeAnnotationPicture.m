@@ -9,12 +9,12 @@ if nargin < 2
     targetheight=165;
     art_width_pix=800;
     close all;
-    stripunits=1;
+    stripunits=6;
     annot=[{'Fig.99.33 Hfst.11.5'}];     
     orientation='vertical';
     %orientation='horizontal';
     modus='calculate';
-    %modus='writetext';
+    modus='writetext';
     if  strcmp(modus, 'writetext')  %build real output    
         extrainfo.hasboxstory=1;
         extrainfo.wasitsold=1;
@@ -141,7 +141,7 @@ switch modus
          end
 
         %finalize
-        pre_im=Scale_it_cat(pre_im,10E6,targetheight);
+        pre_im=Scale_it_cat(pre_im,10E6,targetheight*stripunits);
         pre_im=round(pre_im/max(pre_im(:)));
         [hh_out,cc_out,~]=size(pre_im);
         pre_im=uint8(255*pre_im - 1);

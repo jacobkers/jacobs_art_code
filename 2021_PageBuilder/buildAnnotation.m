@@ -1,4 +1,4 @@
-function annot=buildAnnotation(imno,pgi,DB_props_thisim,IM_props_thisim);
+function annot=buildAnnotation(imno,pgi,DB_props_thisim,IM_field_thisim,IM_props_thisim);
 
 annot_pg_imno=['Fig.', num2str(pgi),'.',num2str(imno)];
 if isfield(IM_props_thisim, 'paragraph_numbers')

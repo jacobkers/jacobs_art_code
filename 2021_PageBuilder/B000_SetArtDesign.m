@@ -20,9 +20,9 @@ function ArtDesign=B000_SetArtDesign(initval)
 % Inside, output background color is set. line 7: 150 creates blue
 
 ArtDesign.outpath=initval.outpath;  
-ArtDesign.Type='QuickTest';  %default
+ArtDesign.Type='Quicktest';  %Chapters(ch_i).Sections(sc_i)
 switch initval.catalogue
-    case 'Manual', ArtDesign.Type='QuickTest';
+    case 'Manual', ArtDesign.Type='Quicktest';
 end
 
 switch ArtDesign.Type
@@ -47,14 +47,14 @@ switch ArtDesign.Type
             case 'catalogue'
             ArtDesign.lanes_per_page=[]; 
         end
-    case 'QuickTest'       
+    case 'Quicktest'       
         %global image layout
         %ArtDesign.AspectRatioImage=2.42;%  *1.618;  %as it says; >1 is landscape       
         ArtDesign.AspectRatioImage=1.66;
         ArtDesign.BackGroundColor=[255 255 255];  %white
         ArtDesign.startpos='BM';  %bottom middle
         ArtDesign.place_order='AsIs';  %M=multi;P=pano; F=filler
-        ArtDesign.add_lines=1;
+        ArtDesign.add_lines=0;
         
         switch initval.style
             case 'artwork'

@@ -90,12 +90,7 @@ function out_set=NameShuffle(in_set,ArtDesign);
         LP=length(in_set.DB_props.Lanes_to_cover);
         pick_idx=1:LP;
     end
-
-    if 0  %put all in order of brighness and ignore above
-        selector=in_set.IM_props.Hue(pick_idx);
-        [~,sortix]=(sort(selector)); sortix=flipud(sortix);
-        pick_idx=pick_idx(sortix);   %sorted by 'selector'; 
-    end 
+   
    
    %% sorting per field property
    %pick_idx points to those entries that were chosen

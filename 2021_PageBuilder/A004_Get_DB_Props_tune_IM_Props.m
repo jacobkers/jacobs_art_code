@@ -28,11 +28,10 @@ try_lanes(try_lanes>(initval.cat_presetlanes-2))=initval.cat_presetlanes-2;
 DB_props.Lanes_to_cover=try_lanes; %limit              
 
 
-%% adapt non-DB 'IM' properties
-%esquence adapts affective image size to that with number label included. 
-%Apply this change after setting placement order list and just before placement to get the definite index numbers
-IM_props=Adapt_labeled_artimage_sizes(IM_props,DB_props,initval);
-save([initval.outpath 'ImageProps.mat'],'NameList','IM_props','DB_props','-append');
+%% set up image field size
+IM_field=Get_Image_Field_Props(IM_props,DB_props,initval);
+save([initval.outpath 'ImageProps.mat'],'NameList','IM_props','IM_field','DB_props','-append');
+%save([initval.outpath 'ImageProps.mat'],'NameList','IM_field','DB_props','-append');
 disp('DB_done');
 
 function DB_props=Collect_DB_props(names,types,all_entries);
@@ -40,7 +39,7 @@ function DB_props=Collect_DB_props(names,types,all_entries);
    all_entries = rmfield(all_entries,'TypesAvailable');
    all_entries = rmfield(all_entries,'Statustypes');
    entryfields=fieldnames(all_entries);
-   LE=length(entryfields)
+   LE=length(entryfields);
    for ii=1:fils
         nme=names{ii};
         type=types{ii};       

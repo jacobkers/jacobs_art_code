@@ -1,12 +1,32 @@
- next print:
- idee: gemiddelde kleur van een hoofdstuk
-- repic poppy paper,- rem 3928, 3828, 1937, 1965 e.a., 
+plan modifications v0.0.3
+layouting 
+	-try  color per chapter ('sutuurlijnen')
 
-set v0.0.2
--try whitespace
--text: add the stats (#paintings, lengths, area)
+story
+	-'All': colofon: add the stats (#paintings, lengths, area)
+	-'All':add Minaert-style graphics to text
+	-'All':change layout of 'X' figures
+	-'Quix': introduce 'S' types (sketches)
+hardware
+	-wood hole cover with drill
+	-text back to left side
+	-more text, thinner paper?
+database
+	- repic poppy paper
+	- prepare extra context_use column 
+		'All' (curent choice)
+		'Quix' (set up for quicknotes)
 
-v0.0.2
+4-11 Introduced Image Field
+layouting
+	-reorganize trhoughout: IM_props --> IMfield_props (includes current annotation, also add whiteframe etc. 
+	-add whitespace
+	-random walk placement top left to down (ud mirror)
+	-remove scale bar, keep text
+samll bugs left: position sizetext, size text for multilanes	
+
+
+20-10 v0.0.2 to Bro for print!
 -sorteer works by figure no.
 
 20-10
@@ -23,12 +43,10 @@ for sorting later on
 -prepping to add technique color-code
 
 
-
 CAT0.0.1--------------------------------
 23-8 Version to Bro
 -finalization print 2
 -lots of small things
-
 
 19-08 finalizations
 -layout
@@ -50,7 +68,6 @@ to github
 - added box around side stories
 - debugs
 
-
 14-7 A100_Post_VerhalenVerzamelaar_Latex
 -building chapterstructure, 
 -formatting latex
@@ -58,11 +75,9 @@ to github
 12-7 A100_Post_VerhalenVerzamelaar
 -started making output compatible with Latex (Overleaf); works!
 
-
 12-7 A100_Post_VerhalenVerzamelaar
 -combines story as saved with DB040 with final placelist
 -outputs a file that refers to figure numbers!
-
 
 8-7 Annotation story per work
 -preparing for general annotation
@@ -74,15 +89,11 @@ to github
 8-7 A000_Pre_VerhalenVerzamelaar
 -now saves paragraph number per pic
 
-
 7-7 Reorganization
 -combined 'Verhalen maker' met photprint dir
 
-
-
 30-6 PhotoPrints Book
 Save Pagelist with names and indices for book use 
-
 
 24-6 Photoprints coupled to 'Books' (DB040 output)
 -case 11
@@ -90,7 +101,6 @@ Save Pagelist with names and indices for book use
 -A004 some adpatations to fill empty columns format-specific
 -stuff here and there. 
 -Works! 
-
 
 23-6 Preparing for handling 'Books'
 -specifying directory and type (now, 'A') per image
@@ -101,7 +111,6 @@ Save Pagelist with names and indices for book use
 -all screened
 -adding enhancement based on DB-props
 -halfway getting background image
-
 
 17-5 solved multilanes overlaps
 

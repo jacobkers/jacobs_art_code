@@ -24,6 +24,7 @@ function A000_Pre_VerhalenVerzamelaar
 
 
 BookName='Book_All';
+BookName='Book_Klad';
 switch BookName          
     case 'Book_All' 
              Chapters(1).Name='Inleiding';           
@@ -71,7 +72,7 @@ switch BookName
             Chapters(1).Name='Inleiding';           
             init_chapter(1).sectionlist=([{'INTRO'},{'LEGENDA'}]);
             Chapters(2).Name='Verderop';    
-            init_chapter(2).sectionlist=([{'B_Aqm12'}]);
+            init_chapter(2).sectionlist=([{'Zut20'}]);
 %             Chapters(3).Name='Knutselarij';
 %             init_chapter(3).sectionlist=([{'B_SupE1'},{'Slot'}]);
 

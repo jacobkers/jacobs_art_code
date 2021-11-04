@@ -67,6 +67,7 @@ for vv=1:reps  %repeats to select the nicest one
         %% build the page!
         if initval.buildpages
         [ArtDesign.PlacedImages,~]=size(placelist);
+        IM_field=workset.to_place.IM_field;
         IM_props=workset.to_place.IM_props;
         DB_props=workset.to_place.DB_props;    
         switch initval.block_choice
@@ -78,7 +79,7 @@ for vv=1:reps  %repeats to select the nicest one
             case 'photoprint', hgt=300;
         end            
         B010_Build_picture_from_blocks(dt,pg,...
-            ArtDesign,hh_canv_lns,ww_canv_lns,placelist,DB_props, IM_props,...  
+            ArtDesign,hh_canv_lns,ww_canv_lns,placelist,DB_props, IM_field, IM_props,...  
             hgt,enh,initval);
         end 
     end
@@ -95,27 +96,32 @@ end
      %set up lists of images to build pages for a catalogue or artwork
      cur_code_pth=pwd; 
      cd(initval.outpath);
-     load('ImageProps','NameList','IM_props','DB_props');
+     load('ImageProps','NameList','IM_props','DB_props','IM_field');
      cd(cur_code_pth);
      %current stock
      workset.stock.NameList=NameList;
      workset.stock.IM_props=IM_props;
+     workset.stock.IM_field=IM_field;
      workset.stock.DB_props=DB_props;
      %current hand (number picked from stock)
      workset.hand.NameList=[];
      workset.hand.IM_props=[];
+     workset.hand.IM_field=[];
      workset.hand.DB_props=[];
      %set that is going to be placed (inludes leftovers former round)
      workset.to_place.NameList=[];
      workset.to_place.IM_props=[];
+     workset.to_place.IM_field=[];
      workset.to_place.DB_props=[];
      %succesfully placed, use for page building
      workset.placed.NameList=[];
      workset.placed.IM_props=[];
+     workset.placed.IM_field=[];
      workset.placed.DB_props=[];
      %not placed, use for next placing
      workset.not_placed.NameList=[];
      workset.not_placed.IM_props=[];
+     workset.not_placed.IM_field=[];
      workset.not_placed.DB_props=[];
 
      
