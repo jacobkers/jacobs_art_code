@@ -1,11 +1,10 @@
 plan modifications v0.0.3
 layouting 
 	-try  color per chapter ('sutuurlijnen')
-
+	-change layout of 'X' figures
 story
 	-'All': colofon: add the stats (#paintings, lengths, area)
-	-'All':add Minaert-style graphics to text
-	-'All':change layout of 'X' figures
+	-'All':add Minaert-style graphics to text	
 	-'Quix': introduce 'S' types (sketches)
 hardware
 	-wood hole cover with drill

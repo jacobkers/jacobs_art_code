@@ -109,7 +109,6 @@ else
     pre_im=pre_im_onestrip;
 end
 
-%%% under construction--------------------------
 switch modus
     case 'writetext'        
         %build scale bar

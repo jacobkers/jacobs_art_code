@@ -93,15 +93,18 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
          
         stripheight=round(pixperlane/stripunits); %in pixels
         shift=0.6*stripheight; 
+        vertitextpos=round(0.1*pixperlane);
         %1) paste size_text
-        pos_sizetext=[cL, rA];
-        txt_fnt=round(min([2*rs 200]));
-        true_size_str=[num2str(extrainfo.truesize_cm(1)), 'x'... 
-                       num2str(extrainfo.truesize_cm(2))];
+        pos_sizetext=[cL, vertitextpos];
+        txt_fnt=round(min([round(0.085*pixperlane) 200]));
+        true_size_loc_str=[num2str(extrainfo.truesize_cm(1)), 'x'... 
+                       num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];
+                   
+                   
         outim = insertText(outim,pos_sizetext,...
-                       true_size_str,...
+                       true_size_loc_str,...
             'FontSize',txt_fnt, 'BoxOpacity',0.0,...
-            'AnchorPoint','LeftBottom', 'TextColor','blue');  
+            'AnchorPoint','LeftTop', 'TextColor','blue');  
         
         
         if initval.add_scalebar
@@ -121,22 +124,23 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
         end
         
              
-        %paste location-text if space allows
-        txt_L=length(extrainfo.place);  %in letters
-        txt_L_pts=0.7*txt_fnt*txt_L;  %estimate
-        startpos_loc=cL+initval.add_scalebar*cs+1.1*shift;
-        endpos_txt=startpos_loc+txt_L_pts;
-        if endpos_txt<cout
-            pos_place=[startpos_loc,rA];
-            outim = insertText(outim,pos_place,...
-                           extrainfo.place,...
-                'FontSize',txt_fnt, 'BoxOpacity',0.0,...
-                'AnchorPoint','LeftBottom', 'TextColor','blue');
-        end
+%         %paste location-text if space allows
+%         txt_L=length(extrainfo.place);  %in letters
+%         txt_L_pts=0.7*txt_fnt*txt_L;  %estimate
+%         startpos_loc=cL+initval.add_scalebar*cs+0.5*shift;
+%         endpos_txt=startpos_loc+txt_L_pts;
+%         if endpos_txt<cout
+%             pos_place=[startpos_loc,vertitextpos];
+%             outim = insertText(outim,pos_place,...
+%                            extrainfo.place,...
+%                 'FontSize',txt_fnt, 'BoxOpacity',0.0,...
+%                 'AnchorPoint','LeftTop', 'TextColor','blue');
+%         end
     end
-    
-%if 0
-if strcmp(IM_props_thisim.names,'2020_08_06 Zutphen IJsselbrug.jpg') %nargin<4
+
+if 0
+%if isart&issize&isscaled
+%if strcmp(IM_props_thisim.names,'2020_08_06 Zutphen IJsselbrug.jpg') %nargin<4
     close all;
     sho_im = uint8(round(outim - 1));
     imshow(sho_im);
