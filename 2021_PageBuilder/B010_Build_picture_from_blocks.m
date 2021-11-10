@@ -183,24 +183,26 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     
     % LEFT side
     
-    
+     %write places on this page
+    Places_text=Build_places_text(DB_props,placed);
+%     placesposx=round(0.5*pixperlane);;
+%     placesposy=rr-2*pixperlane/4;
+%     totalpic = insertText(totalpic,[placesposx, placesposy],...
+%                            Places_text,...
+%        'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
 
     %write pagelabel
     pagelabel=['Jacob Kerssemakers ',initval.versionname,' - Blad ',num2str(pgi)];
    
+    fulltextlabel=[pagelabel , ' ', Places_text];
+    
     labelposx=round(0.5*pixperlane);
     labelposy=rr-3*pixperlane/4;
     totalpic = insertText(totalpic,[labelposx, labelposy],...
-                           pagelabel,...
-       'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
+                           fulltextlabel,...
+       'FontSize',ceil(pixperlane/8), 'BoxOpacity',0.0);
    
-   %write places on this page
-    Places_text=Build_places_text(DB_props,placed);
-    placesposx=round(0.5*pixperlane);;
-    placesposy=rr-2*pixperlane/4;
-    totalpic = insertText(totalpic,[placesposx, placesposy],...
-                           Places_text,...
-       'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
+  
    
    %RIGHT side
     %write scalebar&legenda

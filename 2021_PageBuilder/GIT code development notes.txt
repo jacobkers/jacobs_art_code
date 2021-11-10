@@ -1,7 +1,6 @@
 plan modifications v0.0.3
 layouting 
-	-try  color per chapter ('sutuurlijnen')
-	-change layout of 'X' figures
+	-try  color per chapter ('sutuurlijnen')	
 story
 	-'All': colofon: add the stats (#paintings, lengths, area)
 	-'All':add Minaert-style graphics to text	
@@ -15,6 +14,10 @@ database
 	- prepare extra context_use column 
 		'All' (curent choice)
 		'Quix' (set up for quicknotes)
+
+6-11 pre-run 0.0.3
+-changed layout of 'X' figures
+-bugs solved
 
 4-11 Introduced Image Field
 layouting

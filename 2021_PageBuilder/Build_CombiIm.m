@@ -70,16 +70,16 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     [rA,cA, rgb2]=size(artim); %re-check
     
     strw=ceil(rA*IM_field_thisim.heights_framestrip/IM_field_thisim.heights_art);
-    outim=zeros(rL+2*strw,cL+cA,rgb2)+255;
+    outim=zeros(rL+2*strw,cL+cA,3)+255;
     for jj=1:3  %color
         if rgb2==3 
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:,jj))];
-%             outim(strw+1,:,jj)=0;
-%             outim(strw+rA,:,jj)=0;
-        else %BW
+%           outim(strw+1,:,jj)=0;
+%           outim(strw+rA,:,jj)=0;
+        else %BW --> color
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
-%             outim(strw+1,:,jj)=0;
-%             outim(strw+rA,:,jj)=0;
+%           outim(strw+1,:,jj)=0;
+%           outim(strw+rA,:,jj)=0;
         end 
         
     end

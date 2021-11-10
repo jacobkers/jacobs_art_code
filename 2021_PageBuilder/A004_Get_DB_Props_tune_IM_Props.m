@@ -25,7 +25,7 @@ DB_props=Collect_DB_props(NameList,TypeList, all_entries);
 try_lanes=(DB_props.Lanes>1).*DB_props.Lanes+...        %multi-lane    
           (DB_props.Lanes==1).*(1+floor(DB_props.Height/initval.lanelimit));%large ones 
 try_lanes(try_lanes>(initval.cat_presetlanes-2))=initval.cat_presetlanes-2;
-DB_props.Lanes_to_cover=try_lanes; %limit              
+DB_props.Lanes_to_cover=try_lanes; %limit             
 
 
 %% set up image field size
@@ -67,7 +67,7 @@ function DB_props=Collect_DB_props(names,types,all_entries);
                         DB_props.(entryfields{fi})(ii,1)=0;
                     end
                 end
-                DB_props.Lanes(ii)=2;
+                DB_props.Lanes(ii)=3;
         end            
    end 
 dum=1;

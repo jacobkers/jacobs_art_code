@@ -1,6 +1,6 @@
 function initval=A001_Get_initvals(catname);
 
-initval.versionname='Catalogus 0.0.2';
+initval.versionname='Catalogus 0.0.3';
 %% runtime settings
 initval.shortset=20E6;
 initval.buildpages=1;
@@ -30,7 +30,7 @@ initval.reps=1;  %repeats to select the nicest one (say, 5)
 initval.annotate=1;
 initval.add_scalebar=0;
 initval.numbersize=[40 120];
-initval.heights_framestrip=0.1; %in strip units
+initval.heights_framestrip=0.08; %in strip units
 initval.lanelimit=42;  %in cm; everything larger will be allocated more lanes
 initval.cat_presetlanes=10; %9; %11;
 initval.numberfraction=7;

@@ -24,7 +24,7 @@ function A000_Pre_VerhalenVerzamelaar
 
 
 BookName='Book_All';
-BookName='Book_Klad';
+%BookName='Book_Klad';
 switch BookName          
     case 'Book_All' 
              Chapters(1).Name='Inleiding';           

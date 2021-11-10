@@ -36,7 +36,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_Print3_V0.0.2\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeNovember_06_2021_16_49\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -58,6 +58,8 @@ load([story_indir 'DB040_',bookname,'.mat'], 'Chapters','NameList', 'DirList', '
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
 [~, ~,DB_props]=fetch_entries(catnumbers,catstrings);
 DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});
+
+
 %%starting formats Latex
 disp('\documentclass[oneside]{book}');
 disp('\usepackage[utf8]{inputenc}');
@@ -68,9 +70,9 @@ disp('\setlength{\columnsep}{1cm}');
 
 
 
-disp('\title{\Huge Catalogus 0.0.2}');
+disp('\title{\Huge Catalogus 0.0.3}');
 disp('\author{\Large Jacob Kerssemakers }');
-disp('\date{Oktober 2021}');
+disp('\date{November 2021}');
 
 
 
@@ -106,6 +108,7 @@ disp('backgroundcolor=white}');
 
 
 %% 2) walk the themes
+statcounter=0;
 [~,L_Chapt]=size(Chapters);
 for ch_i=1:L_Chapt
     thischapter=['\chapter{', char(Chapters(ch_i).Name), '}'];
@@ -134,6 +137,7 @@ for ch_i=1:L_Chapt
                 %the printing of the text, in a frame:
                 %disp('\begin{samepage}');
                 disp('\begin{mdframed}[style=MyFrame]');
+                %disp('\\');
                 disp('\begin{small}');
                 workname=Replace_underscores(box_artline);
                 disp(['\textbf{' box_text_title '}']);
@@ -142,7 +146,7 @@ for ch_i=1:L_Chapt
                 disp('\\');
                 disp(['\textit{' workname '}']);
                 disp('\end{small}');
-                disp('\end{mdframed}');
+                %disp('\end{mdframed}');
                 %disp('\end{samepage}');
                 %disp('\\');
             end
@@ -168,7 +172,14 @@ for ch_i=1:L_Chapt
         
         %% write the artwork
          if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
-            [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props, max_page);                         
+            [timeslot,artwork_lines_primary,artwork_lines_secondary,story_stats]=get_extended_art_info(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props, max_page);                         
+            
+            if statcounter == 0
+                all_stats=story_stats;
+            else
+                all_stats=structConcat(all_stats,story_stats);
+            end
+            statcounter=statcounter+1;
             %disp('\begin{flushleft}');
             if ~isempty(artwork_lines_primary)
                 disp('\textbf{grote werken:}');
@@ -210,10 +221,17 @@ for ch_i=1:L_Chapt
     end
 end
 
+
 %disp('\end{multicols}{2}');
 %disp('\end{landscape}');
 disp('\end{document}');
 diary off;
+
+disp(['aantal:', num2str(nansum(all_stats.N_art))]);
+disp(['lengte:', num2str(round(nansum(all_stats.total_length))), 'm']);
+disp(['oppervlak:', num2str(round(nansum(all_stats.area))), 'm2']);
+disp(['verkopen:', num2str(nansum(all_stats.N_sales))]);
+
 
 
 function easel_entries=get_easel_info(story_easels,all_easel_entries);
@@ -309,7 +327,7 @@ tech,blanks(1), width, 'x',height,'cm', blanks(1),...
 '(',artname_date,')']);
 
 
-function [timeslot,artwork_lines_primary,artwork_lines_secondary]=make_extended_art_lines(thistheme,PlacedPerPage,DB_props, max_page);
+function [timeslot,artwork_lines_primary,artwork_lines_secondary,story_stats]=get_extended_art_info(thistheme,PlacedPerPage,DB_props, max_page);
 %this function builds a compact list of paintings descriptions for a given
 %story. namelist=thistheme.artworks_names;
 namelist=thistheme.artworks_names;
@@ -317,6 +335,12 @@ artwork_lines_primary=[];
 artwork_lines_secondary=[];
 timeslot=[];
 LN=length(namelist);
+story_stats=struct(...
+    'N_art',0,...
+    'total_length',0,...
+    'area',0,...
+    'N_sales',0);
+    
 if LN>0
     firstwork=char(namelist{1});
     %firstwork=clean_artname(firstwork, thistheme);
@@ -330,7 +354,8 @@ if LN>0
     %first, find the figure numbers for this page
     fig_nos_per_page=[];
     page_nos_per_page=[];
-    if 1
+    
+    %% collect figure numbers and sort them
     for ii=1:LN
         idx1=find(strcmp(namelist{ii}, PlacedPerPage.NameList));
         if ~isempty(idx1)
@@ -343,7 +368,8 @@ if LN>0
     end
     fullfigno=page_nos_per_page+fig_nos_per_page/1000;
     [total_sorted,listorder]=sort(fullfigno);
-    end
+    
+    %% build the text lists, note that numbers get sorted
     for ii_nonsort=1:LN
         ii=listorder(ii_nonsort);
         artname=char(namelist{ii}); 
@@ -357,7 +383,9 @@ if LN>0
         artname_figno=char(PlacedPerPage.PageIndices(idx1));
         page_no=round(str2num(artname_figno));
         if page_no<=max_page  %cut last partial page if wished
-            %get DB properties
+            
+            %% get DB properties 
+            %add to text filed or to stats
             idx2=find(strcmp(namelist{ii}, DB_props.FileNames));     
             DB_props_thisart=structAdapt(DB_props,idx2);
 
@@ -369,6 +397,15 @@ if LN>0
             width=num2str(DB_props_thisart.Length);
             height=num2str(DB_props_thisart.Height);
             tech=char(DB_props_thisart.Technique);
+            
+            area=DB_props_thisart.Length*DB_props_thisart.Height/100/100;
+            sold=1.0*strcmp(DB_props_thisart.Sold, 'y');          
+            story_stats.N_art=LN;
+            story_stats.total_length=story_stats.total_length+DB_props_thisart.Length/100;
+            story_stats.area=story_stats.area+area;
+            story_stats.N_sales=story_stats.N_sales+sold;
+            
+            
             switch type_of_art
                 case 'primary' 
                     catline_1=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
