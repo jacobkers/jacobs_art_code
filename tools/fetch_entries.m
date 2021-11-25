@@ -1,4 +1,12 @@
-function [Headers, colno,entries]=fetch_entries(catnumbers,catstrings);
+function [Headers, colno,entries]=fetch_entries(catnumbers,catstrings, BookName);
+
+if nargin < 3
+    BookName='Default'; 
+end 
+context_use='context_use_Default';
+switch BookName
+    case 'Book_Klad', context_use='context_use_Default';
+end
 
 %% collect info
 Headers=catstrings(1,:);
@@ -23,7 +31,7 @@ Headers=catstrings(1,:);
  colno.length=find(strcmp(Headers,'length')); %identify type column
  colno.height=find(strcmp(Headers,'height')); %identify type column
  colno.context=find(strcmp(Headers,'context')); %identify type column
- colno.context_use=find(strcmp(Headers,'context_use')); %identify type column
+ colno.context_use=find(strcmp(Headers,context_use)); %identify type column
  colno.easel=find(strcmp(Headers,'made with')); %identify type column
  
 %Define some columns for selection

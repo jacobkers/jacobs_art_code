@@ -47,7 +47,7 @@ end
 bookmatdir=[bookdir '\cat_mats\'];
 
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
-diary([bookdir,'A100_Latex_',bookname , '_',datestr(now,formatOut),'.txt']);
+
 
 
 
@@ -59,52 +59,49 @@ load([story_indir 'DB040_',bookname,'.mat'], 'Chapters','NameList', 'DirList', '
 [~, ~,DB_props]=fetch_entries(catnumbers,catstrings);
 DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});
 
-
-%%starting formats Latex
-disp('\documentclass[oneside]{book}');
-disp('\usepackage[utf8]{inputenc}');
-disp('\usepackage[framemethod=TikZ]{mdframed}');
-%disp('\usepackage{lscape}');
-%disp('\usepackage{multicol}');
-disp('\setlength{\columnsep}{1cm}');
-
-
-
-disp('\title{\Huge Catalogus 0.0.3}');
-disp('\author{\Large Jacob Kerssemakers }');
-disp('\date{November 2021}');
-
-
-
-disp('\renewcommand*\contentsname{Inhoud}');
-disp('\renewcommand*\chaptername{Hoofdstuk}');
-disp('\usepackage{natbib}');
-disp('\usepackage{graphicx}');
-disp('\usepackage{babel}');
-%disp('\setdefaultlanguage{dutch}');
-
-
-disp('\begin{document}');
-%disp('\begin{landscape}');
-disp('\maketitle');
-disp('\tableofcontents');
-%disp('\newpage');
-
-
-disp('\renewcommand*\chaptername{Hoofdstuk}');
-disp('');
-disp('\mdfdefinestyle{MyFrame}{%');
-disp('linecolor=black,');   
-disp('outerlinewidth=0.25pt,');
-disp('roundcorner=5pt,');
-disp('innertopmargin=\baselineskip,');
-disp('innerbottommargin=\baselineskip,');
-disp('innerrightmargin=10pt,');
-disp(' innerleftmargin=10pt,');   
-%disp('backgroundcolor=gray!50!white}');    
-disp('backgroundcolor=white}');
-
-%disp('\begin{multicols}{2}');
+%% first, we run a 'diagnosis' run to get the numbers, then the actual text-building is done
+for run_no=1:2
+switch run_no
+    case 1, run_diary =0;
+    case 2, run_diary =1;
+end
+    %%starting formats Latex
+if run_diary    
+    diary([bookdir,'A100_Latex_',bookname , '_',datestr(now,formatOut),'.txt']);
+    disp('\documentclass[oneside]{book}');
+    disp('\usepackage[utf8]{inputenc}');
+    disp('\usepackage[framemethod=TikZ]{mdframed}');
+    %disp('\usepackage{lscape}');
+    %disp('\usepackage{multicol}');
+    disp('\setlength{\columnsep}{1cm}');
+    disp('\title{\Huge Catalogus 0.0.3}');
+    disp('\author{\Large Jacob Kerssemakers }');
+    disp('\date{November 2021}');
+    disp('\renewcommand*\contentsname{Inhoud}');
+    disp('\renewcommand*\chaptername{Hoofdstuk}');
+    disp('\usepackage{natbib}');
+    disp('\usepackage{graphicx}');
+    disp('\usepackage{babel}');
+    %disp('\setdefaultlanguage{dutch}');
+    disp('\begin{document}');
+    %disp('\begin{landscape}');
+    disp('\maketitle');
+    disp('\tableofcontents');
+    %disp('\newpage');
+    disp('\renewcommand*\chaptername{Hoofdstuk}');
+    disp('');
+    disp('\mdfdefinestyle{MyFrame}{%');
+    disp('linecolor=black,');   
+    disp('outerlinewidth=0.25pt,');
+    disp('roundcorner=5pt,');
+    disp('innertopmargin=\baselineskip,');
+    disp('innerbottommargin=\baselineskip,');
+    disp('innerrightmargin=10pt,');
+    disp(' innerleftmargin=10pt,');   
+    %disp('backgroundcolor=gray!50!white}');    
+    disp('backgroundcolor=white}');
+    %disp('\begin{multicols}{2}');
+end
 
 
 %% 2) walk the themes
@@ -115,124 +112,127 @@ for ch_i=1:L_Chapt
      disp(thischapter);  disp(' ');   
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections 
-        %% write the story
+        %% 1) write the story
         filecontent=textread(swap_path(Chapters(ch_i).Sections(sc_i).story_path), '%s', 'delimiter', '\n','whitespace', '');    
-        this_section=['\section{', char(Chapters(ch_i).Sections(sc_i).story_name), '}'];
-        disp(this_section);  disp(' ');              
-        disp(char(filecontent));            
-        disp('\\');
-        disp('\\'); 
-        
-                %% write the box texts
-         if isfield(Chapters(ch_i).Sections(sc_i), 'extratext_names')          
-            L_et=length(Chapters(ch_i).Sections(sc_i).extratext_names);
-            for jj=1:L_et 
+        this_section=['\section{', char(Chapters(ch_i).Sections(sc_i).story_name), '}'];               
+        if run_diary
+            disp(this_section);  disp(' ');              
+            disp(char(filecontent));            
+            disp('\\');
+            disp('\\'); 
+            
+            %%here, one should add statistics if the chapter is
+            if strcmp(this_section, '\section{Zo werkt het}' )
+                display_statistics_text(all_stats);                
+            end
+        end
+            
+        %% 2) build and display the box texts
+        if isfield(Chapters(ch_i).Sections(sc_i), 'extratext_names')          
+                L_et=length(Chapters(ch_i).Sections(sc_i).extratext_names);
+              for jj=1:L_et 
                 thistheme=Chapters(ch_i).Sections(sc_i);
                 thisartwork=Chapters(ch_i).Sections(sc_i).extratext_names{jj};
                 box_artline=make_single_art_line(thisartwork,thistheme,PlacedPerPage,DB_props);               
                 box_text_name=char(Chapters(ch_i).Sections(sc_i).extratext_names{jj});
                 box_text_dir=char(Chapters(ch_i).Sections(sc_i).extratext_paths{jj});
                 box_text_title=char(Chapters(ch_i).Sections(sc_i).extratext_titles{jj});
-                box_text_content=textread(swap_path([box_text_dir, '\',box_text_name]), '%s', 'delimiter', '\n','whitespace', '');         
-                %the printing of the text, in a frame:
-                %disp('\begin{samepage}');
-                disp('\begin{mdframed}[style=MyFrame]');
-                %disp('\\');
-                disp('\begin{small}');
-                workname=Replace_underscores(box_artline);
-                disp(['\textbf{' box_text_title '}']);
-                disp('\\');
-                disp(Replace_underscores((char(box_text_content))));
-                disp('\\');
-                disp(['\textit{' workname '}']);
-                disp('\end{small}');
-                %disp('\end{mdframed}');
-                %disp('\end{samepage}');
-                %disp('\\');
+                box_text_content=textread(swap_path([box_text_dir, '\',box_text_name]), '%s', 'delimiter', '\n','whitespace', '');                        
+                if run_diary
+                    %the printing of the text, in a frame:
+                    %disp('\begin{samepage}');
+                    disp('\begin{mdframed}[style=MyFrame]');
+                    %disp('\\');
+                    disp('\begin{small}');
+                    workname=Replace_underscores(box_artline);
+                    disp(['\textbf{' box_text_title '}']);
+                    disp('\\');
+                    disp(Replace_underscores((char(box_text_content))));
+                    disp('\\');
+                    disp(['\textit{' workname '}']);
+                    disp('\end{small}');
+                    disp('\end{mdframed}');
+                    %disp('\end{samepage}');
+                    %disp('\\');
+                end
             end
-         end
+        end 
         
-         disp('\begin{footnotesize}');
-         
-        %% write one or more captions of the extra figures
+       if run_diary, disp('\begin{footnotesize}'); end
+       
+        %% 3) write one or more captions of the extra figures
         if isfield(Chapters(ch_i).Sections(sc_i),'extras_names')
             captionlist=Chapters(ch_i).Sections(sc_i).extras_names;
             thistheme=Chapters(ch_i).Sections(sc_i);
             caption_list=build_extra_captions(captionlist,thistheme,PlacedPerPage);
-            L_cp=length(caption_list);
-            for jj=1:L_cp  
-                disp(Replace_underscores(char(caption_list{jj})));     
+            L_cp=length(caption_list);   
+            if run_diary
+               for jj=1:L_cp  
+                    disp(Replace_underscores(char(caption_list{jj})));     
+                    disp('\\'); 
+               end  
+                disp('\\'); 
                 disp('\\'); 
             end
         end
-        disp('\\'); 
-        disp('\\'); 
-         
-        
-        
-        %% write the artwork
+  
+        %% collect and write the artwork
          if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
-            [timeslot,artwork_lines_primary,artwork_lines_secondary,story_stats]=get_extended_art_info(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props, max_page);                         
-            
+            [timeslot,artwork_lines_primary,artwork_lines_secondary,story_stats]=get_extended_art_info(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props, max_page);                                    
             if statcounter == 0
                 all_stats=story_stats;
             else
                 all_stats=structConcat(all_stats,story_stats);
             end
             statcounter=statcounter+1;
-            %disp('\begin{flushleft}');
-            if ~isempty(artwork_lines_primary)
-                disp('\textbf{grote werken:}');
-                disp(artwork_lines_primary);                
-                disp('\\');
-                disp('\\');
-            end
-            if ~isempty(artwork_lines_secondary)
-                disp('\textbf{kleine werken:}');             
-                disp(artwork_lines_secondary);                
-                disp('\\');
-                disp('\\');
-            end
-           disp(['\textbf{periode:}' , timeslot]); 
-           disp('\\');
-           disp('\\');
+            
+            if run_diary
+                %disp('\begin{flushleft}');
+                if ~isempty(artwork_lines_primary)
+                    disp('\textbf{grote werken:}');
+                    disp(artwork_lines_primary);                
+                    disp('\\');
+                    disp('\\');
+                end
+                if ~isempty(artwork_lines_secondary)
+                    disp('\textbf{kleine werken:}');             
+                    disp(artwork_lines_secondary);                
+                    disp('\\');
+                    disp('\\');
+                end
+               disp(['\textbf{periode:}' , timeslot]); 
+               disp('\\');
+               disp('\\');
+             end
          end
-         
-
-        
+                 
          %% write the easels 
         if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
             easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
-            if length(easel_lines)>0
+            if length(easel_lines)>0 && run_diary
                 disp('\textbf{gemaakt met:}');
                 disp(easel_lines); 
                 disp('\\');
                 disp('\\');
             end
         end
-        disp('\end{footnotesize}');
         
-        if 0 & isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
+        if run_diary, disp('\end{footnotesize}'); end
+        
+        if 0 && run_diary && isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
             disp('lokatiefotos:');    
             disp(char(Chapters(ch_i).Sections(sc_i).location_name));
             disp('');
         end
-
+    end
+    end
+    if run_diary
+        %disp('\end{multicols}{2}');
+        %disp('\end{landscape}');
+        disp('\end{document}');
+        diary off;
     end
 end
-
-
-%disp('\end{multicols}{2}');
-%disp('\end{landscape}');
-disp('\end{document}');
-diary off;
-
-disp(['aantal:', num2str(nansum(all_stats.N_art))]);
-disp(['lengte:', num2str(round(nansum(all_stats.total_length))), 'm']);
-disp(['oppervlak:', num2str(round(nansum(all_stats.area))), 'm2']);
-disp(['verkopen:', num2str(nansum(all_stats.N_sales))]);
-
-
 
 function easel_entries=get_easel_info(story_easels,all_easel_entries);
 Headers=all_easel_entries(1,:);
@@ -422,6 +422,21 @@ if LN>0
     artwork_lines_primary=artwork_lines_primary(1:end-2);
     artwork_lines_secondary=artwork_lines_secondary(1:end-2); 
 end
+
+function display_statistics_text(all_stats);
+    %% (statistics obtained during first, diagnosis run)
+    disp(['In deze catalogus zijn ',...
+           num2str(nansum(all_stats.N_art)) ...
+           ' kunstwerken afgebeeld met een gezamenlijke lengte van '...
+           , num2str(round(nansum(all_stats.total_length))), ' meter ' ...
+           'en een totale oppervlakte van ' ...
+          num2str(round(nansum(all_stats.area))), ' m2.']);
+    disp('\\'); 
+    disp(['Daarvan zijn er ten tijde van deze afdruk '...
+         num2str(nansum(all_stats.N_sales)) ...
+         ' van verkocht.']); 
+    disp('\\');
+    disp('\\'); 
 
 % function story_artidx=get_artwork(entries,ctx);
 % LE=length(DB_props_thisart.Context);

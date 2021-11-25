@@ -15,6 +15,16 @@ database
 		'All' (curent choice)
 		'Quix' (set up for quicknotes)
 
+make new chapter 'Archiefdrift' met: NN00, Aru85,Wack, Rietveld, Cursussen, Klei
+
+25-11
+-fetch_entries: added optional 'BookName'for building multiple books.
+	if not set, use 'Default' (see name of the column in Excel!)
+-added double-run to post-verhalenverzamelaar to allow statistics in early chapter; works!
+
+
+10-11 small edits plus started adding statistics to post-editor
+
 6-11 pre-run 0.0.3
 -changed layout of 'X' figures
 -bugs solved

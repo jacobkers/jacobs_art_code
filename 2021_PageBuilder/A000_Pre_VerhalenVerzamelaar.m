@@ -24,6 +24,7 @@ function A000_Pre_VerhalenVerzamelaar
 
 
 BookName='Book_All';
+
 %BookName='Book_Klad';
 switch BookName          
     case 'Book_All' 
@@ -33,9 +34,8 @@ switch BookName
             init_chapter(2).sectionlist=([{'Klo21'}, {'DH'}, ...
                          {'HV'}]);
             Chapters(3).Name='Verderop';           
-            init_chapter(3).sectionlist=([{'Zut20'}, ...
-                        {'KATW'},    {'NWS'}, ...
-                        {'Kano14'}, {'AMS'}, {'NL_LND'}, {'NL_H2O'}]);
+            init_chapter(3).sectionlist=([{'KATW'},  {'NWS'}, ...
+                        {'Kano14'}, {'AMS'}, {'Zut20'},{'NL_LND'},{'NL_H2O'}]);
             Chapters(4).Name='Ver Weg';           
             init_chapter(4).sectionlist=([
                          {'IrCL19'}, {'SCIL'}, {'KEN13'}, {'KEN14'},...
@@ -96,7 +96,7 @@ ImageSourcePath=swap_path('Dropbox\');
 [~,all_story_entries]=xlsread(strcat(DB_pth,Sty_xls), 'Verhalen');
 [~,all_box_entries]=xlsread(strcat(DB_pth,Sty_xls), 'Boxjes');
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
-[~, ~,entries]=fetch_entries(catnumbers,catstrings);
+[~, ~,entries]=fetch_entries(catnumbers,catstrings,BookName);
 
 
 [~,L_chapter]=size(init_chapter);
