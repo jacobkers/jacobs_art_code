@@ -32,7 +32,7 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
  
 
 % paths to photoprint output to use
-switch 1
+switch 2
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -40,7 +40,7 @@ switch 1
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeAugust_21_2021_13_21\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeNovember_26_2021_11_36\'];
   
 end
 
@@ -105,7 +105,11 @@ end
 
 
 %% 2) walk the themes
-statcounter=0;
+stats_story_counter=0;
+stats_box_counter=0;
+stats_loc_counter=0;
+stats_ext_counter=0;
+
 [~,L_Chapt]=size(Chapters);
 for ch_i=1:L_Chapt
     thischapter=['\chapter{', char(Chapters(ch_i).Name), '}'];
@@ -122,15 +126,24 @@ for ch_i=1:L_Chapt
             disp('\\'); 
             
             %%here, one should add statistics if the chapter is
-            if strcmp(this_section, '\section{Zo werkt het}' )
-                display_statistics_text(all_stats);                
+            if strcmp(this_section, '\section{Getallen}' )
+                display_statistics_text(all_story_stats,all_box_stats);                
             end
         end
             
         %% 2) build and display the box texts
         if isfield(Chapters(ch_i).Sections(sc_i), 'extratext_names')          
-                L_et=length(Chapters(ch_i).Sections(sc_i).extratext_names);
-              for jj=1:L_et 
+             L_et=length(Chapters(ch_i).Sections(sc_i).extratext_names);
+            %build statistics
+            box_stats.N_box=L_et;    
+            if stats_box_counter == 0
+                all_box_stats=box_stats;
+            else
+                all_box_stats=structConcat(all_box_stats,box_stats);
+            end
+            stats_box_counter=stats_box_counter+1; 
+            %build text
+             for jj=1:L_et 
                 thistheme=Chapters(ch_i).Sections(sc_i);
                 thisartwork=Chapters(ch_i).Sections(sc_i).extratext_names{jj};
                 box_artline=make_single_art_line(thisartwork,thistheme,PlacedPerPage,DB_props);               
@@ -176,15 +189,16 @@ for ch_i=1:L_Chapt
             end
         end
   
-        %% collect and write the artwork
+        %% 4) collect and write the artwork
          if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
-            [timeslot,artwork_lines_primary,artwork_lines_secondary,story_stats]=get_extended_art_info(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props, max_page);                                    
-            if statcounter == 0
-                all_stats=story_stats;
+            [timeslot,artwork_lines_primary,artwork_lines_secondary,story_stats]=get_extended_art_info(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props, max_page);                                                
+            %collect statistics
+            if stats_story_counter == 0
+                all_story_stats=story_stats;
             else
-                all_stats=structConcat(all_stats,story_stats);
+                all_story_stats=structConcat(all_story_stats,story_stats);
             end
-            statcounter=statcounter+1;
+            stats_story_counter=stats_story_counter+1;
             
             if run_diary
                 %disp('\begin{flushleft}');
@@ -206,7 +220,7 @@ for ch_i=1:L_Chapt
              end
          end
                  
-         %% write the easels 
+         %% 5 write the easels 
         if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
             easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
             if length(easel_lines)>0 && run_diary
@@ -219,10 +233,23 @@ for ch_i=1:L_Chapt
         
         if run_diary, disp('\end{footnotesize}'); end
         
-        if 0 && run_diary && isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
-            disp('lokatiefotos:');    
-            disp(char(Chapters(ch_i).Sections(sc_i).location_name));
-            disp('');
+        %location pictures
+        if 0  && isfield(Chapters(ch_i).Sections(sc_i), 'location_name')
+            %build statistics
+            L_loc=length(Chapters(ch_i).Sections(sc_i).location_name);
+            loc_stats.N_loc=L_loc;
+            if stats_loc_counter == 0
+                all_loc_stats=loc_stats;
+            else
+                all_loc_stats=structConcat(all_loc_stats,box_stats);
+            end
+            stats_loc_counter=stats_loc_counter+1; 
+            %(disabled) show location pictures
+            if run_diary && 0
+                disp('lokatiefotos:');    
+                disp(char(Chapters(ch_i).Sections(sc_i).location_name));
+                disp('');
+            end
         end
     end
     end
@@ -400,11 +427,18 @@ if LN>0
             
             area=DB_props_thisart.Length*DB_props_thisart.Height/100/100;
             sold=1.0*strcmp(DB_props_thisart.Sold, 'y');          
+            
             story_stats.N_art=LN;
             story_stats.total_length=story_stats.total_length+DB_props_thisart.Length/100;
             story_stats.area=story_stats.area+area;
             story_stats.N_sales=story_stats.N_sales+sold;
+            story_stats.list_place(ii,1)=DB_props_thisart.Place;
             
+            if sold
+                story_stats.list_shelve_time(ii,1)=DB_props_thisart.WhenSold-DB_props_thisart.When;
+            else
+                story_stats.list_shelve_time(ii,1)=NaN;
+            end
             
             switch type_of_art
                 case 'primary' 
@@ -423,18 +457,36 @@ if LN>0
     artwork_lines_secondary=artwork_lines_secondary(1:end-2); 
 end
 
-function display_statistics_text(all_stats);
+function display_statistics_text(all_story_stats,all_box_stats);
     %% (statistics obtained during first, diagnosis run)
-    disp(['In deze catalogus zijn ',...
-           num2str(nansum(all_stats.N_art)) ...
+    N_art_total=nansum(all_story_stats.N_art);
+    N_art_sales=nansum(all_story_stats.N_sales);
+    N_art_perc=round(N_art_sales/N_art_total*100);    
+    N_box_total=nansum(all_box_stats.N_box);
+    N_places=length(unique(all_story_stats.list_place));
+    %sales statistics
+    ix=find(~isnan(all_story_stats.list_shelve_time));
+    shelftime=all_story_stats.list_shelve_time(ix);
+    Le0=length(shelftime);
+    Le1=length(find(shelftime<1));
+    shelf0perc=round(Le1/Le0*100);    
+    %write them
+    disp(['Samenvattend: er zijn ',...
+           num2str(N_art_total) ...
            ' kunstwerken afgebeeld met een gezamenlijke lengte van '...
-           , num2str(round(nansum(all_stats.total_length))), ' meter ' ...
+           , num2str(round(nansum(all_story_stats.total_length))), ' meter ' ...
            'en een totale oppervlakte van ' ...
-          num2str(round(nansum(all_stats.area))), ' m2.']);
+          num2str(round(nansum(all_story_stats.area))), ' m2,'...
+          ' gemaakt in ',num2str(N_places),' verschillende oorden.']);
     disp('\\'); 
     disp(['Daarvan zijn er ten tijde van deze afdruk '...
-         num2str(nansum(all_stats.N_sales)) ...
-         ' van verkocht.']); 
+         num2str(N_art_sales) ...
+         ' van verkocht (',num2str(N_art_perc),'\%), ']); 
+     disp(['Van deze werken is ',num2str(shelf0perc),'\% binnen een jaar aangekocht.']);
+    disp('\\');
+    disp(['Bij '...
+         num2str(nansum(all_box_stats.N_box)) ...
+         ' werken hoort een kort verhaal.']);
     disp('\\');
     disp('\\'); 
 

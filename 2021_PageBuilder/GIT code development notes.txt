@@ -14,8 +14,9 @@ database
 	- prepare extra context_use column 
 		'All' (curent choice)
 		'Quix' (set up for quicknotes)
-
-make new chapter 'Archiefdrift' met: NN00, Aru85,Wack, Rietveld, Cursussen, Klei
+text:
+	-make new chapter 'Archiefdrift' met: NN00, Aru85,Wack, Rietveld, Cursussen, Klei
+	-split off 'KatReq'
 
 25-11
 -fetch_entries: added optional 'BookName'for building multiple books.
