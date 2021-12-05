@@ -127,7 +127,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
             [hh_im,ww_im,dd]=size(load_im);
             
             %collect info to define caption field
-            if initval.annotate  
+            if initval.annotate
                 %build annotation
                 annot_text=buildAnnotation(imno,pgi,DB_props_thisim,IM_field_thisim,IM_props_thisim);  %build caption text                
                 paste_im= Build_CombiIm(annot_text,load_im,pixperlane,ww_canvas_lns,DB_props_thisim,IM_field_thisim,IM_props_thisim,initval);

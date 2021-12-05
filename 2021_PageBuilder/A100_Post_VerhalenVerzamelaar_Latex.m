@@ -13,7 +13,7 @@ function A100_Post_VerhalenVerzamelaar_Latex
 
 %it outputs a raw order of images
 %with name & location and type (A,L,X)
-
+catalogus_name='Catalogus 0.0.3';
 
 showit=1;
 max_page=53;  %to cut last partial page; be sure it is only filled with 'art' types
@@ -32,32 +32,28 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
  
 
 % paths to photoprint output to use
-switch 2
+switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeNovember_06_2021_16_49\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeNovember_26_2021_23_47\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
         bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeNovember_26_2021_11_36\'];
   
 end
-
 bookmatdir=[bookdir '\cat_mats\'];
-
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
-
-
-
-
 load([bookmatdir,'PlacedPerPage.mat'],'PlacedPerPage');
 load([story_indir 'DB040_',bookname,'.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
 
 %% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
 [~, ~,DB_props]=fetch_entries(catnumbers,catstrings);
-DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});
+DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});  %just a hack
+DB_fullstats = analyze_DB(DB_props);
+    
 
 %% first, we run a 'diagnosis' run to get the numbers, then the actual text-building is done
 for run_no=1:2
@@ -74,7 +70,7 @@ if run_diary
     %disp('\usepackage{lscape}');
     %disp('\usepackage{multicol}');
     disp('\setlength{\columnsep}{1cm}');
-    disp('\title{\Huge Catalogus 0.0.3}');
+    disp(['\title{\Huge ',catalogus_name,'}']);
     disp('\author{\Large Jacob Kerssemakers }');
     disp('\date{November 2021}');
     disp('\renewcommand*\contentsname{Inhoud}');
@@ -127,7 +123,7 @@ for ch_i=1:L_Chapt
             
             %%here, one should add statistics if the chapter is
             if strcmp(this_section, '\section{Getallen}' )
-                display_statistics_text(all_story_stats,all_box_stats);                
+                display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,catalogus_name);                
             end
         end
             
@@ -366,8 +362,9 @@ story_stats=struct(...
     'N_art',0,...
     'total_length',0,...
     'area',0,...
-    'N_sales',0);
-    
+    'N_sales',0,...
+    'list_place',cell(1),...
+    'list_shelve_time',NaN);
 if LN>0
     firstwork=char(namelist{1});
     %firstwork=clean_artname(firstwork, thistheme);
@@ -423,8 +420,9 @@ if LN>0
             end
             width=num2str(DB_props_thisart.Length);
             height=num2str(DB_props_thisart.Height);
-            tech=char(DB_props_thisart.Technique);
-            
+            tech=clean_technique(char(DB_props_thisart.Technique));
+         
+         
             area=DB_props_thisart.Length*DB_props_thisart.Height/100/100;
             sold=1.0*strcmp(DB_props_thisart.Sold, 'y');          
             
@@ -457,8 +455,32 @@ if LN>0
     artwork_lines_secondary=artwork_lines_secondary(1:end-2); 
 end
 
-function display_statistics_text(all_story_stats,all_box_stats);
-    %% (statistics obtained during first, diagnosis run)
+function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,catalogus_name); 
+     %% (statistics from full database
+    disp(['In totaal bevat het archief ', num2str(DB_fullstats.N_pics) ...
+           ' beelden, gemaakt in ',num2str(DB_fullstats.N_places),' verschillende oorden, met ',...
+           num2str(DB_fullstats.N_techs),' verschillende technieken. ']);
+    disp(['Daarvan zijn er ', num2str(DB_fullstats.N_free) ...
+           ' uit vrije wil en ',num2str(DB_fullstats.N_school),' op diverse cursussen en kunstscholen gemaakt. ']);
+    disp('\\'); 
+    disp('\\');
+    disp(['Van al deze werken vind ik ', num2str(DB_fullstats.N_failures) ...
+           ' ontoonbaar en ',num2str(DB_fullstats.N_poor),' matig. ']);
+     disp(['Daarnaast vind ik er ', num2str(DB_fullstats.N_okay) ...
+           ' toonbaar en ',num2str(DB_fullstats.N_good),' zelfs goed. ']);
+       disp('\\');
+    disp('\\'); 
+%     num2str(DB_fullstats.N_free); %: 4214
+%     num2str(DB_fullstats.N_school); %: 1520
+%     num2str(DB_fullstats.N_failures); %: 1261
+%     num2str(DB_fullstats.N_poor); %: 1918
+%     num2str(DB_fullstats.N_okay); %: 2132
+%     num2str(DB_fullstats.N_good); %: 423
+%     num2str(DB_fullstats.N_places); %: 79
+%     num2str(DB_fullstats.N_techs); %: 13
+    
+    
+    %% (statistics from current catalogue)
     N_art_total=nansum(all_story_stats.N_art);
     N_art_sales=nansum(all_story_stats.N_sales);
     N_art_perc=round(N_art_sales/N_art_total*100);    
@@ -471,33 +493,76 @@ function display_statistics_text(all_story_stats,all_box_stats);
     Le1=length(find(shelftime<1));
     shelf0perc=round(Le1/Le0*100);    
     %write them
-    disp(['Samenvattend: er zijn ',...
+    disp(['Deze catalogus is een selectie, gebaseerd op plaatsen, onderwerpen, ', ...
+        'met een minimum kwaliteit van 3, of verkoop: ',...
+        'een koper is net zo belangrijk voor het werk als de maker.'])
+    disp('\\');
+    disp('\\');    
+    disp(['Afgebeeld zijn ',...
            num2str(N_art_total) ...
-           ' kunstwerken afgebeeld met een gezamenlijke lengte van '...
+           ' kunstwerken met een gezamenlijke lengte van '...
            , num2str(round(nansum(all_story_stats.total_length))), ' meter ' ...
            'en een totale oppervlakte van ' ...
           num2str(round(nansum(all_story_stats.area))), ' m2,'...
           ' gemaakt in ',num2str(N_places),' verschillende oorden.']);
     disp('\\'); 
-    disp(['Daarvan zijn er ten tijde van deze afdruk '...
+    disp('\\');
+    disp(['Daarvan zijn er ten tijde van deze afdruk (', catalogus_name, '), '...
          num2str(N_art_sales) ...
-         ' van verkocht (',num2str(N_art_perc),'\%), ']); 
-     disp(['Van deze werken is ',num2str(shelf0perc),'\% binnen een jaar aangekocht.']);
+         ' verkocht (',num2str(N_art_perc),'\%). ']); 
+     disp(['Van deze verkopen vond ',num2str(shelf0perc),'\% binnen een jaar van het maken plaats.']);
+    disp('\\');
     disp('\\');
     disp(['Bij '...
          num2str(nansum(all_box_stats.N_box)) ...
          ' werken hoort een kort verhaal.']);
     disp('\\');
+    disp('\\');
+   
     disp('\\'); 
 
-% function story_artidx=get_artwork(entries,ctx);
-% LE=length(DB_props_thisart.Context);
-% matches=zeros(LE,1);
-% for ii=1:LE
-%     ctxi=char(DB_props_thisart.Context{ii});
-%     rnki=DB_props_thisart.Ranking(ii);
-%     matches(ii)=(contains(ctxi,ctx)&&rnki>2);
-% end
-% story_artidx=find(matches==1);
 
+   function tech=clean_technique(DB_technique);
+       %replace by sharter names
+       tech='';
+       switch DB_technique
+           case '3D', tech='3D';
+           case 'Acrylic', tech='OAV';
+           case 'Col', tech='KLT';
+           case 'Col.', tech='KLT';
+           case 'Col.Drawing', tech='KLT';
+           case 'Collage', tech='VAR';
+           case 'Sculpture', tech='3D';
+           case 'Oil/Acrylic', tech='OAV';
+           case 'Digital', tech='DIG';
+           case 'Screen Print Series', tech='ZFD';
+           case 'Wood', tech='3D';
+       end
+       
+    function DB_fullstats=analyze_DB(DB_props);
+    %get some overview stats
+    techniques=sort(unique(DB_props.Technique));
+    places=sort(unique(DB_props.Place));
+    schools=find(strcmp(DB_props.Place, 'Academy/Course'));
+    freeworks=find(~strcmp(DB_props.Place, 'Academy/Course'));
 
+    failures=length(find(DB_props.Ranking<2));
+    poor=length(find(DB_props.Ranking==2));
+    okay=length(find(DB_props.Ranking==3));
+    good=length(find(DB_props.Ranking==4));
+
+    
+    DB_fullstats.N_pics=length(DB_props.Technique);
+    DB_fullstats.N_free=length(freeworks);
+    DB_fullstats.N_school=length(schools);   
+    DB_fullstats.N_failures=failures;
+    DB_fullstats.N_poor=poor;
+    DB_fullstats.N_okay=okay;
+    DB_fullstats.N_good=good;
+    DB_fullstats.N_places=length(places);
+    DB_fullstats.N_techs=length(techniques);
+    
+    
+    
+    
+    dum =1

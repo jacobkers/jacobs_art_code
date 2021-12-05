@@ -1,22 +1,35 @@
-plan modifications v0.0.3
+plan modifications v0.0.nxt
 layouting 
 	-try  color per chapter ('sutuurlijnen')	
-story
-	-'All': colofon: add the stats (#paintings, lengths, area)
+	-denk aan XL print (2 groter, zelfde layout of hogere tekst
+book	
 	-'All':add Minaert-style graphics to text	
 	-'Quix': introduce 'S' types (sketches)
+	- think of portable version		 	
+text:
+	-new chapter 'Archiefdrift' met: NN00, Aru85,Wack, Rietveld, Cursussen, Klei
+	- add resume
+	- add 'Dagboekjes'
+	- add 'zelfanalyse' motivatie
+	- 100 boxjes
+
+5-12 reorganization (in progress)
+- relocating all 'X' to one dir
+- build and read xls similar as DB
+- shifting eazels to boxes
+
+
+
+
+	
+26-11 v0.0.3 preps
+story
+	-Legenda: add stats (#paintings, lengths, area)
+	-split off 'KatReq'
 hardware
 	-wood hole cover with drill
 	-text back to left side
 	-more text, thinner paper?
-database
-	- repic poppy paper
-	- prepare extra context_use column 
-		'All' (curent choice)
-		'Quix' (set up for quicknotes)
-text:
-	-make new chapter 'Archiefdrift' met: NN00, Aru85,Wack, Rietveld, Cursussen, Klei
-	-split off 'KatReq'
 
 25-11
 -fetch_entries: added optional 'BookName'for building multiple books.
