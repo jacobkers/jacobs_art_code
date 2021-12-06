@@ -13,13 +13,13 @@ text:
 	- add 'zelfanalyse' motivatie
 	- 100 boxjes
 
+6-12 Better 'X' organization
+-works
+
 5-12 reorganization (in progress)
 - relocating all 'X' to one dir
 - build and read xls similar as DB
 - shifting eazels to boxes
-
-
-
 
 	
 26-11 v0.0.3 preps

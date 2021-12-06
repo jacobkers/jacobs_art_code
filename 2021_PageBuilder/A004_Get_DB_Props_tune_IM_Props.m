@@ -7,20 +7,21 @@ function A004_Get_DB_Props_tune_IM_Props(initval)
 %add fetch_entries here
 %% get detailed info from general database
 [catnumbers,catstrings]=xlsread(strcat(swap_path(initval.DB_inpath),'Jacob KerssemakersArtDatabase.xlsx'));
+[x_numbers,x_catstrings]=xlsread(strcat(swap_path(initval.DB_inpath),'Jacob KerssemakersExtrasDataBase.xlsx'),'Extras');
 [~, ~,all_entries]=fetch_entries(catnumbers,catstrings);
+[~, ~,all_entries_X]=fetch_entries_extras(x_numbers,x_catstrings);
 curpath=pwd;
 load([initval.outpath, 'ImageProps.mat']);
-oldformat=~exist('DirList');
-if oldformat
-    LN=length(NameList);
-    DirList=repmat([{initval.inpath}],LN,1);
-    TypeList=repmat([{'A'}],LN,1);  %all art pics
-end
+% oldformat=~exist('DirList');
+% if oldformat
+%     LN=length(NameList);
+%     DirList=repmat([{initval.inpath}],LN,1);
+%     TypeList=repmat([{'A'}],LN,1);  %all art pics
+% end
 
 
-%% get DB image properties
-DB_props=Collect_DB_props(NameList,TypeList, all_entries);
-
+%% get DB image (artwork) properties
+DB_props=Collect_DB_props(NameList,TypeList, all_entries,all_entries_X);
 %limit #of lanes so that it fits the page
 try_lanes=(DB_props.Lanes>1).*DB_props.Lanes+...        %multi-lane    
           (DB_props.Lanes==1).*(1+floor(DB_props.Height/initval.lanelimit));%large ones 
@@ -34,7 +35,7 @@ save([initval.outpath 'ImageProps.mat'],'NameList','IM_props','IM_field','DB_pro
 %save([initval.outpath 'ImageProps.mat'],'NameList','IM_field','DB_props','-append');
 disp('DB_done');
 
-function DB_props=Collect_DB_props(names,types,all_entries);
+function DB_props=Collect_DB_props(names,types,all_entries,all_entries_X);
    fils=length(names);
    all_entries = rmfield(all_entries,'TypesAvailable');
    all_entries = rmfield(all_entries,'Statustypes');
@@ -50,7 +51,7 @@ function DB_props=Collect_DB_props(names,types,all_entries);
                     DB_props.(entryfields{fi})(ii,1)=all_entries.(entryfields{fi})(idx);
                 end
                 dum=1;
-            case 'L' %location image, for now, empty fields
+            case 'L' %location image, for now, empty fields mimicking real format
                 for fi=1:LE
                     if iscell(all_entries.(entryfields{fi})(1))
                         DB_props.(entryfields{fi})(ii,1)=[{''}];
@@ -59,15 +60,19 @@ function DB_props=Collect_DB_props(names,types,all_entries);
                     end
                 end
                 DB_props.Lanes(ii)=2;
-            case 'X' %extra info ('project') image;  %create empty fields 
-                for fi=1:LE
+            case 'X' %extra info ('project') image;  %create empty fields  
+                for fi=1:LE  %buildfake fields                
                    if iscell(all_entries.(entryfields{fi})(1))
                         DB_props.(entryfields{fi})(ii,1)=[{''}];
                     else
                         DB_props.(entryfields{fi})(ii,1)=0;
-                    end
+                   end
                 end
-                DB_props.Lanes(ii)=3;
+                DB_props.Lanes(ii)= 3; %default
+                idx2=find(strcmp(all_entries_X.FileNames,nme)); 
+                if ~isempty(idx2)  %exists in excel;
+                    DB_props.Lanes(ii)=all_entries_X.Lanes(idx2);
+                end
         end            
    end 
 dum=1;

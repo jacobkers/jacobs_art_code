@@ -32,7 +32,7 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
  
 
 % paths to photoprint output to use
-switch 1
+switch 2
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -40,7 +40,7 @@ switch 1
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeNovember_26_2021_11_36\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeDecember_06_2021_22_50\'];
   
 end
 bookmatdir=[bookdir '\cat_mats\'];
@@ -128,8 +128,8 @@ for ch_i=1:L_Chapt
         end
             
         %% 2) build and display the box texts
-        if isfield(Chapters(ch_i).Sections(sc_i), 'extratext_names')          
-             L_et=length(Chapters(ch_i).Sections(sc_i).extratext_names);
+        if isfield(Chapters(ch_i).Sections(sc_i), 'boxtext_names')          
+             L_et=length(Chapters(ch_i).Sections(sc_i).boxtext_names);
             %build statistics
             box_stats.N_box=L_et;    
             if stats_box_counter == 0
@@ -141,11 +141,11 @@ for ch_i=1:L_Chapt
             %build text
              for jj=1:L_et 
                 thistheme=Chapters(ch_i).Sections(sc_i);
-                thisartwork=Chapters(ch_i).Sections(sc_i).extratext_names{jj};
+                thisartwork=Chapters(ch_i).Sections(sc_i).boxtext_names{jj};
                 box_artline=make_single_art_line(thisartwork,thistheme,PlacedPerPage,DB_props);               
-                box_text_name=char(Chapters(ch_i).Sections(sc_i).extratext_names{jj});
-                box_text_dir=char(Chapters(ch_i).Sections(sc_i).extratext_paths{jj});
-                box_text_title=char(Chapters(ch_i).Sections(sc_i).extratext_titles{jj});
+                box_text_name=char(Chapters(ch_i).Sections(sc_i).boxtext_names{jj});
+                box_text_dir=char(Chapters(ch_i).Sections(sc_i).boxtext_paths{jj});
+                box_text_title=char(Chapters(ch_i).Sections(sc_i).boxtext_titles{jj});
                 box_text_content=textread(swap_path([box_text_dir, '\',box_text_name]), '%s', 'delimiter', '\n','whitespace', '');                        
                 if run_diary
                     %the printing of the text, in a frame:
@@ -322,7 +322,7 @@ if LN>0
         %get figure number
         idx1=find(strcmp(artname, PlacedPerPage.NameList));
         artname_figno=char(PlacedPerPage.PageIndices(idx1));
-        artname_short=['Fig.', artname_figno,blanks(1), artname(L_th+2:end-4)];
+        artname_short=['Fig.', artname_figno,blanks(1), artname(1:end-4)];
         artname_short=Replace_underscores(artname_short);
         name_lines{ii}=artname_short;    
     end
