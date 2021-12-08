@@ -71,7 +71,7 @@ switch BookName
 %             Chapters(2).Name='Ergens';    
 %             init_chapter(2).sectionlist=([{'KATQ21'},{'IrCL19'}]);
              Chapters(1).Name='Technieken';
-             init_chapter(1).sectionlist=([{'KNUTS'},{'ROLEZ'}, {'VELO'}]);
+             init_chapter(1).sectionlist=([{'KNUTS'},{'ROLEZ'}]);
 %             Chapters(3).Name='Hoe';
 %             init_chapter(3).sectionlist=([{'NERD'}, {'Slot'}]);
 end
@@ -205,13 +205,19 @@ for sc_i=1:L_sections
         end
     end
     %repeat: look for extra decorations ('D'). These should be in the
-    %source directory and have the same name follwed by an underscor
+    %source directory and have the same name followed by an underscor
     for ix=1:Wx
         nme=infoX.extras_filenames{ix};
         % collect decoration pics
-        extras_template=[nme(1:end-4) '_*'];  %pic, note the underscore
-        thisXD_pth=swap_path(['Dropbox\', infoX.sourcepathnames{ix}, '\',infoX.sourceprojectnames{ix}, '\']);  %correct path
-        Xd_source=Scroll_ImageDirs(thisXD_pth,extras_template);
+        thisXD_pth=swap_path(['Dropbox\', infoX.sourcepathnames{ix}, '\',infoX.sourceprojectnames{ix}, '\']);  %correct path    
+        switch 2
+            case 1
+                extras_template=[nme(1:end-4) '_*'];  %pic, note the underscore
+           case 2
+               thisXD_pth=[thisXD_pth 'decoraties\'];
+               extras_template=['*.jpg'];  %pic, note the underscore
+        end
+                Xd_source=Scroll_ImageDirs(thisXD_pth,extras_template);
         [~,Wloc]=size(Xd_source); %can be multiple and empty!
         for xd_i=1:Wloc
             cnt_pic=cnt_pic+1;
@@ -325,20 +331,24 @@ for ch_i=1:L_Chapt
         ThisHasBoxList=ThisHasBoxList(sortidx);
         
         %note: we put the extras in front per section - and their
-        %decorations, if existing
+        %decorations, if existing, at the end!
         if isfield(Chapters(ch_i).Sections(sc_i), 'extras_names');
             ThisNameList=[Chapters(ch_i).Sections(sc_i).extras_names;
+                          ThisNameList;
                           Chapters(ch_i).Sections(sc_i).Xdecorations_names; 
-                          ThisNameList];
+                          ];
             ThisDirList= [Chapters(ch_i).Sections(sc_i).extras_paths;
+                          ThisDirList;
                           Chapters(ch_i).Sections(sc_i).Xdecorations_paths;
-                          ThisDirList];
+                         ];
             ThisTypeList= [Chapters(ch_i).Sections(sc_i).extras_types;
+                            ThisTypeList;
                            Chapters(ch_i).Sections(sc_i).Xdecorations_types;
-                           ThisTypeList];
+                           ];
             ThisHasBoxList=[Chapters(ch_i).Sections(sc_i).extras_hasbox;
+                            ThisHasBoxList;
                             Chapters(ch_i).Sections(sc_i).Xdecorations_hasbox;
-                            ThisHasBoxList];
+                            ];
         end
         
         %expand the list with the result of this section

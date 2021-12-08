@@ -37,11 +37,10 @@ end
        if j==ls %mod(j,200)==0, 
        %if mod(j,1000)==0, 
            ls-j
-           toc
-           %close(gcf); figure;
-           %pcolor(flipud(fr1)); shading flat; colormap hot, axis equal;
-           %title('The writings is on the wall');
-           
+           %toc
+           close(gcf); figure;
+           pcolor(flipud(fr1)); shading flat; colormap hot, axis equal;
+           title('The writings is on the wall');          
             outname=strcat(initval.imname(1:end-4),'Filament',num2str(j,'% 5.0f'),'.jpg');
             %scL=125/max(imDC(:));
             imout=double((fr1));
@@ -66,15 +65,12 @@ end
            cs=r0*cos(pi*theta/180);
            sn=r0*sin(pi*theta/180);
            xx=[xm-cs xm+cs]; yy=[ym-sn ym+sn];
-
            theta2=90+theta;
            cs2=r0*cos(pi*theta2/180);
            sn2=r0*sin(pi*theta2/180);
            xx2=[xm-cs2 xm+cs2]; yy2=[ym-sn2 ym+sn2];
-
            sig1=initval.GaussLongAxis;
            sig2=initval.GaussShortAxis;
-           
            eccweight=ecc.^8;
            if ecc>0.3  %linear feature
                 fr1=add_ellipsoid_gaussian(fr1,xfr,yfr,xm,ym,theta,eccweight,sig1,sig2,initval);
@@ -92,9 +88,7 @@ end
     end
     
     fr1=fr1';
-    
-    
-        
+     
 function picout=add_ellipsoid_gaussian(picin,x,y,x0,y0,thetadeg,eccweight,sig1,sig2,initval);
 %Add a elliptical spot unless no eccentricity
 picout=picin;
