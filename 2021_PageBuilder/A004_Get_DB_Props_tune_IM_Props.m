@@ -73,6 +73,15 @@ function DB_props=Collect_DB_props(names,types,all_entries,all_entries_X);
                 if ~isempty(idx2)  %exists in excel;
                     DB_props.Lanes(ii)=all_entries_X.Lanes(idx2);
                 end
+            case 'D' %extra decorations;  %create empty fields  
+                for fi=1:LE
+                    if iscell(all_entries.(entryfields{fi})(1))
+                        DB_props.(entryfields{fi})(ii,1)=[{''}];
+                    else
+                        DB_props.(entryfields{fi})(ii,1)=0;
+                    end
+                end
+                DB_props.Lanes(ii)=1;
         end            
    end 
 dum=1;
