@@ -13,6 +13,15 @@ text:
 	- add 'zelfanalyse' motivatie
 	- 100 boxjes
 
+https://www.rapidtables.com/web/color/RGB_Color.html
+
+10-12 layouting
+-revived 'filament-it for  decorations, test on 'kano14'
+-removed labels for 'D' types, all of them B/W
+-think of chapter visuals....see https://www.rapidtables.com/web/color/RGB_Color.html
+-testrun with random colors, not bad
+
+
 6-12 Better 'X' organization
 -works
 

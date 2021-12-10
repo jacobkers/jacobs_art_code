@@ -14,15 +14,6 @@ if nargin <6
     enhanceoption='MaxContrast';
 end
 
-%get bulk histogram
-%get edge histogram
-
-%check format
-%load_format(DB_info)
-%likely_BW
-%likely_Whitedges
-%likely_too_dark
-
 hh=round(hh);
 ww=round(ww);
 [~,~,dd]=size(outim);

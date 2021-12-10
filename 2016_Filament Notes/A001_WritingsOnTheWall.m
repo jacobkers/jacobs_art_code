@@ -17,12 +17,9 @@ initval.GaussSearchRadius=2*initval.GaussLongAxis;
 initval.GaussSkipRadius=initval.GaussLongAxis/2;
 initval.weighpointsbyintensity=1; 
 
-initval.impth='D:\jkerssemakers\My Documents\JK Art Recent\2016_09 Notes\Images\GronnThesis\GronnLabBook01\';
-initval.impth='D:\jkerssemakers\My Documents\JK Art Recent\2016_09 Notes\Images\H-Index\';
+initval.impth=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art\2016_Filament Notes\Images\');
 initval.filamentimagepth=strcat(initval.impth,'Filaments\');
-%initval.imname='IMAG6261.jpg';
-
-datacontainer='D:\jkerssemakers\My Documents\JK Art Recent\2016_09 Notes\NotesResult.mat';
+datacontainer=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art\2016_Filament Notes\');
 tic
 files = dir(strcat(initval.impth,'*.jpg')); 	
 [ff,~]=size(files);   
@@ -47,7 +44,8 @@ if detectspots
         imB=imR;    
     end
     GreyIm=-ceil(imB+imG+imR)/3;   
-    %GreyIm=-ceil(imB)/1;   %this somehow minimizes blue lines...    
+    %GreyIm=-ceil(imB)/1;   %this somehow minimizes blue lines... 
+    %this is to get separate spots
     if addnoise>0;
         NoiseIm=addnoise*rand(rr,cc)*range(GreyIm(:));
         GreyIm=GreyIm+NoiseIm;

@@ -1,6 +1,6 @@
 function initval=A001_Get_initvals(catname);
 
-initval.versionname='Catalogus 0.0.3';
+initval.versionname='Catalogus 0.0.4';
 %% runtime settings
 initval.shortset=20E6;
 initval.buildpages=1;

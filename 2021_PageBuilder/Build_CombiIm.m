@@ -44,14 +44,18 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     extrainfo.truesize_cm=[DB_props_thisim.Height DB_props_thisim.Length];
     extrainfo.technique=char(DB_props_thisim.Technique);
     extrainfo.place=DB_props_thisim.Place;
-    stripunits=DB_props_thisim.Lanes_to_cover;    
-    
+    stripunits=DB_props_thisim.Lanes_to_cover;        
     [hh_im,ww_im,dd]=size(load_im);
     artim=Scale_it_cat(load_im,10E6,stripunits*pixperlane);  %scale it to final size
     
+    %% some type-specific actions
     if strcmp(char(extrainfo.type),'X')
         edge_width=5;
         artim=add_borderline(artim,edge_width);       
+    end   
+    if strcmp(char(extrainfo.type),'D')
+        [~,~,rgb2]=size(artim); 
+        if rgb2==3, artim = rgb2gray(artim); end
     end
     
     w_lim=extrainfo.maxwidth-IM_field_thisim.widths_annot_norm;  %spare max room in stripunits 
@@ -64,6 +68,12 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     %make a -scaled- annotation picture
     [labelim, ~,~,scalebar]=MakeAnnotationPicture(pixperlane, cA,annot,stripunits,'vertical','writetext',initval,extrainfo); 
      
+    if strcmp(char(extrainfo.type),'D')
+        mL=max(labelim(:));
+        labelim=0*labelim+mL;
+    end
+    
+    
     %combine the label image, the art image and the scalebar
     [rL,cL, dL]=size(labelim); %re-check
     [rs,cs, ds]=size(scalebar); %re-check
@@ -71,17 +81,19 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     
     strw=ceil(rA*IM_field_thisim.heights_framestrip/IM_field_thisim.heights_art);
     outim=zeros(rL+2*strw,cL+cA,3)+255;
+    
+    
+    
     for jj=1:3  %color
         if rgb2==3 
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:,jj))];
-%           outim(strw+1,:,jj)=0;
-%           outim(strw+rA,:,jj)=0;
         else %BW --> color
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
-%           outim(strw+1,:,jj)=0;
-%           outim(strw+rA,:,jj)=0;
-        end 
-        
+        end        
+    end
+    %add a random color
+    for plni=1:3
+        outim(1:strw,:,plni)=255*rand(1,1);
     end
     [rout,cout, ~]=size(outim); %re-check
     
@@ -122,31 +134,13 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
             end
             outim(ypos:ypos-1+rs,xpos_startbar:xpos_endbar,:)=scalebar;   
         end
-        
-             
-%         %paste location-text if space allows
-%         txt_L=length(extrainfo.place);  %in letters
-%         txt_L_pts=0.7*txt_fnt*txt_L;  %estimate
-%         startpos_loc=cL+initval.add_scalebar*cs+0.5*shift;
-%         endpos_txt=startpos_loc+txt_L_pts;
-%         if endpos_txt<cout
-%             pos_place=[startpos_loc,vertitextpos];
-%             outim = insertText(outim,pos_place,...
-%                            extrainfo.place,...
-%                 'FontSize',txt_fnt, 'BoxOpacity',0.0,...
-%                 'AnchorPoint','LeftTop', 'TextColor','blue');
-%         end
     end
-
 if 0
-%if isart&issize&isscaled
-%if strcmp(IM_props_thisim.names,'2020_08_06 Zutphen IJsselbrug.jpg') %nargin<4
     close all;
     sho_im = uint8(round(outim - 1));
     imshow(sho_im);
     [~]=ginput(1);
     dum=1;
-    %shading flat, colormap bone; axis equal ; axis tight; pause(0.3);
 end
 
 
