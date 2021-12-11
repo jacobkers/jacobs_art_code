@@ -18,7 +18,7 @@ initval.GaussSkipRadius=initval.GaussLongAxis/2;
 initval.weighpointsbyintensity=1; 
 
 initval.impth=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art\2016_Filament Notes\Images\');
-initval.filamentimagepth=strcat(initval.impth,'Filaments\');
+initval.filamentimagepth=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2016_Filament Notes\');
 datacontainer=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art\2016_Filament Notes\');
 tic
 files = dir(strcat(initval.impth,'*.jpg')); 	

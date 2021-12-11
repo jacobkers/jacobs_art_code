@@ -28,9 +28,8 @@ try_lanes=(DB_props.Lanes>1).*DB_props.Lanes+...        %multi-lane
 try_lanes(try_lanes>(initval.cat_presetlanes-2))=initval.cat_presetlanes-2;
 DB_props.Lanes_to_cover=try_lanes; %limit             
 
-
-%% set up image field size
-IM_field=Get_Image_Field_Props(IM_props,DB_props,initval);
+%% set up image field size and properties  
+IM_field=Get_Image_Field_Props(IM_props,DB_props,initval,OtherLists);
 save([initval.outpath 'ImageProps.mat'],'NameList','IM_props','IM_field','DB_props','-append');
 %save([initval.outpath 'ImageProps.mat'],'NameList','IM_field','DB_props','-append');
 disp('DB_done');

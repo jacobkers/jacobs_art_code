@@ -1,18 +1,14 @@
 function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props_thisim,IM_field_thisim,IM_props_thisim,initval)
     %build combined number%artwork
     if nargin < 2
-        
         DB_props_thisim.Height=30;
         DB_props_thisim.Length=255;
-
         initval.numbersize=1*[40 90];
-
         load_im=100+ones(DB_props_thisim.Height,DB_props_thisim.Length,3); 
         load_im(:,:,1)=0;
         close all;
         annot='Fig.1.1-H2.1'; 
         pixperlane=300;
-
         IM_props_thisim.hasboxstory={0};
         DB_props_thisim.Sold=1;
         DB_props_thisim.Place='Den Haag';
@@ -31,8 +27,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
         IM_field_thisim.heights_framestrip = 90;
         IM_field_thisim.aspectratios = 7.3662;
         IM_field_thisim.heights = 1076;
-        IM_field_thisim.widths = 7926;
-        
+        IM_field_thisim.widths = 7926;        
     end 
     
     %add info to build graphics label
@@ -91,10 +86,14 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
         end        
     end
-    %add a random color
-    for plni=1:3
-        outim(1:strw,:,plni)=255*rand(1,1);
-    end
+     %add a  color top and bottom
+     outim(1:strw,:,1)=IM_field_thisim.context_colors_R;
+     outim(1:strw,:,2)=IM_field_thisim.context_colors_G;
+     outim(1:strw,:,3)=IM_field_thisim.context_colors_B;
+     outim(strw+rA+1:end,:,1)=IM_field_thisim.context_colors_R;
+     outim(strw+rA+1:end,:,2)=IM_field_thisim.context_colors_G;
+     outim(strw+rA+1:end,:,3)=IM_field_thisim.context_colors_B;
+ 
     [rout,cout, ~]=size(outim); %re-check
     
     %% add info

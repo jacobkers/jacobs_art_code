@@ -1,28 +1,28 @@
-function IM_field=Get_Image_Field_Props(IM_props,DB_props,initval);
+function IM_field=Get_Image_Field_Props(IM_props,DB_props,initval,OtherLists);
 %%Define the space that will contain image, annottion, framing etc
 if (initval.annotate)
     fils=length(IM_props.widths);
+    if exist('OtherLists')   
+        IM_field.context_colors_R=OtherLists.colors_R(1:fils);  %index of related story  
+        IM_field.context_colors_G=OtherLists.colors_G(1:fils);  %index of related story   
+        IM_field.context_colors_B=OtherLists.colors_B(1:fils);  %index of related story   
+    end  
     for imno=1:fils
         msg=strcat('file ', int2str(imno), ' from ',int2str(fils)); disp(msg);
         cat_index=IM_props.cat_index(imno);
         ww_art=IM_props.widths(imno);
-        hh_art=IM_props.heights(imno);
-        
-        stripunits=DB_props.Lanes_to_cover(imno);
-        
+        hh_art=IM_props.heights(imno);        
+        stripunits=DB_props.Lanes_to_cover(imno);        
         %calculate size of annotation image
-        [~, hh_annot,ww_annot,~]=MakeAnnotationPicture(hh_art, ww_art,' ',stripunits,'vertical','calculate',initval,[]);
-        
-        hh_framestrip=ceil(initval.heights_framestrip*hh_art/stripunits);
-        
+        [~, hh_annot,ww_annot,~]=MakeAnnotationPicture(hh_art, ww_art,' ',stripunits,'vertical','calculate',initval,[]);        
+        hh_framestrip=ceil(initval.heights_framestrip*hh_art/stripunits);        
         %art area size
         IM_field.widths_art(imno,1)=ww_art;
         IM_field.heights_art(imno,1)=hh_art;
         
-        %annotation filed size
+        %annotation field size
         IM_field.widths_annot(imno,1)=ww_annot;
-        IM_field.heights_annot(imno,1)=hh_annot;
-        
+        IM_field.heights_annot(imno,1)=hh_annot;        
         IM_field.heights_framestrip(imno,1)=hh_framestrip; %frame strip size
         
         %to be used for placement: full field size

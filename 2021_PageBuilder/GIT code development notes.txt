@@ -15,6 +15,9 @@ text:
 
 https://www.rapidtables.com/web/color/RGB_Color.html
 
+11-12 passing colors from table per story works
+
+
 10-12 layouting
 -revived 'filament-it for  decorations, test on 'kano14'
 -removed labels for 'D' types, all of them B/W

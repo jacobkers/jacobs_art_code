@@ -99,7 +99,7 @@ ImageSourcePath=swap_path('Dropbox\');
 [~, ~,art_entries]=fetch_entries(catnumbers,catstrings,BookName);
 [~,L_chapter]=size(init_chapter);
 %read properties from other types
-[~,all_story_entries]=xlsread(strcat(DB_pth,Sty_xls), 'Verhalen');
+[all_story_entries_num,all_story_entries_txt]=xlsread(strcat(DB_pth,Sty_xls), 'Verhalen');
 [~,all_box_entries]=xlsread(strcat(DB_pth,Sty_xls), 'Boxjes');
 [all_extras_entries_num,all_extras_entries_txt]=xlsread(strcat(DB_pth,DB_extras_xls),'Extras');
 [~,all_eazel_entries]=xlsread(strcat(DB_pth,DB_extras_xls),'Ezels');
@@ -115,11 +115,12 @@ for sc_i=1:L_sections
     %% get story
     % a (main) story always has an associated directory.  This can be a
     % general directory shared with more stories OR a project directory.
-    this_story_info=get_story_info(ctx,all_story_entries);
+    this_story_info=get_story_info(ctx,all_story_entries_txt,all_story_entries_num);
     scrollpath=[ImageSourcePath char(this_story_info.prepath), '\', char(this_story_info.project), '\'];
     cd(scrollpath); story_source=dir(['Ctx_' ctx '*.txt']); cd(curpth);
     ptf=[story_source.folder '\' story_source.name];
     Chapters(ch_i).Sections(sc_i).story_code=ctx;
+    Chapters(ch_i).Sections(sc_i).story_color=this_story_info.color;
     Chapters(ch_i).Sections(sc_i).story_name=this_story_info.titel;
     Chapters(ch_i).Sections(sc_i).story_filename=this_story_info.file;
     Chapters(ch_i).Sections(sc_i).story_project=this_story_info.project;
@@ -298,6 +299,7 @@ DirList=[];
 TypeList=[];
 HasBoxList=[];
 ChapterList=[];
+RGB_List=[];
 ParagraphList=[];
 ParagraphTitleList=[];
 [~,L_Chapt]=size(Chapters);
@@ -360,6 +362,7 @@ for ch_i=1:L_Chapt
         LN=length(ThisNameList);
         disp([char(Chapters(ch_i).Sections(sc_i).story_name), '_aantal:' num2str(LN)]);
         
+        RGB_List=[RGB_List; repmat((this_story_info.color)',LN,1)];
         ChapterList=[ChapterList  ; ch_i+zeros(LN,1)];
         ParagraphList=[ParagraphList  ; sc_i+zeros(LN,1)];
         ParagraphTitleList=[ParagraphTitleList  ; repmat(Chapters(ch_i).Sections(sc_i).story_name, LN,1)];
@@ -370,16 +373,17 @@ end
 DirList=DirList(uidx);
 TypeList=TypeList(uidx);
 HasBoxList=HasBoxList(uidx);
+RGB_List=RGB_List(uidx,:);
 ChapterList=ChapterList(uidx);
 ParagraphList=ParagraphList(uidx);
 ParagraphTitleList=ParagraphTitleList(uidx);
-
 OtherLists.hasboxstory=HasBoxList;
+OtherLists.colors_R=RGB_List(:,1);
+OtherLists.colors_G=RGB_List(:,2);
+OtherLists.colors_B=RGB_List(:,3);
 OtherLists.chapter_numbers=ChapterList;
 OtherLists.paragraph_numbers=ParagraphList;
 OtherLists.paragraph_titles=ParagraphTitleList;
-
-
 disp('totaal aantal:'); disp(length(NameList));
 %save
 
@@ -438,19 +442,23 @@ box_info.pathname=allentries(idx,(strcmp(Headers,'dir')));
 box_info.titel=allentries(idx,(strcmp(Headers,'titel')));
 
 
-function story_entries=get_story_info(story_code,all_story_entries);
-Headers=all_story_entries(1,:);
-allentries=all_story_entries(2:end,:);
+function story_entries=get_story_info(story_code,all_story_entries_txt,allentries_num);
+Headers=all_story_entries_txt(1,:);
+allentries_txt=all_story_entries_txt(2:end,:);
 c1=find(strcmp(Headers,'code'));
-codelist=allentries(1:end,find(strcmp(Headers,'code')));
+codelist=allentries_txt(1:end,find(strcmp(Headers,'code')));
 story_entries.code=story_code;
 idx=find(strcmp(codelist,story_code));
-story_entries.code=allentries(idx,(strcmp(Headers,'code')));
-story_entries.file=allentries(idx,(strcmp(Headers,'filenaam')));
-story_entries.project=allentries(idx,(strcmp(Headers,'project')));
-story_entries.prepath=allentries(idx,(strcmp(Headers,'prepath')));
-story_entries.titel=allentries(idx,(strcmp(Headers,'titel')));
+story_entries.code=allentries_txt(idx,(strcmp(Headers,'code')));
+story_entries.file=allentries_txt(idx,(strcmp(Headers,'filenaam')));
+story_entries.project=allentries_txt(idx,(strcmp(Headers,'project')));
+story_entries.prepath=allentries_txt(idx,(strcmp(Headers,'prepath')));
+story_entries.titel=allentries_txt(idx,(strcmp(Headers,'titel')));
+story_entries.color=[allentries_num(idx,(strcmp(Headers,'RGB_r')));
+                   allentries_num(idx,(strcmp(Headers,'RGB_g')));
+                   allentries_num(idx,(strcmp(Headers,'RGB_b')))];
 
+               
 function name_lines=make_list2lines(namelist);
 name_lines=[];
 
