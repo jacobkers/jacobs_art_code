@@ -8,6 +8,8 @@ text:
 	- add 'Dagboekjes'
 	- 100 boxjes
 
+NB v0.0.3 is 25-11, ''expanded statistics'' (nog taggen)
+
 12-12 passing colors
 - trying different areas to add the story color; --> side color bar is best
 - hasbox zwart kader slight shadow

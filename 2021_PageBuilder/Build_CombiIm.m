@@ -81,16 +81,14 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
         else %BW --> color
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
         end        
-    end
-    
+    end    
     if 0, outim=add_top_bot_storycolor(outim, artim, IM_field_thisim,strw); end
-
-    [rout,cout, ~]=size(outim); %re-check
     
     %% add info
     isart=strcmp(char(extrainfo.type),{'A'});
     issize=extrainfo.truesize_cm(2)>20;
     isscaled=~isempty(scalebar);
+    [rout,cout, ~]=size(outim); %re-check
     if isart&issize&isscaled
          
         stripheight=round(pixperlane/stripunits); %in pixels
@@ -161,7 +159,7 @@ end
     
 function artim=add_borderline(artim)
 edge_width1=2;
-edge_width2=6;
+edge_width2=8;
 RGB=[0 0 0];
 for ii=1:3
     artim(1:edge_width1,:,ii)=RGB(ii); %top

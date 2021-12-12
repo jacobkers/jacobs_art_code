@@ -44,7 +44,7 @@ switch BookName
             init_chapter(5).sectionlist=([{'VELO'}, {'NotaB'}, {'Vor16'} {'FRAM'}, {'HerH'}, {'ZFS'}]);
             
             Chapters(6).Name='Knutselarij';
-            init_chapter(6).sectionlist=([{'ROLT'}, {'B_SupE1'}, {'B_Kano14'},{'B_HoogSt'},{'B_SPRTZ'},{'B_Aqm12'}]);
+            init_chapter(6).sectionlist=([{'KNUTS'},{'ROLEZ'},{'B_SPRTZ'},{'HMAP'}]);
 
             Chapters(7).Name='Hoe';
             init_chapter(7).sectionlist=([{'NERD'}, {'Slot'}, {'JAC'}]); 
@@ -71,7 +71,7 @@ switch BookName
 %             Chapters(2).Name='Ergens';    
 %             init_chapter(2).sectionlist=([{'KATQ21'},{'IrCL19'}]);
              Chapters(1).Name='Technieken';
-             init_chapter(1).sectionlist=([{'KNUTS'},{'Kano14'},{'IrCL19'},{'ROLEZ'},]);
+             init_chapter(1).sectionlist=([{'KNUTS'},{'ROLEZ'},{'B_SPRTZ'},{'HMAP'}]);
 %             Chapters(3).Name='Hoe';
 %             init_chapter(3).sectionlist=([{'NERD'}, {'Slot'}]);
 end
@@ -251,6 +251,7 @@ diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);
 for ch_i=1:L_Chapt
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections
+        Chapters(ch_i).Sections(sc_i);  %handy to display when setting up new story
         storyfile=Chapters(ch_i).Sections(sc_i).story_path;
         filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
         disp(' ');        

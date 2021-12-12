@@ -180,10 +180,10 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     %% finalize the page with annotations etc---------------------------------------------
     [rr,cc,~]=size(totalim);   
     close all;
-     %write places on this page
-    Places_text=Build_places_text(DB_props,placed);
+
     Stories_text_and_color=Build_storycolors(IM_field,DB_props,placed);    
-    %write pagelabel
+    %write pagelabel &places
+    Places_text=Build_places_text(DB_props,placed);
     pagelabel=['Jacob Kerssemakers ',initval.versionname,' - Blad ',num2str(pgi)];   
     fulltextlabel=[pagelabel , ' ', Places_text];    
     labelposx=round(0.5*pixperlane);
