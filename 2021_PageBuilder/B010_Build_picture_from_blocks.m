@@ -180,38 +180,25 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     %% finalize the page with annotations etc---------------------------------------------
     [rr,cc,~]=size(totalim);   
     close all;
-    
-    % LEFT side
-    
      %write places on this page
     Places_text=Build_places_text(DB_props,placed);
-%     placesposx=round(0.5*pixperlane);;
-%     placesposy=rr-2*pixperlane/4;
-%     totalpic = insertText(totalpic,[placesposx, placesposy],...
-%                            Places_text,...
-%        'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
-
+    Stories_text_and_color=Build_storycolors(IM_field,DB_props,placed);    
     %write pagelabel
-    pagelabel=['Jacob Kerssemakers ',initval.versionname,' - Blad ',num2str(pgi)];
-   
-    fulltextlabel=[pagelabel , ' ', Places_text];
-    
+    pagelabel=['Jacob Kerssemakers ',initval.versionname,' - Blad ',num2str(pgi)];   
+    fulltextlabel=[pagelabel , ' ', Places_text];    
     labelposx=round(0.5*pixperlane);
     labelposy=rr-3*pixperlane/4;
     totalpic = insertText(totalpic,[labelposx, labelposy],...
                            fulltextlabel,...
        'FontSize',ceil(pixperlane/8), 'BoxOpacity',0.0);
    
-  
    
    %RIGHT side
     %write scalebar&legenda
     if initval.add_scalebar
         scalebar=Make_scalebar(pixperlane,1,10,100,10);
-        [rs,cs,~]=size(scalebar);    
-
+        [rs,cs,~]=size(scalebar);   
         scalebarx= cc-4*pixperlane;;    
-
         scalebary=rr-1*pixperlane/2;
         totalpic(scalebary:scalebary+rs-1, scalebarx:scalebarx+cs-1,:)=repmat(scalebar,1,1,3);
         totalpic = insertText(totalpic,[scalebarx, rr-3*pixperlane/4],...
@@ -221,9 +208,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
                                '1m',...
            'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
     end
-   
-   
-   
+    
    %finalize
     totalim = uint8(round(totalpic - 1));    
     figure(2);   imshow(totalim); axis equal

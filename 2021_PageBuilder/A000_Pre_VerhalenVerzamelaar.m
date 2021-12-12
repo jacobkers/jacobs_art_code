@@ -71,7 +71,7 @@ switch BookName
 %             Chapters(2).Name='Ergens';    
 %             init_chapter(2).sectionlist=([{'KATQ21'},{'IrCL19'}]);
              Chapters(1).Name='Technieken';
-             init_chapter(1).sectionlist=([{'KNUTS'},{'ROLEZ'}]);
+             init_chapter(1).sectionlist=([{'KNUTS'},{'Kano14'},{'IrCL19'},{'ROLEZ'},]);
 %             Chapters(3).Name='Hoe';
 %             init_chapter(3).sectionlist=([{'NERD'}, {'Slot'}]);
 end
@@ -106,7 +106,7 @@ ImageSourcePath=swap_path('Dropbox\');
 
 
 curpth=pwd;
-%% 2) walk the themes
+%% 2) First loop; walk the themes
 for ch_i=1:L_chapter
     L_sections=length(init_chapter(ch_i).sectionlist);
 for sc_i=1:L_sections
@@ -241,7 +241,7 @@ for sc_i=1:L_sections
     end
 end
 
-%% show summary
+%% Second loop, Repeat, show summary
 clc
  outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
  formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
@@ -293,7 +293,7 @@ for ch_i=1:L_Chapt
     end
 end
 
-%% make and save the placelists
+%% Third loop: make and save the placelists
 NameList=[]; 
 DirList=[];
 TypeList=[];
@@ -310,11 +310,8 @@ for ch_i=1:L_Chapt
         ThisDirList=[];
         ThisTypeList=[];
         ThisHasBoxList=[];
-
         %collect and sort per story 
-       %extra figures
-       
-       
+       %extra figures       
         if isfield(Chapters(ch_i).Sections(sc_i), 'artworks_names')
             ThisNameList=[ThisNameList ; Chapters(ch_i).Sections(sc_i).artworks_names];
             ThisDirList= [ThisDirList;   Chapters(ch_i).Sections(sc_i).artworks_paths];
@@ -351,18 +348,15 @@ for ch_i=1:L_Chapt
                             ThisHasBoxList;
                             Chapters(ch_i).Sections(sc_i).Xdecorations_hasbox;
                             ];
-        end
-        
+        end       
         %expand the list with the result of this section
         NameList=[NameList ; ThisNameList]; 
         DirList=[DirList ; ThisDirList];
         TypeList=[TypeList ; ThisTypeList];
-        HasBoxList=[HasBoxList; ThisHasBoxList];
-        
+        HasBoxList=[HasBoxList; ThisHasBoxList];        
         LN=length(ThisNameList);
-        disp([char(Chapters(ch_i).Sections(sc_i).story_name), '_aantal:' num2str(LN)]);
-        
-        RGB_List=[RGB_List; repmat((this_story_info.color)',LN,1)];
+        disp([char(Chapters(ch_i).Sections(sc_i).story_name), '_aantal:' num2str(LN)]);       
+        RGB_List=[RGB_List; repmat((Chapters(ch_i).Sections(sc_i).story_color)',LN,1)];
         ChapterList=[ChapterList  ; ch_i+zeros(LN,1)];
         ParagraphList=[ParagraphList  ; sc_i+zeros(LN,1)];
         ParagraphTitleList=[ParagraphTitleList  ; repmat(Chapters(ch_i).Sections(sc_i).story_name, LN,1)];
@@ -542,8 +536,7 @@ for ii=1:LE
                 matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit&&ctxi_useit==1));
             case 2  %about 1000
                 matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
-            end
- 
+             end 
         case 'Book_Quick'
             ranklimit=3;  %quality limit, note that use-it overrules that  
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit)&&strcmp(mainother,'quicknotes'));

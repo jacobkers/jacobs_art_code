@@ -44,41 +44,37 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     artim=Scale_it_cat(load_im,10E6,stripunits*pixperlane);  %scale it to final size
     
     %% some type-specific actions
-    if strcmp(char(extrainfo.type),'X')
-        edge_width=5;
-        artim=add_borderline(artim,edge_width);       
+    if strcmp(char(extrainfo.type),'X') || extrainfo.hasboxstory
+        artim=add_borderline(artim);       
     end   
     if strcmp(char(extrainfo.type),'D')
         [~,~,rgb2]=size(artim); 
         if rgb2==3, artim = rgb2gray(artim); end
     end
     
-    w_lim=extrainfo.maxwidth-IM_field_thisim.widths_annot_norm;  %spare max room in stripunits 
-    
+    w_lim=extrainfo.maxwidth-IM_field_thisim.widths_annot_norm;  %spare max room in stripunits     
     %adapt artimage if too long; factor is needed for scalebar
     [artim,trueheightadapt_factor]=adapt_oversize(artim,w_lim,stripunits,extrainfo);  
     [~,cA,~]=size(artim);
-    extrainfo.trueheightadapt_factor=trueheightadapt_factor; 
-    
+    extrainfo.trueheightadapt_factor=trueheightadapt_factor;     
     %make a -scaled- annotation picture
-    [labelim, ~,~,scalebar]=MakeAnnotationPicture(pixperlane, cA,annot,stripunits,'vertical','writetext',initval,extrainfo); 
-     
-    if strcmp(char(extrainfo.type),'D')
-        mL=max(labelim(:));
-        labelim=0*labelim+mL;
-    end
+    [labelim, ~,~,scalebar]=MakeAnnotationPicture(pixperlane, cA,annot,stripunits,'vertical','writetext',initval,extrainfo);     
     
+    %% some post-processing of the label-image
+    maxLab=max(labelim(:));
+    %remove labeltext if type 'D'   
+    if strcmp(char(extrainfo.type),'D')      
+        labelim=0*labelim+maxLab;
+    else  %add story color
+        labelim=add_story_color(labelim,IM_field_thisim);
+    end 
     
-    %combine the label image, the art image and the scalebar
+    %% combine the label image, the art image and the scalebar
     [rL,cL, dL]=size(labelim); %re-check
     [rs,cs, ds]=size(scalebar); %re-check
-    [rA,cA, rgb2]=size(artim); %re-check
-    
+    [rA,cA, rgb2]=size(artim); %re-check   
     strw=ceil(rA*IM_field_thisim.heights_framestrip/IM_field_thisim.heights_art);
     outim=zeros(rL+2*strw,cL+cA,3)+255;
-    
-    
-    
     for jj=1:3  %color
         if rgb2==3 
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:,jj))];
@@ -86,14 +82,9 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
         end        
     end
-     %add a  color top and bottom
-     outim(1:strw,:,1)=IM_field_thisim.context_colors_R;
-     outim(1:strw,:,2)=IM_field_thisim.context_colors_G;
-     outim(1:strw,:,3)=IM_field_thisim.context_colors_B;
-     outim(strw+rA+1:end,:,1)=IM_field_thisim.context_colors_R;
-     outim(strw+rA+1:end,:,2)=IM_field_thisim.context_colors_G;
-     outim(strw+rA+1:end,:,3)=IM_field_thisim.context_colors_B;
- 
+    
+    if 0, outim=add_top_bot_storycolor(outim, artim, IM_field_thisim,strw); end
+
     [rout,cout, ~]=size(outim); %re-check
     
     %% add info
@@ -109,19 +100,14 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
         pos_sizetext=[cL, vertitextpos];
         txt_fnt=round(min([round(0.085*pixperlane) 200]));
         true_size_loc_str=[num2str(extrainfo.truesize_cm(1)), 'x'... 
-                       num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];
-                   
-                   
+                       num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];        
         outim = insertText(outim,pos_sizetext,...
                        true_size_loc_str,...
             'FontSize',txt_fnt, 'BoxOpacity',0.0,...
-            'AnchorPoint','LeftTop', 'TextColor','blue');  
-        
-        
+            'AnchorPoint','LeftTop', 'TextColor','blue');       
         if initval.add_scalebar
             %paste scalebar, if it fits
-             %check that scalebar doe not exceed 0.9*imagelength
-            
+             %check that scalebar doe not exceed 0.9*imagelength           
             ypos=rL-2*rs+1;
             xpos_startbar=cL+shift;
             spaceforbar=floor(0.9*cout-xpos_startbar);
@@ -173,15 +159,40 @@ if ww_eff>w_lim-0.5 %it will not fit at intended strip height
 else artim=artim;
 end
     
+function artim=add_borderline(artim)
+edge_width1=2;
+edge_width2=6;
+RGB=[0 0 0];
+for ii=1:3
+    artim(1:edge_width1,:,ii)=RGB(ii); %top
+    artim(end-edge_width2+1:end,:,ii)=RGB(ii); %bot
+    artim(:,end-edge_width2+1:end,ii)=RGB(ii); %right
+    artim(:,1:edge_width1,ii)=RGB(ii); %left
+end
 
+function labelim=add_story_color(labelim,IM_field_thisim);
+    %add a story color to a part of the label image
+    maxLab=max(labelim(:));
+    colorbarwidth=15;
+    RGB=[   IM_field_thisim.context_colors_R; 
+            IM_field_thisim.context_colors_G;
+            IM_field_thisim.context_colors_B];
+    for li=1:3       
+        labelpartialplane=labelim(:,end-colorbarwidth:end,li);
+        [rL,cL]=size(labelpartialplane);
+        sel=find(labelpartialplane ==maxLab);
+        labelpartialplane(sel)=RGB(li);
+        labelim(:,end-colorbarwidth:end,li)=labelpartialplane;
+    end
+    
+ function outim=add_top_bot_storycolor(outim, artim, IM_field_thisim,strw)
+    [rA,cA, rgb2]=size(artim); %re-check   
+     %tryout: add a  color top and bottom
+     outim(1:strw,:,1)=IM_field_thisim.context_colors_R;
+     outim(1:strw,:,2)=IM_field_thisim.context_colors_G;
+     outim(1:strw,:,3)=IM_field_thisim.context_colors_B;
+     outim(strw+rA+1:end,:,1)=IM_field_thisim.context_colors_R;
+     outim(strw+rA+1:end,:,2)=IM_field_thisim.context_colors_G;
+     outim(strw+rA+1:end,:,3)=IM_field_thisim.context_colors_B;
 
-function artim=add_borderline(artim,edge_width)
-artim(1:edge_width,:,1)=255; %top
-artim(end-edge_width+1:end,:,1)=255; %bot
-artim(:,end-edge_width+1:end,1)=255; %right
-artim(:,1:edge_width,1)=255; %left
-
-artim(1:edge_width,:,2:3)=0; %top
-artim(end-edge_width+1:end,:,2:3)=0; %bot
-artim(:,end-edge_width+1:end,2:3)=0; %right
-artim(:,1:edge_width,2:3)=0; %left
+    

@@ -7,8 +7,8 @@ switch 11
     case 3, catname='Quicknotes';
     case 4, catname='Den Haag';
     case 5, catname='Reis';  %check unique places
-    case 6,catname='Panorama';  %3 and higher
-    case 7,catname='Multilanes';  %3 and higher             
+    case 6, catname='Panorama';  %3 and higher
+    case 7, catname='Multilanes';  %3 and higher             
     case 8, catname='All';  %check unique places
     case 9, catname='All_34';  %reject bad and below-average ones
     case 10,catname='All_4SQ';  %good ones & sold & quicknotes
@@ -17,7 +17,11 @@ switch 11
     case 13,catname='DB040_Book_Quick';  %sketches tryout
 end
 initval=A001_Get_initvals(catname);
-if 0, A002_getCatalogue(initval);end
+%1) run first ''A000_Pre_VerhalenVerzamelaar'' to re-load the properties of
+%stories as listed in the excel (colors etc.)
+%2) if using identical imagelist, skip overwriting the 'ImageProps':
+overwrite_improps=1;  
+if 0, A002_getCatalogue(initval,overwrite_improps);end
 if 0, A003_Get_IM_Props(initval); end  %slow
-if 1, A004_Get_DB_Props_tune_IM_Props(initval); end
+if 0, A004_Get_DB_Props_tune_IM_Props(initval); end
 if 1, A010_FotoPrintMaker_RandomPicWalker(initval); end

@@ -1,22 +1,22 @@
 plan modifications v0.0.nxt
-layouting 
-	-try  color per chapter ('sutuurlijnen')	
+layouting 	
 	-denk aan XL print (2 groter, zelfde layout of hogere tekst
 book	
-	-'All':add Minaert-style graphics to text	
-	-'Quix': introduce 'S' types (sketches)
 	- think of portable version		 	
 text:
-	-new chapter 'Archiefdrift' met: NN00, Aru85,Wack, Rietveld, Cursussen, Klei
 	- add resume
 	- add 'Dagboekjes'
-	- add 'zelfanalyse' motivatie
 	- 100 boxjes
 
-https://www.rapidtables.com/web/color/RGB_Color.html
+12-12 passing colors
+- trying different areas to add the story color; --> side color bar is best
+- hasbox zwart kader slight shadow
+- setting up legenda for stories
+- re-write story colors quicker
 
 11-12 passing colors from table per story works
-
+- see also https://www.rapidtables.com/web/color/RGB_Color.html
+- also okay in excel
 
 10-12 layouting
 -revived 'filament-it for  decorations, test on 'kano14'

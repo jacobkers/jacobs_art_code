@@ -1,5 +1,5 @@
 function [pre_im,hh_out,cc_out,scalebar]=MakeAnnotationPicture(targetheight,art_width_pix,annot,stripunits,orientation,modus,initval,extrainfo)
-%this function builds a grapical caption field
+%this function builds a graphical caption field
 %Jacob 2016-2021
 
 Lstr=22;
@@ -41,7 +41,6 @@ h0=initval.numbersize(2);
 w0=initval.numbersize(1);
 %2 lines
 lnes=1;
-
 % pos=[[1, -ceil(0.35*h0/2)];...
 %      [1, -ceil(0.35*h0/2)+1*h0/2]]; 
 pos=[1, -ceil(0.35*h0/2)];
@@ -50,16 +49,27 @@ numberpic_width=Lstr;
 numbered_field=ones(h0,ceil(w0*(numberpic_width)));
 if strcmp(modus, 'writetext')  %build real output
     switch extrainfo.hasboxstory
-        case 0,
+        case 0
              numbered_field = insertText(numbered_field,pos,...
                        annot,...
-            'FontSize',ceil(0.8*h0/lnes), 'BoxOpacity',0.0,...
-            'AnchorPoint','LeftTop', 'TextColor','black'); 
-        case 1, 
-            numbered_field = insertText(numbered_field,pos,...
-                       annot,...
+            'FontSize',ceil(0.8*h0/lnes), ...
+            'BoxOpacity',0.0,...
+            'AnchorPoint','LeftTop', ...
+            'TextColor','black'); 
+        case 1
+            if 0
+            numbered_field = insertText(numbered_field,pos,annot,...
             'FontSize',ceil(0.8*h0/lnes),...
-            'AnchorPoint','LeftTop', 'TextColor','black','BoxColor','yellow');
+            'AnchorPoint','LeftTop',...
+            'TextColor','black',...
+             'BoxColor','yellow');
+            else
+             numbered_field = insertText(numbered_field,pos,annot,...
+            'FontSize',ceil(0.8*h0/lnes),...
+            'AnchorPoint','LeftTop',...
+            'TextColor','black',...
+             'BoxOpacity',0.0);
+            end
     end
 end    
 [~,~,dd]=size(numbered_field);
@@ -90,7 +100,6 @@ if whitetop>0
 else
     pre_im_onestrip=pre_im;  
 end
-
 [rL,cL,~]=size(pre_im_onestrip);
 
 if strcmp(modus, 'writetext')  %build real output
@@ -98,8 +107,7 @@ if strcmp(modus, 'writetext')  %build real output
      if extrainfo.wasitsold          
              pre_im_onestrip(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2:3)=0;  
      end
-end
- 
+end 
 %add strips for multi-lanes
 if stripunits>1
     blanco=0*pre_im_onestrip+max(pre_im_onestrip(:));
@@ -108,7 +116,6 @@ if stripunits>1
 else
     pre_im=pre_im_onestrip;
 end
-
 switch modus
     case 'writetext'        
         %build scale bar
@@ -116,17 +123,13 @@ switch modus
              [rp,cp,dp]=size(pre_im);
              art_width_cm=extrainfo.truesize_cm(2);
              pix_per_cm=art_width_pix/art_width_cm;
-             isart=strcmp(char(extrainfo.type),{'A'});
-             
+             isart=strcmp(char(extrainfo.type),{'A'});             
              %build the scalebar
-             issize=art_width_cm>20;  %no scale bar for small work
-             
-             L_unit=10; %in cm
-             
+             issize=art_width_cm>20;  %no scale bar for small work            
+             L_unit=10; %in cm             
              reps_default=floor(art_width_cm/6/L_unit); %default length
              if reps_default>0, reps=reps_default; else reps=1;end; %lower limit
-             L_bar=reps*L_unit;  %in cm
-             
+             L_bar=reps*L_unit;  %in cm             
              if L_bar>art_width_cm/2; L_bar=0;end  %no bar for small works
              if isart&issize&reps>0   
                  scalebar_bw=(Make_scalebar(targetheight, stripunits,pix_per_cm,L_bar,L_unit)); 

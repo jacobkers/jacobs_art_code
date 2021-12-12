@@ -19,7 +19,6 @@ fils=min([initval.shortset length(NameList)]);
 NameList=NameList(1:fils);
 DirList=DirList(1:fils);
 TypeList=TypeList(1:fils);
-
 IM_props.names=NameList;  %name image
 IM_props.dirs=DirList;    %directory to find it
 IM_props.types=TypeList;  %type: art, location or extra
@@ -29,14 +28,12 @@ if exist('OtherLists')
     IM_props.paragraph_titles=OtherLists.paragraph_titles(1:fils);  %index of related story
     IM_props.hasboxstory=OtherLists.hasboxstory(1:fils);  %index of related story
 end    
-
 %% get non-DB 'IM' properties
 for imno=1:fils
     msg=strcat('file ', int2str(imno), ' from ',int2str(fils)); 
     disp(msg); pause(0.2);
     FileName=NameList{imno};         %Get file&dir
     DirName=swap_path(DirList{imno});
-
     DirName1=Check_enhanced_version(DirName,FileName, initval);
     im=double(imread([DirName1, '\',FileName]));
     [hh,ww,dd]=size(im);
@@ -47,7 +44,6 @@ for imno=1:fils
         Av_gre=mean(mean(im(:,:,2)));
         Lo_gre=min(min(im(:,:,2)));
         Hi_gre=max(max(im(:,:,2)));
-
         Av_blu=mean(mean(im(:,:,3)));
         Lo_blu=min(min(im(:,:,3)));
         Hi_blu=max(max(im(:,:,3)));
@@ -55,8 +51,7 @@ for imno=1:fils
         Av_gre=Av_red; Lo_gre=Lo_red; Hi_gre=Hi_red;
         Av_blu=Av_red; Lo_blu=Lo_red; Hi_blu=Hi_red;
     end
-    hue=mean([Av_red Av_gre Av_blu]');
- 
+    hue=mean([Av_red Av_gre Av_blu]'); 
     IM_props.cat_index(imno,1)=imno;
     IM_props.widths(imno,1)=ww;
     IM_props.heights(imno,1)=hh;

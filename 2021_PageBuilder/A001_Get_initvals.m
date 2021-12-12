@@ -36,8 +36,6 @@ initval.cat_presetlanes=10; %9; %11;
 initval.numberfraction=7;
 initval.handsize=60;    %80  good for ratio 2.4; 60 for 1.6
 % setsize to work with per page. Larger means better packing but more spread 
-
-
 initval.style='catalogue';  %place all, multiple fixed-size pages
 
 cat_type='type_General';

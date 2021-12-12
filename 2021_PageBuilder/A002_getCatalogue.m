@@ -1,4 +1,4 @@
-function A002_getCatalogue(initval)
+function A002_getCatalogue(initval, overwrite_Im_props)
 %Build Catalogue, based on choice criteria.
 %Output is a strict list of names of pictures that need to be charted and
 %placed
@@ -31,7 +31,11 @@ if initval.shortset<length(NameList)
 end
 
 %% save the file sources for later use
-save([initval.outpath, 'ImageProps.mat'],'NameList', 'DirList', 'TypeList');
+if overwrite_Im_props
+    save([initval.outpath, 'ImageProps.mat'],'NameList', 'DirList', 'TypeList');
+else
+    save([initval.outpath, 'ImageProps.mat'],'NameList', 'DirList', 'TypeList', '-append');
+end
 if exist('OtherLists') 
     save([initval.outpath,'ImageProps.mat'], 'OtherLists', '-append'); 
 end
