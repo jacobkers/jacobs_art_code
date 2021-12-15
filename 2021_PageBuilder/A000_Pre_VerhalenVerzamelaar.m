@@ -23,59 +23,9 @@ function A000_Pre_VerhalenVerzamelaar
 %6 optional: add context code to nice extra files in project dir
 
 
-%BookName='Book_All';
-BookName='Book_Klad';
-switch BookName          
-    case 'Book_All' 
-             Chapters(1).Name='Inleiding';           
-            init_chapter(1).sectionlist=([{'INTRO'}, {'CIJFERS'}, {'LEGENDA'}]);
-            Chapters(2).Name='In de Buurt';           
-            init_chapter(2).sectionlist=([{'Klo21'}, {'DH'}, ...
-                         {'HV'}]);
-            Chapters(3).Name='Verderop';           
-            init_chapter(3).sectionlist=([{'KATW'}, {'KATQ21'}, {'NWS'}, ...
-                        {'Kano14'}, {'AMS'}, {'Zut20'},{'NL_LND'},{'NL_H2O'}]);
-            Chapters(4).Name='Ver Weg';           
-            init_chapter(4).sectionlist=([
-                         {'IrCL19'}, {'SCIL'}, {'KEN13'}, {'KEN14'},...
-                         {'Laz11'},    {'Fra11'}, {'IJsL'},{'GLOB'}]);
-                     
-            Chapters(5).Name='Trucjes en Maniertjes';
-            init_chapter(5).sectionlist=([{'VELO'}, {'NotaB'}, {'Vor16'} {'FRAM'}, {'HerH'}, {'ZFS'}]);
-            
-            Chapters(6).Name='Knutselarij';
-            init_chapter(6).sectionlist=([{'KNUTS'},{'ROLEZ'},{'B_SPRTZ'},{'HMAP'}]);
 
-            Chapters(7).Name='Hoe';
-            init_chapter(7).sectionlist=([{'NERD'}, {'Slot'}, {'JAC'}]); 
-%             Chapters(4).Name='Not used';
-%             init_chapter(4).sectionlist=([{'TIJG_2'}     {'Aru85_2'}]);
-            %last chapter not used
-                      
-            case 'Book_Quick' 
-            Chapters(1).Name='Dichtbij';           
-            init_chapter(1).sectionlist=([{'Klo21'},  {'DH'}, ...
-                         {'HV'}]);
-            Chapters(2).Name='Verderop';           
-            init_chapter(2).sectionlist=([{'Zut20'}, ...
-                        {'KATW'},    {'NWS'}, ...
-                        {'AMS'}, {'NL_LND'}, {'NL_H2O'}]);
-            Chapters(3).Name='Ver Weg';           
-            init_chapter(3).sectionlist=([
-                         {'IrCL19'}, {'SCIL'},...
-                         {'Fra'},   {'IJs11'},{'IJs13'},{'GLOB'}]);
-          
-    case 'Book_Klad'
-%             Chapters(1).Name='Inleiding';           
-%             init_chapter(1).sectionlist=([{'INTRO'},{'LEGENDA'}, {'CIJFERS'}]);
-%             Chapters(2).Name='Ergens';    
-%             init_chapter(2).sectionlist=([{'KATQ21'},{'IrCL19'}]);
-             Chapters(1).Name='Technieken';
-             init_chapter(1).sectionlist=([{'KNUTS'},{'ROLEZ'},{'B_SPRTZ'},{'HMAP'}]);
-%             Chapters(3).Name='Hoe';
-%             init_chapter(3).sectionlist=([{'NERD'}, {'Slot'}]);
-end
-outname=['DB040_' BookName];
+BookName='Book_All';
+%BookName='Book_Klad';
 
 %% 1) links
 %close all;
@@ -83,9 +33,9 @@ curpth=pwd; cd ..; cd 'tools\';, addpath(pwd); cd(curpth);
 DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 DB_art_pth=[DB_pth 'DataBase_Works\'];  
 DB_extras_pth=[DB_pth 'DataBase_Extras\'];
-DB_extras_txt_pth=[DB_pth 'DataBase_Extras_Text\'];
+DB_extras_txt_pth=[DB_pth '\DataBase_All_texts\text_box_extras\'];
 DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];  %enhanced art
-DB_txt_pth=[DB_pth 'DataBase_Works_Text\'];     %captions (per art)
+DB_txt_pth=[DB_pth '\DataBase_All_texts\text_box_art\'];     %captions (per art)
 DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
 DB_extras_xls='Jacob KerssemakersExtrasDataBase.xlsx';
 Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
@@ -93,20 +43,39 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\E
 
 ImageSourcePath=swap_path('Dropbox\');
 
-%% get related info
+%% get all info
 %read and pre-organize art properties
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
 [~, ~,art_entries]=fetch_entries(catnumbers,catstrings,BookName);
-[~,L_chapter]=size(init_chapter);
+
 %read properties from other types
-[all_story_entries_num,all_story_entries_txt]=xlsread(strcat(DB_pth,Sty_xls), 'Verhalen');
-[~,all_box_entries]=xlsread(strcat(DB_pth,Sty_xls), 'Boxjes');
+[all_story_entries_num,all_story_entries_txt]=xlsread(strcat(DB_pth,'\DataBase_All_texts\',Sty_xls), 'Secties');
+[~,all_box_entries]=xlsread(strcat(DB_pth,'\DataBase_All_texts\',Sty_xls), 'Boxjes');
 [all_extras_entries_num,all_extras_entries_txt]=xlsread(strcat(DB_pth,DB_extras_xls),'Extras');
 [~,all_eazel_entries]=xlsread(strcat(DB_pth,DB_extras_xls),'Ezels');
 
 
+
+switch BookName          
+    case 'Book_All' 
+            [Chapters, init_chapter]=build_book_from_excel(all_story_entries_num,all_story_entries_txt);
+            
+    case 'Book_Klad'
+%             Chapters(1).Name='Inleiding';           
+%             init_chapter(1).sectionlist=([{'INTRO'},{'LEGENDA'}, {'CIJFERS'}]);
+%             Chapters(2).Name='Ergens';    
+%             init_chapter(2).sectionlist=([{'KATQ21'},{'IrCL19'}]);
+             Chapters(1).Name='Technieken';
+             init_chapter(1).sectionlist=([{'KNUTS'},{'ROLEZ'},{'B_SPRTZ'},{'HMAP'}]);
+             %init_chapter(1).sectionlist=([{'ROLEZ'}]);
+%             Chapters(3).Name='Hoe';
+%             init_chapter(3).sectionlist=([{'NERD'}, {'Slot'}]);
+end
+outname=['DB040_' BookName];
+
 curpth=pwd;
 %% 2) First loop; walk the themes
+[~,L_chapter]=size(init_chapter);
 for ch_i=1:L_chapter
     L_sections=length(init_chapter(ch_i).sectionlist);
 for sc_i=1:L_sections
@@ -130,7 +99,10 @@ for sc_i=1:L_sections
     
     %% find selection of associated artworks
     story_artidx=get_artwork(BookName,art_entries,ctx);
-     cnt_pic=0;
+    cnt_art_pic=0;  %count art pictues
+    cnt_loc_pic=0;  %count location pictures
+    cnt_deco_pic=0;  %count location pictures 
+    
      cnt_txt=0; 
     if ~isempty(story_artidx)
         story_artworks=art_entries.FileNames(story_artidx);
@@ -156,11 +128,11 @@ for sc_i=1:L_sections
             loc_source=Scroll_ImageDirs(thisLoc_pth,art_template);
             [~,Wloc]=size(loc_source); %can be multiple and empty!
             for xd_i=1:Wloc
-                cnt_pic=cnt_pic+1;
-                Chapters(ch_i).Sections(sc_i).locations_names{cnt_pic,1}=char(loc_source(xd_i).filname);
-                Chapters(ch_i).Sections(sc_i).locations_paths{cnt_pic,1}=char(loc_source(xd_i).dirname);
-                Chapters(ch_i).Sections(sc_i).locations_types{cnt_pic,1}='L';
-                Chapters(ch_i).Sections(sc_i).locations_hasbox{cnt_pic,1}=0;
+                cnt_loc_pic=cnt_loc_pic+1;
+                Chapters(ch_i).Sections(sc_i).locations_names{cnt_loc_pic,1}=char(loc_source(xd_i).filname);
+                Chapters(ch_i).Sections(sc_i).locations_paths{cnt_loc_pic,1}=char(loc_source(xd_i).dirname);
+                Chapters(ch_i).Sections(sc_i).locations_types{cnt_loc_pic,1}='L';
+                Chapters(ch_i).Sections(sc_i).locations_hasbox{cnt_loc_pic,1}=0;
             end
              %% check if a box story exists
              box_name=nme(1:end-4);
@@ -170,7 +142,7 @@ for sc_i=1:L_sections
              Chapters(ch_i).Sections(sc_i).artworks_hasbox{jj,1}=1.0*hasbox;
              if hasbox %a 'box' exists!'                   
                     cnt_txt=cnt_txt+1;
-                    box_info=get_box_info(box_name,all_box_entries);
+                    box_info=get_box_info(box_name,all_box_entries,DB_txt_pth);
                     Chapters(ch_i).Sections(sc_i).boxtext_titles{cnt_txt,1}={char(box_info.titel)};
                     Chapters(ch_i).Sections(sc_i).boxtext_names{cnt_txt,1}={char(box_info.filename)};
                     Chapters(ch_i).Sections(sc_i).boxtext_paths{cnt_txt,1}={char(box_info.pathname)};
@@ -199,14 +171,13 @@ for sc_i=1:L_sections
         Chapters(ch_i).Sections(sc_i).extras_hasbox{ix,1}=1.0*hasbox;
         if hasbox %a 'box' exists!'                   
             cnt_txt=cnt_txt+1;
-            box_info=get_box_info(box_name,all_box_entries);
+            box_info=get_box_info(box_name,all_box_entries,DB_extras_txt_pth);
             Chapters(ch_i).Sections(sc_i).boxtext_titles{cnt_txt,1}={char(box_info.titel)};
             Chapters(ch_i).Sections(sc_i).boxtext_names{cnt_txt,1}={char(box_info.filename)};
             Chapters(ch_i).Sections(sc_i).boxtext_paths{cnt_txt,1}={char(box_info.pathname)};
         end
     end
-    %repeat: look for extra decorations ('D'). These should be in the
-    %source directory and have the same name followed by an underscor
+    %repeat: look for extra decorations ('D'). 
     for ix=1:Wx
         nme=infoX.extras_filenames{ix};
         % collect decoration pics
@@ -221,11 +192,11 @@ for sc_i=1:L_sections
                 Xd_source=Scroll_ImageDirs(thisXD_pth,extras_template);
         [~,Wloc]=size(Xd_source); %can be multiple and empty!
         for xd_i=1:Wloc
-            cnt_pic=cnt_pic+1;
-            Chapters(ch_i).Sections(sc_i).Xdecorations_names{cnt_pic,1}=char(Xd_source(xd_i).filname);
-            Chapters(ch_i).Sections(sc_i).Xdecorations_paths{cnt_pic,1}=char(Xd_source(xd_i).dirname);
-            Chapters(ch_i).Sections(sc_i).Xdecorations_types{cnt_pic,1}='D';
-            Chapters(ch_i).Sections(sc_i).Xdecorations_hasbox{cnt_pic,1}=0;
+            cnt_deco_pic=cnt_deco_pic+1;
+            Chapters(ch_i).Sections(sc_i).Xdecorations_names{cnt_deco_pic,1}=char(Xd_source(xd_i).filname);
+            Chapters(ch_i).Sections(sc_i).Xdecorations_paths{cnt_deco_pic,1}=char(Xd_source(xd_i).dirname);
+            Chapters(ch_i).Sections(sc_i).Xdecorations_types{cnt_deco_pic,1}='D';
+            Chapters(ch_i).Sections(sc_i).Xdecorations_hasbox{cnt_deco_pic,1}=0;
             Chapters(ch_i).Sections(sc_i).Xdecorations_lanes(ix,1)=1;
         end
     end
@@ -251,7 +222,7 @@ diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);
 for ch_i=1:L_Chapt
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections
-        Chapters(ch_i).Sections(sc_i);  %handy to display when setting up new story
+        Chapters(ch_i).Sections(sc_i)  %handy to display when setting up new story
         storyfile=Chapters(ch_i).Sections(sc_i).story_path;
         filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
         disp(' ');        
@@ -277,6 +248,8 @@ for ch_i=1:L_Chapt
                 box_text_dir=char(Chapters(ch_i).Sections(sc_i).boxtext_paths{jj});
                 disp(box_text_name(1:end-4));
                 disp('');
+                box_text_dir
+                box_text_name
                 box_text_content=textread([box_text_dir, '\',box_text_name], '%s', 'delimiter', '\n','whitespace', '');         
                 disp(char(box_text_content));
             end
@@ -425,7 +398,7 @@ if ~isempty(ctx_idx)
     infoX.lanes=all_extras_entries_num(ctx_idx,find(strcmp(Headers,'lanes'))-5);
 end
 
-function box_info=get_box_info(box_name,all_box_entries);
+function box_info=get_box_info(box_name,all_box_entries,DB_txt_pth);
 Headers=all_box_entries(1,:);
 allentries=all_box_entries(2:end,:);
 c1=find(strcmp(Headers,'code'));
@@ -433,7 +406,7 @@ namelist=allentries(1:end,find(strcmp(Headers,'naam')));
 box_info.name=box_name;
 idx=find(strcmp(namelist,box_name));
 box_info.filename=[box_name '.txt'];
-box_info.pathname=allentries(idx,(strcmp(Headers,'dir')));
+box_info.pathname=DB_txt_pth;
 box_info.titel=allentries(idx,(strcmp(Headers,'titel')));
 
 
@@ -547,3 +520,45 @@ end
 story_artidx=find(matches==1);
 
 dum=1;
+
+function [Chapters, init_chapter]=build_book_from_excel(all_entries_num,all_entries_txt);
+Headers=all_entries_txt(1,:);
+all_entries_txt=all_entries_txt(2:end,:);
+
+chapter_no=all_entries_num(:,(strcmp(Headers,'hfst')));
+sectie_no=all_entries_num(:,(strcmp(Headers,'sectie')));
+code=all_entries_txt(:,(strcmp(Headers,'code')));
+chaps=all_entries_txt(:,(strcmp(Headers,'hoofdstuk')));
+
+[ch_n,idx]=unique(chapter_no(~isnan(chapter_no)));
+chapternames=chaps(idx);
+for ii=1:length(ch_n);
+    Chapters(ii).Name=chapternames(ii);
+    sel_sectie=find(chapter_no==ch_n(ii));
+    init_chapter(ii).sectionlist=code(sel_sectie);
+    disp(Chapters(ii).Name);
+    disp(init_chapter(ii).sectionlist);
+end
+dum=1;
+
+%             Chapters(1).Name='Inleiding';           
+%             init_chapter(1).sectionlist=([{'INTRO'}, {'CIJFERS'}, {'LEGENDA'}]);
+%             Chapters(2).Name='In de Buurt';           
+%             init_chapter(2).sectionlist=([{'Klo21'}, {'DH'}, ...
+%                          {'HV'}]);
+%             Chapters(3).Name='Verderop';           
+%             init_chapter(3).sectionlist=([{'KATW'}, {'KATQ21'}, {'NWS'}, ...
+%                         {'Kano14'}, {'AMS'}, {'Zut20'},{'NL_LND'},{'NL_H2O'}]);
+%             Chapters(4).Name='Ver Weg';           
+%             init_chapter(4).sectionlist=([
+%                          {'IrCL19'}, {'SCIL'}, {'KEN13'}, {'KEN14'},...
+%                          {'Laz11'},    {'Fra11'}, {'IJsL'},{'GLOB'}]);
+%             Chapters(5).Name='Trucjes en Maniertjes';
+%             init_chapter(5).sectionlist=([{'VELO'}, {'NotaB'}, {'Vor16'} {'FRAM'}, {'HerH'}, {'ZFS'}]);  
+%             Chapters(6).Name='Knutselarij';
+%             init_chapter(6).sectionlist=([{'KNUTS'},{'ROLEZ'},{'B_SPRTZ'},{'HMAP'}]);
+%             Chapters(7).Name='Hoe';
+%             init_chapter(7).sectionlist=([{'NERD'}, {'Slot'}, {'JAC'}]); 
+                      
+  
+          

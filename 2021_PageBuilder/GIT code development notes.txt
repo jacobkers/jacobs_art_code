@@ -8,7 +8,11 @@ text:
 	- add 'Dagboekjes'
 	- 100 boxjes
 
-NB v0.0.3 is 25-11, ''expanded statistics'' (nog taggen)
+15-12 reorganize, excel leads
+- collects text in one dir
+- excel table 'verhalen' now sets book structure!
+- check structure ctx/section (plein kano bug)
+
 
 12-12 passing colors
 - trying different areas to add the story color; --> side color bar is best
@@ -45,6 +49,8 @@ hardware
 	-text back to left side
 	-more text, thinner paper?
 
+
+CAT 0.0.3------------------------------------
 25-11
 -fetch_entries: added optional 'BookName'for building multiple books.
 	if not set, use 'Default' (see name of the column in Excel!)
@@ -65,7 +71,7 @@ layouting
 	-remove scale bar, keep text
 samll bugs left: position sizetext, size text for multilanes	
 
-
+CAT 0.0.2-------------------------------------------------
 20-10 v0.0.2 to Bro for print!
 -sorteer works by figure no.
 

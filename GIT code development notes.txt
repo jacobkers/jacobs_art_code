@@ -13,14 +13,11 @@ pushed
 -including .mats and txt, 
 -excluding jpgs. 
 	
-
 29-4 Photoprints
 -A10: /B010_Build_picture_from_blocks
 -added re-run option when run stand-alone (will replace A20)
 -re-run allows overrule & resave settings
 -for next commit: include .mats
-
-
 
 28-4 re-stored some files to artdir tools
 to prep for Action Database projes (DA)
