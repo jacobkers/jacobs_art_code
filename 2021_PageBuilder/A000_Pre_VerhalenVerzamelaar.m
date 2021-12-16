@@ -33,6 +33,7 @@ curpth=pwd; cd ..; cd 'tools\';, addpath(pwd); cd(curpth);
 DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 DB_art_pth=[DB_pth 'DataBase_Works\'];  
 DB_extras_pth=[DB_pth 'DataBase_Extras\'];
+DB_stories_txt_pth=[DB_pth '\DataBase_All_texts\text_ctx_section\'];
 DB_extras_txt_pth=[DB_pth '\DataBase_All_texts\text_box_extras\'];
 DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];  %enhanced art
 DB_txt_pth=[DB_pth '\DataBase_All_texts\text_box_art\'];     %captions (per art)
@@ -66,8 +67,8 @@ switch BookName
 %             Chapters(2).Name='Ergens';    
 %             init_chapter(2).sectionlist=([{'KATQ21'},{'IrCL19'}]);
              Chapters(1).Name='Technieken';
-             init_chapter(1).sectionlist=([{'KNUTS'},{'ROLEZ'},{'B_SPRTZ'},{'HMAP'}]);
-             %init_chapter(1).sectionlist=([{'ROLEZ'}]);
+             %init_chapter(1).sectionlist=([{'KNUTS'},{'ROLKA'},{'B_SPRTZ'},{'HMAP'}]);
+             init_chapter(1).sectionlist=([{'ROLKA'}]);
 %             Chapters(3).Name='Hoe';
 %             init_chapter(3).sectionlist=([{'NERD'}, {'Slot'}]);
 end
@@ -84,7 +85,7 @@ for sc_i=1:L_sections
     %% get story
     % a (main) story always has an associated directory.  This can be a
     % general directory shared with more stories OR a project directory.
-    this_story_info=get_story_info(ctx,all_story_entries_txt,all_story_entries_num);
+    this_story_info=get_story_info(ctx,all_story_entries_txt,all_story_entries_num,DB_stories_txt_pth);
     scrollpath=[ImageSourcePath char(this_story_info.prepath), '\', char(this_story_info.project), '\'];
     cd(scrollpath); story_source=dir(['Ctx_' ctx '*.txt']); cd(curpth);
     ptf=[story_source.folder '\' story_source.name];
@@ -222,7 +223,7 @@ diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);
 for ch_i=1:L_Chapt
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections
-        Chapters(ch_i).Sections(sc_i)  %handy to display when setting up new story
+        Chapters(ch_i).Sections(sc_i);  %handy to display when setting up new story
         storyfile=Chapters(ch_i).Sections(sc_i).story_path;
         filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
         disp(' ');        
@@ -248,8 +249,6 @@ for ch_i=1:L_Chapt
                 box_text_dir=char(Chapters(ch_i).Sections(sc_i).boxtext_paths{jj});
                 disp(box_text_name(1:end-4));
                 disp('');
-                box_text_dir
-                box_text_name
                 box_text_content=textread([box_text_dir, '\',box_text_name], '%s', 'delimiter', '\n','whitespace', '');         
                 disp(char(box_text_content));
             end
@@ -410,7 +409,7 @@ box_info.pathname=DB_txt_pth;
 box_info.titel=allentries(idx,(strcmp(Headers,'titel')));
 
 
-function story_entries=get_story_info(story_code,all_story_entries_txt,allentries_num);
+function story_entries=get_story_info(story_code,all_story_entries_txt,allentries_num,DB_stories_txt_pth);
 Headers=all_story_entries_txt(1,:);
 allentries_txt=all_story_entries_txt(2:end,:);
 c1=find(strcmp(Headers,'code'));
@@ -419,13 +418,19 @@ story_entries.code=story_code;
 idx=find(strcmp(codelist,story_code));
 story_entries.code=allentries_txt(idx,(strcmp(Headers,'code')));
 story_entries.file=allentries_txt(idx,(strcmp(Headers,'filenaam')));
-story_entries.project=allentries_txt(idx,(strcmp(Headers,'project')));
 story_entries.prepath=allentries_txt(idx,(strcmp(Headers,'prepath')));
 story_entries.titel=allentries_txt(idx,(strcmp(Headers,'titel')));
 story_entries.color=[allentries_num(idx,(strcmp(Headers,'RGB_r')));
                    allentries_num(idx,(strcmp(Headers,'RGB_g')));
                    allentries_num(idx,(strcmp(Headers,'RGB_b')))];
-
+%the 'ctx' files are with specific projects, if applicable              
+if isfile([DB_stories_txt_pth, char(story_entries.file)])
+    story_entries.prepath='JK_Art_recent\';
+    story_entries.project='2021_ArtDataBaseWebsite\DataBase_All_texts\text_ctx_section\';
+else
+    story_entries.prepath=allentries_txt(idx,(strcmp(Headers,'prepath')));
+    story_entries.project=allentries_txt(idx,(strcmp(Headers,'project')));    
+end              
                
 function name_lines=make_list2lines(namelist);
 name_lines=[];

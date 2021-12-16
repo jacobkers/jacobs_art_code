@@ -8,6 +8,9 @@ text:
 	- add 'Dagboekjes'
 	- 100 boxjes
 
+16-12 pre-run Book-All - works
+-solved some bugs
+
 15-12 reorganize, excel leads
 - collects text in one dir
 - excel table 'verhalen' now sets book structure!

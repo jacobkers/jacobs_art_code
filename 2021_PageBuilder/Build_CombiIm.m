@@ -41,7 +41,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     extrainfo.place=DB_props_thisim.Place;
     stripunits=DB_props_thisim.Lanes_to_cover;        
     [hh_im,ww_im,dd]=size(load_im);
-    artim=Scale_it_cat(load_im,10E6,stripunits*pixperlane);  %scale it to final size
+    artim=Scale_it_cat(load_im,10E6,stripunits*pixperlane);  %scale it to final size       
     
     %% some type-specific actions
     if strcmp(char(extrainfo.type),'X') || extrainfo.hasboxstory
@@ -82,7 +82,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
         end        
     end    
-    if 0, outim=add_top_bot_storycolor(outim, artim, IM_field_thisim,strw); end
+    if 1, outim=add_top_bot_storycolor(outim, artim, IM_field_thisim,strw); end
     
     %% add info
     isart=strcmp(char(extrainfo.type),{'A'});
