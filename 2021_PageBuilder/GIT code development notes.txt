@@ -1,12 +1,30 @@
 plan modifications v0.0.nxt
-layouting 	
-	-denk aan XL print (2 groter, zelfde layout of hogere tekst
-book	
-	- think of portable version		 	
+code
+	-organize art design
+	-word counter		
+story
+	- think of portable version
+	-'hoe' naar voren, na 'getallen' of een xtra erbij
+pics, layout
+	-add meer extras (z.nieuwe txt)
+	-add example art integrsted with extra pic
+	-evt dunne zwarte lijn om alle werken
+	-add decoraties (need photos&filaments) 	
 text:
-	- add resume
 	- add 'Dagboekjes'
 	- 100 boxjes
+	-filament it
+	-typos!!
+foliant: 
+	-25 pages, 
+	-solos
+
+16-12 foliant 
+-foliant 70x33 geactiveerd (AR=2.1875, initval.presetlanes 6+2 lanes), works
+-text kan zelfde blijven
+-hogere resolutie!
+
+16-12 Cat.V0.0.3 done&printed!
 
 16-12 pre-run Book-All - works
 -solved some bugs
@@ -33,7 +51,6 @@ text:
 -think of chapter visuals....see https://www.rapidtables.com/web/color/RGB_Color.html
 -testrun with random colors, not bad
 
-
 6-12 Better 'X' organization
 -works
 
@@ -41,7 +58,6 @@ text:
 - relocating all 'X' to one dir
 - build and read xls similar as DB
 - shifting eazels to boxes
-
 	
 26-11 v0.0.3 preps
 story

@@ -32,7 +32,7 @@ initval.add_scalebar=0;
 initval.numbersize=[40 120];
 initval.heights_framestrip=0.08; %in strip units
 initval.lanelimit=42;  %in cm; everything larger will be allocated more lanes
-initval.cat_presetlanes=10; %9; %11;
+initval.cat_presetlanes=6+2; %8+2; %11;
 initval.numberfraction=7;
 initval.handsize=60;    %80  good for ratio 2.4; 60 for 1.6
 % setsize to work with per page. Larger means better packing but more spread 
