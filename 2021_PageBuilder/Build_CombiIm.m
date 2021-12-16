@@ -82,7 +82,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
         end        
     end    
-    if 1, outim=add_top_bot_storycolor(outim, artim, IM_field_thisim,strw); end
+    if 0, outim=add_top_bot_storycolor(outim, artim, IM_field_thisim,strw); end
     
     %% add info
     isart=strcmp(char(extrainfo.type),{'A'});
@@ -143,13 +143,15 @@ if ww_eff>w_lim-0.5 %it will not fit at intended strip height
     top_h=ceil((height2add/2));
     bot_h=height2add-top_h;
     %padd it with white strips
-    topstrip=zeros(top_h,ww,dd);
-    botstrip=zeros(bot_h,ww,dd);
-    for cLi=1:dd
-        topstrip(:,:,cLi)=extrainfo.RGB(cLi);
-        botstrip(:,:,cLi)=extrainfo.RGB(cLi);
+    topstrip=zeros(top_h,ww,dd)+255;
+    botstrip=zeros(bot_h,ww,dd)+255;
+    artworkcolor=0;  
+    if artworkcolor
+        for cLi=1:dd            
+            topstrip(:,:,cLi)=extrainfo.RGB(cLi);
+            botstrip(:,:,cLi)=extrainfo.RGB(cLi);
+        end
     end   
-
     artim=[topstrip; artim; botstrip];
     [rr_stack, ~,~]=size(artim);
     trueheightadapt_factor=rr_stack/hh;
@@ -158,9 +160,9 @@ else artim=artim;
 end
     
 function artim=add_borderline(artim)
-edge_width1=2;
-edge_width2=8;
-RGB=[0 0 0];
+edge_width1=4;
+edge_width2=4;
+RGB=[255 0 0];
 for ii=1:3
     artim(1:edge_width1,:,ii)=RGB(ii); %top
     artim(end-edge_width2+1:end,:,ii)=RGB(ii); %bot

@@ -20,8 +20,8 @@ initval=A001_Get_initvals(catname);
 %1) run first ''A000_Pre_VerhalenVerzamelaar'' to re-load the properties of
 %stories as listed in the excel (colors etc.)
 %2) if using identical imagelist, skip overwriting the 'ImageProps':
-overwrite_improps=1;  
-if 0, A002_getCatalogue(initval,overwrite_improps);end
+overwrite_improps=0;  
+if 1, A002_getCatalogue(initval,overwrite_improps);end
 if 0, A003_Get_IM_Props(initval); end  %slow
 if 1, A004_Get_DB_Props_tune_IM_Props(initval); end
 if 1, A010_FotoPrintMaker_RandomPicWalker(initval); end
