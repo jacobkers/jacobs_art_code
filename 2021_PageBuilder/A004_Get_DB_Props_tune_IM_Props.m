@@ -58,7 +58,7 @@ function DB_props=Collect_DB_props(names,types,all_entries,all_entries_X);
                         DB_props.(entryfields{fi})(ii,1)=0;
                     end
                 end
-                DB_props.Lanes(ii)=2;
+                DB_props.Lanes(ii)=1;
             case 'X' %extra info ('project') image;  %create empty fields  
                 for fi=1:LE  %buildfake fields                
                    if iscell(all_entries.(entryfields{fi})(1))

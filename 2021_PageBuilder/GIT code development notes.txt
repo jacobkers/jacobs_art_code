@@ -8,7 +8,6 @@ story
 pics, layout
 	-add meer extras (z.nieuwe txt)
 	-add example art integrsted with extra pic
-	-evt dunne zwarte lijn om alle werken
 	-add decoraties (need photos&filaments) 	
 text:
 	- add 'Dagboekjes'
@@ -18,6 +17,10 @@ text:
 foliant: 
 	-25 pages, 
 	-solos
+
+22-22 catalogue
+-add colorbar, choosing colors
+-7 pic lanes, smaller locs
 
 16-12 foliant 
 -foliant 70x33 geactiveerd (AR=2.1875, initval.presetlanes 6+2 lanes), works

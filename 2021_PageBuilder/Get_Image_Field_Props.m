@@ -2,10 +2,12 @@ function IM_field=Get_Image_Field_Props(IM_props,DB_props,initval,OtherLists);
 %%Define the space that will contain image, annottion, framing etc
 if (initval.annotate)
     fils=length(IM_props.widths);
+    %add section name and color
     if exist('OtherLists')   
-        IM_field.context_colors_R=OtherLists.colors_R(1:fils);  %index of related story  
+        IM_field.context_colors_R=OtherLists.colors_R(1:fils);  %  
         IM_field.context_colors_G=OtherLists.colors_G(1:fils);  %index of related story   
-        IM_field.context_colors_B=OtherLists.colors_B(1:fils);  %index of related story   
+        IM_field.context_colors_B=OtherLists.colors_B(1:fils);  %index of related story  
+        IM_field.context_section=OtherLists.paragraph_titles(1:fils); %name of story
     end  
     for imno=1:fils
         msg=strcat('file ', int2str(imno), ' from ',int2str(fils)); disp(msg);

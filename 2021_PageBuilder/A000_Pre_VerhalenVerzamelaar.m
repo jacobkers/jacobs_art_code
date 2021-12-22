@@ -306,21 +306,19 @@ for ch_i=1:L_Chapt
         %decorations, if existing, at the end!
         if isfield(Chapters(ch_i).Sections(sc_i), 'extras_names');
             ThisNameList=[Chapters(ch_i).Sections(sc_i).extras_names;
-                          ThisNameList;
-                          Chapters(ch_i).Sections(sc_i).Xdecorations_names; 
-                          ];
+                          ThisNameList];
             ThisDirList= [Chapters(ch_i).Sections(sc_i).extras_paths;
-                          ThisDirList;
-                          Chapters(ch_i).Sections(sc_i).Xdecorations_paths;
-                         ];
+                          ThisDirList];
             ThisTypeList= [Chapters(ch_i).Sections(sc_i).extras_types;
-                            ThisTypeList;
-                           Chapters(ch_i).Sections(sc_i).Xdecorations_types;
-                           ];
+                          ThisTypeList];
             ThisHasBoxList=[Chapters(ch_i).Sections(sc_i).extras_hasbox;
-                            ThisHasBoxList;
-                            Chapters(ch_i).Sections(sc_i).Xdecorations_hasbox;
-                            ];
+                           ThisHasBoxList];
+            if isfield(Chapters(ch_i).Sections(sc_i), 'Xdecorations_names')
+                ThisNameList=[ThisNameList; Chapters(ch_i).Sections(sc_i).Xdecorations_names];
+                ThisDirList= [ThisDirList;  Chapters(ch_i).Sections(sc_i).Xdecorations_paths];
+                ThisTypeList=[ThisTypeList; Chapters(ch_i).Sections(sc_i).Xdecorations_types];
+                ThisHasBoxList=[ThisHasBoxList;Chapters(ch_i).Sections(sc_i).Xdecorations_hasbox];
+            end
         end       
         %expand the list with the result of this section
         NameList=[NameList ; ThisNameList]; 

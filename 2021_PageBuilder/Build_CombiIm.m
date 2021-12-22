@@ -63,10 +63,10 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     %% some post-processing of the label-image
     maxLab=max(labelim(:));
     %remove labeltext if type 'D'   
-    if strcmp(char(extrainfo.type),'D')      
-        labelim=0*labelim+maxLab;
+    if (strcmp(char(extrainfo.type),'D')) || (strcmp(char(extrainfo.type), 'L'))  
+        labelim=0*labelim+maxLab;  %no figure label or color
     else  %add story color
-        labelim=add_story_color(labelim,IM_field_thisim);
+        if 1, labelim=add_story_color(labelim,IM_field_thisim); end
     end 
     
     %% combine the label image, the art image and the scalebar
@@ -82,6 +82,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
             outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
         end        
     end    
+    %finally, add top and bottom color lines
     if 0, outim=add_top_bot_storycolor(outim, artim, IM_field_thisim,strw); end
     
     %% add info
@@ -173,7 +174,9 @@ end
 function labelim=add_story_color(labelim,IM_field_thisim);
     %add a story color to a part of the label image
     maxLab=max(labelim(:));
-    colorbarwidth=15;
+    [rr,cc]=size(labelim);
+    %colorbarwidth=15;
+    colorbarwidth=ceil(cc/6);
     RGB=[   IM_field_thisim.context_colors_R; 
             IM_field_thisim.context_colors_G;
             IM_field_thisim.context_colors_B];
@@ -183,6 +186,7 @@ function labelim=add_story_color(labelim,IM_field_thisim);
         sel=find(labelpartialplane ==maxLab);
         labelpartialplane(sel)=RGB(li);
         labelim(:,end-colorbarwidth:end,li)=labelpartialplane;
+        %labelim(:,end-2:end,li)=0;  %black line
     end
     
  function outim=add_top_bot_storycolor(outim, artim, IM_field_thisim,strw)

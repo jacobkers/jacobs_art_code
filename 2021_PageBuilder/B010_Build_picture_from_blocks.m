@@ -181,8 +181,15 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     [rr,cc,~]=size(totalim);   
     close all;
 
-    Stories_text_and_color=Build_storycolors(IM_field,DB_props,placed);    
-    %write pagelabel &places
+    stories_text_and_color_label=Build_storycolors(IM_field,DB_props,IM_props, placed,ceil(pixperlane/7),initval);    
+    [rs,cs,~]=size(stories_text_and_color_label);   
+    labelx= ceil(cc-cs-0.5*pixperlane);    
+    labely=ceil(rr-rs-1*pixperlane/2);
+    for pl=1:3
+    totalpic(labely:labely+rs-1, labelx:labelx+cs-1,pl)=stories_text_and_color_label(:,:,pl);
+    end
+    
+    %write pagelabel & places bottom left
     Places_text=Build_places_text(DB_props,placed);
     pagelabel=['Jacob Kerssemakers ',initval.versionname,' - Blad ',num2str(pgi)];   
     fulltextlabel=[pagelabel , ' ', Places_text];    
@@ -209,7 +216,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
            'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
     end
     
-   %finalize
+   %% finalize and save
     totalim = uint8(round(totalpic - 1));    
     figure(2);   imshow(totalim); axis equal
     switch initval.quality
