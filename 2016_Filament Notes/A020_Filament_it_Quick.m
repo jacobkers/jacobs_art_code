@@ -70,7 +70,6 @@ end
            theta2=90+theta;
            cs2=r0*cos(pi*theta2/180);
            sn2=r0*sin(pi*theta2/180);
-           xx2=[xm-cs2 xm+cs2]; yy2=[ym-sn2 ym+sn2];
 
            sig1=initval.GaussLongAxis;
            sig2=initval.GaussShortAxis;
@@ -103,20 +102,22 @@ picout=picin;
     [r,c]=size(picin);
     xc=x-x0;
     yc=y-y0;
+    %select a square of local coordinates
     ee=initval.GaussLongAxis;
     sel=find((abs(xc)<=ee)&...
              (abs(yc)<=ee));       
-     if length(sel)==(2*ee)^2  
+     if length(sel)==(2*ee)^2 %this avoids edges 
          lox=min(x(sel));
          hix=max(x(sel));
          loy=min(y(sel));
-         hiy=max(y(sel));
-            
-             subx=xc(sel); subx = reshape(subx,2*ee,2*ee);
-            suby=yc(sel);  suby = reshape(suby,2*ee,2*ee);   
-            rotx=subx*cos(theta)+suby*sin(theta);
-            roty=-subx*sin(theta)+suby*cos(theta);
-            picout(loy:hiy,lox:hix)=picin(loy:hiy,lox:hix)+eccweight*exp(-((rotx/sig1).^2+(roty/sig2).^2));
+         hiy=max(y(sel));   
+         %local coordinates
+         subx=xc(sel); subx = reshape(subx,2*ee,2*ee);
+         suby=yc(sel);  suby = reshape(suby,2*ee,2*ee);  
+         %rotated local coordinates
+         rotx=subx*cos(theta)+suby*sin(theta);
+         roty=-subx*sin(theta)+suby*cos(theta);
+         picout(loy:hiy,lox:hix)=picin(loy:hiy,lox:hix)+eccweight*exp(-((rotx/sig1).^2+(roty/sig2).^2));
      end
          
 function [nearpoints,farpoints,keeppoints]=get_near_points(x0,y0, r0, r1, points)

@@ -1,0 +1,37 @@
+1) schrijf een verhaal; titel met 'Ctx_'[code]; 
+Projecten zijn meestal de beste plek voor een verhaal, maar anders in 'Schrijfwerk'
+Voeg toe aan excel 'Jacob Kerssemakers Verhalen overzicht' in Database-dir
+
+2) voeg de code, gebruikte ezel toe aan de database-excel
+3) voeg lokatiefoto's uit 'Ezeltje' dir toe, met naam&uderscore van gemaakte werk
+4) voeg extra foto's toe door code&caption in naam file te doen
+
+5) ga naar matlab: JK_Art_recent\Continuous\matlab_art\2021_PageBuilder
+open A000_Pre_VerhalenVerzamelaar; hier kan je 'book-klad' of 'book-all' openen en de nieuwe file testen.
+code savet een plaatsingslijst. Deze kun je met 'A000_RunShell_photoprints' uitvoeren. Deze shell savet de grafiek, maar ook een finale plaatisngslijst.
+6) A100_Post_VerhalenVerzamelaar_Latex gebruikt de finale lijst om een latex-code te bouwen.
+7) deze text  (bijvoorbeeld in: 'JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\Output\DB040_Book_All\Catalogue_DB040_Book_All_madeJuly_15_2021_01_24, file 'A100_Book_All_final_July 16 2021 12_02_37_AM.txt'
+8) ga naar Oveleaf en re-edit the Latex file https://www.overleaf.com/project/60eeb7028190d205f5ea18e0
+9) resultaat is als pdf te downloaden.
+NB na corrigeren van verhalen hoef je alleen A100 weer the runnen.
+
+
+
+
+
+Voorbeelden:
+Verhaal Ctx_ZUT20
+Te vinden in Project '2020_11_22 Zutphen Bolwerck'
+2020_06_18 Zutphen Schoonschrift.txt is een extra verhaal over dat schilderij
+extra's krijgen toelichting
+
+kijk in
+C:\Users\jkerssemakers\Dropbox\JK_Art_archive\Art_Objects 2020 and before\2013_12_21 Verfspuiten
+hooe extra's te noteren (0-9)
+
+prints
+-https://www.fotofabriek.nl
+-https://www.ezbook.nl
+
+
+

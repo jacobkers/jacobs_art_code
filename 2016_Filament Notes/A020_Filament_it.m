@@ -78,7 +78,6 @@ end
        end
     end
     
-    
     if nargin<3;  %TEST MODE
         close all;
         pcolor(fr1); shading flat; colormap hot, hold on;
@@ -89,37 +88,8 @@ end
     
     fr1=fr1';
      
-function picout=add_ellipsoid_gaussian(picin,x,y,x0,y0,thetadeg,eccweight,sig1,sig2,initval);
-%Add a elliptical spot unless no eccentricity
-picout=picin;
-    theta=thetadeg*pi/180;
-    [r,c]=size(picin);
-    xc=x-x0;
-    yc=y-y0;
-    ee=initval.GaussLongAxis;
-    sel=find((abs(xc)<=ee)&...
-             (abs(yc)<=ee));       
-     if length(sel)==(2*ee)^2  
-         lox=min(x(sel));
-         hix=max(x(sel));
-         loy=min(y(sel));
-         hiy=max(y(sel));
-            
-             subx=xc(sel); subx = reshape(subx,2*ee,2*ee);
-            suby=yc(sel);  suby = reshape(suby,2*ee,2*ee);   
-            rotx=subx*cos(theta)+suby*sin(theta);
-            roty=-subx*sin(theta)+suby*cos(theta);
-            picout(loy:hiy,lox:hix)=picin(loy:hiy,lox:hix)+eccweight*exp(-((rotx/sig1).^2+(roty/sig2).^2));
-     end
+
          
-function nearpoints=get_near_points(x0,y0, r0, points)
-    %this function returns  coordinates within a distance r0 from a point x0,y0 in a 'peaks'(x,y,I,) database
-    %JacobKers 2012
-    rall=((points(:,1)-x0).^2+(points(:,2)-y0).^2).^0.5;
-    %sel=find(rall<r0);                
-    nearpoints=points(rall<r0,:);
-
-
 
         
         

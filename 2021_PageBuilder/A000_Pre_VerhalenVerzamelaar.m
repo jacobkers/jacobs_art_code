@@ -33,10 +33,10 @@ curpth=pwd; cd ..; cd 'tools\';, addpath(pwd); cd(curpth);
 DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 DB_art_pth=[DB_pth 'DataBase_Works\'];  
 DB_extras_pth=[DB_pth 'DataBase_Extras\'];
-DB_stories_txt_pth=[DB_pth '\DataBase_All_texts\text_ctx_section\'];
-DB_extras_txt_pth=[DB_pth '\DataBase_All_texts\text_box_extras\'];
+DB_stories_txt_pth=[curpth,  '\Book_texts\text_ctx_section\'];
+DB_extras_txt_pth=[curpth,  '\Book_texts\text_box_extras\'];
 DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];  %enhanced art
-DB_txt_pth=[DB_pth '\DataBase_All_texts\text_box_art\'];     %captions (per art)
+DB_txt_pth=[curpth,  '\Book_texts\\text_box_art\'];     %captions (per art)
 DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
 DB_extras_xls='Jacob KerssemakersExtrasDataBase.xlsx';
 Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
@@ -50,8 +50,8 @@ ImageSourcePath=swap_path('Dropbox\');
 [~, ~,art_entries]=fetch_entries(catnumbers,catstrings,BookName);
 
 %read properties from other types
-[all_story_entries_num,all_story_entries_txt]=xlsread(strcat(DB_pth,'\DataBase_All_texts\',Sty_xls), 'Secties');
-[~,all_box_entries]=xlsread(strcat(DB_pth,'\DataBase_All_texts\',Sty_xls), 'Boxjes');
+[all_story_entries_num,all_story_entries_txt]=xlsread(strcat(curpth,  '\Book_texts\',Sty_xls), 'Secties');
+[~,all_box_entries]=xlsread(strcat(curpth,  '\Book_texts\',Sty_xls), 'Boxjes');
 [all_extras_entries_num,all_extras_entries_txt]=xlsread(strcat(DB_pth,DB_extras_xls),'Extras');
 [~,all_eazel_entries]=xlsread(strcat(DB_pth,DB_extras_xls),'Ezels');
 
@@ -224,7 +224,7 @@ for ch_i=1:L_Chapt
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections
         Chapters(ch_i).Sections(sc_i);  %handy to display when setting up new story
-        storyfile=Chapters(ch_i).Sections(sc_i).story_path;
+        storyfile=Chapters(ch_i).Sections(sc_i).story_path
         filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
         disp(' ');        
         disp(char(Chapters(ch_i).Sections(sc_i).story_name));  disp(' ');              
@@ -424,7 +424,7 @@ story_entries.color=[allentries_num(idx,(strcmp(Headers,'RGB_r')));
 %the 'ctx' files are with specific projects, if applicable              
 if isfile([DB_stories_txt_pth, char(story_entries.file)])
     story_entries.prepath='JK_Art_recent\';
-    story_entries.project='2021_ArtDataBaseWebsite\DataBase_All_texts\text_ctx_section\';
+    story_entries.project='Continuous\matlab_art\2021_PageBuilder\Book_texts\text_ctx_section\';
 else
     story_entries.prepath=allentries_txt(idx,(strcmp(Headers,'prepath')));
     story_entries.project=allentries_txt(idx,(strcmp(Headers,'project')));    

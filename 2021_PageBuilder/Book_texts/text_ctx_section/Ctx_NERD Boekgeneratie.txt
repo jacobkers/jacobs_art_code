@@ -1,0 +1,13 @@
+﻿Dit boek is als volgt gemaakt: 
+\\
+I. Al mijn plaatjes, goed of slecht, heb ik in een groot Excelbestand dat zo ongeveer elke eigenschap per kunstwerk beschrijft, inclusief rapportcijfer. Daarnaast heb ik een berg korte tekstjes, per afbeelding of per thema.
+\\
+II. met “Matlab”, een wetenschappelijke programmeertaal, verzamel ik de stukjes in verhalende volgorde, per hoofdstuk en met bijbehorende afbeeldingen. Met deze plaatsingslijst bouw ik vervolgens pagina’s met beelden.
+\\
+III. Pagina’s bouw met een ‘Random Walk’ algoritme. Ik neem een afbeelding en plaats deze op de pagina, binnen vooraf bepaalde stroken. De eerste zal altijd passen. De tweede plaats ik in eerste instantie op hetzelfde beginpunt, maar daar die ruimte is al bezet. Ik laat de positie van dit tweede plaatje vrij zwerven tot het in een vrije ruimte past. Dit herhaal ik voor alle plaatjes. Met enig herschikken geeft dit een verassend efficiënt gepakt patroon van plaatjes, in globaal de verhalende volgorde maar verder per keer onvoorspelbaar betegeld. Dit herhaal ik per pagina, ervoor zorgend dat de hele plaatsingslijst een plek vindt.  De procedure geeft mij zowel alle beeld pagina’s als een lijst van paginanummer per beeld.
+\\
+IV. Weer met Matlab,  genereer ik vervolgens de volledige tekst, in de juiste volgorde en met correcte paginaverwijzingen. De tekst wordt automatisch voorzien van annotaties en commando’s die in Latex en Overleaf, een wetenschappelijke tekstverwerkingsomgeving tot de gekozen lay-out leiden. 
+\\
+V.  Uiteindelijk heb ik zo een tekst met een volledig gekoppelde serie beeldpagina’s. Het fijnere werk zit, zoals altijd, in het balanceren van tekst- en beeldinhoud. 
+\\
+VI. Alle gebruikte computercode zit onder versiecontrole in GitHub.

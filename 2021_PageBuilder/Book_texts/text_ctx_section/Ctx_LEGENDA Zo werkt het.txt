@@ -1,0 +1,29 @@
+Het verslag is verdeeld in beeldbladen en tekstbladen met elk eigen nummering.
+
+\\
+In de beeldbladen is links van elke figuur het figuurnummer aangegeven en het bijbehorende hoofdstuk in de tekst. Telling is per pagina. 
+\\
+'Fig.2.1-H1.2' betekent dus 'Figuur 2 van beeldblad 1, horend bij de tekst in Hoofdstuk 1, paragraaf 2'. 
+\\
+Per werk is wat extra informatie toegevoegd: een geel veld betekent dat bij dit werk een verhaal-kader is te vinden in de betreffende paragraaf. Een kleine rode stip betekent dat het werk ten tijde van deze druk al verkocht was. In kleine lettertjes op het werk staan de precieze lengte en de plaats waar het gemaakt is.
+\\
+In de tekstbladen staan in de kaders korte verhalen over enkele individuele kunstwerken. De de lijsten met figuurnummers naar de beeldbladen en afzonderlijke beelden, inclusief titel, maten, techniek en datum van maken. 
+\\
+\\
+Verklaring van de afkortingen:
+\\
+OAV: olie- of acrylverf
+\\
+ZWT : zwart-wit tekening
+\\
+KLT: kleuren tekening of aquarel
+\\ 
+3D: ruimtelijk werk
+\\
+ZFD: Zeefdruk
+\\
+DIG: digitaal
+\\
+VAR: diverse technieken
+\\
+

@@ -22,7 +22,9 @@ max_page=53;  %to cut last partial page; be sure it is only filled with 'art' ty
 %close all;
 curpth=pwd; cd ..; cd 'tools\';, addpath(pwd); cd(curpth);
 story_indir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
+
 DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
+Txt_pth=swap_path('JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\');
 DB_art_pth=[DB_pth 'DataBase_Works\'];
 DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];
 DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
@@ -32,11 +34,11 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
  
 
 % paths to photoprint output to use
-switch 2
+switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeNovember_26_2021_23_47\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeDecember_22_2021_22_35\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
