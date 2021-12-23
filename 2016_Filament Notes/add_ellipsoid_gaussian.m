@@ -9,8 +9,9 @@ picout=picin;
     ee=initval.GaussLongAxis;
     sel=find((abs(xc)<=ee)&...
              (abs(yc)<=ee));   
-    %avoid edges    
-    if length(sel)==(2*ee)^2  
+    %avoid edges
+    pixelarea=length(sel);
+    if pixelarea==(2*ee)^2  
         lox=min(x(sel));
         hix=max(x(sel));
         loy=min(y(sel));

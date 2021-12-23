@@ -89,17 +89,29 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     isart=strcmp(char(extrainfo.type),{'A'});
     issize=extrainfo.truesize_cm(2)>20;
     isscaled=~isempty(scalebar);
+    if  initval.usefilenamesinprint
+        add_text=1;
+    else
+        add_text=isart&issize&isscaled;
+    end
+    
     [rout,cout, ~]=size(outim); %re-check
-    if isart&issize&isscaled
-         
+    
+    if add_text
         stripheight=round(pixperlane/stripunits); %in pixels
         shift=0.6*stripheight; 
         vertitextpos=round(0.1*pixperlane);
         %1) paste size_text
         pos_sizetext=[cL, vertitextpos];
         txt_fnt=round(min([round(0.085*pixperlane) 200]));
-        true_size_loc_str=[num2str(extrainfo.truesize_cm(1)), 'x'... 
-                       num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];        
+        if ~initval.usefilenamesinprint
+            true_size_loc_str=[num2str(extrainfo.truesize_cm(1)), 'x'... 
+                       num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];
+                   
+        else
+            true_size_loc_str=DB_props_thisim.FileNames; %full filename for easy selection
+            txt_fnt=round(min([round(0.05*pixperlane) 200]));
+        end
         outim = insertText(outim,pos_sizetext,...
                        true_size_loc_str,...
             'FontSize',txt_fnt, 'BoxOpacity',0.0,...

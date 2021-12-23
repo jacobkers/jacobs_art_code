@@ -32,7 +32,7 @@ end
     [xfr,yfr]=meshgrid(1:c,1:r);                   
     x=points(:,1); y=points(:,2); I=points(:,3);
      %-----------------------------------
-
+    errs=zeros(ls,1);
     for j=1:ls
        if j==ls %mod(j,200)==0, 
        %if mod(j,1000)==0, 
@@ -72,10 +72,18 @@ end
            sig1=initval.GaussLongAxis;
            sig2=initval.GaussShortAxis;
            eccweight=ecc.^8;
+           eccweight=ecc;
            if ecc>0.3  %linear feature
                 fr1=add_ellipsoid_gaussian(fr1,xfr,yfr,xm,ym,theta,eccweight,sig1,sig2,initval);
+           else  % symmetric feature
+                fr1=add_ellipsoid_gaussian(fr1,xfr,yfr,xm,ym,theta,eccweight,sig1,sig1,initval);
            end
        end
+%        if mod(j,500)==0 
+%             close(gcf);
+%             pcolor(flipud(-fr1)); shading flat; colormap bone; axis equal; axis tight
+%             pause(0.1);
+%        end
     end
     
     if nargin<3;  %TEST MODE
