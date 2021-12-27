@@ -9,8 +9,8 @@ maxsize=750;
 sig=3;
 detectspots=1;
 addnoise=0.2;  %0.5
-
-scalars=250; %[50 100 200];
+scalars=250; %[50 100 200];  %the larger, the better filaments follow curves, 
+%but the less linearized features become
  for sci=1: length(scalars)
     initval.GaussLongAxis=round(maxsize/scalars(sci));
     %initval.GaussLongAxis=maxsize/150; %250
