@@ -6,20 +6,11 @@ function BatchPadderAndSaver;
 % 'End of Quicksheet section'
 
 ActionName='Padded';
-%inp='D:\jkerssemakers\My Documents\JK Art Recent\Art_Matlab And Templates\2013 BatchFileCropper\Cropped\';
-inp='D:\jkerssemakers\My Documents\JK Art Recent\2017_05 Scillies\Works\NieuweFotosKaartjes\';
-inp='D:\jkerssemakers\My Documents\JK Art Recent\2017_11_18 MuseumKatwijk\PostcardSelection\';
-inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2020_11_22 Zutphen Bolwerck\Werken_Jacob_losseschetsjes\';
 inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2021_ArtDataBaseWebsite\DataBase_New2Upload\to pad\';
 inp='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2016_Filament Notes\done_cut\';
-
-
 %inp=uigetdir('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_New2Upload\'); inp=[inp '\']; 
-% inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2020_Selected_Works\';
-% inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2020_Selected_Works\';
-% inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2020_12 Paola Anthony\schetsjes\';
-otp=strcat(inp,ActionName,'\');
 
+otp=strcat(inp,ActionName,'\');
 codepth=pwd;
 cd(inp);
 names=dir('*.jpg')
