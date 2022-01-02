@@ -19,7 +19,7 @@ scalars=250; %[50 100 200];  %the larger, the better filaments follow curves,
     initval.GaussSkipRadius=initval.GaussLongAxis/2;
     initval.weighpointsbyintensity=1; 
 
-    initval.impth=swap_path('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2016_Filament Notes\');
+    initval.impth=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2016_Filament Notes\done\Serie04_raw\Padded\');
     initval.filamentimagepth=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2016_Filament Notes\Filaments\');
     datacontainer=initval.impth;
     tic

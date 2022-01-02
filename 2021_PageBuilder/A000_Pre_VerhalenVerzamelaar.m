@@ -62,13 +62,9 @@ switch BookName
             [Chapters, init_chapter]=build_book_from_excel(all_story_entries_num,all_story_entries_txt);
             
     case 'Book_Klad'
-%             Chapters(1).Name='Inleiding';           
-%             init_chapter(1).sectionlist=([{'INTRO'},{'LEGENDA'}, {'CIJFERS'}]);
-%             Chapters(2).Name='Ergens';    
-%             init_chapter(2).sectionlist=([{'KATQ21'},{'IrCL19'}]);
              Chapters(1).Name='Technieken';
-             %init_chapter(1).sectionlist=([{'KNUTS'},{'ROLKA'},{'B_SPRTZ'},{'HMAP'}]);
-             init_chapter(1).sectionlist=([{'ROLKA'}]);
+             init_chapter(1).sectionlist=([{'KNUTS'},{'ROLT'},{'ROLEZ'},{'ROLKA'}, {'Vor16'},{'HerH'},{'HMAP'},{'SPRTZ'},{'SCHB'}]);
+             %init_chapter(1).sectionlist=([{'ROLKA'}]);
 %             Chapters(3).Name='Hoe';
 %             init_chapter(3).sectionlist=([{'NERD'}, {'Slot'}]);
 end
@@ -223,8 +219,8 @@ diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);
 for ch_i=1:L_Chapt
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections
-        Chapters(ch_i).Sections(sc_i);  %handy to display when setting up new story
-        storyfile=Chapters(ch_i).Sections(sc_i).story_path
+        Chapters(ch_i).Sections(sc_i)  %handy to display when setting up new story
+        storyfile=Chapters(ch_i).Sections(sc_i).story_path;
         filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
         disp(' ');        
         disp(char(Chapters(ch_i).Sections(sc_i).story_name));  disp(' ');              

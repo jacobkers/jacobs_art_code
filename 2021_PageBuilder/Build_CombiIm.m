@@ -62,12 +62,16 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     
     %% some post-processing of the label-image
     maxLab=max(labelim(:));
+    if (strcmp(char(extrainfo.type), 'L')) % 
+        labelim=0*labelim+maxLab;  %remove text
+    end
     %remove labeltext if type 'D'   
-    if (strcmp(char(extrainfo.type),'D')) || (strcmp(char(extrainfo.type), 'L'))  
-        labelim=0*labelim+maxLab;  %no figure label or color
-    else  %add story color
-        if 1, labelim=add_story_color(labelim,IM_field_thisim); end
-    end 
+    if (strcmp(char(extrainfo.type),'D')) 
+        labelim=0*labelim+maxLab;  %remove text, don't add color
+    else  %add story color for all but 'D'
+        labelim=add_story_color(labelim,IM_field_thisim); %add color
+    end
+
     
     %% combine the label image, the art image and the scalebar
     [rL,cL, dL]=size(labelim); %re-check

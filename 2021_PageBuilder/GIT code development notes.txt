@@ -19,6 +19,16 @@ foliant:
 	-25 pages, 
 	-solos
 
+2-1-2021 layouting, story
+layout:
+-inverted location order
+-colorbar to 'L'
+-curb multilanes
+stories:
+-some more stories
+-added many more 'X'
+
+
 23-12
 - add all text to repo
 - add option to add filename.jpg to pics (for selection)

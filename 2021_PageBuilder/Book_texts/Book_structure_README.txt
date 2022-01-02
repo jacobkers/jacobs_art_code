@@ -11,7 +11,7 @@ The stories themselves are stored here, in:
 2) the directory 'text_box_art' contains contains the box stories connected to the artwork. 
 3) the directory 'text_box_extras' contains the box stories connected to non-artwork, the 'extras'. 
 
-There are four picture types (.jpg) the first tow are 'main' types.
+There are four picture types (.jpg) the first two are 'main' types.
 'A' Artwork is described in the file: 'Jacob KerssemakersArtDatabase.xlsx'. 
 'X' Extras are are described in Jacob KerssemakersExtrasDataBase.xlsx. 
 In both tables, each entry has a context code allocated that links it to the corresponding story.

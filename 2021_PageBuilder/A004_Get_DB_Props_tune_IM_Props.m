@@ -22,10 +22,24 @@ load([initval.outpath, 'ImageProps.mat']);
 
 %% get DB image (artwork) properties
 DB_props=Collect_DB_props(NameList,TypeList, all_entries,all_entries_X);
-%limit #of lanes so that it fits the page
+
+%% addapt the lanes
+%1) limit #of lanes so that it fits the page
 try_lanes=(DB_props.Lanes>1).*DB_props.Lanes+...        %multi-lane    
           (DB_props.Lanes==1).*(1+floor(DB_props.Height/initval.lanelimit));%large ones 
 try_lanes(try_lanes>(initval.cat_presetlanes-2))=initval.cat_presetlanes-2;
+
+%2) curb the number of lanes
+try_lanes=(try_lanes<=3).*try_lanes+...  %regular
+    ((try_lanes>3)&(~strcmp(TypeList,'X'))).*(floor(try_lanes/2)+1)+...
+    ((try_lanes>3)&(strcmp(TypeList,'X'))).*try_lanes;  %multi, non-X
+%4-->3
+%5-->3
+%6-->4
+%7-->4
+%8-->5
+
+
 DB_props.Lanes_to_cover=try_lanes; %limit             
 
 %% set up image field size and properties  
