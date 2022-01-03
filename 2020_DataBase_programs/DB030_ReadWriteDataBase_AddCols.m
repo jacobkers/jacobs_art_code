@@ -1,4 +1,4 @@
-function A030_ReadWriteDataBase_AddCols
+function DB030_ReadWriteDataBase_AddCols
 %JWJK_A:-------------------------------------------------------------------
 %Click-ranking of database-categorized works
 %

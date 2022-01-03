@@ -219,7 +219,7 @@ diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);
 for ch_i=1:L_Chapt
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections
-        Chapters(ch_i).Sections(sc_i)  %handy to display when setting up new story
+        Chapters(ch_i).Sections(sc_i);  %handy to display when setting up new story
         storyfile=Chapters(ch_i).Sections(sc_i).story_path;
         filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
         disp(' ');        
