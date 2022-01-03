@@ -38,7 +38,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeDecember_22_2021_22_35\'];
+        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeJanuary_02_2022_22_57\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');

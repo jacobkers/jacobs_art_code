@@ -11,13 +11,15 @@ pics, layout
 	-add decoraties (need photos&filaments)
 	-add only colorbar (no text) to locs 	
 text:
-	- add 'Dagboekjes'
 	- 100 boxjes
-	-filament it
 	-typos!!
 foliant: 
 	-25 pages, 
 	-solos
+
+3-1-2021 pageclicker, stories
+-made a working pageclicker in 2021_Artdir tools
+-new stories
 
 2-1-2021 layouting, story
 layout:
@@ -27,7 +29,6 @@ layout:
 stories:
 -some more stories
 -added many more 'X'
-
 
 23-12
 - add all text to repo

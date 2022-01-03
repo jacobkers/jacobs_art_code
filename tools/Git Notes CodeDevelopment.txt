@@ -10,7 +10,6 @@
 -named: ''DataBase_Works_Enh34partial'' ;  fill gradually
 
 
-
 20-5 enhancing
 -started Enhance it using props of DB
 -expanded fetch-entries
