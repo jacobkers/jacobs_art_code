@@ -1,11 +1,16 @@
-function [Headers, colno,entries]=fetch_entries_extras(catnumbers,catstrings, BookName);
+function [Headers, colno,entries]=fetch_entries_book_extras(catnumbers,catstrings, CatName);
 
-if nargin < 3
-    BookName='Default'; 
-end 
-context_use='context_use_Default';
-switch BookName
-    case 'Book_Klad', context_use='context_use_Default';
+%depending on the book, works can be linked to different contexts..
+switch CatName
+    case 'Book_Default', 
+        context='context_code_default';
+        context_use='context_use_default';
+    case 'Book_Klad', 
+        context='context_code_default';
+        context_use='context_use_default';
+    case 'Book_All', 
+        context='context_code_all';
+        context_use='context_use_all';
 end
 
 %% collect info
@@ -15,7 +20,7 @@ Headers=catstrings(1,:);
  colno.name=find(strcmp(Headers,'name')); %identify type column
  colno.filename=find(strcmp(Headers,'filename')); %identify type column
  colno.lanes=find(strcmp(Headers,'lanes')); %identify type column
- colno.context=find(strcmp(Headers,'context')); %identify type column
+ colno.context=find(strcmp(Headers,context)); %identify type column
  colno.context_use=find(strcmp(Headers,context_use)); %identify type column
  
 %Define some columns for selection

@@ -44,7 +44,6 @@ initval.style='catalogue';  %place all, multiple fixed-size pages
 
 cat_type='type_General';
 if strcmp(catname,'ManualDir'),cat_type='type_Man'; end
-if strfind(catname,'All'),     cat_type='type_All'; end
 if strfind(catname,'Book'),    cat_type='type_Book'; end
 
 

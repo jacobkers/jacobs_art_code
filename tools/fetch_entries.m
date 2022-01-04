@@ -1,19 +1,17 @@
-function [Headers, colno,entries]=fetch_entries(catnumbers,catstrings, BookName);
-
-if nargin < 3
-    BookName='Default'; 
-end 
-context='context_code_Default';
-context_use='context_use_Default';
+function [Headers, colno,entries]=fetch_entries(catnumbers,catstrings, CatName);
 
 %depending on the book, works can be linked to different contexts..
-switch BookName
+switch CatName
+    case 'Book_Default', 
+        context='context_code_Default';
+        context_use='context_use_Default';
     case 'Book_Klad', 
         context='context_code_Default';
         context_use='context_use_Default';
     case 'Book_All', 
         context='context_code_All';
         context_use='context_use_All';
+
 end
 
 %% collect info

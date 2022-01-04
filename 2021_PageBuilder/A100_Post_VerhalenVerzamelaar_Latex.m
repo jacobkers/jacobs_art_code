@@ -38,21 +38,21 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_All_madeJanuary_02_2022_22_57\'];
+        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeJanuary_04_2022_16_14\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, 'DB040_', bookname '\Catalogue_DB040_Book_Klad_madeDecember_06_2021_22_50\'];
+        bookdir=[photoprintdir,  bookname '\Catalogue_DB040_Book_Klad_madeDecember_06_2021_22_50\'];
   
 end
 bookmatdir=[bookdir '\cat_mats\'];
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
 load([bookmatdir,'PlacedPerPage.mat'],'PlacedPerPage');
-load([story_indir 'DB040_',bookname,'.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
+load([story_indir ,bookname,'.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
 
 %% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
-[~, ~,DB_props]=fetch_entries(catnumbers,catstrings);
+[~, ~,DB_props]=fetch_entries_book_art(catnumbers,catstrings, bookname);
 DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});  %just a hack
 DB_fullstats = analyze_DB(DB_props);
     

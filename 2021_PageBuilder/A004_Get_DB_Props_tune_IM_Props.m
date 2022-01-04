@@ -8,8 +8,8 @@ function A004_Get_DB_Props_tune_IM_Props(initval)
 %% get detailed info from general database
 [catnumbers,catstrings]=xlsread(strcat(swap_path(initval.DB_inpath),'Jacob KerssemakersArtDatabase.xlsx'));
 [x_numbers,x_catstrings]=xlsread(strcat(swap_path(initval.DB_inpath),'Jacob KerssemakersExtrasDataBase.xlsx'),'Extras');
-[~, ~,all_entries]=fetch_entries(catnumbers,catstrings);
-[~, ~,all_entries_X]=fetch_entries_extras(x_numbers,x_catstrings);
+[~, ~,all_entries]=fetch_entries_book_art(catnumbers,catstrings,initval.catalogue);
+[~, ~,all_entries_X]=fetch_entries_book_extras(x_numbers,x_catstrings,initval.catalogue);
 curpath=pwd;
 load([initval.outpath, 'ImageProps.mat']);
 % oldformat=~exist('DirList');

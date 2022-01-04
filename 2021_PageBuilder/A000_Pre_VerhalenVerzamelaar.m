@@ -22,10 +22,12 @@ function A000_Pre_VerhalenVerzamelaar
 %example, replace the letters 'imag'
 %6 optional: add context code to nice extra files in project dir
 
+switch 2
+    case 1,CatName='Book_Klad';  %quick check
+    case 2,CatName='Book_All';  %first book!
+    case 3,CatName='Book_Default'; %
+end
 
-
-BookName='Book_All';
-%BookName='Book_Klad';
 
 %% 1) links
 %close all;
@@ -47,7 +49,7 @@ ImageSourcePath=swap_path('Dropbox\');
 %% get all info
 %read and pre-organize art properties
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
-[~, ~,art_entries]=fetch_entries(catnumbers,catstrings,BookName);
+[~, ~,art_entries]=fetch_entries_book_art(catnumbers,catstrings,CatName);
 
 %read properties from other types
 [all_story_entries_num,all_story_entries_txt]=xlsread(strcat(curpth,  '\Book_texts\',Sty_xls), 'Secties');
@@ -55,9 +57,7 @@ ImageSourcePath=swap_path('Dropbox\');
 [all_extras_entries_num,all_extras_entries_txt]=xlsread(strcat(DB_pth,DB_extras_xls),'Extras');
 [~,all_eazel_entries]=xlsread(strcat(DB_pth,DB_extras_xls),'Ezels');
 
-
-
-switch BookName          
+switch CatName          
     case 'Book_All' 
             [Chapters, init_chapter]=build_book_from_excel(all_story_entries_num,all_story_entries_txt);
             
@@ -68,7 +68,6 @@ switch BookName
 %             Chapters(3).Name='Hoe';
 %             init_chapter(3).sectionlist=([{'NERD'}, {'Slot'}]);
 end
-outname=['DB040_' BookName];
 
 curpth=pwd;
 %% 2) First loop; walk the themes
@@ -95,7 +94,7 @@ for sc_i=1:L_sections
     
     
     %% find selection of associated artworks
-    story_artidx=get_artwork(BookName,art_entries,ctx);
+    story_artidx=get_artwork(CatName,art_entries,ctx);
     cnt_art_pic=0;  %count art pictues
     cnt_loc_pic=0;  %count location pictures
     cnt_deco_pic=0;  %count location pictures 
@@ -148,7 +147,7 @@ for sc_i=1:L_sections
     end    
 
     %% find related non-artwork images, the 'extras'
-    infoX=get_extras_info(ctx,all_extras_entries_txt,all_extras_entries_num);
+    infoX=get_extras_info(ctx,all_extras_entries_txt,all_extras_entries_num,CatName);
     %transfer properties for later use
     [Wx,~]=size(infoX.extras_titles);        
     for ix=1:Wx
@@ -213,7 +212,7 @@ end
 clc
  outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
  formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
-diary([outdir,outname , '_',datestr(now,formatOut),'.txt']);   
+diary([outdir,CatName , '_',datestr(now,formatOut),'.txt']);   
 
 [~,L_Chapt]=size(Chapters);
 for ch_i=1:L_Chapt
@@ -347,18 +346,7 @@ OtherLists.paragraph_numbers=ParagraphList;
 OtherLists.paragraph_titles=ParagraphTitleList;
 disp('totaal aantal:'); disp(length(NameList));
 %save
-
-switch 2
-    case 1
-        LC=length(Chapters(ch_i).sectionlist);
-        outname='DB040_';
-        for ii=1:LC
-            outname=[outname '_' char(Chapters(ch_i).sectionlist{ii})];
-        end      
-    case 2
-        outname=['DB040_' BookName];
-end
-save([outdir outname '.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
+save([outdir CatName '.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
 diary off;
 
 
@@ -377,11 +365,24 @@ for ii=1:LE
     easel_entries.path{ii,1}=allentries(idx,(strcmp(Headers,'dir')));
 end
 
-function infoX=get_extras_info(ctx,all_extras_entries_txt,all_extras_entries_num)
+function infoX=get_extras_info(ctx,all_extras_entries_txt,all_extras_entries_num, CatName)
+%depending on the book, works can be linked to different contexts..
+switch CatName
+    case 'Book_Default', 
+        context='context_code_default';
+        context_use='context_use_default';
+    case 'Book_Klad', 
+        context='context_code_default';
+        context_use='context_use_default';
+    case 'Book_All', 
+        context='context_code_all';
+        context_use='context_use_all';
+end
 infoX.extras_titles=[];
 Headers=all_extras_entries_txt(1,:);
 allentries_txt=all_extras_entries_txt(2:end,:);
-contextlist=allentries_txt(1:end,find(strcmp(Headers,'context')));
+contextlist=allentries_txt(1:end,find(strcmp(Headers,context)));
+contextuselist=allentries_txt(1:end,find(strcmp(Headers,context_use)));
 ctx_idx=find(strcmp(contextlist,ctx));
 if ~isempty(ctx_idx)
     infoX.extras_titles=allentries_txt(ctx_idx,find(strcmp(Headers,'name')));
@@ -518,7 +519,6 @@ for ii=1:LE
 end
 story_artidx=find(matches==1);
 
-dum=1;
 
 function [Chapters, init_chapter]=build_book_from_excel(all_entries_num,all_entries_txt);
 Headers=all_entries_txt(1,:);
@@ -540,24 +540,6 @@ for ii=1:length(ch_n);
 end
 dum=1;
 
-%             Chapters(1).Name='Inleiding';           
-%             init_chapter(1).sectionlist=([{'INTRO'}, {'CIJFERS'}, {'LEGENDA'}]);
-%             Chapters(2).Name='In de Buurt';           
-%             init_chapter(2).sectionlist=([{'Klo21'}, {'DH'}, ...
-%                          {'HV'}]);
-%             Chapters(3).Name='Verderop';           
-%             init_chapter(3).sectionlist=([{'KATW'}, {'KATQ21'}, {'NWS'}, ...
-%                         {'Kano14'}, {'AMS'}, {'Zut20'},{'NL_LND'},{'NL_H2O'}]);
-%             Chapters(4).Name='Ver Weg';           
-%             init_chapter(4).sectionlist=([
-%                          {'IrCL19'}, {'SCIL'}, {'KEN13'}, {'KEN14'},...
-%                          {'Laz11'},    {'Fra11'}, {'IJsL'},{'GLOB'}]);
-%             Chapters(5).Name='Trucjes en Maniertjes';
-%             init_chapter(5).sectionlist=([{'VELO'}, {'NotaB'}, {'Vor16'} {'FRAM'}, {'HerH'}, {'ZFS'}]);  
-%             Chapters(6).Name='Knutselarij';
-%             init_chapter(6).sectionlist=([{'KNUTS'},{'ROLEZ'},{'B_SPRTZ'},{'HMAP'}]);
-%             Chapters(7).Name='Hoe';
-%             init_chapter(7).sectionlist=([{'NERD'}, {'Slot'}, {'JAC'}]); 
                       
   
           

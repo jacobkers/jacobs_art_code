@@ -5,17 +5,17 @@ code
 story
 	- think of portable version
 	-'hoe' naar voren, na 'getallen' of een xtra erbij
-pics, layout
-	-add meer extras (z.nieuwe txt)
-	-add example art integrsted with extra pic
-	-add decoraties (need photos&filaments)
-	-add only colorbar (no text) to locs 	
+ 	
 text:
 	- 100 boxjes
 	-typos!!
 foliant: 
 	-25 pages, 
 	-solos
+
+4-1 simplify naming of books
+-pre-,runshell and post- work
+-cosmetics en refinements
 
 3-1-2021 pageclicker, stories
 -made a working pageclicker in 2021_Artdir tools

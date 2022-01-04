@@ -8,7 +8,7 @@ catname=initval.catalogue;
 %add fetch_entries hereo
 %% get detailed info from general database
 [catnumbers,catstrings]=xlsread(strcat(swap_path(initval.DB_inpath),'Jacob KerssemakersArtDatabase.xlsx'));
-[~, ~,entries]=fetch_entries(catnumbers,catstrings);
+[~, ~,entries]=fetch_entries_book_art(catnumbers,catstrings,catname);
 
 %three options to get the names:
 
