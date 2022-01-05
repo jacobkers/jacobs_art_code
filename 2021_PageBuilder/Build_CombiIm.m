@@ -108,10 +108,9 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
         %1) paste size_text
         pos_sizetext=[cL, vertitextpos];
         txt_fnt=round(min([round(0.085*pixperlane) 200]));
-        if ~initval.usefilenamesinprint
+        if ~initval.usefilenamesinprint 
             true_size_loc_str=[num2str(extrainfo.truesize_cm(1)), 'x'... 
-                       num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];
-                   
+                       num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];      
         else
             true_size_loc_str=DB_props_thisim.FileNames; %full filename for easy selection
             txt_fnt=round(min([round(0.05*pixperlane) 200]));

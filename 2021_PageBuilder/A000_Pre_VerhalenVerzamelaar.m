@@ -22,7 +22,7 @@ function A000_Pre_VerhalenVerzamelaar
 %example, replace the letters 'imag'
 %6 optional: add context code to nice extra files in project dir
 
-switch 2
+switch 3
     case 1,CatName='Book_Klad';  %quick check
     case 2,CatName='Book_All';  %first book!
     case 3,CatName='Book_Default'; %
@@ -49,26 +49,15 @@ ImageSourcePath=swap_path('Dropbox\');
 %% get all info
 %read and pre-organize art properties
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
-[~, ~,art_entries]=fetch_entries_book_art(catnumbers,catstrings,CatName);
+[~, ~,art_entries]=fetch_entries_book_art(catnumbers,catstrings, CatName);
 
 %read properties from other types
-[all_story_entries_num,all_story_entries_txt]=xlsread(strcat(curpth,  '\Book_texts\',Sty_xls), 'Secties');
+ %load story info from correct sheet   
+[all_story_entries_num,all_story_entries_txt]=xlsread(strcat(curpth,  '\Book_texts\',Sty_xls), CatName);
 [~,all_box_entries]=xlsread(strcat(curpth,  '\Book_texts\',Sty_xls), 'Boxjes');
 [all_extras_entries_num,all_extras_entries_txt]=xlsread(strcat(DB_pth,DB_extras_xls),'Extras');
 [~,all_eazel_entries]=xlsread(strcat(DB_pth,DB_extras_xls),'Ezels');
-
-switch CatName          
-    case 'Book_All' 
-            [Chapters, init_chapter]=build_book_from_excel(all_story_entries_num,all_story_entries_txt);
-            
-    case 'Book_Klad'
-             Chapters(1).Name='Technieken';
-             init_chapter(1).sectionlist=([{'KNUTS'},{'ROLT'},{'ROLEZ'},{'ROLKA'}, {'Vor16'},{'HerH'},{'HMAP'},{'SPRTZ'},{'SCHB'}]);
-             %init_chapter(1).sectionlist=([{'ROLKA'}]);
-%             Chapters(3).Name='Hoe';
-%             init_chapter(3).sectionlist=([{'NERD'}, {'Slot'}]);
-end
-
+[Chapters, init_chapter]=build_book_from_excel(all_story_entries_num,all_story_entries_txt); 
 curpth=pwd;
 %% 2) First loop; walk the themes
 [~,L_chapter]=size(init_chapter);
@@ -488,29 +477,21 @@ function story_artidx=get_artwork(BookName,entries,ctx);
 %Seelction criteria for finding art!
 LE=length(entries.Context);
 matches=zeros(LE,1);
-
 for ii=1:LE
     ctxi=char(entries.Context{ii});
     rnki=entries.Ranking(ii);
     ctxi_useit=entries.Context_UseIt(ii);
     mainother=char(entries.Type{ii});
     switch BookName
-        case 'Book_All' 
+        case 'Book_Default' 
             ranklimit=4;  %quality limit, note that use-it overrules that   
-            switch 2 
-            case 1 %strict, about 500
-                matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit&&ctxi_useit==1));
-            case 2  %about 1000
-                matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
-            end
+            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
+        case 'Book_All' 
+            ranklimit=4;  %quality limit, note that use-it overrules that              
+            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
         case 'Book_Klad'
             ranklimit=4;  %quality limit, note that use-it overrules that  
-             switch 2 
-            case 1 %strict, about 500
-                matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit&&ctxi_useit==1));
-            case 2  %about 1000
-                matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
-             end 
+            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1)); 
         case 'Book_Quick'
             ranklimit=3;  %quality limit, note that use-it overrules that  
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit)&&strcmp(mainother,'quicknotes'));
