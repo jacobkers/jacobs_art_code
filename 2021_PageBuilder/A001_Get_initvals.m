@@ -38,7 +38,7 @@ switch 1
     case 2, initval.cat_presetlanes=6+2; %'foliant';   
 end
 initval.numberfraction=7;
-initval.handsize=60;    %80  good for ratio 2.4; 60 for 1.6
+initval.handsize=75;    %80  good for ratio 2.4; 60 for 1.6
 % setsize to work with per page. Larger means better packing but more spread 
 initval.style='catalogue';  %place all, multiple fixed-size pages
 

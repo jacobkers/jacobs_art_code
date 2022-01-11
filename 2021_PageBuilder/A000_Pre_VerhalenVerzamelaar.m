@@ -22,7 +22,7 @@ function A000_Pre_VerhalenVerzamelaar
 %example, replace the letters 'imag'
 %6 optional: add context code to nice extra files in project dir
 
-switch 3
+switch 1
     case 1,CatName='Book_Klad';  %quick check
     case 2,CatName='Book_All';  %first book!
     case 3,CatName='Book_Default'; %
@@ -207,7 +207,8 @@ diary([outdir,CatName , '_',datestr(now,formatOut),'.txt']);
 for ch_i=1:L_Chapt
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections
-        Chapters(ch_i).Sections(sc_i);  %handy to display when setting up new story
+        %handy to display when setting up new story
+        %disp(Chapters(ch_i).Sections(sc_i));  
         storyfile=Chapters(ch_i).Sections(sc_i).story_path;
         filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
         disp(' ');        

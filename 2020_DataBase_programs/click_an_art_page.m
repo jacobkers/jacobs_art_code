@@ -11,7 +11,7 @@ function click_an_art_page
     %     yhdist=(this_Lanes_to_cover)/2;
 curpth=pwd;
 mainpath=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-bookpath=[mainpath 'Book_Default\Catalogue_Book_Default_madeJanuary_04_2022_19_01\'];
+bookpath=[mainpath '\Book_Klad\Catalogue_Book_Klad_madeJanuary_05_2022_23_32\'];
 cd(bookpath);
 pagefiles=dir('*.jpg');
 cd(curpth);

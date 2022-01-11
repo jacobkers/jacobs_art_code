@@ -4,14 +4,19 @@ code
 	-word counter		
 story
 	- think of portable version
-	-'hoe' naar voren, na 'getallen' of een xtra erbij
- 	
+	-'hoe' naar voren, na 'getallen' of een xtra erbij	
 text:
 	- 100 boxjes
 	-typos!!
 foliant: 
 	-25 pages, 
-	-solos
+	-solos?
+
+11-1 Make 'Klad' central testing input
+-extra stories
+-checked&fixed DB--xls consistency
+-full 2070 art run works
+-increase handsize from 60 to 75
 
 4-1 simplify naming of books
 -pre-,runshell and post- work
