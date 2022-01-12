@@ -12,7 +12,7 @@ foliant:
 	-25 pages, 
 	-solos?
 
-11-1 Make 'Klad' central testing input
+11-1-2022 Make 'Klad excel' central testing input
 -extra stories
 -checked&fixed DB--xls consistency
 -full 2070 art run works
