@@ -491,8 +491,9 @@ for ii=1:LE
             ranklimit=4;  %quality limit, note that use-it overrules that              
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
         case 'Book_Klad'
-            ranklimit=4;  %quality limit, note that use-it overrules that  
-            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1)); 
+            ranklimit=3;  %quality limit, note that use-it overrules that  
+            matches(ii)=(contains(ctxi,ctx)&&...            %context
+                        (rnki>=ranklimit&&ctxi_useit==1));  %quality, veto
         case 'Book_Quick'
             ranklimit=3;  %quality limit, note that use-it overrules that  
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit)&&strcmp(mainother,'quicknotes'));
