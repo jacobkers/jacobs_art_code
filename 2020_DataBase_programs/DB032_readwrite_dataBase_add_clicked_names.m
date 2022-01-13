@@ -1,4 +1,4 @@
-function DB030_ReadWriteDataBase_AddCols
+function DB032_readwrite_dataBase_add_clicked_names
 %JWJK_A:-------------------------------------------------------------------
 %Click-ranking of database-categorized works
 %
@@ -13,9 +13,12 @@ function DB030_ReadWriteDataBase_AddCols
 %:JWJK_A-------------------------------------------------------------------
 close all;
 InPath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
-bookoutpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-clickpath=[bookoutpath 'Book_Klad\Catalogue_Book_Klad_madeJanuary_11_2022_23_20\'];
-
+mainpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
+switch 3
+    case 1, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_all_aboverank_3\'];
+    case 2, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_nostory_and_cursus\'];
+    case 3, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_ding_dier_curi_sci\'];
+end
 %source database
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
@@ -23,7 +26,7 @@ targetalreadywritten=0;
 if ~targetalreadywritten
     targetfile=strcat('Jacob KerssemakersArtDatabase_Target',datestr(now,formatOut),'.xlsx');
 else
-    targetfile='Jacob KerssemakersArtDatabase_TargetJanuary 12 2022 10_58_25_AM.xlsx';
+    targetfile='Jacob KerssemakersArtDatabase_TargetJanuary 13 2022 12_29_51_PM.xlsx';;
 end
 
 %% DATABASE LIST: identify headers
@@ -89,8 +92,12 @@ if exist_clicked_data
    LC=length(clicked_names);   
    for ii=1:LC
        clickname=clicked_names(ii);
+       N_clicked=length(find(strcmp(clickname,clicked_names)));
        idx=find(strcmp(clickname,FileNames));
-       click_col(idx)=1;
+       N_clicked=length(find(strcmp(clickname,clicked_names)));
+       if ~isempty(idx)
+            click_col(idx)=N_clicked;
+       end
    end
 end
 

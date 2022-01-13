@@ -485,15 +485,15 @@ for ii=1:LE
     mainother=char(entries.Type{ii});
     switch BookName
         case 'Book_Default' 
-            ranklimit=4;  %quality limit, note that use-it overrules that   
+            ranklimit=3;  %quality limit, note that use-it overrules that   
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
         case 'Book_All' 
-            ranklimit=4;  %quality limit, note that use-it overrules that              
+            ranklimit=3;  %quality limit, note that use-it overrules that              
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
         case 'Book_Klad'
             ranklimit=3;  %quality limit, note that use-it overrules that  
             matches(ii)=(contains(ctxi,ctx)&&...            %context
-                        (rnki>=ranklimit&&ctxi_useit==1));  %quality, veto
+                        (rnki>=ranklimit||ctxi_useit==1));  %quality, 1=use anyway
         case 'Book_Quick'
             ranklimit=3;  %quality limit, note that use-it overrules that  
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit)&&strcmp(mainother,'quicknotes'));

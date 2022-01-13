@@ -1,4 +1,4 @@
-function click_an_art_page
+function DB031_click_an_art_page
  %placelist shows r,c coordinates in lane units of the CENTER coordinate of
     %the image
     %From FindFreepositions:
@@ -11,14 +11,18 @@ function click_an_art_page
     %     yhdist=(this_Lanes_to_cover)/2;
 curpth=pwd;
 mainpath=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-bookpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_madeJanuary_11_2022_23_20\'];
-cd(bookpath);
+switch 3
+    case 1, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_all_aboverank_3\'];
+    case 2, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_nostory_and_cursus\'];
+    case 3, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_ding_dier_curi_sci\'];
+end
+cd(clickpath);
 pagefiles=dir('*.jpg');
 cd(curpth);
 LP=length(pagefiles);
-exist_clicked_data=(exist([bookpath 'clickresults.mat'])==2);
+exist_clicked_data=(exist([clickpath 'clickresults.mat'])==2);
 if exist_clicked_data
-   load([bookpath 'clickresults.mat'], 'clicked_names','last_page');
+   load([clickpath 'clickresults.mat'], 'clicked_names','last_page');
 else
     clicked_names=[{}]; 
     last_page=0;
@@ -27,14 +31,13 @@ end
 cnt=0;
 for pgi=last_page+1:LP
     pagename=pagefiles(pgi).name;
-    pageim=imread([bookpath pagename]);
-    pagemat=load([bookpath 'cat_mats\' pagename(1:end-4) '.mat']);
+    pageim=imread([clickpath pagename]);
+    pagemat=load([clickpath 'cat_mats\' pagename(1:end-4) '.mat']);
     imshow(pageim);
     but=1;
+    clicked_names(1)={'No Name'};
     while but==1;
         [cpix,rpix,but]=ginput(1);
-        
-            
             r0=(rpix/pagemat.pixperlane);
             c0=(cpix/pagemat.pixperlane);
             ri=pagemat.placelist(:,1);
@@ -45,14 +48,10 @@ for pgi=last_page+1:LP
             if ~(but==3) %if NOT right-click
                 cnt=cnt+1;
                 clicked_names(cnt,:)=(pagemat.IM_props.names(imidx));
-                title(Replace_underscores(char(clicked_names(cnt))));
-                last_page=pgi;
-                if pgi==1
-                    save([bookpath 'clickresults.mat'], 'clicked_names', 'last_page');            
-                else
-                    save([bookpath 'clickresults.mat'], 'clicked_names', 'last_page','-append');
-                end         
+                title(Replace_underscores(char(clicked_names(cnt))));      
             end
+            last_page=pgi;
+            save([clickpath 'clickresults.mat'], 'clicked_names', 'last_page');    
     end
 end
 dum=1;
