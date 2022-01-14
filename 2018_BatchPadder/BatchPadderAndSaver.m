@@ -6,10 +6,9 @@ function BatchPadderAndSaver;
 % 'End of Quicksheet section'
 
 ActionName='Padded';
-%inp=uigetdir('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_New2Upload\'); inp=[inp '\']; 
-inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2021_ArtDataBaseWebsite\DataBase_New2Upload\to pad\';
-inp='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2016_Filament Notes\done_cut\';
-inp='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2016_Filament Notes\done\Serie04_raw\';
+inp=uigetdir('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\'); inp=[inp '\']; 
+%inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2021_ArtDataBaseWebsite\DataBase_New2Upload\to pad\';
+
 otp=strcat(inp,ActionName,'\');
 codepth=pwd;
 cd(inp);

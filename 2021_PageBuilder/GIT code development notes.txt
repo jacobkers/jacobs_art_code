@@ -1,6 +1,5 @@
 plan modifications v0.0.nxt
 code
-	-organize art design
 	-word counter		
 story
 	- think of portable version
@@ -11,6 +10,12 @@ text:
 foliant: 
 	-25 pages, 
 	-solos?
+db:
+	-check enhancement (choose)
+	-enhance 'kaag'
+	-delft--> buurt
+	-strookje meer multi
+	-minder frames
 
 11-1-2022 Make 'Klad excel' central testing input
 -extra stories

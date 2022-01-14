@@ -37,7 +37,6 @@ DB_art_pth=[DB_pth 'DataBase_Works\'];
 DB_extras_pth=[DB_pth 'DataBase_Extras\'];
 DB_stories_txt_pth=[curpth,  '\Book_texts\text_ctx_section\'];
 DB_extras_txt_pth=[curpth,  '\Book_texts\text_box_extras\'];
-DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];  %enhanced art
 DB_txt_pth=[curpth,  '\Book_texts\\text_box_art\'];     %captions (per art)
 DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
 DB_extras_xls='Jacob KerssemakersExtrasDataBase.xlsx';
@@ -97,12 +96,7 @@ for sc_i=1:L_sections
         Chapters(ch_i).Sections(sc_i).artworks_hasbox=repmat({0},La,1);        
         for ia=1:La
             Chapters(ch_i).Sections(sc_i).artworks_types{ia,1}='A';
-            artpth_enh=[DB_art_pth_enh story_artworks{ia}]; 
-            if isfile(artpth_enh) %does enhanced version exist?
-                Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=DB_art_pth_enh;
-            else
-                Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=DB_art_pth;
-            end
+            Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=DB_art_pth;
         end                              
         for jj=1:La  %for each artwork
             %% get art_linked location pics; these pictures have same name included followed by an underscore 
@@ -493,7 +487,7 @@ for ii=1:LE
         case 'Book_Klad'
             ranklimit=3;  %quality limit, note that use-it overrules that  
             matches(ii)=(contains(ctxi,ctx)&&...            %context
-                        (rnki>=ranklimit||ctxi_useit==1));  %quality, 1=use anyway
+                        (rnki>=ranklimit&&ctxi_useit==1));  %quality, 0=veto
         case 'Book_Quick'
             ranklimit=3;  %quality limit, note that use-it overrules that  
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit)&&strcmp(mainother,'quicknotes'));

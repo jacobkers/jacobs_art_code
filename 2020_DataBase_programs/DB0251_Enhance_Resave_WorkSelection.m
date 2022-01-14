@@ -1,4 +1,4 @@
-function DB0251_ResaveWorkSelection
+function DB0251_Enhance_Resave_WorkSelection
 %JWJK_A:-------------------------------------------------------------------
 %keyword-selection of  works
 %
@@ -32,7 +32,7 @@ enhance_it=1;
 write_cat=1;
 close all;
 
-sourcetype='Works';
+%sourcetype='Works';
 %sourcetype='Examples';  %'Works'
 sourcetype='Manual';
 InPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
@@ -46,7 +46,7 @@ switch sourcetype
         ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
         ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
     case 'Manual', 
-        ImageSourcePath=uigetdir('C:\Users\jkerssemakers\Dropbox\'); 
+        ImageSourcePath=uigetdir(InPath); 
         ImageSourcePath=[ImageSourcePath '\'];
         ImageOutPath=[ImageSourcePath 'Enhanced\']; 
 end
@@ -65,11 +65,11 @@ sourcefile='Jacob KerssemakersArtDatabase.xlsx';
 [numdat,txtdat]=xlsread(strcat(InPath,sourcefile));
 
  [catnumbers,catstrings]=xlsread(strcat(InPath,sourcefile));
-  [~, ~,all_entries]=fetch_entries(catnumbers,catstrings);
+  [~, ~,all_entries]=fetch_entries(catnumbers,catstrings,'Book_Default');
  
 %two options to get the names:
 cur_code_pth=pwd; 
-if strcmp(sourcetype, 'Examples')   %raw mode: read all in buffer dir    
+if (strcmp(sourcetype, 'Examples'))|(strcmp(sourcetype, 'Manual'))   %raw mode: read all in buffer dir    
     cd(ImageSourcePath);  %go to image directory
     names_struct=dir('*.*g');
     NameList=cell(length(names_struct),1);
