@@ -31,3 +31,40 @@ number of files:118
 pages estimate:35
 wordlength estimate:7
 __________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_ctx_section\
+number of characters:49265
+number of characters, no spaces:41090
+number of words:8172
+number of sentences:262
+number of files:43
+__________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_box_art\
+number of characters:75173
+number of characters, no spaces:66505
+number of words:8668
+number of sentences:1298
+number of files:70
+__________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_box_extras\
+number of characters:3674
+number of characters, no spaces:3052
+number of words:622
+number of sentences:35
+number of files:5
+__________________________________________________________
+ 
+Totals
+number of characters:128112
+number of characters_nospaces:110647
+number of words:17462
+number of sentences:1595
+number of files:118
+pages estimate:35
+wordlength estimate:7
+__________________________________________________________
