@@ -1,21 +1,22 @@
 plan modifications v0.0.nxt
-code
-	-word counter		
+code	
 story
 	- think of portable version
 	-'hoe' naar voren, na 'getallen' of een xtra erbij	
 text:
 	- 100 boxjes
 	-typos!!
+	-texten leuker
 foliant: 
 	-25 pages, 
 	-solos?
-db:
-	-check enhancement (choose)
-	-enhance 'kaag'
+db	
 	-delft--> buurt
 	-strookje meer multi
 	-minder frames
+
+15-1 wordcounter plus estimates
+
 
 11-1-2022 Make 'Klad excel' central testing input
 -extra stories

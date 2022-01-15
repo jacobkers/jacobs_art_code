@@ -1,0 +1,41 @@
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_ctx_section\
+number of characters:49265
+number of words:8125
+number of sentences:262
+number of files:43
+__________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_box_art\
+number of characters:75173
+number of words:8552
+number of sentences:1298
+number of files:70
+__________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_box_extras\
+number of characters:3674
+number of words:618
+number of sentences:35
+number of files:5
+__________________________________________________________
+ 
+Totals
+number of characters:128112
+number of words:17295
+number of sentences:1595
+number of files:118
+__________________________________________________________
+if system_dependent('IsDebugMode')==1, dbquit; end
+A000_Pre_02_wordcounter_dir
+Text Ovezicht
+Jacob Kerssemakers
+15-Jan-2022
+if system_dependent('IsDebugMode')==1, dbquit; end
+A000_Pre_02_wordcounter_dir
+Text Ovezicht
+Jacob Kerssemakers
+15-Jan-2022

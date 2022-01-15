@@ -45,6 +45,8 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\E
 
 ImageSourcePath=swap_path('Dropbox\');
 
+outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
+
 %% get all info
 %read and pre-organize art properties
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
@@ -191,9 +193,9 @@ for sc_i=1:L_sections
     end
 end
 
-%% Second loop, Repeat, show summary
+%% Second loop, Repeat, log, show summary
 clc
- outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
+ 
  formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
 diary([outdir,CatName , '_',datestr(now,formatOut),'.txt']);   
 
@@ -232,7 +234,7 @@ for ch_i=1:L_Chapt
                 disp(char(box_text_content));
             end
         end
-        if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
+        if 0& isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
             easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
             disp(['gemaakt met:' easel_lines]);  
             disp(' ');
