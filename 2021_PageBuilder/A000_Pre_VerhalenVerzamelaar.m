@@ -22,7 +22,7 @@ function A000_Pre_VerhalenVerzamelaar
 %example, replace the letters 'imag'
 %6 optional: add context code to nice extra files in project dir
 
-switch 1
+switch 2
     case 1,CatName='Book_Klad';  %quick check
     case 2,CatName='Book_All';  %first book!
     case 3,CatName='Book_Default'; %

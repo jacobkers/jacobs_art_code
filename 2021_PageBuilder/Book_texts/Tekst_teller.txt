@@ -68,3 +68,77 @@ number of files:118
 pages estimate:35
 wordlength estimate:7
 __________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_ctx_section\
+number of characters:68101
+number of characters, no spaces:56854
+number of words:11244
+number of sentences:413
+number of files:60
+__________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_box_art\
+number of characters:74961
+number of characters, no spaces:66333
+number of words:8628
+number of sentences:1296
+number of files:70
+__________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_box_extras\
+number of characters:3674
+number of characters, no spaces:3052
+number of words:622
+number of sentences:35
+number of files:5
+__________________________________________________________
+ 
+Totals
+number of characters:146736
+number of characters_nospaces:126239
+number of words:20494
+number of sentences:1744
+number of files:135
+pages estimate:41
+wordlength estimate:7
+__________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_ctx_section\
+number of characters:68101
+number of characters, no spaces:56854
+number of words:11244
+number of sentences:413
+number of files:60
+__________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_box_art\
+number of characters:74961
+number of characters, no spaces:66333
+number of words:8628
+number of sentences:1296
+number of files:70
+__________________________________________________________
+ 
+ 
+text code associated with project:C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\text_box_extras\
+number of characters:3674
+number of characters, no spaces:3052
+number of words:622
+number of sentences:35
+number of files:5
+__________________________________________________________
+ 
+Totals
+number of characters:146736
+number of characters_nospaces:126239
+number of words:20494
+number of sentences:1744
+number of files:135
+pages estimate:41
+wordlength estimate:7
+__________________________________________________________

@@ -13,22 +13,27 @@ txt_template=['*.txt'];
 do_singlefile=0;
 projectdirlist={''};
 do_singledir=0;  %one directory, no subdirectories
-switch 1
-    case 1     
+switch 4
+    case 1  %raw available stories, NO artlists or chapter titles  
         mainprojectdir=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\');
         projectdirlist={'text_ctx_section',...
                         'text_box_art',...
-                     'text_box_extras'};                 
-    case 2 %single file analysis
+                     'text_box_extras'}; 
+   case 2 %single file analysis: current max all stories 
         do_singledir=1;  %one directory, no subdirectories
         do_singlefile=1;
         mainprojectdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
         txt_template=['Book_Klad_January 15 2022 12_30_46_PM.txt'];
-    case 3 %single file analysis
+   case 3 %single file analysis: close to V0.0.3
         do_singledir=1;  %one directory, no subdirectories
         do_singlefile=1;
         mainprojectdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
         txt_template=['Book_All_January 04 2022  4_00_00_PM.txt'];  
+   case 4 %single file analysis: prpeare V0.0.4
+        do_singledir=1;  %one directory, no subdirectories
+        do_singlefile=1;
+        mainprojectdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
+        txt_template=['Book_All_January 16 2022  8_59_18_PM.txt'];
 end
 clc
     disp('Text Ovezicht');

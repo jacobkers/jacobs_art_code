@@ -219,7 +219,7 @@ for ch_i=1:L_Chapt
          end
                  
          %% 5 write the easels 
-        if isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
+        if 0&isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
             easel_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).easel_name);
             if length(easel_lines)>0 && run_diary
                 disp('\textbf{gemaakt met:}');
@@ -506,7 +506,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
            , num2str(round(nansum(all_story_stats.total_length))), ' meter ' ...
            'en een totale oppervlakte van ' ...
           num2str(round(nansum(all_story_stats.area))), ' m2,'...
-          ' gemaakt in ',num2str(N_places),' verschillende oorden.']);
+          ' gemaakt op ',num2str(N_places),' verschillende lokaties.']);
     disp('\\'); 
     disp('\\');
     disp(['Daarvan zijn er ten tijde van deze afdruk (', catalogus_name, '), '...

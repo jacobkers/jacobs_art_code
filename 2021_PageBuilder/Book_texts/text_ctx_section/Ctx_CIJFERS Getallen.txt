@@ -1,4 +1,4 @@
-Van al mijn werk heb ik in een bestand dat zo ongeveer elke eigenschap per kunstwerk beschrijft. Zo'n databestand geeft mij een plezier wat in het algemeen geassocieerd wordt met een brilletje, exacte vakken, onhandig klasgedrag en dinosaurussen. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van na 2000.
+Van al mijn werk heb ik in een bestand dat zo ongeveer elke eigenschap per kunstwerk beschrijft. Zo'n databestand geeft mij een plezier wat in het algemeen geassocieerd wordt met een brilletje, exacte vakken, onhandig klasgedrag en interesse in dinosaurussen. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van na 2000.
 \\
 \\
-Ik hou de maten bij, de techniek, de datum, de verkoop, het type (bijvoorbeeld: 'panorama') de plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik het eigenlijk nooit meer wil zien, tot vier, waarbij ik het in ieder geval zelf heel geslaagd vind.  
+Ik houd de maten bij, de techniek, de datum, de verkoop, het type (bijvoorbeeld: 'panorama') de plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik het eigenlijk nooit meer wil zien, tot vier, waarbij ik het zelf goed geslaagd vind.
