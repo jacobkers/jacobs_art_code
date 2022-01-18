@@ -485,7 +485,7 @@ for ii=1:LE
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
         case 'Book_All' 
             ranklimit=3;  %quality limit, note that use-it overrules that              
-            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
+            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit&&ctxi_useit==1));
         case 'Book_Klad'
             ranklimit=3;  %quality limit, note that use-it overrules that  
             matches(ii)=(contains(ctxi,ctx)&&...            %context

@@ -13,7 +13,7 @@ function A100_Post_VerhalenVerzamelaar_Latex
 
 %it outputs a raw order of images
 %with name & location and type (A,L,X)
-catalogus_name='Catalogus 0.0.3';
+catalogus_name='Catalogus 0.0.4';
 
 showit=1;
 max_page=53;  %to cut last partial page; be sure it is only filled with 'art' types
@@ -38,7 +38,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeJanuary_04_2022_16_14\'];
+        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeJanuary_17_2022_19_25\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');

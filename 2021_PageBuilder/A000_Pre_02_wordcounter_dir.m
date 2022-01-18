@@ -33,7 +33,7 @@ switch 4
         do_singledir=1;  %one directory, no subdirectories
         do_singlefile=1;
         mainprojectdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
-        txt_template=['Book_All_January 16 2022  8_59_18_PM.txt'];
+        txt_template=['Book_All_January 18 2022 12_48_05_PM.txt'];  
 end
 clc
     disp('Text Ovezicht');
@@ -108,9 +108,7 @@ for pr=1:length(projectdirlist)
                 totalwordcount=totalwordcount+wordcount;
                 totalsentencecount=totalsentencecount+sentencecount;   
                 
-            end
-
-    
+            end   
     disp(' ');
     disp(strcat('text code associated with project:',singledir));
     disp(strcat('number of characters:',num2str(charcount)));

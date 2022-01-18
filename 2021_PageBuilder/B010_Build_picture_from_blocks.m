@@ -2,7 +2,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     %Build a picture based on picture list using only size&color info.
     %Since coordinates are in units of 'strip height', image is blown up
     %somehwat. Result is saved. JacobKers15  
-      
+    showit=0;
     if nargin ~=0  %first build-up       
         %single-page, makes catname, save all inputs for this page:
         cat_outname_path=strcat(swap_path(initval.outpath), 'Catalogue_',initval.catalogue,'_made',dt,'\');
@@ -218,8 +218,10 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     end
     
    %% finalize and save
-    totalim = uint8(round(totalpic - 1));    
-    figure(2);   imshow(totalim); axis equal
+    totalim = uint8(round(totalpic - 1));  
+    if showit
+         figure(2);   imshow(totalim); axis equal
+    end
     switch initval.quality
         case 'designrun',             
             saveas(gcf, [cat_outname_path outname, '.jpg'], 'jpg'); 
