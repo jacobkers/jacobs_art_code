@@ -1,7 +1,7 @@
 plan modifications v0.0.nxt
 code	
 	- make total improps for quicker runs (just check for new entries, once in a while overwrite)
-	- add_end_of_pager code to .m or excel (after 'reisschetsjes' and 'Schb': if only one cat on this page, activate flush-hand
+	- add_end_of_pager code to .m or excel (after 'reisschetsjes' and 'Schb': if only one cat on this page, 	activate flush-hand
 story
 	- think of portable version
 	-'hoe' naar voren, na 'getallen' of een xtra erbij	
@@ -16,6 +16,11 @@ db
 	-delft--> buurt
 	-strookje meer multi
 	-minder frames
+
+Voor V0.0.4: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad, voog 'DB040' weer toe aan pagina's
+
+19-1 improps
+-pre-building improps
 
 15-1 wordcounter plus estimates
 

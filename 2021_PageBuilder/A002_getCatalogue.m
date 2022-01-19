@@ -30,7 +30,7 @@ if initval.shortset<length(NameList)
     OtherLists=structAdapt(OtherLists, 1:initval.shortset);
 end
 
-%% save the file sources for later use
+% save the file sources for later use
 if overwrite_Im_props
     save([initval.outpath, 'ImageProps.mat'],'NameList', 'DirList', 'TypeList');
 else
