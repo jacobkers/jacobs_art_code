@@ -1,6 +1,6 @@
 function A000_RunShell_photoprints
 %run all main programns in specified order
-switch 2
+switch 1
     case 1,CatName='Book_Klad';  %quick check
     case 2,CatName='Book_All';  %first book!
     case 3,CatName='Book_Default'; %
