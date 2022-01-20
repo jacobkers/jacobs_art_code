@@ -6,8 +6,8 @@ function A003_Get_IM_Props(initval)
 %Jacob 20-1-2007/21 ----------------------------------
 
 load([initval.outpath, 'ImageProps.mat']);
-alldata=load([initval.inpath, 'ImageProps_all.mat']);
-
+alldata=load([initval.outpath, 'ImageProps_all.mat']);
+all_im_props=alldata.im_props;
 %'names' is the list as it came from the catalogue
 %'proplist' is associated image properties
 fils=min([initval.shortset length(NameList)]);
@@ -16,16 +16,16 @@ DirList=DirList(1:fils);
 TypeList=TypeList(1:fils);
   
 %% get non-DB 'IM' properties
-for imno=1:fils
-    msg=strcat('file ', int2str(imno), ' from ',int2str(fils)); 
+for imno=1:fils   
     %disp(msg); pause(0.2);
     FileName=NameList{imno};         %Get file&dir
     DirName=swap_path(DirList{imno});
     DirName1=Check_enhanced_version(DirName,FileName, initval);
     %Now, either re-load existing prperties or re-measure them for this
     %catalogue:
-    idx=find(strcmp(FileName,alldata.IM_props.names));
-    if isempty(idx) %proceed to loading  
+    idx=find(strcmp(FileName,all_im_props.names));
+    if isempty(idx) %not yet stored, proceed to loading 
+        msg=strcat('new file ', int2str(imno), ' from ',int2str(fils)); 
         disp(msg); pause(0.2);
         im=double(imread([DirName1, '\',FileName]));
         [hh,ww,dd]=size(im);
@@ -60,20 +60,30 @@ for imno=1:fils
         IM_props.Blue_Lo(imno,1)=Lo_blu;
         IM_props.Red_Hi(imno,1)=Hi_red; 
         IM_props.Green_Hi(imno,1)=Hi_gre;
-        IM_props.Blue_Hi(imno,1)=Hi_blu;   
+        IM_props.Blue_Hi(imno,1)=Hi_blu;
+        IM_props.names(imno,1)=NameList(imno);  %name image
+        IM_props.dirs(imno,1)=DirList(imno);    %directory to find it
+        IM_props.types(imno,1)=TypeList(imno);  %type: art, location or extra
+
         clear im;
-    else
+        
+        %add to all for future use (only columns exiting in all-props will
+        %be added)
+        thisIM_props=structAdapt(IM_props, imno); 
+        all_im_props=structConcat(all_im_props,thisIM_props);
+    else  %pre-stored
+        idx=idx(end); %avoid multiples
         if imno==1
-            IM_props=structAdapt(alldata.IM_props, idx); 
+            IM_props=structAdapt(all_im_props, idx); 
         else
-            thisIM_props=structAdapt(alldata.IM_props, idx); 
+            thisIM_props=structAdapt(all_im_props, idx); 
             IM_props=structConcat(IM_props,thisIM_props);
         end
         dum=1;
     end
 end
 
-%add full columns
+%add full columns, just overwrite
 IM_props.names=NameList;  %name image
 IM_props.dirs=DirList;    %directory to find it
 IM_props.types=TypeList;  %type: art, location or extra
@@ -86,13 +96,19 @@ end
 
 
 save([initval.outpath 'ImageProps.mat'],'IM_props', '-append');
+
+%copy for backup
+if 0
 dt = datestr(now, 'yyyy_mm_dd');
 timestamp=datestr(now, 'HHMMSS');
-%copy for backup 
 save([initval.outpath 'ImageProps_backup_',num2str(fils) ,'ims_date',timestamp, '.mat'],'NameList','IM_props','dt'); 
-disp('IM_done');
-   
+end
 
+%re-save full container
+im_props=all_im_props;
+save([initval.outpath, 'ImageProps_all.mat'],'im_props', '-append');
+   
+disp('IM_done');
 
     
 

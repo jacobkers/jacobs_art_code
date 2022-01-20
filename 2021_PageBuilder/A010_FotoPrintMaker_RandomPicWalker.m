@@ -1,4 +1,4 @@
-function A010_FotoPrintMaker_RandomPicWalker(initval)
+function cat_outname_path=A010_FotoPrintMaker_RandomPicWalker(initval)
 %build a random walk starting in center
 %In: a table of picture properties;
 %plus (later) a cell array with names
@@ -78,7 +78,7 @@ for vv=1:reps  %repeats to select the nicest one
             case 'designrun',   hgt=70;   
             case 'photoprint', hgt=300;
         end            
-        B010_Build_picture_from_blocks(dt,pg,...
+        cat_outname_path=B010_Build_picture_from_blocks(dt,pg,...
             ArtDesign,hh_canv_lns,ww_canv_lns,placelist,DB_props, IM_field, IM_props,...  
             hgt,enh,initval);
         end 

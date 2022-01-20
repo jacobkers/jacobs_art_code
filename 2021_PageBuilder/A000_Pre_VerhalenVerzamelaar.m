@@ -1,4 +1,4 @@
-function A000_Pre_VerhalenVerzamelaar
+function A000_Pre_VerhalenVerzamelaar(CatName)
 %this function builds a placelist of images from
 %1) 'themelist': stories by label 'Ctx'
 %2) art belonging to that story 'A'
@@ -22,11 +22,6 @@ function A000_Pre_VerhalenVerzamelaar
 %example, replace the letters 'imag'
 %6 optional: add context code to nice extra files in project dir
 
-switch 2
-    case 1,CatName='Book_Klad';  %quick check
-    case 2,CatName='Book_All';  %first book!
-    case 3,CatName='Book_Default'; %
-end
 
 
 %% 1) links
@@ -63,9 +58,10 @@ curpth=pwd;
 %% 2) First loop; walk the themes
 [~,L_chapter]=size(init_chapter);
 for ch_i=1:L_chapter
+    disp(ch_i); pause(0.01);
     L_sections=length(init_chapter(ch_i).sectionlist);
 for sc_i=1:L_sections
-    disp(L_sections-sc_i); pause(0.3);
+    %disp(L_sections-sc_i); pause(0.3);
     ctx=char(init_chapter(ch_i).sectionlist{sc_i}); 
     %% get story
     % a (main) story always has an associated directory.  This can be a

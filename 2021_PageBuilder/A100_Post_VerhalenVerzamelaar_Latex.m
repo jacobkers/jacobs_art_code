@@ -1,4 +1,4 @@
-function A100_Post_VerhalenVerzamelaar_Latex
+function A100_Post_VerhalenVerzamelaar_Latex(last_saved_path,initval)
 %this function loads:
 % -a 'theme' structure that was used to place images
 % -a placelist output from the 'Runshell'
@@ -14,9 +14,9 @@ function A100_Post_VerhalenVerzamelaar_Latex
 %it outputs a raw order of images
 %with name & location and type (A,L,X)
 catalogus_name='Catalogus 0.0.4';
-
+drukdatum='\date{Januari 2022}';
 showit=1;
-max_page=53;  %to cut last partial page; be sure it is only filled with 'art' types
+max_page=10E6;  %to cut last partial page; be sure it is only filled with 'art' types
 
 %% 1) links
 %close all;
@@ -34,17 +34,23 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
  
 
 % paths to photoprint output to use
+if nargin<2
 switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeJanuary_18_2022_14_29\'];
+        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeJanuary_20_2022_13_49\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir,  bookname '\Catalogue_DB040_Book_Klad_madeDecember_06_2021_22_50\'];
+        bookdir=[photoprintdir,  bookname '\Catalogue_Book_Klad_madeJanuary_20_2022_13_32\'];
   
 end
+else
+     bookname=initval.catalogue;
+     bookdir=last_saved_path;    
+end
+
 bookmatdir=[bookdir '\cat_mats\'];
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
 load([bookmatdir,'PlacedPerPage.mat'],'PlacedPerPage');
@@ -74,7 +80,7 @@ if run_diary
     disp('\setlength{\columnsep}{1cm}');
     disp(['\title{\Huge ',catalogus_name,'}']);
     disp('\author{\Large Jacob Kerssemakers }');
-    disp('\date{November 2021}');
+    disp(drukdatum);
     disp('\renewcommand*\contentsname{Inhoud}');
     disp('\renewcommand*\chaptername{Hoofdstuk}');
     disp('\usepackage{natbib}');
@@ -111,7 +117,8 @@ stats_ext_counter=0;
 [~,L_Chapt]=size(Chapters);
 for ch_i=1:L_Chapt
     thischapter=['\chapter{', char(Chapters(ch_i).Name), '}'];
-     disp(thischapter);  disp(' ');   
+     disp(thischapter);  
+     disp(' ');   
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections 
         %% 1) write the story
@@ -125,7 +132,7 @@ for ch_i=1:L_Chapt
             
             %%here, one should add statistics if the chapter is
             if strcmp(this_section, '\section{Getallen}' )
-                display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,catalogus_name);                
+                display_statistics_text(all_story_stats_run1,all_box_stats,DB_fullstats,catalogus_name);                
             end
         end
             
@@ -163,12 +170,11 @@ for ch_i=1:L_Chapt
                     disp(['\textit{' workname '}']);
                     disp('\end{small}');
                     disp('\end{mdframed}');
-                    %disp('\end{samepage}');
-                    %disp('\\');
+                    %disp('\end{samepage}');;
                 end
             end
         end 
-        
+      
        if run_diary, disp('\begin{footnotesize}'); end
        
         %% 3) write one or more captions of the extra figures
@@ -183,7 +189,7 @@ for ch_i=1:L_Chapt
                     disp('\\'); 
                end  
                 disp('\\'); 
-                disp('\\'); 
+                %disp('\\'); 
             end
         end
   
@@ -204,17 +210,16 @@ for ch_i=1:L_Chapt
                     disp('\textbf{grote werken:}');
                     disp(artwork_lines_primary);                
                     disp('\\');
-                    disp('\\');
+                    %disp('\\');
                 end
                 if ~isempty(artwork_lines_secondary)
                     disp('\textbf{kleine werken:}');             
                     disp(artwork_lines_secondary);                
                     disp('\\');
-                    disp('\\');
+                    %disp('\\');
                 end
-               disp(['\textbf{periode:}' , timeslot]); 
-               disp('\\');
-               disp('\\');
+               %disp(['\textbf{periode:}' , timeslot]); 
+               %disp('\\');
              end
          end
                  
@@ -243,7 +248,7 @@ for ch_i=1:L_Chapt
             end
             stats_loc_counter=stats_loc_counter+1; 
             %(disabled) show location pictures
-            if run_diary && 0
+            if 0 && run_diary
                 disp('lokatiefotos:');    
                 disp(char(Chapters(ch_i).Sections(sc_i).location_name));
                 disp('');
@@ -257,6 +262,7 @@ for ch_i=1:L_Chapt
         disp('\end{document}');
         diary off;
     end
+    all_story_stats_run1=all_story_stats;  %buffer storage
 end
 
 function easel_entries=get_easel_info(story_easels,all_easel_entries);
@@ -366,6 +372,7 @@ story_stats=struct(...
     'area',0,...
     'N_sales',0,...
     'list_place',cell(1),...
+    'list_name',cell(1),...
     'list_shelve_time',NaN);
 if LN>0
     firstwork=char(namelist{1});
@@ -432,8 +439,10 @@ if LN>0
             story_stats.total_length=story_stats.total_length+DB_props_thisart.Length/100;
             story_stats.area=story_stats.area+area;
             story_stats.N_sales=story_stats.N_sales+sold;
-            story_stats.list_place(ii,1)=DB_props_thisart.Place;
-            
+            story_stats.list_place=[story_stats.list_place ;
+                                      DB_props_thisart.Place];
+            story_stats.list_name= [story_stats.list_name;
+                                      DB_props_thisart.FileNames];
             if sold
                 story_stats.list_shelve_time(ii,1)=DB_props_thisart.WhenSold-DB_props_thisart.When;
             else
@@ -459,28 +468,17 @@ end
 
 function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,catalogus_name); 
      %% (statistics from full database
-    disp(['In totaal bevat het archief ', num2str(DB_fullstats.N_pics) ...
+    disp(['In totaal bevat mijn archief ten tijde van deze druk ', num2str(DB_fullstats.N_pics) ...
            ' beelden, gemaakt in ',num2str(DB_fullstats.N_places),' verschillende oorden, met ',...
            num2str(DB_fullstats.N_techs),' verschillende technieken. ']);
     disp(['Daarvan zijn er ', num2str(DB_fullstats.N_free) ...
            ' uit vrije wil en ',num2str(DB_fullstats.N_school),' op diverse cursussen en kunstscholen gemaakt. ']);
-    disp('\\'); 
-    disp('\\');
     disp(['Van al deze werken vind ik ', num2str(DB_fullstats.N_failures) ...
            ' ontoonbaar en ',num2str(DB_fullstats.N_poor),' matig. ']);
      disp(['Daarnaast vind ik er ', num2str(DB_fullstats.N_okay) ...
            ' toonbaar en ',num2str(DB_fullstats.N_good),' zelfs goed. ']);
        disp('\\');
     disp('\\'); 
-%     num2str(DB_fullstats.N_free); %: 4214
-%     num2str(DB_fullstats.N_school); %: 1520
-%     num2str(DB_fullstats.N_failures); %: 1261
-%     num2str(DB_fullstats.N_poor); %: 1918
-%     num2str(DB_fullstats.N_okay); %: 2132
-%     num2str(DB_fullstats.N_good); %: 423
-%     num2str(DB_fullstats.N_places); %: 79
-%     num2str(DB_fullstats.N_techs); %: 13
-    
     
     %% (statistics from current catalogue)
     N_art_total=nansum(all_story_stats.N_art);
@@ -488,7 +486,8 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     N_art_perc=round(N_art_sales/N_art_total*100);    
     N_box_total=nansum(all_box_stats.N_box);
     N_places=length(unique(all_story_stats.list_place));
-    %sales statistics
+    %sales statisticsperiode
+    
     ix=find(~isnan(all_story_stats.list_shelve_time));
     shelftime=all_story_stats.list_shelve_time(ix);
     Le0=length(shelftime);
@@ -497,9 +496,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     %write them
     disp(['Deze catalogus is een selectie, gebaseerd op plaatsen, onderwerpen, ', ...
         'met een minimum kwaliteit van 3, of verkoop: ',...
-        'een koper is net zo belangrijk voor het werk als de maker.'])
-    disp('\\');
-    disp('\\');    
+        'een koper is net zo belangrijk voor de loopbaan van een werk als de maker.'])   
     disp(['Afgebeeld zijn ',...
            num2str(N_art_total) ...
            ' kunstwerken met een gezamenlijke lengte van '...
@@ -507,20 +504,15 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
            'en een totale oppervlakte van ' ...
           num2str(round(nansum(all_story_stats.area))), ' m2,'...
           ' gemaakt op ',num2str(N_places),' verschillende lokaties.']);
-    disp('\\'); 
-    disp('\\');
     disp(['Daarvan zijn er ten tijde van deze afdruk (', catalogus_name, '), '...
          num2str(N_art_sales) ...
          ' verkocht (',num2str(N_art_perc),'\%). ']); 
      disp(['Van deze verkopen vond ',num2str(shelf0perc),'\% binnen een jaar van het maken plaats.']);
     disp('\\');
-    disp('\\');
     disp(['Bij '...
          num2str(nansum(all_box_stats.N_box)) ...
          ' werken hoort een kort verhaal.']);
-    disp('\\');
-    disp('\\');
-   
+    disp('\\');   
     disp('\\'); 
 
 

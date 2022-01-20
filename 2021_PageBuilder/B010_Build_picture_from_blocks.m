@@ -1,4 +1,4 @@
-function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_lns,placelist,DB_props,IM_field, IM_props,pixperlane,enhanceoption,initval) 
+function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_lns,placelist,DB_props,IM_field, IM_props,pixperlane,enhanceoption,initval) 
     %Build a picture based on picture list using only size&color info.
     %Since coordinates are in units of 'strip height', image is blown up
     %somehwat. Result is saved. JacobKers15  
@@ -7,8 +7,8 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
         %single-page, makes catname, save all inputs for this page:
         cat_outname_path=strcat(swap_path(initval.outpath), 'Catalogue_',initval.catalogue,'_made',dt,'\');
         if ~isfolder(cat_outname_path),mkdir(cat_outname_path); end
-        cat_outname_mat=strcat('Cat_',initval.catalogue,'_page',num2str(pg,'%03.0f'));
-        cat_outname_txt=strcat('Cat_',initval.catalogue);
+        cat_outname_mat=strcat('Cat_DB040_',initval.catalogue,'_page',num2str(pg,'%03.0f'));
+        cat_outname_txt=strcat('Cat_DB040_',initval.catalogue);
         Np=1;
         start_page=pg;
         stop_page=pg;
@@ -48,8 +48,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
          initval.quality='photoprint';
          pixperlane=300;
     end       
-    %save all iputs, including possible overrules
-    outname=strcat(cat_outname_mat);  
+    %save all iputs, including possible overrules  
     cat_mat_save_path=strcat(cat_outname_path, '\cat_mats\');
      if ~isfolder(cat_mat_save_path),mkdir(cat_mat_save_path); end
     save([cat_mat_save_path cat_outname_mat],...
@@ -181,11 +180,12 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     %% finalize the page with annotations etc---------------------------------------------
     [rr,cc,~]=size(totalim);   
     close all;
-
+    
+    %add color chapters bottom right
     stories_text_and_color_label=Build_storycolors(IM_field,DB_props,IM_props, placed,ceil(pixperlane/7),initval);    
     [rs,cs,~]=size(stories_text_and_color_label);   
     labelx= ceil(cc-cs-0.5*pixperlane);    
-    labely=ceil(rr-rs-1*pixperlane/2);
+    labely=ceil(rr-rs-0.75*pixperlane/2);
     for pl=1:3
     totalpic(labely:labely+rs-1, labelx:labelx+cs-1,pl)=stories_text_and_color_label(:,:,pl);
     end
@@ -195,7 +195,7 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     pagelabel=['Jacob Kerssemakers ',initval.versionname,' - Blad ',num2str(pgi)];   
     fulltextlabel=[pagelabel , ' ', Places_text];    
     labelposx=round(0.5*pixperlane);
-    labelposy=rr-3*pixperlane/4;
+    labelposy=rr-3.5*pixperlane/4;
     totalpic = insertText(totalpic,[labelposx, labelposy],...
                            fulltextlabel,...
        'FontSize',ceil(pixperlane/8), 'BoxOpacity',0.0);
@@ -224,9 +224,9 @@ function B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_
     end
     switch initval.quality
         case 'designrun',             
-            saveas(gcf, [cat_outname_path outname, '.jpg'], 'jpg'); 
+            saveas(gcf, [cat_outname_path cat_outname_mat, '.jpg'], 'jpg'); 
         case 'photoprint'
-            imwrite(totalim, [cat_outname_path outname, '.jpg'], 'jpg'); 
+            imwrite(totalim, [cat_outname_path cat_outname_mat, '.jpg'], 'jpg'); 
     end
     end
     end

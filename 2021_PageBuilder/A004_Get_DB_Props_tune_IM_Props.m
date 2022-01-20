@@ -67,7 +67,7 @@ function DB_props=Collect_DB_props(names,types,all_entries,all_entries_X);
             case 'L' %location image, for now, empty fields mimicking real format
                 for fi=1:LE
                     if iscell(all_entries.(entryfields{fi})(1))
-                        DB_props.(entryfields{fi})(ii,1)=[{''}];
+                        DB_props.(entryfields{fi})(ii,1)=[{'No_field'}];
                     else
                         DB_props.(entryfields{fi})(ii,1)=0;
                     end
@@ -76,12 +76,13 @@ function DB_props=Collect_DB_props(names,types,all_entries,all_entries_X);
             case 'X' %extra info ('project') image;  %create empty fields  
                 for fi=1:LE  %buildfake fields                
                    if iscell(all_entries.(entryfields{fi})(1))
-                        DB_props.(entryfields{fi})(ii,1)=[{''}];
+                        DB_props.(entryfields{fi})(ii,1)=[{'No_field'}];
                     else
                         DB_props.(entryfields{fi})(ii,1)=0;
                    end
                 end
                 DB_props.Lanes(ii)= 3; %default
+                DB_props.Place(ii)= {'Studio'}; %default
                 idx2=find(strcmp(all_entries_X.FileNames,nme)); 
                 if ~isempty(idx2)  %exists in excel;
                     DB_props.Lanes(ii)=all_entries_X.Lanes(idx2);
@@ -89,12 +90,13 @@ function DB_props=Collect_DB_props(names,types,all_entries,all_entries_X);
             case 'D' %extra decorations;  %create empty fields  
                 for fi=1:LE
                     if iscell(all_entries.(entryfields{fi})(1))
-                        DB_props.(entryfields{fi})(ii,1)=[{''}];
+                        DB_props.(entryfields{fi})(ii,1)=[{'No_field'}];
                     else
                         DB_props.(entryfields{fi})(ii,1)=0;
                     end
                 end
                 DB_props.Lanes(ii)=1;
+                DB_props.Place(ii)= {'Studio'}; %default
         end            
    end 
 dum=1;

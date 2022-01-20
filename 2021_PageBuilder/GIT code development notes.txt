@@ -1,6 +1,6 @@
 plan modifications v0.0.nxt
 code	
-	- make total improps for quicker runs (just check for new entries, once in a while overwrite)
+	
 	- add_end_of_pager code to .m or excel (after 'reisschetsjes' and 'Schb': if only one cat on this page, 	activate flush-hand
 story
 	- think of portable version
@@ -12,12 +12,14 @@ text:
 foliant: 
 	-25 pages, 
 	-solos?
-db	
-	-delft--> buurt
-	-strookje meer multi
-	-minder frames
 
-Voor V0.0.4: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad, voog 'DB040' weer toe aan pagina's
+
+checklist voor V0.0.4: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad, voog 'DB040' weer toe aan pagina's
+
+20-1 finetuning for v0.0.4
+- lots of refinement, merging all steps
+- made total improps for quicker runs (just check for new entries, once in a while overwrite)
+- compacting text layout
 
 19-1 improps
 -pre-building improps
