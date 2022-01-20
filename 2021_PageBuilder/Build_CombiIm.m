@@ -45,7 +45,8 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     
     %% some type-specific actions
     if strcmp(char(extrainfo.type),'X') || extrainfo.hasboxstory
-        artim=add_borderline(artim);       
+        borderRGB=[255 0 0 ];  %red
+        artim=add_borderline(artim, borderRGB);       
     end   
     if strcmp(char(extrainfo.type),'D')
         [~,~,rgb2]=size(artim); 
@@ -175,10 +176,9 @@ if ww_eff>w_lim-0.5 %it will not fit at intended strip height
 else artim=artim;
 end
     
-function artim=add_borderline(artim)
-edge_width1=4;
-edge_width2=4;
-RGB=[255 0 0];
+function artim=add_borderline(artim,RGB)
+edge_width1=6;
+edge_width2=6;
 for ii=1:3
     artim(1:edge_width1,:,ii)=RGB(ii); %top
     artim(end-edge_width2+1:end,:,ii)=RGB(ii); %bot

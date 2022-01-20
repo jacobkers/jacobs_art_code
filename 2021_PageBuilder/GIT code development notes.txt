@@ -14,7 +14,7 @@ foliant:
 	-solos?
 
 
-checklist voor V0.0.4: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad, voog 'DB040' weer toe aan pagina's
+checklist voor V0.0.4: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad, voeg 'DB040' weer toe aan pagina's
 
 20-1 finetuning for v0.0.4
 - lots of refinement, merging all steps

@@ -31,8 +31,8 @@ try_lanes(try_lanes>(initval.cat_presetlanes-2))=initval.cat_presetlanes-2;
 
 %2) curb the number of lanes
 try_lanes=(try_lanes<=3).*try_lanes+...  %regular
-    ((try_lanes>3)&(~strcmp(TypeList,'X'))).*(floor(try_lanes/2)+1)+...
-    ((try_lanes>3)&(strcmp(TypeList,'X'))).*try_lanes;  %multi, non-X
+    ((try_lanes>3)&(~strcmp(TypeList,'X'))).*(floor(try_lanes/2)+2)+... %multi, non-X
+    ((try_lanes>3)&(strcmp(TypeList,'X'))).*try_lanes;  %multi, X
 %4-->3
 %5-->3
 %6-->4

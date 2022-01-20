@@ -14,11 +14,11 @@ function DB032_readwrite_dataBase_add_clicked_names
 close all;
 InPath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 mainpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-switch 5
+switch 4
     case 1, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_all_aboverank_3\'];
     case 2, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_nostory_and_cursus\'];
     case 3, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_ding_dier_curi_sci\'];
-    case 4, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_madeJanuary_14_2022_14_34\'];
+    case 4, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_madeJanuary_goodones_left\'];
     case 5, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_18_2022_16_03\'];
 end
 %source database
