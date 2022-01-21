@@ -44,10 +44,14 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     artim=Scale_it_cat(load_im,10E6,stripunits*pixperlane);  %scale it to final size       
     
     %% some type-specific actions
-    if strcmp(char(extrainfo.type),'X') || extrainfo.hasboxstory
-        borderRGB=[255 0 0 ];  %red
+    if strcmp(char(extrainfo.type),'X')
+        borderRGB=[0 0 255 ];  %blue box
         artim=add_borderline(artim, borderRGB);       
-    end   
+    end  
+    if  extrainfo.hasboxstory
+        borderRGB=[255 0 0 ];  %red box
+        artim=add_borderline(artim, borderRGB);       
+    end 
     if strcmp(char(extrainfo.type),'D')
         [~,~,rgb2]=size(artim); 
         if rgb2==3, artim = rgb2gray(artim); end

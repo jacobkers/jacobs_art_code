@@ -1,21 +1,8 @@
-Het verslag is verdeeld in beeldbladen en tekstbladen met elk eigen nummering. In de beeldbladen is links van elke figuur het figuurnummer aangegeven en het bijbehorende hoofdstuk in de tekst. Telling is per pagina: 'Figuur 2 van beeldblad 1, horend bij de tekst in Hoofdstuk 1, paragraaf 2' is genoteerd als 'Fig.2.1-H1.2'. Verder is per werk wat extra informatie toegevoegd: linksboven in kleine lettertjes op het werk staan de precieze lengte en de plaats waar het gemaakt is; een kleine rode stip links betekent dat het werk ten tijde van deze druk al verkocht was. Een rood kader betekent dat bij dit werk een omgkaderde korte anekdote hoort in de betreffende paragraaf van de tekst.
-In de tekstbladen verwijzen verder de lijsten met figuurnummer, titel, maten, techniek en datum naar de beeldbladen en afzonderlijke beelden. 
+Het verslag is verdeeld in beeldbladen en tekstbladen met elk eigen nummering. In de beeldbladen is links van elke figuur het figuurnummer aangegeven en het bijbehorende hoofdstuk in de tekst. Telling is per pagina: 'Figuur 2 van beeldblad 1, horend bij de tekst in Hoofdstuk 1, paragraaf 2' is genoteerd als 'Fig.2.1-H1.2'. Verder is per werk wat extra informatie toegevoegd: linksboven in kleine lettertjes op het werk staan de precieze lengte en de plaats waar het gemaakt is; een kleine rode stip links betekent dat het werk ten tijde van deze druk al verkocht was. Een rood kader betekent dat bij dit werk een korte anekdote hoort in de betreffende paragraaf van de tekst. In de tekstbladen verwijzen verder de lijsten met figuurnummer, titel, maat, techniek en datum naar de beeldbladen en afzonderlijke beelden. 
 \\
 \\
 Verklaring van de afkortingen:
 \\
-OAV: olie- of acrylverf
-\\
-ZWT : zwart-wit tekening
-\\
-KLT: kleuren tekening of aquarel
-\\ 
-3D: ruimtelijk werk
-\\
-ZFD: zeefdruk
-\\
-DIG: digitaal
-\\
-VAR: diverse technieken
+OAV: olie- of acrylverf; ZWT : zwart-wit tekening; KLT: kleuren tekening of aquarel; 3D: ruimtelijk werk; ZFD: zeefdruk; DIG: digitaal; VAR: diverse technieken
 \\
 
