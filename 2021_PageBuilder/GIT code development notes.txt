@@ -1,7 +1,9 @@
 plan modifications v0.0.nxt
-code	
-	
-	- add_end_of_pager code to .m or excel (after 'reisschetsjes' and 'Schb': if only one cat on this page, 	activate flush-hand
+layout
+	- remove grayscale decorations
+code		
+	- add_end_of_pager code to .m or excel (after 'reisschetsjes' and 'Schb': 
+	  if only one cat on this page, 	activate flush-hand
 story
 	- think of portable version
 	-'hoe' naar voren, na 'getallen' of een xtra erbij	
@@ -14,6 +16,13 @@ foliant:
 	-solos?
 
 
+
+papier te dun--> herprint over paar weken
+intussen: verbeter namen
+titels naar grafiek
+10-15 meer anekdotes?
+
+21-1 files naar Bro
 checklist voor V0.0.4: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad, voeg 'DB040' weer toe aan pagina's
 
 20-1 finetuning for v0.0.4
@@ -25,7 +34,6 @@ checklist voor V0.0.4: juiste versie overal, spelling alles, filenaam op plaatje
 -pre-building improps
 
 15-1 wordcounter plus estimates
-
 
 11-1-2022 Make 'Klad excel' central testing input
 -extra stories
@@ -63,6 +71,7 @@ stories:
 -text kan zelfde blijven
 -hogere resolutie!
 
+CAT 0.0.3------------------------------------------------------------------------------
 16-12 Cat.V0.0.3 done&printed!
 
 16-12 pre-run Book-All - works
@@ -72,7 +81,6 @@ stories:
 - collects text in one dir
 - excel table 'verhalen' now sets book structure!
 - check structure ctx/section (plein kano bug)
-
 
 12-12 passing colors
 - trying different areas to add the story color; --> side color bar is best
@@ -106,9 +114,6 @@ hardware
 	-wood hole cover with drill
 	-text back to left side
 	-more text, thinner paper?
-
-
-CAT 0.0.3------------------------------------
 25-11
 -fetch_entries: added optional 'BookName'for building multiple books.
 	if not set, use 'Default' (see name of the column in Excel!)
@@ -127,9 +132,9 @@ layouting
 	-add whitespace
 	-random walk placement top left to down (ud mirror)
 	-remove scale bar, keep text
-samll bugs left: position sizetext, size text for multilanes	
+small bugs left: position sizetext, size text for multilanes	
 
-CAT 0.0.2-------------------------------------------------
+CAT 0.0.2-------------------------------------------------------------------------------
 20-10 v0.0.2 to Bro for print!
 -sorteer works by figure no.
 
@@ -138,16 +143,13 @@ CAT 0.0.2-------------------------------------------------
 for sorting later on
 -A100 use these numbers to sort (plus handle non-paced ims)
 
-
-
 17-9 setting up for 'caption field'
 -check re-run --> ok
 -organize combi-im, annot
 -take too long images into account (use length for scale bar)
 -prepping to add technique color-code
 
-
-CAT0.0.1--------------------------------
+CAT 0.0.1----------------------------------------------------------------------------------
 23-8 Version to Bro
 -finalization print 2
 -lots of small things
@@ -220,7 +222,6 @@ Save Pagelist with names and indices for book use
 
 17-5 some re-organization of catalogue building
 
-
 16-5 long ones solved
 -once a painting seems missing, last page?
 -some new cats
@@ -231,7 +232,6 @@ open: long images get 2 lanes high??
 open:enhancer on non-numberpic only (some bug solving-put off)
 -work in max width adaptations for too long pictures in free pos findingand combi-im building
 -test on catalogue 'panoramas'
-
 
 15-5
 -made  DB025_Rankworks screener 1-2-3-4 
@@ -270,7 +270,7 @@ open:enhancer on non-numberpic only (some bug solving-put off)
 -black thin lines
 -test on 'Zutphen'
 
-
+CAT 0.0.0-----------------------------------------------------------------------------------
 27-4 first Catprint, tag v0.0.0 'Kustlijnen'
 \matlab_art_output\2015_FotoPrints\Output\Kustlijn
 name Cat_v0p0p0_Kustlijnen_madeApril_26_2021_22_55

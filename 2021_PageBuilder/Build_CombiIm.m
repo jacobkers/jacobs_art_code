@@ -81,14 +81,16 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     %% combine the label image, the art image and the scalebar
     [rL,cL, dL]=size(labelim); %re-check
     [rs,cs, ds]=size(scalebar); %re-check
-    [rA,cA, rgb2]=size(artim); %re-check   
+    [rA,cA, rgb2]=size(artim); %re-check
+    %piece of strip to add (symmetric part)        
     strw=ceil(rA*IM_field_thisim.heights_framestrip/IM_field_thisim.heights_art);
+    a_strw=-round(0.6*strw);  %shift picture a little bit down
     outim=zeros(rL+2*strw,cL+cA,3)+255;
     for jj=1:3  %color
         if rgb2==3 
-            outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:,jj))];
+            outim(strw-a_strw+1:strw-a_strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:,jj))];
         else %BW --> color
-            outim(strw+1:strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
+            outim(strw-a_strw+1:strw-a_strw+rA,:,jj)=[labelim(:,:,jj)  squeeze(artim(:,:))];
         end        
     end    
     %finally, add top and bottom color lines
@@ -99,7 +101,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     issize=extrainfo.truesize_cm(2)>20;
     isscaled=~isempty(scalebar);
     if  initval.usefilenamesinprint
-        add_text=1;
+        add_text=isart;
     else
         add_text=isart&issize&isscaled;
     end
@@ -109,7 +111,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     if add_text
         stripheight=round(pixperlane/stripunits); %in pixels
         shift=0.6*stripheight; 
-        vertitextpos=round(0.1*pixperlane);
+        vertitextpos=round(-0.02*pixperlane);
         %1) paste size_text
         pos_sizetext=[cL, vertitextpos];
         txt_fnt=round(min([round(0.085*pixperlane) 200]));
@@ -117,8 +119,9 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
             true_size_loc_str=[num2str(extrainfo.truesize_cm(1)), 'x'... 
                        num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];      
         else
-            true_size_loc_str=DB_props_thisim.FileNames; %full filename for easy selection
-            txt_fnt=round(min([round(0.05*pixperlane) 200]));
+            true_size_loc_str=build_description(extrainfo,DB_props_thisim);
+            
+            %txt_fnt=round(min([round(0.05*pixperlane) 200]));
         end
         outim = insertText(outim,pos_sizetext,...
                        true_size_loc_str,...
@@ -217,5 +220,11 @@ function labelim=add_story_color(labelim,IM_field_thisim);
      outim(strw+rA+1:end,:,1)=IM_field_thisim.context_colors_R;
      outim(strw+rA+1:end,:,2)=IM_field_thisim.context_colors_G;
      outim(strw+rA+1:end,:,3)=IM_field_thisim.context_colors_B;
-
+     
+ function true_size_loc_str=build_description(extrainfo,DB_props_thisim);    
+     part1=char(DB_props_thisim.FileNames); %full filename for easy selection
+     part1=part1(1:end-4);
+     part2=[num2str(extrainfo.truesize_cm(1)), 'x'... 
+                       num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];
+     true_size_loc_str=[part1  ' ' part2];
     
