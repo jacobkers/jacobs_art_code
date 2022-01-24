@@ -119,7 +119,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
             true_size_loc_str=[num2str(extrainfo.truesize_cm(1)), 'x'... 
                        num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];      
         else
-            true_size_loc_str=build_description(extrainfo,DB_props_thisim);
+            true_size_loc_str=build_description(extrainfo,DB_props_thisim,IM_field_thisim,IM_props_thisim);
             
             %txt_fnt=round(min([round(0.05*pixperlane) 200]));
         end
@@ -221,10 +221,7 @@ function labelim=add_story_color(labelim,IM_field_thisim);
      outim(strw+rA+1:end,:,2)=IM_field_thisim.context_colors_G;
      outim(strw+rA+1:end,:,3)=IM_field_thisim.context_colors_B;
      
- function true_size_loc_str=build_description(extrainfo,DB_props_thisim);    
-     part1=char(DB_props_thisim.FileNames); %full filename for easy selection
-     part1=part1(1:end-4);
-     part2=[num2str(extrainfo.truesize_cm(1)), 'x'... 
-                       num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];
-     true_size_loc_str=[part1  ' ' part2];
+
+      
+      
     

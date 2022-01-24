@@ -15,15 +15,22 @@ foliant:
 	-25 pages, 
 	-solos?
 
+checklist voor V0.0.4: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad, voeg 'DB040' weer toe aan pagina's
 
+24-1 improved titling: 
+: maak afkortbare titels in volgorde van belang:
+jaarcode OF [naam, maat, plaats, jaar]
+: 
 
+23-1 continue v0.0.4 re-print (paper too thin)
+-start adding text above paintings
+
+21-1 files v0.0.4 naar Bro
 papier te dun--> herprint over paar weken
 intussen: verbeter namen
 titels naar grafiek
-10-15 meer anekdotes?
+add 10-15 meer anekdotes?
 
-21-1 files naar Bro
-checklist voor V0.0.4: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad, voeg 'DB040' weer toe aan pagina's
 
 20-1 finetuning for v0.0.4
 - lots of refinement, merging all steps

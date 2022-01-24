@@ -39,7 +39,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeJanuary_21_2022_15_20\'];
+        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeJanuary_24_2022_15_12\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -430,8 +430,7 @@ if LN>0
             width=num2str(DB_props_thisart.Length);
             height=num2str(DB_props_thisart.Height);
             tech=clean_technique(char(DB_props_thisart.Technique));
-         
-         
+
             area=DB_props_thisart.Length*DB_props_thisart.Height/100/100;
             sold=1.0*strcmp(DB_props_thisart.Sold, 'y');          
             
@@ -451,14 +450,24 @@ if LN>0
             
             switch type_of_art
                 case 'primary' 
+                    if 0
                     catline_1=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
                      tech,blanks(1), width, 'x',height,'cm', blanks(1),...
                      '(',artname_date,');',blanks(1)]);
+                    else
+                     catline_1=Replace_underscores([artname_figno,blanks(1)]);
+                    end
                     artwork_lines_primary=[artwork_lines_primary ,catline_1];
                 case 'secondary'
+                    if 0
                     catline_2=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
                         ';',blanks(1)]);
+                    else
+                        catline_2=Replace_underscores([artname_figno,blanks(1)]);
+                    end
                     artwork_lines_secondary=[artwork_lines_secondary ,catline_2];
+                    
+                    
             end
         end
     end
@@ -515,22 +524,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     disp('\\'); 
 
 
-   function tech=clean_technique(DB_technique);
-       %replace by sharter names
-       tech='';
-       switch DB_technique
-           case '3D', tech='3D';
-           case 'Acrylic', tech='OAV';
-           case 'Col', tech='KLT';
-           case 'Col.', tech='KLT';
-           case 'Col.Drawing', tech='KLT';
-           case 'Collage', tech='VAR';
-           case 'Sculpture', tech='3D';
-           case 'Oil/Acrylic', tech='OAV';
-           case 'Digital', tech='DIG';
-           case 'Screen Print Series', tech='ZFD';
-           case 'Wood', tech='3D';
-       end
+   
        
     function DB_fullstats=analyze_DB(DB_props);
     %get some overview stats
