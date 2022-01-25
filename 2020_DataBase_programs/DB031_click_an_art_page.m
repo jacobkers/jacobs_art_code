@@ -11,12 +11,12 @@ function DB031_click_an_art_page
     %     yhdist=(this_Lanes_to_cover)/2;
 curpth=pwd;
 mainpath=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-switch 4
+switch 5
     case 1, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_all_aboverank_3\'];
     case 2, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_nostory_and_cursus\'];
     case 3, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_ding_dier_curi_sci\'];
     case 4, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_madeJanuary_goodones_left\'];
-    case 5, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_18_2022_16_03\'];
+    case 5, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_24_2022_20_26\'];
 end
 cd(clickpath);
 pagefiles=dir('*.jpg');

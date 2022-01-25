@@ -1,3 +1,14 @@
+25-1-2022
+to do: multi-renaming tool (test on parallel dir)
+-build list of old name and new name (extra column in full-length DB!)
+-read DB
+-read filename, load image
+-search new name 
+-save as new name
+-delete old name(!)
+
+
+
 30-6 DB040_theme_collector with ranking
 -added ranking criterion>2
 -solved little sorting bug
