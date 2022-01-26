@@ -11,7 +11,6 @@ close all;
 InPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
 ImageSourcePath=[InPath 'DataBase_Works\'];
 
-
 %1) list of files
 fullartlist=Scroll_ImageDirs(ImageSourcePath,'*.jpg');
 fullartfilenamelist=struct2cell(fullartlist);
