@@ -44,7 +44,7 @@ lnes=1;
 % pos=[[1, -ceil(0.35*h0/2)];...
 %      [1, -ceil(0.35*h0/2)+1*h0/2]]; 
 pos=[1, -ceil(0.35*h0/2)];
-pos=[1, -ceil(0.35*h0/2)];
+pos=[1, -ceil(0.7*h0/2)];
 numberpic_width=Lstr;  
 numbered_field=ones(h0,ceil(w0*(numberpic_width)));
 if strcmp(modus, 'writetext')  %build real output
@@ -84,8 +84,8 @@ switch orientation
     case 'vertical', 
         blanco=0*numbered_field+max(numbered_field(:));
         [hb,wb,dd]=size(blanco);
-        blanco_top=zeros(ceil(hb/5),wb,dd)+max(numbered_field(:));
-        blanco_bot=zeros(ceil(hb/10),wb,dd)+max(numbered_field(:));
+        blanco_top=zeros(ceil(hb/4),wb,dd)+max(numbered_field(:));
+        blanco_bot=zeros(ceil(hb/4),wb,dd)+max(numbered_field(:));
         numbered_field=[blanco_top; numbered_field ; blanco_bot];
 
         for ii=1:dd
@@ -102,10 +102,16 @@ else
 end
 [rL,cL,~]=size(pre_im_onestrip);
 
-if strcmp(modus, 'writetext')  %build real output
-    %add red dot to top right
-     if extrainfo.wasitsold          
-             pre_im_onestrip(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2:3)=0;  
+if 0&&strcmp(modus, 'writetext')  %build real output
+    if  extrainfo.hasboxstory  %yellow field
+          pre_im_onestrip(ceil(cL/4):4* ceil(cL/4),ceil(cL*(1-1/4)):cL,1)=255; 
+          pre_im_onestrip(ceil(cL/4):4* ceil(cL/4),ceil(cL*(1-1/4)):cL,2)=0;   
+          pre_im_onestrip(ceil(cL/4):4* ceil(cL/4),ceil(cL*(1-1/4)):cL,3)=0;      
+    end 
+     if extrainfo.wasitsold     %add red dot to top right
+          pre_im_onestrip(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,1)=255; 
+          pre_im_onestrip(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,2)=0;   
+          pre_im_onestrip(1:ceil(cL/4),ceil(cL*(1-1/4)):cL,3)=0;  
      end
 end 
 %add strips for multi-lanes

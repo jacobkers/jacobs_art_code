@@ -9,13 +9,18 @@ story
 	-'hoe' naar voren, na 'getallen' of een xtra erbij	
 text:
 	- 100 boxjes
-	-typos!!
 	-texten leuker
 foliant: 
 	-25 pages, 
 	-solos?
 
-checklist voor V0.0.4: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad, voeg 'DB040' weer toe aan pagina's
+checklist voor V0.0.nxt: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad
+
+titels naar grafiek
+add 40 meer anekdotes?
+
+27-1 color code bar
+-colorbar coding expanded (section, has sory, sold)
 
 24-1 improved titling: 
 : maak afkortbare titels in volgorde van belang:
@@ -28,8 +33,7 @@ jaarcode OF [naam, maat, plaats, jaar]
 21-1 files v0.0.4 naar Bro
 papier te dun--> herprint over paar weken
 intussen: verbeter namen
-titels naar grafiek
-add 10-15 meer anekdotes?
+
 
 
 20-1 finetuning for v0.0.4

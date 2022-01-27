@@ -1,15 +1,19 @@
 function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props_thisim,IM_field_thisim,IM_props_thisim,initval)
     %build combined number%artwork
     if nargin < 2
+        DB_props_thisim.FileNames='Test Image.jpg';
         DB_props_thisim.Height=30;
         DB_props_thisim.Length=255;
         initval.numbersize=1*[40 90];
+        initval.usefilenamesinprint=1;
+        initval.add_scalebar=0;
         load_im=100+ones(DB_props_thisim.Height,DB_props_thisim.Length,3); 
         load_im(:,:,1)=0;
         close all;
         annot='Fig.1.1-H2.1'; 
         pixperlane=300;
-        IM_props_thisim.hasboxstory={0};
+        
+        IM_props_thisim.hasboxstory={1};
         DB_props_thisim.Sold=1;
         DB_props_thisim.Place='Den Haag';
         DB_props_thisim.Technique='Oil/Acrylic'; 
@@ -20,14 +24,24 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
         IM_props_thisim.Blue=166.31;
         ww_canvas_lns=16.6;  %in stripunits! 
         
-        IM_field_thisim.widths_art= 7767;
-        IM_field_thisim.heights_art= 896;
-        IM_field_thisim.widths_annot= 159;
-        IM_field_thisim.heights_annot = 896;
-        IM_field_thisim.heights_framestrip = 90;
-        IM_field_thisim.aspectratios = 7.3662;
-        IM_field_thisim.heights = 1076;
-        IM_field_thisim.widths = 7926;        
+        IM_field_thisim.aspectratios= 1.3971
+        IM_field_thisim.context_colors_B= 255
+        IM_field_thisim.context_colors_G= 210
+        IM_field_thisim.context_colors_R= 190
+        IM_field_thisim.context_section= {'Bijvangst'}
+        IM_field_thisim.heights= 1161
+        IM_field_thisim.heights_annot= 370
+        IM_field_thisim.heights_annot_norm= 0.95607
+        IM_field_thisim.heights_art= 1111
+        IM_field_thisim.heights_art_norm= 2.8708
+        IM_field_thisim.heights_framestrip= 25
+        IM_field_thisim.heights_framestrip_norm= 0.064599
+        IM_field_thisim.widths= 1622
+        IM_field_thisim.widths_annot= 22
+        IM_field_thisim.widths_annot_norm= 0.056848
+        IM_field_thisim.widths_art= 1600
+        IM_field_thisim.widths_art_norm= 4.1344
+        IM_field_thisim.widths_norm= 4.1912
     end 
     
     %add info to build graphics label
@@ -48,7 +62,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
         borderRGB=[0 0 255 ];  %blue box
         artim=add_borderline(artim, borderRGB);       
     end  
-    if  extrainfo.hasboxstory
+    if  0 && extrainfo.hasboxstory
         borderRGB=[255 0 0 ];  %red box
         artim=add_borderline(artim, borderRGB);       
     end 
@@ -74,10 +88,9 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     if (strcmp(char(extrainfo.type),'D')) 
         labelim=0*labelim+maxLab;  %remove text, don't add color
     else  %add story color for all but 'D'
-        labelim=add_story_color(labelim,IM_field_thisim); %add color
+        labelim=add_story_color(labelim,IM_field_thisim,extrainfo, pixperlane); %add color codes
     end
 
-    
     %% combine the label image, the art image and the scalebar
     [rL,cL, dL]=size(labelim); %re-check
     [rs,cs, ds]=size(scalebar); %re-check
@@ -104,10 +117,8 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
         add_text=isart;
     else
         add_text=isart&issize&isscaled;
-    end
-    
-    [rout,cout, ~]=size(outim); %re-check
-    
+    end    
+    [rout,cout, ~]=size(outim); %re-check    
     if add_text
         stripheight=round(pixperlane/stripunits); %in pixels
         shift=0.6*stripheight; 
@@ -120,13 +131,12 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
                        num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];      
         else
             true_size_loc_str=build_description(extrainfo,DB_props_thisim,IM_field_thisim,IM_props_thisim);
-            
-            %txt_fnt=round(min([round(0.05*pixperlane) 200]));
         end
-        outim = insertText(outim,pos_sizetext,...
-                       true_size_loc_str,...
-            'FontSize',txt_fnt, 'BoxOpacity',0.0,...
-            'AnchorPoint','LeftTop', 'TextColor','blue');       
+        outim = insertText(outim,pos_sizetext,true_size_loc_str,...
+            'FontSize',txt_fnt, ...
+            'BoxOpacity',0.0,...
+            'AnchorPoint','LeftTop',...
+            'TextColor','black');        
         if initval.add_scalebar
             %paste scalebar, if it fits
              %check that scalebar doe not exceed 0.9*imagelength           
@@ -142,7 +152,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
             outim(ypos:ypos-1+rs,xpos_startbar:xpos_endbar,:)=scalebar;   
         end
     end
-if 0
+if nargin < 2
     close all;
     sho_im = uint8(round(outim - 1));
     imshow(sho_im);
@@ -184,8 +194,8 @@ else artim=artim;
 end
     
 function artim=add_borderline(artim,RGB)
-edge_width1=6;
-edge_width2=6;
+edge_width1=4;
+edge_width2=4;
 for ii=1:3
     artim(1:edge_width1,:,ii)=RGB(ii); %top
     artim(end-edge_width2+1:end,:,ii)=RGB(ii); %bot
@@ -193,23 +203,36 @@ for ii=1:3
     artim(:,1:edge_width1,ii)=RGB(ii); %left
 end
 
-function labelim=add_story_color(labelim,IM_field_thisim);
-    %add a story color to a part of the label image
-    maxLab=max(labelim(:));
+function labelim=add_story_color(labelim,IM_field_thisim, extrainfo,pixperlane);
+    %add story color to a part of the label image
+    maxLab=max(labelim(:));  %'white''
     [rr,cc]=size(labelim);
     %colorbarwidth=15;
-    colorbarwidth=ceil(cc/6);
-    RGB=[   IM_field_thisim.context_colors_R; 
+    colorbarwidth=ceil(cc/15);
+    RGB_section=[IM_field_thisim.context_colors_R; 
             IM_field_thisim.context_colors_G;
             IM_field_thisim.context_colors_B];
+    RGB_sold=[ 255 0 0];
+    RGB_hasboxstory=[ 255 255 0];
     for li=1:3       
         labelpartialplane=labelim(:,end-colorbarwidth:end,li);
         [rL,cL]=size(labelpartialplane);
-        sel=find(labelpartialplane ==maxLab);
-        labelpartialplane(sel)=RGB(li);
-        labelim(:,end-colorbarwidth:end,li)=labelpartialplane;
-        %labelim(:,end-2:end,li)=0;  %black line
+         %extrainfo.wasitsold=1;
+         if extrainfo.wasitsold     %add red dot to top right
+             labelpartialplane(1: colorbarwidth,:)=RGB_sold(li);          
+         end
+         %extrainfo.hasboxstory=1;
+         if  extrainfo.hasboxstory  %yellow field
+            %labelpartialplane(colorbarwidth+1:end-pixperlane,:)=RGB_hasboxstory(li); 
+            labelpartialplane(colorbarwidth+1:ceil(rr/2),:)=RGB_hasboxstory(li);
+        end 
+         %fill the remainder
+         sel=find(labelpartialplane ==maxLab);
+         labelpartialplane(sel)=RGB_section(li);
+         labelim(:,end-colorbarwidth:end,li)=labelpartialplane;   
     end
+    dum=1;
+    
     
  function outim=add_top_bot_storycolor(outim, artim, IM_field_thisim,strw)
     [rA,cA, rgb2]=size(artim); %re-check   
