@@ -19,6 +19,10 @@ checklist voor V0.0.nxt: juiste versie overal, spelling alles, filenaam op plaat
 titels naar grafiek
 add 40 meer anekdotes?
 
+29-1 new stories
+-new stories
+-plus check program for box stories
+
 27-1 color code bar
 -colorbar coding expanded (section, has sory, sold)
 

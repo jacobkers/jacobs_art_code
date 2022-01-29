@@ -1,8 +1,14 @@
-Het verslag is verdeeld in beeldbladen en tekstbladen met elk eigen nummering. In de beeldbladen is links van elke figuur het figuurnummer aangegeven en het bijbehorende hoofdstuk in de tekst. Telling is per pagina: 'Figuur 2 van beeldblad 1, horend bij de tekst in Hoofdstuk 1, paragraaf 2' is genoteerd als 'Fig.2.1-H1.2'. Verder is per werk wat extra informatie toegevoegd: linksboven in kleine lettertjes op het werk staan de precieze lengte en de plaats waar het gemaakt is; een kleine rode stip links betekent dat het werk ten tijde van deze druk al verkocht was. Een rood kader betekent dat bij dit werk een korte anekdote hoort in de betreffende paragraaf van de tekst. In de tekstbladen verwijzen verder de lijsten met figuurnummer, titel, maat, techniek en datum naar de beeldbladen en afzonderlijke beelden. 
+Het verslag is verdeeld in beeldbladen en tekstbladen met elk eigen nummering. In de beeldbladen is links van elke figuur het figuurnummer aangegeven en het bijbehorende hoofdstuk in de tekst. Telling is per pagina: 'Figuur 2 van beeldblad 1, horend bij de tekst in Hoofdstuk 1, paragraaf 2' is genoteerd als 'Fig.2.1-H1.2'. Linksboven staan naam, maten en plaats waar het gemaakt is. Verder is per werk wat extra informatie toegevoegd in de vorm van een kleurenbalk links: de onderste kleur verwijst naar het bijbehorende hoofdstuk, zie rechts onderaan elk blad. Een geel veld betekent dat bij dit werk een korte anekdote hoort in de betreffende paragraaf van de tekst. Een kleine rode stip betekent dat het werk ten tijde van deze druk al verkocht was. In de tekstbladen verwijzen  de lijsten met figuurnummers naar de beeldbladen. 
 \\
 \\
 Verklaring van de afkortingen:
 \\
-OAV: olie- of acrylverf; ZWT : zwart-wit tekening; KLT: kleuren tekening of aquarel; 3D: ruimtelijk werk; ZFD: zeefdruk; DIG: digitaal; VAR: diverse technieken
+OAV: olie- of acrylverf  \\
+ZWT: zwart-wit tekening \\
+KLT: kleuren tekening of aquarel \\
+3D: ruimtelijk werk \\
+ZFD: zeefdruk \\
+DIG: digitaal 	\\	
+VAR: diverse technieken
 \\
 

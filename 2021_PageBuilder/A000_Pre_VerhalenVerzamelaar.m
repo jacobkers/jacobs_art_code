@@ -329,6 +329,7 @@ OtherLists.paragraph_titles=ParagraphTitleList;
 disp('totaal aantal:'); disp(length(NameList));
 %save
 save([outdir CatName '.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
+pause(1);
 diary off;
 
 
