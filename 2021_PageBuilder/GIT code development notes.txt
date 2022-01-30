@@ -17,8 +17,6 @@ foliant:
 
 checklist voor V0.0.nxt: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad
 
-titels naar grafiek
-add 40 meer anekdotes?
 
 30-1 new stories, layout
 - geel veldje 'verhaal' onder links

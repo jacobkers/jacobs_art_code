@@ -39,7 +39,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeJanuary_24_2022_15_12\'];
+        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeJanuary_30_2022_11_56\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -132,7 +132,7 @@ for ch_i=1:L_Chapt
             
             %%here, one should add statistics if the chapter is
             if strcmp(this_section, '\section{Getallen}' )
-                display_statistics_text(all_story_stats_run1,all_box_stats,DB_fullstats,catalogus_name);                
+                display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats,catalogus_name);                
             end
         end
             
@@ -263,6 +263,7 @@ for ch_i=1:L_Chapt
         diary off;
     end
     all_story_stats_run1=all_story_stats;  %buffer storage
+    all_box_stats_run1=all_box_stats;
 end
 
 function easel_entries=get_easel_info(story_easels,all_easel_entries);

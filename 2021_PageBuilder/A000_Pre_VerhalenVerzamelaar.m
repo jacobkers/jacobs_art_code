@@ -124,7 +124,8 @@ for sc_i=1:L_sections
                     Chapters(ch_i).Sections(sc_i).boxtext_names{cnt_txt,1}={char(box_info.filename)};
                     Chapters(ch_i).Sections(sc_i).boxtext_paths{cnt_txt,1}={char(box_info.pathname)};
              end
-        end    
+        end
+        dum=1;
     end    
 
     %% find related non-artwork images, the 'extras'

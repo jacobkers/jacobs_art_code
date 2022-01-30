@@ -59,15 +59,16 @@ for li=1:3
     label_im(:,:,li)=labelplane;
 end
 
-%black line
-edge_width1=2;
-edge_width2=2;
-RGB=[0 0 0];
-for ii=1:3
-    label_im(1:edge_width1,:,ii)=RGB(ii); %top
-    label_im(end-edge_width2+1:end,:,ii)=RGB(ii); %bot
-    label_im(:,end-edge_width2+1:end,ii)=RGB(ii); %right
-    label_im(:,1:edge_width1,ii)=RGB(ii); %left
+if 0 %black line  
+    edge_width1=2;
+    edge_width2=2;
+    RGB=[0 0 0];
+    for ii=1:3
+        label_im(1:edge_width1,:,ii)=RGB(ii); %top
+        label_im(end-edge_width2+1:end,:,ii)=RGB(ii); %bot
+        label_im(:,end-edge_width2+1:end,ii)=RGB(ii); %right
+        label_im(:,1:edge_width1,ii)=RGB(ii); %left
+    end
 end
 
 if nargin<2
