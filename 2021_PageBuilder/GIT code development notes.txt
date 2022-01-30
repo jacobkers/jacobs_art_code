@@ -1,6 +1,7 @@
 plan modifications v0.0.nxt
 layout
 	- remove grayscale decorations
+	- geel veldje 'verhaal' onder links
 code		
 	- add_end_of_pager code to .m or excel (after 'reisschetsjes' and 'Schb': 
 	  if only one cat on this page, 	activate flush-hand
@@ -18,6 +19,10 @@ checklist voor V0.0.nxt: juiste versie overal, spelling alles, filenaam op plaat
 
 titels naar grafiek
 add 40 meer anekdotes?
+
+30-1 new stories, layout
+- geel veldje 'verhaal' onder links
+- new stories (N=100 now)
 
 29-1 new stories
 -new stories

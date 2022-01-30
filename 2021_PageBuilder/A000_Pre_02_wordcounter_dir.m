@@ -13,7 +13,7 @@ txt_template=['*.txt'];
 do_singlefile=0;
 projectdirlist={''};
 do_singledir=0;  %one directory, no subdirectories
-switch 4
+switch 1
     case 1  %raw available stories, NO artlists or chapter titles  
         mainprojectdir=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\');
         projectdirlist={'text_ctx_section',...

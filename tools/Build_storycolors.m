@@ -38,5 +38,9 @@ for li=1:length(Titles_us)
     labelim=MakeLabelPicture(targetheight,annot,orientation,initval,extrainfo);
     Stories_text_and_color=[Stories_text_and_color labelim];
 end
- 
- dum=1;
+%add 'verhaal'
+extrainfo.RGB=[255 255 0];
+annot=['Verhaal '];
+orientation='horizontal';
+labelim=MakeLabelPicture(targetheight,annot,orientation,initval,extrainfo);
+Stories_text_and_color=[Stories_text_and_color labelim];
