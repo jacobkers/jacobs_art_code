@@ -15,7 +15,7 @@ ImageSourcePath=[ImagePath 'DataBase_Works\'];
 
 TextPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\';
 TextSourcePath=[TextPath 'text_box_art\'];
-
+TextSourcePath=[TextPath 'text_box_autogen\'];
 
 %1) list of images
 imagelist=Scroll_ImageDirs(ImageSourcePath,'*.jpg');
