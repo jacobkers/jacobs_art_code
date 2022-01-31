@@ -24,13 +24,10 @@ foundmatches=0;
 nm='pre_box_texten.txt';
 filecontent=textread(nm, '%s', 'delimiter', '\n','whitespace', '');                   
 Boxes=Evaluate_caption_file(filecontent,'.jpg');
-totalcaptioncount=totalcaptioncount+Boxes.count;
-totalcharcount=totalcharcount+sum(Boxes.charactercount);
-totalwordcount=totalwordcount+sum(Boxes.wordcount);
 
 for bxi=1:Boxes.count
     clc
-    box_jpg=char(Boxes.box_title(bxi));
+    box_jpg=char(Boxes.artfilename(bxi));
     box_title=[box_jpg(1:end-4)];
     box_text=char(Boxes.box_text(bxi));
     diary([outpath,box_title,'.txt']);
@@ -40,40 +37,44 @@ for bxi=1:Boxes.count
     pause(0);
 end
 %% loop 2 to transfer new titles to excel
-
 for bxi=1:Boxes.count
-    box_jpg=char(Boxes.box_title(bxi));
+    box_jpg=char(Boxes.artfilename(bxi));
     box_title=[box_jpg(1:end-4)];  
     disp(box_title);    
 end
 
 
-function caption=Evaluate_caption_file(content,HeaderLabel)
+function Box=Evaluate_caption_file(content,HeaderLabel)
 %This function evaluates a piece of text for
 %work entries. 
     unfinished=0;
     lc=length(content);  
     cnt=0;
     for kk=1:lc-1  %read in all lines to find line indices of captions
-        lne=(char(content(kk)));  %this is the current line
-        lne_nxt=(char(content(kk+1)));
+        lne_1=(char(content(kk)));  %this is the current line
+        lne_2=(char(content(kk+1)));
         %various text to recognize comments         
-        foundcaption=strfind(lne,HeaderLabel); %  'jpg'    
+        foundcaption=strfind(lne_1,HeaderLabel); %  'jpg'    
         if length(foundcaption)>0 %found a caption!
-            box_title=lne;
-            box_text=lne_nxt(1:end);
+            box_title=lne_1;
+            box_text=lne_2(1:end);
             isokay=isempty(strfind(box_text,'XXX')); 
             if isokay
-                caption.isok=isempty(strfind(box_text,'XXX')); 
                 cnt=cnt+1;
-                caption.count=cnt; 
-                caption.lineindex(cnt)=kk;
-                caption.box_title(cnt)={box_title};
-                caption.box_text(cnt)={box_text};
+                lne_3=(char(content(kk+2)));  %type                
+                lne_4=(char(content(kk+3)));  %ranking
+                Box.artfilename(cnt)={box_title};
+                Box.boxtitle(cnt)={'to be titled'};
+                Box.type(cnt)=lne_3(1);
+                Box.ranking(cnt)=num2str(lne_4(1));
+                Box.isok(cnt)=isempty(strfind(box_text,'XXX'));                
+                Box.count=cnt; 
+                Box.lineindex(cnt)=kk;
+                Box.box_text(cnt)={box_text};
                 words_idx=(strfind(box_text,blanks(1)));
                 %indices of lines          
-                caption.charactercount(cnt)=length(box_text);
-                caption.wordcount(cnt)=length(words_idx);
+                Box.charactercount(cnt)=length(box_text);
+                Box.wordcount(cnt)=length(words_idx);
                 dum=1;
             else
                 unfinished=unfinished+1;
