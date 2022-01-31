@@ -50,11 +50,16 @@ outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhal
 %read properties from other types
  %load story info from correct sheet   
 [all_story_entries_num,all_story_entries_txt]=xlsread(strcat(curpth,  '\Book_texts\',Sty_xls), CatName);
-[~,all_box_entries]=xlsread(strcat(curpth,  '\Book_texts\',Sty_xls), 'Boxjes');
+[all_box_entries_num,all_box_entries_txt]=xlsread(strcat(curpth,  '\Book_texts\',Sty_xls), 'Boxjes');
+[all_box_info, names2use]=get_all_box_info(all_box_entries_num,all_box_entries_txt);
 [all_extras_entries_num,all_extras_entries_txt]=xlsread(strcat(DB_pth,DB_extras_xls),'Extras');
 [~,all_eazel_entries]=xlsread(strcat(DB_pth,DB_extras_xls),'Ezels');
 [Chapters, init_chapter]=build_book_from_excel(all_story_entries_num,all_story_entries_txt); 
 curpth=pwd;
+
+
+
+
 %% 2) First loop; walk the themes
 [~,L_chapter]=size(init_chapter);
 for ch_i=1:L_chapter
@@ -113,13 +118,16 @@ for sc_i=1:L_sections
             end
              %% check if a box story exists
              box_name=nme(1:end-4);
-             text_template=[box_name '.txt'];  %txt, name identical to file name
-             boxtext_source=[DB_txt_pth,text_template];
-             hasbox=isfile(boxtext_source);
-             Chapters(ch_i).Sections(sc_i).artworks_hasbox{jj,1}=1.0*hasbox;
-             if hasbox %a 'box' exists!'                   
+             text_template=[box_name];  %txt, name identical to file name
+             %boxtext_source=[DB_txt_pth,text_template];
+             %hasbox=isfile(boxtext_source);
+             sel=find(strcmp(text_template,names2use)==1);
+             has_usable_box=~isempty(sel);
+             
+             Chapters(ch_i).Sections(sc_i).artworks_hasbox{jj,1}=1.0*has_usable_box;
+             if has_usable_box %a 'box' exists!'                   
                     cnt_txt=cnt_txt+1;
-                    box_info=get_box_info(box_name,all_box_entries,DB_txt_pth);
+                    box_info=get_this_box_info(box_name,all_box_entries_txt,DB_txt_pth);
                     Chapters(ch_i).Sections(sc_i).boxtext_titles{cnt_txt,1}={char(box_info.titel)};
                     Chapters(ch_i).Sections(sc_i).boxtext_names{cnt_txt,1}={char(box_info.filename)};
                     Chapters(ch_i).Sections(sc_i).boxtext_paths{cnt_txt,1}={char(box_info.pathname)};
@@ -143,13 +151,17 @@ for sc_i=1:L_sections
         Chapters(ch_i).Sections(sc_i).extras_lanes(ix,1)=infoX.lanes(ix);
         % check if a box story exists per x_work        
         box_name=nme(1:end-4);
-        text_template=[box_name '.txt'];  %txt, name identical to file name
-        boxtext_source=[DB_extras_txt_pth,text_template];
-        hasbox=isfile(boxtext_source);
-        Chapters(ch_i).Sections(sc_i).extras_hasbox{ix,1}=1.0*hasbox;
-        if hasbox %a 'box' exists!'                   
+        text_template=[box_name];  %txt, name identical to file name       
+        %boxtext_source=[DB_extras_txt_pth,text_template];
+        %has_usable_box=isfile(boxtext_source);
+             
+        sel=find(strcmp(text_template,names2use)==1);
+        has_usable_box=~isempty(sel);    
+        
+        Chapters(ch_i).Sections(sc_i).extras_hasbox{ix,1}=1.0*has_usable_box;
+        if has_usable_box %a 'box' exists!'                   
             cnt_txt=cnt_txt+1;
-            box_info=get_box_info(box_name,all_box_entries,DB_extras_txt_pth);
+            box_info=get_this_box_info(box_name,all_box_entries_txt,DB_extras_txt_pth);
             Chapters(ch_i).Sections(sc_i).boxtext_titles{cnt_txt,1}={char(box_info.titel)};
             Chapters(ch_i).Sections(sc_i).boxtext_names{cnt_txt,1}={char(box_info.filename)};
             Chapters(ch_i).Sections(sc_i).boxtext_paths{cnt_txt,1}={char(box_info.pathname)};
@@ -376,7 +388,7 @@ if ~isempty(ctx_idx)
     infoX.lanes=all_extras_entries_num(ctx_idx,find(strcmp(Headers,'lanes'))-5);
 end
 
-function box_info=get_box_info(box_name,all_box_entries,DB_txt_pth);
+function box_info=get_this_box_info(box_name,all_box_entries,DB_txt_pth);
 Headers=all_box_entries(1,:);
 allentries=all_box_entries(2:end,:);
 c1=find(strcmp(Headers,'code'));
@@ -387,6 +399,21 @@ box_info.filename=[box_name '.txt'];
 box_info.pathname=DB_txt_pth;
 box_info.titel=allentries(idx,(strcmp(Headers,'titel')));
 
+function [all_box_info, names2use]=get_all_box_info(all_box_entries_num,all_box_entries_txt)
+Headers=all_box_entries_txt(1,:);
+all_box_entries_txt=all_box_entries_txt(2:end,:);
+col_nms=find(strcmp(Headers,'naam'));
+all_box_info.names=(all_box_entries_txt(:,col_nms));
+
+col_type=find(strcmp(Headers,'type'));
+all_box_info.types=(all_box_entries_txt(:,col_type));
+
+col_use_it=find(strcmp(Headers,'use_it'))-2;
+all_box_info.use_it=all_box_entries_num(:,col_use_it);
+
+sel=find(all_box_info.use_it==1);
+names2use=all_box_info.names(sel);
+dum=1;
 
 function story_entries=get_story_info(story_code,all_story_entries_txt,allentries_num,DB_stories_txt_pth);
 Headers=all_story_entries_txt(1,:);

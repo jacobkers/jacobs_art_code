@@ -35,7 +35,7 @@ switch ArtDesign.Type
         ArtDesign.BackGroundColor=[255 255 255];  %white
         ArtDesign.startpos='BM';  %bottom middle
         ArtDesign.place_order='AsIs';  %M=multi;P=pano; F=filler
-        ArtDesign.add_lines=1;
+        ArtDesign.add_lines=0;
         
         switch initval.style
             case 'artwork'

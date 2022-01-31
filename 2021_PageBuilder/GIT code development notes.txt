@@ -17,6 +17,10 @@ foliant:
 
 checklist voor V0.0.nxt: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad
 
+31-1 text handling, layout
+-improved color bar
+-title now below left
+-!!  box list in excel (plus use_it) is now leading
 
 30-1 new stories, layout
 - geel veldje 'verhaal' onder links

@@ -60,11 +60,15 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     %% some type-specific actions
     if strcmp(char(extrainfo.type),'X')
         borderRGB=[0 0 255 ];  %blue box
-        artim=add_borderline(artim, borderRGB);       
+        artim=add_borderline(artim, borderRGB,4);       
     end  
+    if  strcmp(char(extrainfo.type),'A')
+        borderRGB=[0 0 0 ];  %red box
+        artim=add_borderline(artim, borderRGB, 1);       
+    end 
     if  0 && extrainfo.hasboxstory
         borderRGB=[255 0 0 ];  %red box
-        artim=add_borderline(artim, borderRGB);       
+        artim=add_borderline(artim, borderRGB,4);       
     end 
     if strcmp(char(extrainfo.type),'D')
         [~,~,rgb2]=size(artim); 
@@ -97,7 +101,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     [rA,cA, rgb2]=size(artim); %re-check
     %piece of strip to add (symmetric part)        
     strw=ceil(rA*IM_field_thisim.heights_framestrip/IM_field_thisim.heights_art);
-    a_strw=-round(0.6*strw);  %shift picture a little bit down
+    a_strw=+round(0.6*strw);  %shift picture a little bit up
     outim=zeros(rL+2*strw,cL+cA,3)+255;
     for jj=1:3  %color
         if rgb2==3 
@@ -122,10 +126,11 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     if add_text
         stripheight=round(pixperlane/stripunits); %in pixels
         shift=0.6*stripheight; 
-        vertitextpos=round(-0.02*pixperlane);
-        %1) paste size_text
-        pos_sizetext=[cL, vertitextpos];
         txt_fnt=round(min([round(0.085*pixperlane) 200]));
+        vertitextpos=round(-0.02*pixperlane);
+        vertitextpos=round(rout-1.5*txt_fnt);
+        %1) paste size_text
+        pos_sizetext=[cL, vertitextpos];        
         if ~initval.usefilenamesinprint 
             true_size_loc_str=[num2str(extrainfo.truesize_cm(1)), 'x'... 
                        num2str(extrainfo.truesize_cm(2)),' ' ,char(extrainfo.place)];      
@@ -193,14 +198,15 @@ if ww_eff>w_lim-0.5 %it will not fit at intended strip height
 else artim=artim;
 end
     
-function artim=add_borderline(artim,RGB)
-edge_width1=4;
-edge_width2=4;
-for ii=1:3
-    artim(1:edge_width1,:,ii)=RGB(ii); %top
-    artim(end-edge_width2+1:end,:,ii)=RGB(ii); %bot
-    artim(:,end-edge_width2+1:end,ii)=RGB(ii); %right
-    artim(:,1:edge_width1,ii)=RGB(ii); %left
+function artim=add_borderline(artim,RGB, ew)
+if nargin<3, ew=4; end
+[~,~,dd]=size(artim);
+if dd==1, RGB=[0]; end
+for ii=1:dd
+    artim(1:ew,:,ii)=RGB(ii); %top
+    artim(end-ew+1:end,:,ii)=RGB(ii); %bot
+    artim(:,end-ew+1:end,ii)=RGB(ii); %right
+    artim(:,1:ew,ii)=RGB(ii); %left
 end
 
 function labelim=add_story_color(labelim,IM_field_thisim, extrainfo,pixperlane);
@@ -226,9 +232,10 @@ function labelim=add_story_color(labelim,IM_field_thisim, extrainfo,pixperlane);
             %labelpartialplane(colorbarwidth+1:end-pixperlane,:)=RGB_hasboxstory(li); 
             labelpartialplane(colorbarwidth+1:ceil(rr/2),:)=RGB_hasboxstory(li);
         end 
-         %fill the remainder
+         %fill the remainder and place back
          sel=find(labelpartialplane ==maxLab);
-         labelpartialplane(sel)=RGB_section(li);
+         labelpartialplane(sel)=RGB_section(li);  %story color
+         labelpartialplane(1:end,1)=0;  %thin black line
          labelim(:,end-colorbarwidth:end,li)=labelpartialplane;   
     end
     dum=1;
