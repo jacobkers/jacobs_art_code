@@ -1,4 +1,4 @@
-function captions=find_and_save_box_text
+function find_and_save_box_text
 %Read a large text file (asted from word) to find descriptions of jpg art
 %allows easy editing in word
 %Jacob Kers, 2022
@@ -6,20 +6,6 @@ function captions=find_and_save_box_text
 clear all
 curpth=pwd;
 outpath=[curpth, '\text_box_autogen\'];
-totalcaptioncount=0;
-totalcharcount=0;
-totalwordcount=0;
-totalsentencecount=0;
-
-caption.artfiles=[];
-caption.whatsappdirname=[];
-caption.whatsappfilename=[];
-caption.lineindex=[];
-caption.startindex=[];
-caption.stats_words=[];
-caption.stats_sentences=[];
-
-foundmatches=0;
 
 nm='pre_box_texten.txt';
 filecontent=textread(nm, '%s', 'delimiter', '\n','whitespace', '');                   
@@ -50,23 +36,24 @@ function Box=Evaluate_caption_file(content,HeaderLabel)
     unfinished=0;
     lc=length(content);  
     cnt=0;
-    for kk=1:lc-1  %read in all lines to find line indices of captions
+    for kk=1:lc-3  %read in all lines to find line indices of captions
         lne_1=(char(content(kk)));  %this is the current line
-        lne_2=(char(content(kk+1)));
+        lne_3=(char(content(kk+2)));
         %various text to recognize comments         
         foundcaption=strfind(lne_1,HeaderLabel); %  'jpg'    
         if length(foundcaption)>0 %found a caption!
             box_title=lne_1;
-            box_text=lne_2(1:end);
+            box_text=lne_3(1:end);
             isokay=isempty(strfind(box_text,'XXX')); 
             if isokay
                 cnt=cnt+1;
-                lne_3=(char(content(kk+2)));  %type                
-                lne_4=(char(content(kk+3)));  %ranking
+                lne_2=(char(content(kk+1)));  %titel
+                lne_4=(char(content(kk+3)));  %type                
+                lne_5=(char(content(kk+4)));  %ranking
                 Box.artfilename(cnt)={box_title};
-                Box.boxtitle(cnt)={'to be titled'};
-                Box.type(cnt)=lne_3(1);
-                Box.ranking(cnt)=num2str(lne_4(1));
+                Box.boxtitle(cnt)={lne_2};
+                Box.type(cnt)=lne_4(1);
+                Box.ranking(cnt)=num2str(lne_5(1));
                 Box.isok(cnt)=isempty(strfind(box_text,'XXX'));                
                 Box.count=cnt; 
                 Box.lineindex(cnt)=kk;

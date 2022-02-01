@@ -22,6 +22,11 @@ checklist voor V0.0.nxt: juiste versie overal, spelling alles, filenaam op plaat
 -remove X-txt dir
 -add titles of box stories (in excel) to line 2 word, plus ranking and type at end (so that excel can easily be updated)
 
+1-2
+-building mother word file for box text
+-setting up same for context text
+
+
 31-1 box text handling
 -made large word file 'pre-box_texten' to edit, copy content to .txt, all boxes
 -made tool that splits this .txt in boxes
@@ -56,7 +61,6 @@ jaarcode OF [naam, maat, plaats, jaar]
 21-1 files v0.0.4 naar Bro
 papier te dun--> herprint over paar weken
 intussen: verbeter namen
-
 
 
 20-1 finetuning for v0.0.4
