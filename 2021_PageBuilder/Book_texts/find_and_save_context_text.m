@@ -1,4 +1,4 @@
-function find_and_save_box_text
+function find_and_save_context_text
 %Read a large text file (asted from word) to find descriptions of jpg art
 %allows easy editing in word
 
@@ -9,6 +9,12 @@ function find_and_save_box_text
 clear all
 curpth=pwd;
 outpath=[curpth, '\text_ctx_autogen\'];
+if isdir(outpath), 
+    rmdir(outpath, 'S'); 
+else
+    mkdir(outpath); 
+end
+
 
 nm='pre_ctx_texten.txt';
 filecontent=textread(nm, '%s', 'delimiter', '\n','whitespace', '');                   
@@ -72,6 +78,14 @@ function Context=Evaluate_context_file(content,HeaderLabel)
                 Context.count=cnt; 
                 Context.lineindex(cnt)=kk;
                 Context.text{cnt}=lines;
+                wordcount=0;
+                for Li=1: length(lines)
+                    subline=lines(Li);
+                    words_idx=(strfind(char(subline),blanks(1)));
+                    wordcount=wordcount+length(words_idx);
+                end
+                Context.wordcount(cnt)=wordcount;
+                
                 dum=1;                
         end  
     end
