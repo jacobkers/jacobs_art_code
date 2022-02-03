@@ -14,7 +14,7 @@ function A100_Post_VerhalenVerzamelaar_Latex(last_saved_path,initval)
 %it outputs a raw order of images
 %with name & location and type (A,L,X)
 catalogus_name='Catalogus 0.0.4';
-drukdatum='\date{Januari 2022}';
+drukdatum='\date{Februari 2022}';
 showit=1;
 max_page=10E6;  %to cut last partial page; be sure it is only filled with 'art' types
 
@@ -39,7 +39,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeFebruary_03_2022_12_41\'];
+        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeFebruary_03_2022_18_05\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -175,7 +175,7 @@ for ch_i=1:L_Chapt
                     disp(['\textit{' workname '}']);
                     disp('\end{small}');
                     disp('\\');
-                    disp('\\');
+                    %disp('\\');
                     %disp('\end{mdframed}');
                     %disp('\end{samepage}');;
                 end
@@ -183,7 +183,7 @@ for ch_i=1:L_Chapt
         end 
       
        if run_diary, disp('\begin{footnotesize}'); end
-       
+       disp('\\');
         %% 3) write one or more captions of the extra figures
         if isfield(Chapters(ch_i).Sections(sc_i),'extras_names')
             captionlist=Chapters(ch_i).Sections(sc_i).extras_names;
@@ -212,6 +212,7 @@ for ch_i=1:L_Chapt
             stats_story_counter=stats_story_counter+1;
             
             if run_diary
+                
                 %disp('\begin{flushleft}');
                 if ~isempty(artwork_lines_primary)
                     disp('\textbf{grote werken:}');
@@ -220,6 +221,7 @@ for ch_i=1:L_Chapt
                     %disp('\\');
                 end
                 if ~isempty(artwork_lines_secondary)
+                    disp('\\');
                     disp('\textbf{kleine werken:}');             
                     disp(artwork_lines_secondary);                
                     disp('\\');

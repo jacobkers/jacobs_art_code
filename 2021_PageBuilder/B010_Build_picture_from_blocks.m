@@ -184,7 +184,7 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
     stories_text_and_color_label=Build_storycolors(IM_field,DB_props,IM_props, placed,ceil(pixperlane/7),initval);    
     [rs,cs,~]=size(stories_text_and_color_label);   
     
-    switch 1
+    switch 3
         case 1 %add color chapters bottom right
             labelx= ceil(cc-cs-0.5*pixperlane);    
             labely=ceil(rr-rs-0.75*pixperlane/2);
@@ -192,25 +192,26 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
             labelx=round(0.5*pixperlane)  
             labely=ceil(0.75*pixperlane);
         case 3
-            labelx=round(0.5*pixperlane)  
-            labely=ceil(rr-rs-0.75*pixperlane/2);
+            labelx=ceil(0.1*pixperlane);  
+            labely=ceil(rr-rs-0.5*pixperlane);       
     end
-    
-    
     for pl=1:3
-    totalpic(labely:labely+rs-1, labelx:labelx+cs-1,pl)=stories_text_and_color_label(:,:,pl);
+        totalpic(labely:labely+rs-1, labelx:labelx+cs-1,pl)=stories_text_and_color_label(:,:,pl);
     end
     
     %write pagelabel & places bottom left
+    L_fnt=ceil(pixperlane/10);
     Places_text=Build_places_text(DB_props,placed);
     pagelabel=['Jacob Kerssemakers ',initval.versionname,' - Blad ',num2str(pgi)];   
     fulltextlabel=[pagelabel , ' ', Places_text];    
-    labelposx=round(0.5*pixperlane);
+    labelposx=round(0.1*pixperlane);
     labelposy=rr-3.5*pixperlane/4;
     totalpic = insertText(totalpic,[labelposx, labelposy],...
-                           fulltextlabel,...
-       'FontSize',ceil(pixperlane/8), 'BoxOpacity',0.0);
-   
+                           pagelabel,...
+       'FontSize',L_fnt, 'BoxOpacity',0.0);
+    totalpic = insertText(totalpic,[labelposx+cs+0.1*L_fnt, labelposy+2.1*L_fnt],...
+                           [ '--  ', Places_text],...
+       'FontSize',L_fnt, 'BoxOpacity',0.0);
    
    %RIGHT side
     %write scalebar&legenda
