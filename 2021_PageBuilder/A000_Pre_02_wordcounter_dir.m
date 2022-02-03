@@ -33,7 +33,7 @@ switch 4
         do_singledir=1;  %one directory, no subdirectories
         do_singlefile=1;
         mainprojectdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
-        txt_template=['Book_All_January 30 2022 11_56_01_AM.txt'];  
+        txt_template=['Book_All_February 03 2022 12_37_12_PM.txt'];  
 end
 clc
     disp('Text Ovezicht');
