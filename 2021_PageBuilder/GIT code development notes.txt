@@ -18,9 +18,14 @@ foliant:
 checklist voor V0.0.nxt: juiste versie overal, spelling alles, filenaam op plaatjes uit, check naambar onderaan, schutblad
 
 
--to do: include 'X' files in word
--remove X-txt dir
--add titles of box stories (in excel) to line 2 word, plus ranking and type at end (so that excel can easily be updated)
+
+3-2 box handling, text layout
+-included 'X' box files in word
+-removed X-txt dir
+-added titles of box stories (in excel) to line 2 word, plus ranking and type at end (so that excel can easily be updated)
+-removed box lines in text
+-160 box stories now fit
+-layout works
 
 1-2
 -building mother word file for box text

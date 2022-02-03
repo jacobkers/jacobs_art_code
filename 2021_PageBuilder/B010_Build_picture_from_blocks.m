@@ -181,11 +181,22 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
     [rr,cc,~]=size(totalim);   
     close all;
     
-    %add color chapters bottom right
     stories_text_and_color_label=Build_storycolors(IM_field,DB_props,IM_props, placed,ceil(pixperlane/7),initval);    
     [rs,cs,~]=size(stories_text_and_color_label);   
-    labelx= ceil(cc-cs-0.5*pixperlane);    
-    labely=ceil(rr-rs-0.75*pixperlane/2);
+    
+    switch 1
+        case 1 %add color chapters bottom right
+            labelx= ceil(cc-cs-0.5*pixperlane);    
+            labely=ceil(rr-rs-0.75*pixperlane/2);
+        case 2
+            labelx=round(0.5*pixperlane)  
+            labely=ceil(0.75*pixperlane);
+        case 3
+            labelx=round(0.5*pixperlane)  
+            labely=ceil(rr-rs-0.75*pixperlane/2);
+    end
+    
+    
     for pl=1:3
     totalpic(labely:labely+rs-1, labelx:labelx+cs-1,pl)=stories_text_and_color_label(:,:,pl);
     end

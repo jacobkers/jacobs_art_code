@@ -39,7 +39,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeJanuary_30_2022_11_56\'];
+        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeFebruary_03_2022_12_41\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -153,26 +153,33 @@ for ch_i=1:L_Chapt
                 thisartwork=Chapters(ch_i).Sections(sc_i).boxtext_names{jj};
                 box_artline=make_single_art_line(thisartwork,thistheme,PlacedPerPage,DB_props);               
                 box_text_name=char(Chapters(ch_i).Sections(sc_i).boxtext_names{jj});
+                if strcmp(box_text_name, '2018_11_12 T1610 Iceland Vestmannaeyar.txt')
+                    dum=1;
+                end
                 box_text_dir=char(Chapters(ch_i).Sections(sc_i).boxtext_paths{jj});
                 box_text_title=char(Chapters(ch_i).Sections(sc_i).boxtext_titles{jj});
                 box_text_content=textread(swap_path([box_text_dir, '\',box_text_name]), '%s', 'delimiter', '\n','whitespace', '');                        
                 if run_diary
                     %the printing of the text, in a frame:
                     %disp('\begin{samepage}');
-                    disp('\begin{mdframed}[style=MyFrame]');
-                    %disp('\\');
+                    %disp('\begin{mdframed}[style=MyFrame]');
+                    disp('\\');
                     disp('\begin{small}');
                     workname=Replace_underscores(box_artline);
                     disp(['\textbf{' box_text_title '}']);
+                    % disp('\\');
+                    % disp('\noindent\rule{12cm}{0.4pt}');
                     disp('\\');
                     disp(Replace_underscores((char(box_text_content))));
                     disp('\\');
                     disp(['\textit{' workname '}']);
                     disp('\end{small}');
-                    disp('\end{mdframed}');
+                    disp('\\');
+                    disp('\\');
+                    %disp('\end{mdframed}');
                     %disp('\end{samepage}');;
                 end
-            end
+             end
         end 
       
        if run_diary, disp('\begin{footnotesize}'); end
