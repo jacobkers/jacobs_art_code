@@ -30,7 +30,7 @@ curpth=pwd; cd ..; cd 'tools\';, addpath(pwd); cd(curpth);
 DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 DB_art_pth=[DB_pth 'DataBase_Works\'];  
 DB_extras_pth=[DB_pth 'DataBase_Extras\'];
-DB_stories_txt_pth=[curpth,  '\Book_texts\text_ctx_section\'];
+DB_stories_txt_pth=[curpth,  '\Book_texts\text_ctx_all\'];
 DB_txt_pth=[curpth,  '\Book_texts\text_box_all\'];
 DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
 DB_extras_xls='Jacob KerssemakersExtrasDataBase.xlsx';
@@ -202,11 +202,15 @@ for ch_i=1:L_Chapt
     for sc_i=1:L_sections
         %handy to display when setting up new story
         %disp(Chapters(ch_i).Sections(sc_i));  
-        storyfile=Chapters(ch_i).Sections(sc_i).story_path;
-        filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
+        storyfilesource=Chapters(ch_i).Sections(sc_i).story_path;
+%        ctxfile = fopen(storyfilesource,'r','n','UTF-8');
+%        filecontent = fread(ctxfile, [1 inf], '*char');
+%        fclose(ctxfile);       
+        %filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
         disp(' ');        
         disp(char(Chapters(ch_i).Sections(sc_i).story_name));  disp(' ');              
-        disp(char(filecontent));            disp(' '); 
+        display_filetext_lines(storyfilesource);          
+        disp(' '); 
 
          if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
             [timeslot,artwork_lines]=make_art_lines(Chapters(ch_i).Sections(sc_i).artworks_names);           
@@ -227,8 +231,12 @@ for ch_i=1:L_Chapt
                 box_text_dir=char(Chapters(ch_i).Sections(sc_i).boxtext_paths{jj});
                 disp(box_text_name(1:end-4));
                 disp('');
-                box_text_content=textread([box_text_dir, '\',box_text_name], '%s', 'delimiter', '\n','whitespace', '');         
-                disp(char(box_text_content));
+                boxstoryfilesource=[box_text_dir, '\',box_text_name];
+%                 boxfile = fopen(boxstoryfilesource,'r','n','UTF-8');
+%                 box_text_content = fread(boxfile, [1 inf], '*char');
+%                 fclose(boxfile);
+                %box_text_content=textread(boxstoryfile, '%s', 'delimiter', '\n','whitespace', '');         
+                display_filetext_lines(boxstoryfilesource);
             end
         end
         if 0& isfield(Chapters(ch_i).Sections(sc_i), 'easel_name')
@@ -431,7 +439,7 @@ story_entries.color=[allentries_num(idx,(strcmp(Headers,'RGB_r')));
 %the 'ctx' files are with specific projects, if applicable              
 if isfile([DB_stories_txt_pth, char(story_entries.file)])
     story_entries.prepath='JK_Art_recent\';
-    story_entries.project='Continuous\matlab_art\2021_PageBuilder\Book_texts\text_ctx_section\';
+    story_entries.project='Continuous\matlab_art\2021_PageBuilder\Book_texts\text_ctx_all\';
 else
     story_entries.prepath=allentries_txt(idx,(strcmp(Headers,'prepath')));
     story_entries.project=allentries_txt(idx,(strcmp(Headers,'project')));    

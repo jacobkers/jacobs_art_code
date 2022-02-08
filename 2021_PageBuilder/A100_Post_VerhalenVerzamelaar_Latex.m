@@ -39,7 +39,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeFebruary_03_2022_18_05\'];
+        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeFebruary_07_2022_23_56\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -121,15 +121,14 @@ for ch_i=1:L_Chapt
      disp(' ');   
     L_sections=length(Chapters(ch_i).Sections);
     for sc_i=1:L_sections 
-        %% 1) write the story
-        filecontent=textread(swap_path(Chapters(ch_i).Sections(sc_i).story_path), '%s', 'delimiter', '\n','whitespace', '');    
+        %% 1) write the context story
+        ctxstorysource=swap_path(Chapters(ch_i).Sections(sc_i).story_path);    
         this_section=['\section{', char(Chapters(ch_i).Sections(sc_i).story_name), '}'];               
         if run_diary
             disp(this_section);  disp(' ');              
-            disp(char(filecontent));            
+            display_filetext_lines(ctxstorysource);           
             disp('\\');
-            disp('\\'); 
-            
+            disp('\\');
             %%here, one should add statistics if the chapter is
             if strcmp(this_section, '\section{Getallen}' )
                 display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats,catalogus_name);                
@@ -157,33 +156,32 @@ for ch_i=1:L_Chapt
                     dum=1;
                 end
                 box_text_dir=char(Chapters(ch_i).Sections(sc_i).boxtext_paths{jj});
-                box_text_title=char(Chapters(ch_i).Sections(sc_i).boxtext_titles{jj});
-                box_text_content=textread(swap_path([box_text_dir, '\',box_text_name]), '%s', 'delimiter', '\n','whitespace', '');                        
+                box_text_title=char(Chapters(ch_i).Sections(sc_i).boxtext_titles{jj});                
+                boxstorysource=swap_path([box_text_dir, '\',box_text_name]);                          
+                %box_text_content=textread(swap_path([box_text_dir, '\',box_text_name]), '%s', 'delimiter', '\n','whitespace', '');                        
                 if run_diary
                     %the printing of the text, in a frame:
                     %disp('\begin{samepage}');
                     %disp('\begin{mdframed}[style=MyFrame]');
-                    disp('\\');
                     disp('\begin{small}');
-                    workname=Replace_underscores(box_artline);
                     disp(['\textbf{' box_text_title '}']);
-                    % disp('\\');
-                    % disp('\noindent\rule{12cm}{0.4pt}');
+                    rule_cm=num2str(12-(round(0.21*length(box_text_title))));
+                    disp(['\noindent\rule{' rule_cm 'cm}{0.4pt}']);
                     disp('\\');
-                    disp(Replace_underscores((char(box_text_content))));
+                    display_filetext_lines(boxstorysource);
                     disp('\\');
+                    workname=Replace_underscores(box_artline);                   
                     disp(['\textit{' workname '}']);
-                    disp('\end{small}');
                     disp('\\');
-                    %disp('\\');
+                    disp('\\');
+                    disp('\end{small}');
+                    
                     %disp('\end{mdframed}');
-                    %disp('\end{samepage}');;
                 end
              end
         end 
       
        if run_diary, disp('\begin{footnotesize}'); end
-       disp('\\');
         %% 3) write one or more captions of the extra figures
         if isfield(Chapters(ch_i).Sections(sc_i),'extras_names')
             captionlist=Chapters(ch_i).Sections(sc_i).extras_names;
@@ -211,21 +209,23 @@ for ch_i=1:L_Chapt
             end
             stats_story_counter=stats_story_counter+1;
             
-            if run_diary
-                
+            if run_diary                
                 %disp('\begin{flushleft}');
                 if ~isempty(artwork_lines_primary)
                     disp('\textbf{grote werken:}');
-                    disp(artwork_lines_primary);                
-                    disp('\\');
-                    %disp('\\');
+                    disp(artwork_lines_primary); 
                 end
+                
                 if ~isempty(artwork_lines_secondary)
+                    if isempty(artwork_lines_primary)
+                        disp('\\');  
+                        disp('\textbf{kleine werken:}');  
+                    else
+                        disp('\textbf{kleine werken:}');  
+                    end
+                    disp(artwork_lines_secondary);                   
+                else
                     disp('\\');
-                    disp('\textbf{kleine werken:}');             
-                    disp(artwork_lines_secondary);                
-                    disp('\\');
-                    %disp('\\');
                 end
                %disp(['\textbf{periode:}' , timeslot]); 
                %disp('\\');
@@ -239,10 +239,8 @@ for ch_i=1:L_Chapt
                 disp('\textbf{gemaakt met:}');
                 disp(easel_lines); 
                 disp('\\');
-                disp('\\');
             end
-        end
-        
+        end       
         if run_diary, disp('\end{footnotesize}'); end
         
         %location pictures
