@@ -1,5 +1,5 @@
 ﻿Box Texten
-Jacob Kerssemakers ‘21-‘22
+Jacob Kerssemakers 2022
 Toelichting
 Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave can dan gekopieeerd worden naar een gelijknamige kale tekst file. Met wat matalb code splits ik die weer op in bruikbare indivuele boxjes, gekoppeld aan kunst of toelichting.
 Format per box:
@@ -1081,10 +1081,10 @@ Geen tekst
 A
 2
 2014_02_13 Kipongani.jpg
-Ziekzwakmisselijk
-Geen tekst
+Ziek Zwak Misselijk
+Het was warm in het dorpje Kipongani te Lamu en ik had die dagen de traditionele diarree doorlopen, dus schilderde op een paar koekjes en wat slokken water. We begonnen laat omdat het eerste dak (van de moskee) niet mocht van de dorps-ouderlingen. Verder stond naast mij  iemand die een paraplu in de hand hield om me uit de zon te houden, wat ik in deze eerste dagen nogal een gênante situatie vond, ook al was het een aardige iemand en was het natuurlijk zo dat hij hiermee geld verdiende en ik dat geld had. Al met al voelde ik me knap ellendig, humeurig en opgelaten, wat gelukkig niet terug te zien is in dit vrolijke werk.
 A
-2.5
+3.5
 
 2018_06_22 NW18_11 Drie Kites.jpg
 Kites
@@ -1098,14 +1098,14 @@ A
 2
 2010_08_00 No Sail Amsterdam.jpg
 Terminal
-Geen tekst
+De ‘Passenger Terminal’ in Amsterdam is groot totdat er nog een veel groter passagiersschip naast gaat liggen. De naam is nogal prozaïsch, gek eigenlijk als je de extravagantie van scheepsnamen op de reusachtige witte rompen ziet.  De laatste tijd is er sprake van een verhuizing van de passagiersschepen naar een buitenhaven, maar geen nood, er is genoeg ander rumoer: naast klassieke kunstbeurzen gedecoreerd met nette rijke mensen werd er ook nog wel commercieel geknokt te midden van nog rijkere mensen.
 A
-2
+3.2
 2010_10_01 Holocaust Denkmal.jpg
 Blokgolf
-Geen tekst
+Een imposant herdenkingsmonument als dit kun je alleen maar natekenen zoals het is. Elke artistieke toevoeging of interpretatie is mosterd na de maaltijd en bijna ongepast. Dat vond ik tenminste terwijl ik er stond te tekenen. Tegelijk zag ik ook wel met lichte verbazing dat dit oorlogsmonument voor een hoop toeristen een soort vrolijk golvend labyrint met comfortabele zitbankjes rondom was, de aanwezige suppoosten hadden er hun handen vol aan.
 A
-2
+3.4
 2012_02_00 Schellingwoude motregen.jpg
 Miezer
 Geen tekst

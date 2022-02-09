@@ -39,7 +39,7 @@ switch 1
     case 1
         bookname='Book_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeFebruary_07_2022_23_56\'];
+        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_Print4_V0.0.04_V2\'];
     case 2
         bookname='Book_Klad';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
@@ -538,8 +538,8 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     %get some overview stats
     techniques=sort(unique(DB_props.Technique));
     places=sort(unique(DB_props.Place));
-    schools=find(strcmp(DB_props.Place, 'Academy/Course'));
-    freeworks=find(~strcmp(DB_props.Place, 'Academy/Course'));
+    schools=find(strcmp(DB_props.Place, 'Les'));
+    freeworks=find(~strcmp(DB_props.Place, 'Les'));
 
     failures=length(find(DB_props.Ranking<2));
     poor=length(find(DB_props.Ranking==2));

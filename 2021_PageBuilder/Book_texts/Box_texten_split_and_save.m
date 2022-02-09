@@ -5,7 +5,7 @@ function Box_texten_split_and_save
 
 clear all
 curpth=pwd;
-outpath=[curpth, '\text_box_autogen\'];
+outpath=[curpth, '\text_box_all\'];
 if isdir(outpath), 
     rmdir(outpath, 'S'); 
 else

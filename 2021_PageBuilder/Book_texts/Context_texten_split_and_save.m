@@ -1,11 +1,11 @@
 function Context_texten_split_and_save
-%Read a large text file (asted from word) to find descriptions of jpg art
+%Read a large text file (as pasted from word) to find descriptions of jpg art
 %allows easy editing in word
 
 %Jacob Kers, 2022
 clear all
 curpth=pwd;
-outpath=[curpth, '\text_ctx_autogen\'];
+outpath=[curpth, '\text_ctx_all\'];
 if isdir(outpath), 
     rmdir(outpath, 'S'); 
 else
