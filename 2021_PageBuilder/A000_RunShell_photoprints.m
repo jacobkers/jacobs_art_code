@@ -6,10 +6,13 @@ switch 2
     case 3,CatName='Book_Default'; %
 end
 initval=A001_Get_initvals(CatName);
-%1) run first ''A000_Pre_VerhalenVerzamelaar'' to re-load the properties of
-%stories as listed in the excel (colors etc.)
-%2) if using identical imagelist, skip overwriting the 'ImageProps':
-overwrite_improps=1;  
+
+%% refresh source texts
+if 0, Box_texten_split_and_save; end
+if 0, Context_texten_split_and_save; end
+ 
+overwrite_improps=1; %skip if using identical imagelist
+%% story and graphics
 if 1, A000_Pre_VerhalenVerzamelaar(CatName); end
 if 1, A002_getCatalogue(initval,overwrite_improps);end
 if 1, A003_Get_IM_Props(initval); end  %slow

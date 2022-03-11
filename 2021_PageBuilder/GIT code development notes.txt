@@ -15,6 +15,10 @@ checklist voor V0.0.nxt:
 -check naambar onderaan?
 -schutblad?
 
+11-3-2022 revisit
+-how-to do it text
+-test full-run
+
 8-2 text reading improved
 -made line reading more robust
 -Checked with overleaf: ok

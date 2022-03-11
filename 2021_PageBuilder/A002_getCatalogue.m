@@ -74,8 +74,7 @@ function [NameList,DirList,TypeList]=get_All(catname,entries,initval)
      load([bookdir, catname, '.mat'],'NameList','DirList','TypeList','OtherLists'); %add a reader here
 dum=1;
         
-        
-        
+      
  function [NameList,DirList,TypeList]=get_General(catname,entries,initval)
         %use DB properties   
              switch catname

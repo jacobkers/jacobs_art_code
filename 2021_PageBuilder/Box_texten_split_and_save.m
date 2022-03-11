@@ -5,14 +5,15 @@ function Box_texten_split_and_save
 
 clear all
 curpth=pwd;
-outpath=[curpth, '\text_box_all\'];
+textpath=[curpth, '\Book_texts\'];
+outpath=[textpath, 'text_box_all\'];
 if isdir(outpath), 
     rmdir(outpath, 'S'); 
 else
     mkdir(outpath); 
 end
 nm='Box_texten_pre_assembled.txt';
-filecontent=textread(nm, '%s', 'delimiter', '\n','whitespace', '');  
+filecontent=textread([textpath,nm], '%s', 'delimiter', '\n','whitespace', '');  
 filecontent=clean_content(filecontent);
 
 Boxes=Evaluate_caption_file(filecontent,'.jpg');

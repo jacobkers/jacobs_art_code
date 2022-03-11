@@ -513,20 +513,24 @@ LE=length(entries.Context);
 matches=zeros(LE,1);
 for ii=1:LE
     ctxi=char(entries.Context{ii});
-    rnki=entries.Ranking(ii);
-    ctxi_useit=entries.Context_UseIt(ii);
+    rnki=entries.Ranking(ii);    
+    this_section=contains(ctxi,ctx);
+    no_veto=entries.Context_UseIt(ii);
+    sold=strcmp(entries.Sold(ii),'y');
     mainother=char(entries.Type{ii});
     switch BookName
         case 'Book_Default' 
-            ranklimit=3;  %quality limit, note that use-it overrules that   
-            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit||ctxi_useit==1));
+            ranklimit=3;  %quality limit, note that use-it overrules that 
+            good_Q_or_sold=(rnki>=ranklimit)|sold;
+            matches(ii)=((this_section && good_Q_or_sold) && no_veto==1);
         case 'Book_All' 
-            ranklimit=3;  %quality limit, note that use-it overrules that              
-            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit&&ctxi_useit==1));
+            ranklimit=3;  %quality limit, note that use-it overrules that          
+            good_Q_or_sold=(rnki>=ranklimit)| sold;
+            matches(ii)=((this_section && good_Q_or_sold) && no_veto==1);
         case 'Book_Klad'
             ranklimit=3;  %quality limit, note that use-it overrules that  
-            matches(ii)=(contains(ctxi,ctx)&&...            %context
-                        (rnki>=ranklimit&&ctxi_useit==1));  %quality, 0=veto
+            good_Q_or_sold=(rnki>=ranklimit)| sold;
+            matches(ii)=(this_section && good_Q_or_sold&&no_veto==1);
         case 'Book_Quick'
             ranklimit=3;  %quality limit, note that use-it overrules that  
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit)&&strcmp(mainother,'quicknotes'));

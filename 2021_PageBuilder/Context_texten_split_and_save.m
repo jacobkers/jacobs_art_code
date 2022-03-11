@@ -5,7 +5,8 @@ function Context_texten_split_and_save
 %Jacob Kers, 2022
 clear all
 curpth=pwd;
-outpath=[curpth, '\text_ctx_all\'];
+textpath=[curpth, '\Book_texts\'];
+outpath=[textpath, 'text_ctx_all\'];
 if isdir(outpath), 
     rmdir(outpath, 'S'); 
 else
@@ -13,7 +14,7 @@ else
 end
 
 nm='Context_texten_pre_assembled.txt';
-filecontent=textread(nm, '%s', 'delimiter', '\n','whitespace', ''); 
+filecontent=textread([textpath,nm], '%s', 'delimiter', '\n','whitespace', ''); 
 filecontent=clean_content(filecontent);
 Context=Evaluate_context_file(filecontent,'.txt');
 
