@@ -16,7 +16,8 @@
 
 3) Build the new book:
 * Run the rest
-	-latest count: 2226
+	-don't forget to update the versionname (top in shell)
+	-latest count: 2226 (V0.0.5, 7-4-2022)
 
 4) build pdf
 *copy 'Latex' text file to overleaf, do fine-editing.

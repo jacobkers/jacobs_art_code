@@ -1,6 +1,6 @@
-function initval=A001_Get_initvals(catname);
+function initval=A001_Get_initvals(catname, versionname);
 
-initval.versionname='Catalogus 0.0.4';
+initval.versionname=versionname;
 %% runtime settings
 initval.usefilenamesinprint=1;
 initval.shortset=20E6;
