@@ -5,16 +5,17 @@ function artdir_resize_all_files_in_dir;
 ho=500; 
 wo=800;
 %initval.inpath='D:\Jacob\_061221Home\Art\MatLabMaterial';
-initval.inpath='D:\Jacob\Art\MatLabMaterial\Science_jpgs';
+initval.inpath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2022_04_10 Beatrix Ziekenhuis\';
 cd(initval.inpath);
 PathName=initval.inpath;
 names=dir('*.jpg');
-rmdir('Resized','s');
-mkdir('Resized');
-
-for i=301:length(names)
+if isdir([PathName,'Resized']), 
+    rmdir([PathName,'Resized'],'s');    
+end
+mkdir([PathName, 'Resized']);
+for ii=1:length(names)
 %main --------------------------
-    FileName=names(i).name;
+    FileName=names(ii).name;
     FileCode=double(FileName)';
     im=imread(FileName);
     outim=Scale_it(im,wo,ho);

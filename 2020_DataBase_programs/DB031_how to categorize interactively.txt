@@ -1,8 +1,13 @@
+DB031 is a tool allowing quick selection via the catalogue images!
+Jacob 2022
 0) sort the Database-excel on filename and save
 1) open DB031; set a 'book' output directory
-2) click the works (in center) that need some change (in or out, recategorize). multiple clicks are recorded, is handy!
-3) do this for all pages (you can stop after one page to continue)
-4) a 'clicked' mat file is saves
+2) click the works (in center) that need some change (in or out, recategorize, ranking). 
+	-one leftclick is one count per work
+	-multiple clicks are recorded, is handy!
+	-click out-of-frame to go to next page
+3) do this for all pages (you can stop after one page to continue later)
+4) a 'clicked' mat file is saved in pwd
 5) open DB032, set the path, run it
 6) open the copied excel and sort by the new column 'clicked', 
 7) apply relevant column changes manually; then sort back to filename

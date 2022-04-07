@@ -15,6 +15,9 @@ checklist voor V0.0.nxt:
 -check naambar onderaan?
 -schutblad?
 
+1-4-22 correcties boxtexten (in Word) tot p20
+
+
 11-3-2022 revisit
 -how-to do it text
 -test full-run
