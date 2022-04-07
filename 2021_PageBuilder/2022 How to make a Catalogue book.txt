@@ -16,6 +16,7 @@
 
 3) Build the new book:
 * Run the rest
+	-latest count: 2226
 
 4) build pdf
 *copy 'Latex' text file to overleaf, do fine-editing.
