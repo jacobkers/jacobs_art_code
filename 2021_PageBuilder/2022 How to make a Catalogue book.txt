@@ -12,6 +12,7 @@
 * Run Box_texten_split_and_save.m or Context_texten_split_and_save.m
 	-Exports all stories to separate txt files
 	-Exports an excel with overview
+	-note: you might have to run it a few times to get 'rmdir' and 'diary' working
 
 3) Build the new book:
 * Run the rest
