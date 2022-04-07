@@ -1,13 +1,17 @@
 1) write a story, allocate files
 * Go 2021_PageBuilder\Book_texts: 
-* edit in one of the two Word files (Box or Context); follow example formats precisely. Marks: limit is 3.0 for use
+* edit in one of the two Word files (Box or Context); 
+	-follow example formats precisely! 
+	-Marks: limit is 3.0 for use
 * copy this text to the txt file with the same name.
 * update Jacob Kerssemakers Verhalen overzicht (if necessary)
 * update Jacob KerssemakersArtDatabase.xlsx or Jacob KerssemakersExtrasDataBase.xlsx (if necessary)
 
-open A000_RunShell_photoprints.m
-2) Export all stories to separate txt files
+2) export all stories to separate txt files
+* open A000_RunShell_photoprints.m
 * Run Box_texten_split_and_save.m or Context_texten_split_and_save.m
+	-Exports all stories to separate txt files
+	-Exports an excel with overview
 
 3) Build the new book:
 * Run the rest
