@@ -71,6 +71,7 @@ function Box=Evaluate_caption_file(content,HeaderLabel)
         foundcaption=strfind(lne_1,HeaderLabel); %  'jpg'    
         if length(foundcaption)>0 %found a caption!
             box_title=lne_1;
+            disp(box_title);
             box_text=lne_3(1:end);
             isokay=isempty(strfind(box_text,'XXX')); 
             if isokay

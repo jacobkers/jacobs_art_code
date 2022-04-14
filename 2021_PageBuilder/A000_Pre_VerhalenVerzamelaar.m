@@ -396,6 +396,8 @@ box_info.pathname=DB_txt_pth;
 box_info.titel=allentries(idx,(strcmp(Headers,'titel')));
 
 function [all_box_info, names2use]=get_all_box_info(all_box_entries_num,all_box_entries_txt)
+%note box limit:
+box_acceptance=3;
 Headers=all_box_entries_txt(1,:);
 all_box_entries_txt=all_box_entries_txt(2:end,:);
 
@@ -404,7 +406,7 @@ use_it_all=all_box_entries_num(:,col_use_it_all);
 
 col_ranking_all=find(strcmp(Headers,'ranking'))-2;
 ranking_all=all_box_entries_num(:,col_ranking_all);
-sel=find(use_it_all==1 & ranking_all>=3);
+sel=find(use_it_all==1 & ranking_all>=box_acceptance);
 
 
 
