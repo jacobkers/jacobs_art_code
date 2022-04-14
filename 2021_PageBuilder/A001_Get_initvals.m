@@ -31,7 +31,7 @@ initval.reps=1;  %repeats to select the nicest one (say, 5)
 initval.annotate=1;
 initval.add_scalebar=0;
 initval.numbersize=[40 120];
-initval.heights_framestrip=0.065; %in strip units
+initval.heights_framestrip=0.08; %in strip units V4:0.065)
 initval.lanelimit=42;  %in cm; everything larger will be allocated more lanes
 switch 1
     case 1, initval.cat_presetlanes=7+2; %'catalogue'' ;  %8+2

@@ -127,8 +127,8 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
         stripheight=round(pixperlane/stripunits); %in pixels
         shift=0.6*stripheight; 
         txt_fnt=round(min([round(0.085*pixperlane) 200]));
-        vertitextpos=round(-0.02*pixperlane);
         vertitextpos=round(rout-1.5*txt_fnt);
+        vertitextpos=round(rout-1.75*txt_fnt);
         %1) paste size_text
         pos_sizetext=[cL, vertitextpos];        
         if ~initval.usefilenamesinprint 
