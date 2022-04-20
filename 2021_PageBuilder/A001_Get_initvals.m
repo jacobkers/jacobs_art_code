@@ -26,7 +26,7 @@ initval.outpath=swap_path(['Dropbox\JK_Art_recent\Continuous\matlab_art_output\2
 if ~isfolder(initval.outpath), mkdir(initval.outpath); end
 
 
-%% defaults, specials below
+%% image placement parameters
 initval.reps=1;  %repeats to select the nicest one (say, 5)
 initval.annotate=1;
 initval.add_scalebar=0;

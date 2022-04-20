@@ -34,26 +34,12 @@ switch ArtDesign.Type
         ArtDesign.startpos='BM';  %bottom middle
         ArtDesign.place_order='AsIs';  %M=multi;P=pano; F=filler
         ArtDesign.add_lines=1;
-        
-        switch initval.style
-            case 'artwork'
-                %relevant for initval.style='artwork': sets artwork size
-                %settings for the relative abundance of works ('regular' panoramas,
-                %'multilane' assemblies and 'fillers' small-aspectratio single works 
-                ArtDesign.ImageFillFraction=0.7;  %for artwork: sets amount of free space, <1 is more white
-                ArtDesign.Nmulti=1000;      %multilane, of ~40
-                ArtDesign.Npano=200;       %panos, of 302
-                ArtDesign.Nfillers=300;    %small ones, of 206
-                ArtDesign.MSkips=0;        %randomly 'decimated' designs; 0=full
-                ArtDesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
-                ArtDesign.FSkips=0;        %randomly 'decimated' designs; 0=full  
-             case 'catalogue'
-                ArtDesign.lanes_per_page=initval.cat_presetlanes;  %includes margins
-                ArtDesign.Nmulti=10000;      %multilane, of ~40
-                ArtDesign.Npano=20000;       %panos, of 302
-                ArtDesign.Nfillers=30000;    %small ones, of 206
-                ArtDesign.MSkips=0;        %randomly 'decimated' designs; 0=full
-                ArtDesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
-                ArtDesign.FSkips=0;        %randomly 'decimated' designs; 0=full 
-        end
+        ArtDesign.lanes_per_page=initval.cat_presetlanes;  %includes margins
+        ArtDesign.Nmulti=10000;      %multilane, of ~40
+        ArtDesign.Npano=20000;       %panos, of 302
+        ArtDesign.Nfillers=30000;    %small ones, of 206
+        ArtDesign.MSkips=0;        %randomly 'decimated' designs; 0=full
+        ArtDesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
+        ArtDesign.FSkips=0;        %randomly 'decimated' designs; 0=full 
+
 end
