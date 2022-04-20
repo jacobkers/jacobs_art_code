@@ -20,4 +20,4 @@
 	-latest count: 2226 (V0.0.5, 7-4-2022)
 
 4) build pdf
-*copy 'Latex' text file to overleaf, do fine-editing.
+*copy 'Latex' text file to overleaf, do fine-editing (repeat same edits in Word files for next time)

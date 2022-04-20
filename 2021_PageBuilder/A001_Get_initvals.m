@@ -40,27 +40,17 @@ end
 initval.numberfraction=7;
 initval.handsize=75;    %80  good for ratio 2.4; 60 for 1.6
 % setsize to work with per page. Larger means better packing but more spread 
-initval.style='catalogue';  %place all, multiple fixed-size pages
 
-cat_type='type_General';
-if strcmp(catname,'ManualDir'),cat_type='type_Man'; end
-if strfind(catname,'Book'),    cat_type='type_Book'; end
+initval.style='catalogue';  %sets graphics placing protocol
+initval.catalogue=catname;  %used for export naming
 
-
-%% non-default overrides by general type
-switch cat_type
-   case 'type_All'       
-        initval.handsize=200;
-end
-switch catname
-    case 'ManualDir'  %note the dir override
-        initval.inpath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2015_FotoPrints\LandScapeStock\';     
-    case 'QuickNotes', initval.handsize=200;  
+if strfind(catname,'Book'),    
+    initval.catalogue_type='type_Book'; 
+else
+    initval.catalogue_type='type_General'; 
 end
 
-%adapt for testing
+initval.ArtDesign=B000_SetArtDesign(initval);
+
+%% adapt for testing
 initval.handsize=min([initval.shortset-1 initval.handsize]);
-
-initval.catalogue=catname;
-initval.catalogue_type=cat_type;
-

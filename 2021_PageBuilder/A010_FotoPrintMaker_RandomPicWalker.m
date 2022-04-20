@@ -8,7 +8,7 @@ function cat_outname_path=A010_FotoPrintMaker_RandomPicWalker(initval)
 dt = datestr(now, 'mmmm_dd_yyyy_HH_MM');
 reps=initval.reps;
 for vv=1:reps  %repeats to select the nicest one   
-    ArtDesign=B000_SetArtDesign(initval);
+    ArtDesign=initval.ArtDesign; 
     close all 
     %collect the initial stock
     runsettings=[];

@@ -21,9 +21,7 @@ function ArtDesign=B000_SetArtDesign(initval)
 
 ArtDesign.outpath=initval.outpath;  
 ArtDesign.Type='Catalogue'; 
-switch initval.catalogue
-    case 'Manual', ArtDesign.Type='Quicktest';
-end
+
 switch ArtDesign.Type
     case 'Catalogue'       
         %global image layout
