@@ -8,8 +8,8 @@ function A004_Get_DB_Props_tune_IM_Props(initval)
 %% get detailed info from general database
 [catnumbers,catstrings]=xlsread(strcat(swap_path(initval.DB_inpath),'Jacob KerssemakersArtDatabase.xlsx'));
 [x_numbers,x_catstrings]=xlsread(strcat(swap_path(initval.DB_inpath),'Jacob KerssemakersExtrasDataBase.xlsx'),'Extras');
-[~, ~,all_entries]=fetch_entries_book_art(catnumbers,catstrings,initval.catalogue);
-[~, ~,all_entries_X]=fetch_entries_book_extras(x_numbers,x_catstrings,initval.catalogue);
+[~, ~,all_entries]=fetch_entries_book_art(catnumbers,catstrings,initval);
+[~, ~,all_entries_X]=fetch_entries_book_extras(x_numbers,x_catstrings,initval);
 curpath=pwd;
 load([initval.outpath, 'ImageProps.mat']);
 % oldformat=~exist('DirList');
@@ -26,8 +26,8 @@ DB_props=Collect_DB_props(NameList,TypeList, all_entries,all_entries_X);
 %% addapt the lanes
 %1) limit #of lanes so that it fits the page
 try_lanes=(DB_props.Lanes>1).*DB_props.Lanes+...        %multi-lane    
-          (DB_props.Lanes==1).*(1+floor(DB_props.Height/initval.lanelimit));%large ones 
-try_lanes(try_lanes>(initval.cat_presetlanes-2))=initval.cat_presetlanes-2;
+          (DB_props.Lanes==1).*(1+floor(DB_props.Height/initval.artdesign.lanelimit));%large ones 
+try_lanes(try_lanes>(initval.artdesign.lanes_per_page-2))=initval.artdesign.lanes_per_page-2;
 
 %2) curb the number of lanes
 try_lanes=(try_lanes<=3).*try_lanes+...  %regular

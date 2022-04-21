@@ -1,6 +1,6 @@
 function IM_field=Get_Image_Field_Props(IM_props,DB_props,initval,OtherLists);
 %%Define the space that will contain image, annottion, framing etc
-if (initval.annotate)
+if (initval.artdesign.annotate)
     fils=length(IM_props.widths);
     %add section name and color
     if exist('OtherLists')   
@@ -17,7 +17,7 @@ if (initval.annotate)
         stripunits=DB_props.Lanes_to_cover(imno);        
         %calculate size of annotation image
         [~, hh_annot,ww_annot,~]=MakeAnnotationPicture(hh_art, ww_art,' ',stripunits,'vertical','calculate',initval,[]);        
-        hh_framestrip=ceil(initval.heights_framestrip*hh_art/stripunits);        
+        hh_framestrip=ceil(initval.artdesign.heights_framestrip*hh_art/stripunits);        
         %art area size
         IM_field.widths_art(imno,1)=ww_art;
         IM_field.heights_art(imno,1)=hh_art;

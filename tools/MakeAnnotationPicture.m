@@ -37,8 +37,8 @@ end
 
 %2 load corresponding pictures
 %per_character space, estimated
-h0=initval.numbersize(2);  
-w0=initval.numbersize(1);
+h0=initval.artdesign.numbersize(2);  
+w0=initval.artdesign.numbersize(1);
 %2 lines
 lnes=1;
 % pos=[[1, -ceil(0.35*h0/2)];...

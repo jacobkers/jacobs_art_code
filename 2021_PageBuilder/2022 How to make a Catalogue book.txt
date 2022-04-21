@@ -1,12 +1,11 @@
-1) write a story, allocate files
+1) Text:
+----------------------------------
+1) prepare text
 * Go 2021_PageBuilder\Book_texts: 
 * edit in one of the two Word files (Box or Context); 
 	-follow example formats precisely! 
 	-Marks: limit is 3.0 for use
 * copy this text to the txt file with the same name.
-* update Jacob Kerssemakers Verhalen overzicht (if necessary)
-* update Jacob KerssemakersArtDatabase.xlsx or Jacob KerssemakersExtrasDataBase.xlsx (if necessary)
-
 2) export all stories to separate txt files
 * open A000_RunShell_photoprints.m
 * Run Box_texten_split_and_save.m or Context_texten_split_and_save.m
@@ -14,10 +13,22 @@
 	-Exports an excel with overview
 	-note: you might have to run it a few times to get 'rmdir' and 'diary' working
 
-3) Build the new book:
+ Database excels
+-----------------------------------------
+3) update TOC
+* update Jacob Kerssemakers Verhalen overzicht (if necessary)
+	- copy an Excel sheet from 'Book_all'
+	- add an 'x' for chapters not in use
+4) update database artwork
+* update Jacob KerssemakersArtDatabase.xlsx or Jacob KerssemakersExtrasDataBase.xlsx (if necessary)
+
+
+Main run
+-----------------------------------------
+5) Build the new book: re-open A000_RunShell_photoprints.m
 * Run the rest
 	-don't forget to update the versionname (top in shell)
 	-latest count: 2226 (V0.0.5, 7-4-2022)
 
-4) build pdf
+6) build pdf
 *copy 'Latex' text file to overleaf, do fine-editing (repeat same edits in Word files for next time)

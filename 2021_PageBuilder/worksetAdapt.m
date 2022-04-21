@@ -2,7 +2,7 @@ function workset=worksetAdapt(workset,initval,ArtDesign,action,runsettings)
      %set up lists of images to build pages for a catalogue or artwork
      switch action
         case 'pick hand'
-            L_hs=initval.handsize;
+            L_hs=initval.artdesign.handsize;
             L_st=length(workset.stock.NameList);  %stock available
             L_up=length(workset.not_placed.NameList);
             L_pc=max([0 (L_hs-L_up)]);  %stock we need (can be 0)

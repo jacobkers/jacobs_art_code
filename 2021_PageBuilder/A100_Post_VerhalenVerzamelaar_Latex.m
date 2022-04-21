@@ -20,7 +20,7 @@ max_page=10E6;  %to cut last partial page; be sure it is only filled with 'art' 
 
 %% 1) links
 %close all;
-curpth=pwd; cd ..; cd 'tools\';, addpath(pwd); cd(curpth);
+curpth=pwd; cd ..; cd 'tools\'; addpath(pwd); cd(curpth);
 story_indir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
 
 DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
@@ -35,30 +35,32 @@ Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\'
 
 % paths to photoprint output to use
 if nargin<2
-switch 1
+switch 2
     case 1
-        bookname='Book_All';
+        initval.cataloguename='Book_All';
+        initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, bookname '\Catalogue_Book_All_madeApril_14_2022_13_55\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeApril_14_2022_13_55\'];
     case 2
-        bookname='Book_Klad';
+        initval.cataloguename='Book_Klad';
+        initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir,  bookname '\Catalogue_Book_Klad_madeJanuary_20_2022_13_32\'];
+        bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_Klad_madeApril_21_2022_17_33\'];
   
 end
 else
-     bookname=initval.catalogue;
+     bookname=initval.cataloguename;
      bookdir=last_saved_path;    
 end
 
 bookmatdir=[bookdir '\cat_mats\'];
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
 load([bookmatdir,'PlacedPerPage.mat'],'PlacedPerPage');
-load([story_indir ,bookname,'.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
+load([story_indir ,initval.cataloguename,'.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
 
 %% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
-[~, ~,DB_props]=fetch_entries_book_art(catnumbers,catstrings, bookname);
+[~, ~,DB_props]=fetch_entries_book_art(catnumbers,catstrings, initval);
 DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});  %just a hack
 DB_fullstats = analyze_DB(DB_props);
     
@@ -71,7 +73,7 @@ switch run_no
 end
     %%starting formats Latex
 if run_diary    
-    diary([bookdir,'A100_Latex_',bookname , '_',datestr(now,formatOut),'.txt']);
+    diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
     disp('\documentclass[oneside]{book}');
     disp('\usepackage[utf8]{inputenc}');
     disp('\usepackage[framemethod=TikZ]{mdframed}');

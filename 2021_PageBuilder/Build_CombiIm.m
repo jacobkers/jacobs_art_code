@@ -142,7 +142,7 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
             'BoxOpacity',0.0,...
             'AnchorPoint','LeftTop',...
             'TextColor','black');        
-        if initval.add_scalebar
+        if initval.artdesign.add_scalebar
             %paste scalebar, if it fits
              %check that scalebar doe not exceed 0.9*imagelength           
             ypos=rL-2*rs+1;

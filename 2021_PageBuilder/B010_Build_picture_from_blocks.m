@@ -5,10 +5,10 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
     showit=0;
     if nargin ~=0  %first build-up       
         %single-page, makes catname, save all inputs for this page:
-        cat_outname_path=strcat(swap_path(initval.outpath), 'Catalogue_',initval.catalogue,'_made',dt,'\');
+        cat_outname_path=strcat(swap_path(initval.outpath), 'Catalogue_',initval.cataloguename,'_made',dt,'\');
         if ~isfolder(cat_outname_path),mkdir(cat_outname_path); end
-        cat_outname_mat=strcat('Jacob Kerssemakers_catalogue_',initval.catalogue,'_page',num2str(pg,'%03.0f'));
-        cat_outname_txt=strcat('Jacob Kerssemakers_catalogue_',initval.catalogue);
+        cat_outname_mat=strcat('Jacob Kerssemakers_catalogue_',initval.cataloguename,'_page',num2str(pg,'%03.0f'));
+        cat_outname_txt=strcat('Jacob Kerssemakers_catalogue_',initval.cataloguename);
         Np=1;
         start_page=pg;
         stop_page=pg;
@@ -114,7 +114,7 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
          IM_props_thisim=structAdapt(IM_props, placed_idx); 
          IM_field_thisim=structAdapt(IM_field, placed_idx); 
         
-        switch initval.block_choice
+        switch initval.artdesign.block_choice
             case 'tiles'
             outim=zeros(hiyb-loyb+1,hixb-loxb+1,3);
             outim(:,:,1)=outim(:,:,1)+IM_props_thisim.Red;
@@ -127,7 +127,7 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
             [hh_im,ww_im,dd]=size(load_im);
             
             %collect info to define caption field
-            if initval.annotate
+            if initval.artdesign.annotate
                 %build annotation
                 annot_text=buildAnnotation(imno,pgi,DB_props_thisim,IM_field_thisim,IM_props_thisim);  %build caption text                
                 paste_im= Build_CombiIm(annot_text,load_im,pixperlane,ww_canvas_lns,DB_props_thisim,IM_field_thisim,IM_props_thisim,initval);
@@ -215,7 +215,7 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
    
    %RIGHT side
     %write scalebar&legenda
-    if initval.add_scalebar
+    if initval.artdesign.add_scalebar
         scalebar=Make_scalebar(pixperlane,1,10,100,10);
         [rs,cs,~]=size(scalebar);   
         scalebarx= cc-4*pixperlane;;    
@@ -234,7 +234,7 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
     if showit
          figure(2);   imshow(totalim); axis equal
     end
-    switch initval.quality
+    switch initval.artdesign.quality
         case 'designrun',             
             saveas(gcf, [cat_outname_path cat_outname_mat, '.jpg'], 'jpg'); 
         case 'photoprint'

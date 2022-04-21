@@ -3,22 +3,21 @@ function A002_getCatalogue(initval, overwrite_Im_props)
 %Output is a strict list of names of pictures that need to be charted and
 %placed
 
-catname=initval.catalogue;
+catname=initval.cataloguename;
 
 %add fetch_entries hereo
 %% get detailed info from general database
 [catnumbers,catstrings]=xlsread(strcat(swap_path(initval.DB_inpath),'Jacob KerssemakersArtDatabase.xlsx'));
-[~, ~,entries]=fetch_entries_book_art(catnumbers,catstrings,catname);
+[~, ~,entries]=fetch_entries_book_art(catnumbers,catstrings,initval);
 
-%three options to get the names:
+%options to get the artwork names:
 
-switch initval.catalogue_type
+switch initval.collect.collector
     case 'type_Man',     [NameList,DirList,TypeList]=get_Manual(initval);          
     case 'type_All'  ,   [NameList,DirList,TypeList]=get_All(catname,entries,initval);  
     case 'type_General', [NameList,DirList,TypeList]=get_General(catname,entries,initval);
     case 'type_Book',    [NameList,DirList,TypeList,OtherLists]=get_Book(catname);  
-        %note that this one loads pre-collected entries!
-           
+        %note that this one loads pre-collected entries          
 end
 
 %shorten selection
@@ -159,10 +158,10 @@ dum=1;
                     (strcmp(entries.Type,'assembly')&(entries.Ranking>2))|...  
                     (strcmp(entries.Type,'tableau') &(entries.Ranking>2))|...
                     (strcmp(entries.Type,'sections')&(entries.Ranking>2)));
-             end                          
-             
-             NameList=entries.FileNames(row_candidates(1:cropit));
-             LN=length(NameList);
+             end   
+             %optional crop
+             LN=min([initval.shortset length(row_candidates)]);
+             NameList=entries.FileNames(row_candidates(1:LN));
              DirList=repmat([{initval.inpath}],LN,1);
              TypeList=repmat([{'A'}],LN,1);  %all art pics
  

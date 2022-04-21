@@ -6,9 +6,9 @@ function cat_outname_path=A010_FotoPrintMaker_RandomPicWalker(initval)
 %Out: this same list, with the coordinates and sizes were to place it
 %JacobKers, 2015/16.-----------------------------------
 dt = datestr(now, 'mmmm_dd_yyyy_HH_MM');
-reps=initval.reps;
+reps=initval.artdesign.reps;
 for vv=1:reps  %repeats to select the nicest one   
-    ArtDesign=initval.ArtDesign; 
+    ArtDesign=initval.artdesign; 
     close all 
     %collect the initial stock
     runsettings=[];
@@ -70,11 +70,11 @@ for vv=1:reps  %repeats to select the nicest one
         IM_field=workset.to_place.IM_field;
         IM_props=workset.to_place.IM_props;
         DB_props=workset.to_place.DB_props;    
-        switch initval.block_choice
+        switch initval.artdesign.block_choice
             case 'tiles'    ,enh='AsIs';
             case 'realpics' ,enh='MaxContrast';          
         end
-        switch initval.quality
+        switch initval.artdesign.quality
             case 'designrun',   hgt=70;   
             case 'photoprint', hgt=300;
         end            
@@ -86,7 +86,7 @@ for vv=1:reps  %repeats to select the nicest one
     diary off;
     
     %save the placelist for book use
-    savepath=strcat(initval.outpath, 'Catalogue_',initval.catalogue,'_made',dt,'\cat_mats\');
+    savepath=strcat(initval.outpath, 'Catalogue_',initval.cataloguename,'_made',dt,'\cat_mats\');
     if ~isfolder(savepath),mkdir(savepath); end    
     save([savepath 'PlacedPerPage.mat'],'PlacedPerPage');   
 end 

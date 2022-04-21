@@ -1,18 +1,4 @@
-function [Headers, colno,entries]=fetch_entries_book(catnumbers,catstrings, CatName);
-
-%depending on the book, works can be linked to different contexts..
-switch CatName
-    case 'Book_Default', 
-        context='context_code_default';
-        context_use='context_use_default';
-    case 'Book_Klad', 
-        context='context_code_default';
-        context_use='context_use_default';
-    case 'Book_All', 
-        context='context_code_all';
-        context_use='context_use_all';
-
-end
+function [Headers, colno,entries]=fetch_entries_book_art(catnumbers,catstrings, initval);
 
 %% collect info
 Headers=catstrings(1,:);
@@ -35,9 +21,19 @@ Headers=catstrings(1,:);
  colno.status=find(strcmp(Headers,'status')); %identify type column
  colno.length=find(strcmp(Headers,'length')); %identify type column
  colno.height=find(strcmp(Headers,'height')); %identify type column
- colno.context=find(strcmp(Headers,context)); %identify type column
- colno.context_use=find(strcmp(Headers,context_use)); %identify type column
  colno.easel=find(strcmp(Headers,'made with')); %identify type column
+ 
+%% Specific per work: 
+%specific overrides: depending on the book, works can be linked to different contexts.
+%this should be specified per work
+switch initval.collect.specify_context_per_work
+    case 'columns_All'
+        context_colname='context_code_all';
+        context_use_it_colname='context_use_all';
+end
+colno.context=find(strcmp(Headers,context_colname)); %identify type column
+colno.context_use=find(strcmp(Headers,context_use_it_colname)); %identify type column
+ 
  
 %Define some columns for selection
  entries.FileIndex=catnumbers(1:end,colno.index);
