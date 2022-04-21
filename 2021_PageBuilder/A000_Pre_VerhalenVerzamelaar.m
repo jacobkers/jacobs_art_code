@@ -22,8 +22,7 @@ function A000_Pre_VerhalenVerzamelaar(initval)
 %example, replace the letters 'imag'
 %6 optional: add context code to nice extra files in project dir
 
-if strcmp(initval.cataloguename, 'type_Book')
-
+if strcmp(initval.collect.collector, 'type_Book')
     CatName=initval.cataloguename;
 
     %% 1) links
@@ -131,7 +130,7 @@ if strcmp(initval.cataloguename, 'type_Book')
         end    
 
         %% find related non-artwork images, the 'extras'
-        infoX=get_extras_info(ctx,all_extras_entries_txt,all_extras_entries_num,CatName);
+        infoX=get_extras_info(ctx,all_extras_entries_txt,all_extras_entries_num,initval);
         %transfer properties for later use
         [Wx,~]=size(infoX.extras_titles);        
         for ix=1:Wx
@@ -357,24 +356,23 @@ for ii=1:LE
     easel_entries.path{ii,1}=allentries(idx,(strcmp(Headers,'dir')));
 end
 
-function infoX=get_extras_info(ctx,all_extras_entries_txt,all_extras_entries_num, CatName)
+function infoX=get_extras_info(ctx,all_extras_entries_txt,all_extras_entries_num, initval)
 %depending on the book, works can be linked to different contexts..
-switch CatName
-    case 'Book_Default', 
-        context='context_code_default';
-        context_use='context_use_default';
-    case 'Book_Klad', 
-        context='context_code_default';
-        context_use='context_use_default';
-    case 'Book_All', 
-        context='context_code_all';
-        context_use='context_use_all';
+
+%% Specific per work: 
+%specific overrides: depending on the book, works can be linked to different contexts.
+%this should be specified per work
+switch initval.collect.specify_context_per_work
+    case 'columns_All'
+        context_colname='context_code_all';
+        context_use_it_colname='context_use_all';
 end
+
 infoX.extras_titles=[];
 Headers=all_extras_entries_txt(1,:);
 allentries_txt=all_extras_entries_txt(2:end,:);
-contextlist=allentries_txt(1:end,find(strcmp(Headers,context)));
-contextuselist=allentries_txt(1:end,find(strcmp(Headers,context_use)));
+contextlist=allentries_txt(1:end,find(strcmp(Headers,context_colname)));
+contextuselist=allentries_txt(1:end,find(strcmp(Headers,context_use_it_colname)));
 ctx_idx=find(strcmp(contextlist,ctx));
 if ~isempty(ctx_idx)
     infoX.extras_titles=allentries_txt(ctx_idx,find(strcmp(Headers,'name')));
