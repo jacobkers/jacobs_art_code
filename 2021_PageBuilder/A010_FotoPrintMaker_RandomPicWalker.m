@@ -16,8 +16,10 @@ for vv=1:reps  %repeats to select the nicest one
                             'PageNos_num',{[]},...
                             'FigNos_num',{[]},...
                             'NameList',{[]});
-    
+    %Initialize the image set that is used to place images per page: 
     workset=worksetSetup(initval); 
+    
+
     pg=0;
     left_to_do=length(workset.stock.NameList);
     disp(['start']);

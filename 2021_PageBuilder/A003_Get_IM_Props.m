@@ -21,7 +21,7 @@ for imno=1:fils
     FileName=NameList{imno};         %Get file&dir
     DirName=swap_path(DirList{imno});
     DirName1=Check_enhanced_version(DirName,FileName, initval);
-    %Now, either re-load existing prperties or re-measure them for this
+    %Now, either re-load existing properties or re-measure them for this
     %catalogue:
     idx=find(strcmp(FileName,all_im_props.names));
     if isempty(idx) %not yet stored, proceed to loading 

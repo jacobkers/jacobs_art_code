@@ -11,6 +11,7 @@ function workset=worksetAdapt(workset,initval,ArtDesign,action,runsettings)
                 Lmax=min([L_st, L_pc]);  %how much to get from stock
                 hand_ix=(1:Lmax)';
                 stock_ix=(Lmax+1:L_st)';
+                %pick new hand and stock:
                 workset.hand=structAdapt_Nm_Im_Db(workset.stock,hand_ix);
                 workset.stock=structAdapt_Nm_Im_Db(workset.stock,stock_ix);
             end

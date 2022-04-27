@@ -252,6 +252,7 @@ if strcmp(initval.collect.collector, 'type_Book')
     end
 
     %% Third loop: make and save the placelists
+    %initialize the full image list
     NameList=[]; 
     DirList=[];
     TypeList=[];
@@ -518,20 +519,12 @@ for ii=1:LE
     no_veto=entries.Context_UseIt(ii);
     sold=strcmp(entries.Sold(ii),'y');
     mainother=char(entries.Type{ii});
-    switch BookName
-        case 'Book_Default' 
-            ranklimit=3;  %quality limit, note that use-it overrules that 
-            good_Q_or_sold=(rnki>=ranklimit)|sold;
-            matches(ii)=((this_section && good_Q_or_sold) && no_veto==1);
-        case 'Book_All' 
+    isbook=contains(BookName,'Book');
+    if isbook
             ranklimit=3;  %quality limit, note that use-it overrules that          
             good_Q_or_sold=(rnki>=ranklimit)| sold;
             matches(ii)=((this_section && good_Q_or_sold) && no_veto==1);
-        case 'Book_Klad'
-            ranklimit=3;  %quality limit, note that use-it overrules that  
-            good_Q_or_sold=(rnki>=ranklimit)| sold;
-            matches(ii)=(this_section && good_Q_or_sold&&no_veto==1);
-        case 'Book_Quick'
+    else
             ranklimit=3;  %quality limit, note that use-it overrules that  
             matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit)&&strcmp(mainother,'quicknotes'));
     end

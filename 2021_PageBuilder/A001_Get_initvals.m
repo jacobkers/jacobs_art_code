@@ -22,7 +22,8 @@ cd(cur_code_pth);
 initval.DB_inpath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 initval.inpath=[initval.DB_inpath 'DataBase_Works\']; 
 initval.inpath_enh=[initval.DB_inpath 'DataBase_Works_Enh\']; 
-initval.outpath=swap_path(['Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\' catname, '\']);
+initval.outpath_main=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
+initval.outpath= [initval.outpath_main, 'Output\', catname, '\'];
 if ~isfolder(initval.outpath), mkdir(initval.outpath); end
 
 
@@ -62,6 +63,7 @@ switch initval.style
         artdesign.reps=1;  %repeats to select the nicest one (say, 5)
         
         %% global page layout
+        artdesign.canvas='none';  %no canvas image
         artdesign.AspectRatioImage=1.66;   %A4: 1.4142, 'catalogue=1.66', foliant=2.1875; 
         artdesign.lanes_per_page=7+2; %'catalogue:7+2, foliant:6+2'
         artdesign.BackGroundColor=[255 255 255];  %white
@@ -94,9 +96,10 @@ switch initval.style
      case 'card'  
         artdesign.reps=1;  %repeats to select the nicest one (say, 5)
         
+        artdesign.canvas='canvas_Card_V0.1.0.tif';  %A4 simple canvas tiff image
         %% global page layout
         artdesign.AspectRatioImage=1.4142;   %A4: 1.4142, 'catalogue=1.66', foliant=2.1875; 
-        artdesign.lanes_per_page=6+2; %'catalogue:7+2, foliant:6+2'
+        artdesign.lanes_per_page=8+2; %'catalogue:7+2, foliant:6+2'
         artdesign.BackGroundColor=[255 255 255];  %white
         artdesign.startpos='BM';  %bottom middle
         artdesign.add_lines=0; 
