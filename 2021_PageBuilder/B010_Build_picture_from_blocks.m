@@ -1,4 +1,4 @@
-function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canvas_lns,ww_canvas_lns,placelist,DB_props,IM_field, IM_props,pixperlane,enhanceoption,initval) 
+function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,artdesign,hh_canvas_lns,ww_canvas_lns,placelist,DB_props,IM_field, IM_props,enhanceoption,initval) 
     %Build a picture based on picture list using only size&color info.
     %Since coordinates are in units of 'strip height', image is blown up
     %somehwat. Result is saved. JacobKers15  
@@ -46,37 +46,38 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
              %initval.block_choice='tiles';
              %initval.quality='designrun';
              initval.quality='photoprint';
-             pixperlane=300;
+             artdesign.pixperlane=300;
         end       
         %save all iputs, including possible overrules  
         cat_mat_save_path=strcat(cat_outname_path, '\cat_mats\');
          if ~isfolder(cat_mat_save_path),mkdir(cat_mat_save_path); end
         save([cat_mat_save_path cat_outname_mat],...
-                'dt','ArtDesign','hh_canvas_lns','ww_canvas_lns','placelist','DB_props',...
+                'dt','artdesign','hh_canvas_lns','ww_canvas_lns','placelist','DB_props',...
                 'IM_props','IM_field',...
-                'pixperlane','enhanceoption','initval');
+                'enhanceoption','initval');
 
 
         %% Set up the canvas
-        blowup=pixperlane;
-
+        blowup=artdesign.pixperlane;
+        hh_cv=round(blowup*hh_canvas_lns);
+        ww_cv=round(blowup*ww_canvas_lns);
         switch 1
-            case 1 %white canvas, no restrictions
-                canvas=ones(round(blowup*hh_canvas_lns),round(blowup*ww_canvas_lns),3)+1; 
+            case 1 %white canvas, no restrictions, add color
+                canvas=ones(hh_cv,ww_cv,3)+1; 
+                for CL=1:3,canvas(:,:,CL)=artdesign.BackGroundColor(CL); end
             case 2 %pre-patterned
+                canvas=load_and_tune_canvas(hh_cv,ww_cv,initval);
         end
 
-        %% add background color
-        for CL=1:3,canvas(:,:,CL)=ArtDesign.BackGroundColor(CL); end
 
         %% add  delineation
-        if ArtDesign.add_lines
+        if artdesign.add_lines
             line_halfwidth=max([1 round(blowup/500)]);   %linewidth 3pt
             line_halfwidth=1;   %linewidth 3pt
             for stripno=1:hh_canvas_lns-1;
                 %colorcode=(hh-0.5*stripno);
                 colorcode=hh_canvas_lns;
-                rowrange=pixperlane+(stripno-1)*pixperlane-line_halfwidth:pixperlane+(stripno-1)*pixperlane+line_halfwidth;  
+                rowrange=artdesign.pixperlane+(stripno-1)*artdesign.pixperlane-line_halfwidth:artdesign.pixperlane+(stripno-1)*artdesign.pixperlane+line_halfwidth;  
                 canvas(rowrange,:,1)=round(1*(colorcode/hh_canvas_lns));
                 canvas(rowrange,:,2)=round(1*(colorcode/hh_canvas_lns));
                 canvas(rowrange,:,3)=round(1*(colorcode/hh_canvas_lns));
@@ -138,7 +139,7 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
                 if initval.artdesign.annotate
                     %build annotation
                     annot_text=buildAnnotation(imno,pgi,DB_props_thisim,IM_field_thisim,IM_props_thisim);  %build caption text                
-                    paste_im= Build_CombiIm(annot_text,load_im,pixperlane,ww_canvas_lns,DB_props_thisim,IM_field_thisim,IM_props_thisim,initval);
+                    paste_im= Build_CombiIm(annot_text,load_im,artdesign.pixperlane,ww_canvas_lns,DB_props_thisim,IM_field_thisim,IM_props_thisim,initval);
                 else
                     paste_im=art_im;
                 end
@@ -189,31 +190,31 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
             [rr,cc,~]=size(totalim);   
             close all;
 
-            stories_text_and_color_label=Build_storycolors(IM_field,DB_props,IM_props, placed,ceil(pixperlane/7),initval);    
+            stories_text_and_color_label=Build_storycolors(IM_field,DB_props,IM_props, placed,ceil(artdesign.pixperlane/7),initval);    
             [rs,cs,~]=size(stories_text_and_color_label);   
 
             switch 3
                 case 1 %add color chapters bottom right
-                    labelx= ceil(cc-cs-0.5*pixperlane);    
-                    labely=ceil(rr-rs-0.75*pixperlane/2);
+                    labelx= ceil(cc-cs-0.5*artdesign.pixperlane);    
+                    labely=ceil(rr-rs-0.75*artdesign.pixperlane/2);
                 case 2
-                    labelx=round(0.5*pixperlane)  
-                    labely=ceil(0.75*pixperlane);
+                    labelx=round(0.5*artdesign.pixperlane)  
+                    labely=ceil(0.75*artdesign.pixperlane);
                 case 3
-                    labelx=ceil(0.1*pixperlane);  
-                    labely=ceil(rr-rs-0.5*pixperlane);       
+                    labelx=ceil(0.1*artdesign.pixperlane);  
+                    labely=ceil(rr-rs-0.5*artdesign.pixperlane);       
             end
             for pl=1:3
                 canvas(labely:labely+rs-1, labelx:labelx+cs-1,pl)=stories_text_and_color_label(:,:,pl);
             end
 
             %write pagelabel & places bottom left
-            L_fnt=ceil(pixperlane/10);
+            L_fnt=ceil(artdesign.pixperlane/10);
             Places_text=Build_places_text(DB_props,placed);
             pagelabel=['Jacob Kerssemakers ',initval.versionname,' - Blad ',num2str(pgi)];   
             fulltextlabel=[pagelabel , ' ', Places_text];    
-            labelposx=round(0.1*pixperlane);
-            labelposy=rr-3.5*pixperlane/4;
+            labelposx=round(0.1*artdesign.pixperlane);
+            labelposy=rr-3.5*artdesign.pixperlane/4;
             canvas = insertText(canvas,[labelposx, labelposy],...
                                    pagelabel,...
                'FontSize',L_fnt, 'BoxOpacity',0.0);
@@ -224,17 +225,17 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,ArtDesign,hh_canv
            %RIGHT side
             %write scalebar&legenda
             if initval.artdesign.add_scalebar
-                scalebar=Make_scalebar(pixperlane,1,10,100,10);
+                scalebar=Make_scalebar(artdesign.pixperlane,1,10,100,10);
                 [rs,cs,~]=size(scalebar);   
-                scalebarx= cc-4*pixperlane;;    
-                scalebary=rr-1*pixperlane/2;
+                scalebarx= cc-4*artdesign.pixperlane;;    
+                scalebary=rr-1*artdesign.pixperlane/2;
                 canvas(scalebary:scalebary+rs-1, scalebarx:scalebarx+cs-1,:)=repmat(scalebar,1,1,3);
-                canvas = insertText(canvas,[scalebarx, rr-3*pixperlane/4],...
+                canvas = insertText(canvas,[scalebarx, rr-3*artdesign.pixperlane/4],...
                                        '10 cm',...
-                   'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);   
+                   'FontSize',ceil(artdesign.pixperlane/6), 'BoxOpacity',0.0);   
                 canvas = insertText(canvas,[scalebarx+cs, scalebary],...
                                        '1m',...
-                   'FontSize',ceil(pixperlane/6), 'BoxOpacity',0.0);
+                   'FontSize',ceil(artdesign.pixperlane/6), 'BoxOpacity',0.0);
             end
            %% finalize and save
             totalim = uint8(round(canvas - 1));  

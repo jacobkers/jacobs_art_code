@@ -9,6 +9,7 @@ initval.usefilenamesinprint=1;
 initval.shortset=1E6;
 initval.buildpages=1;
 
+
 %% set how images are collected
 initval.collect=set_collecting_theme(initval);
 
@@ -58,10 +59,26 @@ end
 function artdesign=set_art_design(initval)
 %This function collects the 'rules for a certain design of my RandomWalks
 %These rules are written as text to the trial run version
+
+%% general art settings    
+artdesign.quality='photoprint'; %'photoprint' or 'designrun'
+artdesign.reps=1;  %repeats to select the nicest one (say, 5)
+switch artdesign.quality
+       case 'designrun',  artdesign.pixperlane=70;   
+       case 'photoprint', artdesign.pixperlane=300;
+end 
+
+%% image selection  rules         
+artdesign.Nmulti=1E4;      %multilane, of ~40
+artdesign.Npano=1E4;       %panos, of 302
+artdesign.Nfillers=1E4;    %small ones, of 206
+artdesign.MSkips=0;        %randomly 'decimated' designs; 0=full
+artdesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
+artdesign.FSkips=0;        %randomly 'decimated' designs; 0=full
+
+%% design-specific rules
 switch initval.style
-    case 'catalogue'  
-        artdesign.reps=1;  %repeats to select the nicest one (say, 5)
-        
+    case 'catalogue'   
         %% global page layout
         artdesign.canvas='none';  %no canvas image
         artdesign.AspectRatioImage=1.66;   %A4: 1.4142, 'catalogue=1.66', foliant=2.1875; 
@@ -72,17 +89,10 @@ switch initval.style
         artdesign.heights_framestrip=0.08; %spacing above and below images
         artdesign.block_choice='realpics'; %tiles or realpics     
         artdesign.quality='photoprint'; %'photoprint' or 'designrun'
-        
+       
         %% image selection and placement order:
         artdesign.place_order='AsIs'; %'AsIs', 'PMF', 'MPF, 'M=multi;P=pano; F=filler 
-        artdesign.handsize=75;    %80  good for ratio 2.4; 60 for 1.6
-        %setsize to work with per page. Larger means better packing but more spread          
-        artdesign.Nmulti=1E4;      %multilane, of ~40
-        artdesign.Npano=1E4;       %panos, of 302
-        artdesign.Nfillers=1E4;    %small ones, of 206
-        artdesign.MSkips=0;        %randomly 'decimated' designs; 0=full
-        artdesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
-        artdesign.FSkips=0;        %randomly 'decimated' designs; 0=full
+        artdesign.handsize=75;    %80  good for ratio 2.4; 60 for 1.6        
         
         %% parameters per image:       
         artdesign.annotate=1;
@@ -93,10 +103,9 @@ switch initval.style
 
         %% adapt for testing
         artdesign.handsize=min([initval.shortset-1 artdesign.handsize]);
-     case 'card'  
-        artdesign.reps=1;  %repeats to select the nicest one (say, 5)
-        
-        artdesign.canvas='canvas_Card_V0.1.0.tif';  %A4 simple canvas tiff image
+
+    case 'card'  
+        artdesign.canvas='canvas_Card_V0.1.1.tif';  %A4 simple canvas tiff image
         %% global page layout
         artdesign.AspectRatioImage=1.4142;   %A4: 1.4142, 'catalogue=1.66', foliant=2.1875; 
         artdesign.lanes_per_page=8+2; %'catalogue:7+2, foliant:6+2'
@@ -104,20 +113,12 @@ switch initval.style
         artdesign.startpos='BM';  %bottom middle
         artdesign.add_lines=0; 
         artdesign.heights_framestrip=0.08; %spacing above and below images
-        artdesign.block_choice='realpics'; %tiles or realpics     
-        artdesign.quality='photoprint'; %'photoprint' or 'designrun'
+        artdesign.block_choice='realpics'; %tiles or realpics
         
         %% image selection and placement order:
         artdesign.place_order='AsIs'; %'AsIs', 'PMF', 'MPF, 'M=multi;P=pano; F=filler 
         artdesign.handsize=75;    %80  good for ratio 2.4; 60 for 1.6
-        %setsize to work with per page. Larger means better packing but more spread          
-        artdesign.Nmulti=1E4;      %multilane, of ~40
-        artdesign.Npano=1E4;       %panos, of 302
-        artdesign.Nfillers=1E4;    %small ones, of 206
-        artdesign.MSkips=0;        %randomly 'decimated' designs; 0=full
-        artdesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
-        artdesign.FSkips=0;        %randomly 'decimated' designs; 0=full
-        
+         
         %% parameters per image:       
         artdesign.annotate=1;
         artdesign.add_scalebar=0;
@@ -128,5 +129,7 @@ switch initval.style
         %% adapt for testing
         artdesign.handsize=min([initval.shortset-1 artdesign.handsize]);
 end
+
+    
 
 

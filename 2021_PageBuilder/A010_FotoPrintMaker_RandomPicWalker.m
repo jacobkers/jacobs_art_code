@@ -7,6 +7,8 @@ function cat_outname_path=A010_FotoPrintMaker_RandomPicWalker(initval)
 %JacobKers, 2015/16.-----------------------------------
 dt = datestr(now, 'mmmm_dd_yyyy_HH_MM');
 reps=initval.artdesign.reps;
+    
+
 for vv=1:reps  %repeats to select the nicest one   
     ArtDesign=initval.artdesign; 
     close all 
@@ -76,13 +78,9 @@ for vv=1:reps  %repeats to select the nicest one
             case 'tiles'    ,enh='AsIs';
             case 'realpics' ,enh='MaxContrast';          
         end
-        switch initval.artdesign.quality
-            case 'designrun',   hgt=70;   
-            case 'photoprint', hgt=300;
-        end            
+           
         cat_outname_path=B010_Build_picture_from_blocks(dt,pg,...
-            ArtDesign,hh_canv_lns,ww_canv_lns,placelist,DB_props, IM_field, IM_props,...  
-            hgt,enh,initval);
+            ArtDesign,hh_canv_lns,ww_canv_lns,placelist,DB_props, IM_field, IM_props,enh,initval);
         end 
     end
     diary off;
