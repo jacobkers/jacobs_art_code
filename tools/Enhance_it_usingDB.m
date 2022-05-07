@@ -88,7 +88,7 @@ DuoTones=Get_tones(flatim);
 inkmin=min(DuoTones(:,1));
 inkmax=max(DuoTones(:,2));
 
-damper=0.8;
+damper=0.6;
 
 enhanceim=0*flatim;
 switch enhanceoption

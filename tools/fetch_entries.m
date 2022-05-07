@@ -57,9 +57,6 @@ Headers=catstrings(1,:);
  entries.Context_UseIt=catnumbers(1:end,colno.context_use);
  entries.Easel=catstrings(2:end,colno.easel);
  
-
- entries.TypesAvailable=unique(entries.Type);
- entries.Statustypes=unique(entries.Status);
  
  entries=orderfields(entries);
  
