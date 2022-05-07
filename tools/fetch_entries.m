@@ -2,15 +2,9 @@ function [Headers, colno,entries]=fetch_entries(catnumbers,catstrings, CatName);
 
 %depending on the book, works can be linked to different contexts..
 switch CatName
-    case 'Book_Default', 
-        context='context_code_Default';
-        context_use='context_use_Default';
-    case 'Book_Klad', 
-        context='context_code_Default';
-        context_use='context_use_Default';
     case 'Book_All', 
-        context='context_code_All';
-        context_use='context_use_All';
+        context='context_code_all';
+        context_use='context_use_all';
 
 end
 
@@ -26,7 +20,6 @@ Headers=catstrings(1,:);
  colno.ranked=find(strcmp(Headers,'ranking')); %identify type column
  colno.sold=find(strcmp(Headers,'sold')); %identify type column
  colno.owner=find(strcmp(Headers,'owner')); %identify type column
- colno.show=find(strcmp(Headers,'show')); %identify type column
  colno.where=find(strcmp(Headers,'where')); %identify type column
  colno.lanes=find(strcmp(Headers,'lanes')); %identify type column
  colno.price=find(strcmp(Headers,'price')); %identify type column
@@ -50,7 +43,6 @@ Headers=catstrings(1,:);
  entries.FileNames=catstrings(2:end,colno.filename);
  entries.Ranking=catnumbers(1:end,colno.ranked);
  entries.Sold=catstrings(2:end,colno.sold);
- entries.Show=catstrings(2:end,colno.show);
  entries.Owner=catstrings(2:end,colno.owner);
  entries.Where=catstrings(2:end,colno.where);
  entries.Lanes=catnumbers(1:end,colno.lanes);

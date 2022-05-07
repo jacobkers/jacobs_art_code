@@ -105,7 +105,7 @@ switch initval.style
         artdesign.handsize=min([initval.shortset-1 artdesign.handsize]);
 
     case 'card'  
-        artdesign.canvas='canvas_Card_V0.1.1.tif';  %A4 simple canvas tiff image
+        artdesign.canvas='canvas_Card_V0.1.2.tif';  %A4 simple canvas tiff image
         %% global page layout
         artdesign.AspectRatioImage=1.4142;   %A4: 1.4142, 'catalogue=1.66', foliant=2.1875; 
         artdesign.lanes_per_page=8+2; %'catalogue:7+2, foliant:6+2'
@@ -117,7 +117,7 @@ switch initval.style
         
         %% image selection and placement order:
         artdesign.place_order='AsIs'; %'AsIs', 'PMF', 'MPF, 'M=multi;P=pano; F=filler 
-        artdesign.handsize=75;    %80  good for ratio 2.4; 60 for 1.6
+        artdesign.handsize=60;    %80  good for ratio 2.4; 60 for 1.6
          
         %% parameters per image:       
         artdesign.annotate=1;

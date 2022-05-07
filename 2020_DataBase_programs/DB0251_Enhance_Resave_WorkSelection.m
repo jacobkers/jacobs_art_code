@@ -32,9 +32,9 @@ enhance_it=1;
 write_cat=1;
 close all;
 
-%sourcetype='Works';
+sourcetype='Works';
 %sourcetype='Examples';  %'Works'
-sourcetype='Manual';
+%sourcetype='Manual';
 InPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
 curpath=pwd; cd ..,cd('tools'); addpath(pwd); addpath(curpath);
 
@@ -65,7 +65,7 @@ sourcefile='Jacob KerssemakersArtDatabase.xlsx';
 [numdat,txtdat]=xlsread(strcat(InPath,sourcefile));
 
  [catnumbers,catstrings]=xlsread(strcat(InPath,sourcefile));
-  [~, ~,all_entries]=fetch_entries(catnumbers,catstrings,'Book_Default');
+  [~, ~,all_entries]=fetch_entries(catnumbers,catstrings,'Book_All');
  
 %two options to get the names:
 cur_code_pth=pwd; 
