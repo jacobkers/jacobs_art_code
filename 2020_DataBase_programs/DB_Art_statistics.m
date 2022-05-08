@@ -2,13 +2,13 @@ function DB_Art_statistics
 %Stub to do some art statistics
 
 close all; clc; clear all
-project_path=swap_path('Dropbox\JK Art_recent\2020_ArtDataBaseWebsite\');
+project_path=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';
 
-actions.get_production=0;
-actions.get_residencetime=0;
-actions.get_salestatistics=0;
-actions.stocknumbers=0;
+actions.get_production=1;
+actions.get_residencetime=1;
+actions.get_salestatistics=1;
+actions.stocknumbers=1;
 actions.stockvalue =1;
 
 [catnumbers,catstrings]=xlsread(strcat(project_path,sourcefile));
@@ -16,8 +16,8 @@ actions.stockvalue =1;
 
  %% production
  if actions.get_production;
-     hx=1980:2020;
-     labels=entries.TypesAvailable;
+     hx=1980:2022;
+     labels=unique(entries.Type);
      excludelabels=[{'Theme'}, {'representation'}, {'photo'}];
      legenda=[]; counter=0;
      %1) per type
@@ -45,8 +45,10 @@ actions.stockvalue =1;
 
 
      all_hist=hist(years,hx);
+     figure(1);
      bar(hx(2:end),entryhist(2:end,:),'stacked');  hold on;
      plot(hx(2:end),all_hist(2:end),'r-');
+     title('production');
      xlabel('jaar');
      ylabel('aantal');
      legend([legenda 'all']);
@@ -58,7 +60,7 @@ actions.stockvalue =1;
  
  %% Sale chance
  if actions.get_salestatistics
-     labels=entries.TypesAvailable;
+     labels=unique(entries.Type);
      excludelabels=[{'Theme'}, {'representation'}, {'photo'}, {'quicknotes'}, {'science_thesis'}];
      legenda=[]; counter=0;
      %1) general 
@@ -99,10 +101,11 @@ actions.stockvalue =1;
       [~,sortit]=sort(salesort,'descend');
      salepercentage=salepercentage(sortit,sortit);
      legenda=legenda(sortit);
-     
+     figure(2);
      bar((1:label_ii),salepercentage, 'stacked'); hold on;
      plot((1:label_ii),(1:label_ii)*0+Avsalechance, 'r-')
      ylabel('verkoopkans');
+     title('verkoopkans');
      %legend([legenda ,{'gemiddeld'}]);
      legend([legenda, {'al het verkoopbare'}]);
  end
@@ -113,9 +116,10 @@ actions.stockvalue =1;
      Hometime=Hometime(sel);
      yrs=1:10;
      HistSales=hist(Hometime, yrs);
-     figure;
+     figure(3);
      subplot(2,1,1);
      bar(yrs,HistSales/sum(HistSales)*100); hold on;
+     title('doorloop');
     ylabel('percentage van verkopen');
     xlabel('jaren op voorraad');
     subplot(2,1,2);
@@ -140,15 +144,17 @@ actions.stockvalue =1;
  
     %Stocks 
     if actions.stocknumbers
-     LS=length(entries.Statustypes);
+     Statustypes= unique(entries.Status); 
+     LS=length(Statustypes);
      clr=[{'k'},{'b'},{'r'},{'m'},{'g'}];
+     amount=[];
      for ii=1:LS;
-        thisstatus=entries.Statustypes{ii};       
+        thisstatus=Statustypes{ii};       
         status_idx=find(strcmp(entries.Status,thisstatus));
         amount(ii)=length(status_idx);
      end
      [amount,sortit]=sort(amount,'descend');
-     legenda=entries.Statustypes(sortit);
+     legenda=Statustypes(sortit);
       for ii=1:LS;
         bar(ii,amount(ii),clr{ii}); hold on;
       end
