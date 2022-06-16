@@ -1,4 +1,4 @@
-function BatchPadderAndSaver;
+function BatchPadderAndSaver
 % 'Use this section for a Quicksheet'
 %------------------------------------------------------------------
     %This functionperforms an user-chosen action on a directory of files
@@ -6,8 +6,8 @@ function BatchPadderAndSaver;
 % 'End of Quicksheet section'
 
 ActionName='Padded';
-inp=uigetdir('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\'); inp=[inp '\']; 
-%inp='C:\Users\jkerssemakers\Dropbox\JK Art_recent\2021_ArtDataBaseWebsite\DataBase_New2Upload\to pad\';
+%inp=uigetdir('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\'); inp=[inp '\']; 
+inp='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_New2Upload\to_pad\';
 
 otp=strcat(inp,ActionName,'\');
 codepth=pwd;

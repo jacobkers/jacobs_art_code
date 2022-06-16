@@ -65,14 +65,16 @@ DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});  %just a hack
 DB_fullstats = analyze_DB(DB_props);
     
 
-%% first, we run a 'diagnosis' run to get the numbers, then the actual text-building is done
+%% first, we run a 'diagnosis' run to get statistics, then the actual text-building is done
 for run_no=1:2
 switch run_no
     case 1, run_diary =0;
     case 2, run_diary =1;
-end
+end   
+if run_diary 
+    %set_up_Latex(catalogus_name, drukdatum, bookdir, initval);
+    %function %set_up_Latex(catalogus_name, drukdatum, bookdir, initval)
     %%starting formats Latex
-if run_diary    
     diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
     disp('\documentclass[oneside]{book}');
     disp('\usepackage[utf8]{inputenc}');
@@ -111,10 +113,12 @@ end
 
 
 %% 2) walk the themes
+% per chapter and per section, we may list a context intro, 
+%the anecdotical stories for art and extras, then references (page and fig
+%no) for artwork, locations, easels
 stats_story_counter=0;
 stats_box_counter=0;
 stats_loc_counter=0;
-stats_ext_counter=0;
 
 [~,L_Chapt]=size(Chapters);
 for ch_i=1:L_Chapt
@@ -131,7 +135,7 @@ for ch_i=1:L_Chapt
             display_filetext_lines(ctxstorysource);           
             disp('\\');
             disp('\\');
-            %%here, one should add statistics if the chapter is
+            %%add statistics to this specific section
             if strcmp(this_section, '\section{Getallen}' )
                 display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats,catalogus_name);                
             end
@@ -154,17 +158,10 @@ for ch_i=1:L_Chapt
                 thisartwork=Chapters(ch_i).Sections(sc_i).boxtext_names{jj};
                 box_artline=make_single_art_line(thisartwork,thistheme,PlacedPerPage,DB_props);               
                 box_text_name=char(Chapters(ch_i).Sections(sc_i).boxtext_names{jj});
-                if strcmp(box_text_name, '2018_11_12 T1610 Iceland Vestmannaeyar.txt')
-                    dum=1;
-                end
                 box_text_dir=char(Chapters(ch_i).Sections(sc_i).boxtext_paths{jj});
                 box_text_title=char(Chapters(ch_i).Sections(sc_i).boxtext_titles{jj});                
                 boxstorysource=swap_path([box_text_dir, '\',box_text_name]);                          
-                %box_text_content=textread(swap_path([box_text_dir, '\',box_text_name]), '%s', 'delimiter', '\n','whitespace', '');                        
                 if run_diary
-                    %the printing of the text, in a frame:
-                    %disp('\begin{samepage}');
-                    %disp('\begin{mdframed}[style=MyFrame]');
                     disp('\begin{small}');
                     disp(['\textbf{' box_text_title '}']);
                     rule_cm=num2str(12-(round(0.21*length(box_text_title))));
@@ -177,8 +174,6 @@ for ch_i=1:L_Chapt
                     disp('\\');
                     disp('\\');
                     disp('\end{small}');
-                    
-                    %disp('\end{mdframed}');
                 end
              end
         end 

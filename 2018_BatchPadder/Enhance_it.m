@@ -49,7 +49,7 @@ switch enhanceoption
     case 'WhiteEdges';
         for jj=1:dd  
             %1 lift image until edge is bright
-            whitelimit=0.99;
+            whitelimit=0.995;
             plane=255*(outim(:,:,jj)-colormin)/(colormax-colormin);  
             edge_value=Get_edge_color(plane,whitelimit);
             enhanceim(:,:,jj)=plane-edge_value+255;
