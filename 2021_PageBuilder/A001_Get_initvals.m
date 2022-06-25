@@ -105,7 +105,7 @@ switch initval.style
         artdesign.handsize=min([initval.shortset-1 artdesign.handsize]);
 
     case 'card'  
-        artdesign.canvas='canvas_Card_V0.1.2.tif';  %A4 simple canvas tiff image
+        artdesign.canvas='none' %'canvas_Card_V0.1.2.tif';  %A4 simple canvas tiff image
         %% global page layout
         artdesign.AspectRatioImage=1.4142;   %A4: 1.4142, 'catalogue=1.66', foliant=2.1875; 
         artdesign.lanes_per_page=8+2; %'catalogue:7+2, foliant:6+2'

@@ -33,6 +33,27 @@ checklist voor V0.0.nxt:
 -check naambar onderaan?
 -schutblad?
 
+16-6-22 recent commits:
+-----------------------------------------------------------------------
+* 8e98d33 (DB work plus re-starting 'Card' project, Thu Jun 16 15:03:34 2022 +0200)
+* 314c562 (update art statistics, Sun May 8 23:26:40 2022 +0200)
+* b13dc43 (tune enhancer, Sun May 8 00:17:21 2022 +0200)
+* f0d1d22 (small updates everywhere, Sat May 7 23:58:44 2022 +0200)
+* 3eebce6 (pre-made block zones starts to work, but slow, Wed May 4 22:58:42 2022 +0200)
+* 5741e03 (preparing use of canvas, on Scillonian III, Wed Apr 27 14:46:00 2022 +0200)
+* bed4286 (setting up 'Book_Card'', Thu Apr 21 18:04:50 2022 +0200)
+* 0e62560 (putting all settings under initval, works for 'Klad', Thu Apr 21 17:42:59 2022 +0200)
+* 0a1424e (collecting and simplifying initval and ArtDesign (2), Wed Apr 20 18:39:51 2022 +0200)
+* 95efe08 (collecting and simplifying initval and ArtDesign (1), Wed Apr 20 18:31:13 2022 +0200)
+* 8ed8670 (small adaptations layout - run V5_2, Thu Apr 14 14:00:27 2022 +0200)
+* 193721f (boxes new edits splits, Thu Apr 14 13:27:35 2022 +0200)
+* 22b17d7 (new stories added, Thu Apr 14 13:15:29 2022 +0200)
+* bb185c4 (Cat V0.0.5_V1 runs ok, Thu Apr 7 17:20:38 2022 +0200)
+* 4f1fda9 (removed 'show' column from excel, adapted code, runs ok, Thu Apr 7 16:17:31 2022 +0200)
+* 46e215c (new text split done, Thu Apr 7 16:02:46 2022 +0200)
+* d62ad6c (Box/Context Word-to-txt transfer step after full re-edit rounds, Thu Apr 7 15:54:37 2022 +0200)
+* fd0602f (expanding how-to-notes, Thu Apr 7 15:47:08 2022 +0200)
+* a5eec38 (11-3-2022 revisit -how-to do it text -test full-run, Fri Mar 11 21:42:59 2022 +0100)
 
 1-4-22 correcties boxtexten (in Word) tot p20
 

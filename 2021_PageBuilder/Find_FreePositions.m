@@ -42,14 +42,17 @@ function all_ok_positions=Find_FreePositions(random_XX,random_YY,placelist,Im_fi
     all_ok_positions=all_ok_positions&ok_edges;
     
     %% 3 forbid by checking a pre-made image for forbidden zones
+    blockzone_im=canvas_hard | canvas_soft ;
+    if ~isempty(blockzone_im)
     %not counting for a long image 
     if this_striplength <(canvas_w/2.5)
         random_XX_realpix=random_XX*pixperlane;
         random_YY_realpix=random_YY*pixperlane;
-        blockzone_im=canvas_hard | canvas_soft ;
+        
         thisim=ones(round(pixperlane*this_lanes_to_cover), round(pixperlane*this_striplength)); 
         forbidden_im=get_forbidden_areas(blockzone_im,thisim);
         ok_canvas=get_okayXY_from_areas(random_XX_realpix,random_YY_realpix,forbidden_im);    
         all_ok_positions=all_ok_positions & ok_canvas;  %these are all positions based on space
+    end
     end
     dum=1;

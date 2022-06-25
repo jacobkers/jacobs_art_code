@@ -13,8 +13,8 @@ function A100_Post_VerhalenVerzamelaar_Latex(last_saved_path,initval)
 
 %it outputs a raw order of images
 %with name & location and type (A,L,X)
-catalogus_name='Catalogus 0.0.5';
-drukdatum='\date{April 2022}';
+catalogus_name=initval.versionname;
+drukdatum='\date{June 2022}';
 showit=1;
 max_page=10E6;  %to cut last partial page; be sure it is only filled with 'art' types
 
@@ -72,43 +72,8 @@ switch run_no
     case 2, run_diary =1;
 end   
 if run_diary 
-    %set_up_Latex(catalogus_name, drukdatum, bookdir, initval);
-    %function %set_up_Latex(catalogus_name, drukdatum, bookdir, initval)
-    %%starting formats Latex
-    diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
-    disp('\documentclass[oneside]{book}');
-    disp('\usepackage[utf8]{inputenc}');
-    disp('\usepackage[framemethod=TikZ]{mdframed}');
-    %disp('\usepackage{lscape}');
-    %disp('\usepackage{multicol}');
-    disp('\setlength{\columnsep}{1cm}');
-    disp(['\title{\Huge ',catalogus_name,'}']);
-    disp('\author{\Large Jacob Kerssemakers }');
-    disp(drukdatum);
-    disp('\renewcommand*\contentsname{Inhoud}');
-    disp('\renewcommand*\chaptername{Hoofdstuk}');
-    disp('\usepackage{natbib}');
-    disp('\usepackage{graphicx}');
-    disp('\usepackage{babel}');
-    %disp('\setdefaultlanguage{dutch}');
-    disp('\begin{document}');
-    %disp('\begin{landscape}');
-    disp('\maketitle');
-    disp('\tableofcontents');
-    %disp('\newpage');
-    disp('\renewcommand*\chaptername{Hoofdstuk}');
-    disp('');
-    disp('\mdfdefinestyle{MyFrame}{%');
-    disp('linecolor=black,');   
-    disp('outerlinewidth=0.25pt,');
-    disp('roundcorner=5pt,');
-    disp('innertopmargin=\baselineskip,');
-    disp('innerbottommargin=\baselineskip,');
-    disp('innerrightmargin=10pt,');
-    disp(' innerleftmargin=10pt,');   
-    %disp('backgroundcolor=gray!50!white}');    
-    disp('backgroundcolor=white}');
-    %disp('\begin{multicols}{2}');
+    set_up_Latex(catalogus_name, drukdatum, bookdir, initval);
+    
 end
 
 
@@ -557,4 +522,77 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     
     
     
-    dum =1
+  function set_up_Latex(catalogus_name, drukdatum, bookdir, initval)
+    %%starting formats Latex
+    switch initval.style
+        case 'catalogue' 
+            diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
+            disp('\documentclass[oneside]{book}');
+            disp('\usepackage[utf8]{inputenc}');
+            disp('\usepackage[framemethod=TikZ]{mdframed}');
+            %disp('\usepackage{lscape}');
+            %disp('\usepackage{multicol}');
+            disp('\setlength{\columnsep}{1cm}');
+            disp(['\title{\Huge ',catalogus_name,'}']);
+            disp('\author{\Large Jacob Kerssemakers }');
+            disp(drukdatum);
+            disp('\renewcommand*\contentsname{Inhoud}');
+            disp('\renewcommand*\chaptername{Hoofdstuk}');
+            disp('\usepackage{natbib}');
+            disp('\usepackage{graphicx}');
+            disp('\usepackage{babel}');
+            %disp('\setdefaultlanguage{dutch}');
+            disp('\begin{document}');
+            %disp('\begin{landscape}');
+            disp('\maketitle');
+            disp('\tableofcontents');
+            %disp('\newpage');
+            disp('\renewcommand*\chaptername{Hoofdstuk}');
+            disp('');
+            disp('\mdfdefinestyle{MyFrame}{%');
+            disp('linecolor=black,');   
+            disp('outerlinewidth=0.25pt,');
+            disp('roundcorner=5pt,');
+            disp('innertopmargin=\baselineskip,');
+            disp('innerbottommargin=\baselineskip,');
+            disp('innerrightmargin=10pt,');
+            disp(' innerleftmargin=10pt,');   
+            %disp('backgroundcolor=gray!50!white}');    
+            disp('backgroundcolor=white}');
+            %disp('\begin{multicols}{2}');
+        case 'card'
+                        diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
+            disp('\documentclass[oneside]{book}');
+            disp('\usepackage[utf8]{inputenc}');
+            disp('\usepackage[framemethod=TikZ]{mdframed}');
+            %disp('\usepackage{lscape}');
+            %disp('\usepackage{multicol}');
+            disp('\setlength{\columnsep}{1cm}');
+            disp(['\title{\Huge ',catalogus_name,'}']);
+            disp('\author{\Large Jacob Kerssemakers }');
+            disp(drukdatum);
+            disp('\renewcommand*\contentsname{Inhoud}');
+            disp('\renewcommand*\chaptername{Hoofdstuk}');
+            disp('\usepackage{natbib}');
+            disp('\usepackage{graphicx}');
+            disp('\usepackage{babel}');
+            %disp('\setdefaultlanguage{dutch}');
+            disp('\begin{document}');
+            %disp('\begin{landscape}');
+            disp('\maketitle');
+            disp('\tableofcontents');
+            %disp('\newpage');
+            disp('\renewcommand*\chaptername{Hoofdstuk}');
+            disp('');
+            disp('\mdfdefinestyle{MyFrame}{%');
+            disp('linecolor=black,');   
+            disp('outerlinewidth=0.25pt,');
+            disp('roundcorner=5pt,');
+            disp('innertopmargin=\baselineskip,');
+            disp('innerbottommargin=\baselineskip,');
+            disp('innerrightmargin=10pt,');
+            disp(' innerleftmargin=10pt,');   
+            %disp('backgroundcolor=gray!50!white}');    
+            disp('backgroundcolor=white}');
+            %disp('\begin{multicols}{2}');
+    end

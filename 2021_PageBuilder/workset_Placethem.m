@@ -16,7 +16,6 @@ for jj=1:N_to_tryplacing;
         %we try at max three routes
         for try_i=1:1
             if ~placing_succes
-                
                 [RX,RY]=BuildRandomWalk(IM_field,DB_props,hh_canvas_lns,ww_canvas_lns,jj,artdesign.startpos);
                 allok=Find_FreePositions(RX,RY,placelist,IM_field,DB_props,jj,hh_canvas_lns,ww_canvas_lns,canvas_hard,canvas_soft,artdesign.pixperlane);
                 firstok=min(find(allok==1)); %place that fits
@@ -44,21 +43,24 @@ end
 
 function LX=set_shiftline(place_x,ww_canvas_lns)
 %leftshift or rightshift, 100 per unit width
-if place_x < ww_canvas_lns/4 
-    shift_to_x=0; 
-end  
-if (place_x >= ww_canvas_lns/4)&&(place_x < ww_canvas_lns/2)
-    shift_to_x=ww_canvas_lns/2; 
+layout_option='all_centershift';
+switch layout_option
+    case 'all_centershift'
+       shift_to_x=ww_canvas_lns/2;;   
+    case 'all_leftshift'
+       shift_to_x=0;  
+    case 'sections'
+        if place_x < ww_canvas_lns/4 
+            shift_to_x=0; 
+        end  
+        if (place_x >= ww_canvas_lns/4)&&(place_x < ww_canvas_lns/2)
+            shift_to_x=ww_canvas_lns/2; 
+        end
+        if (place_x >= ww_canvas_lns/2)&&(place_x < 3*ww_canvas_lns/4)
+            shift_to_x=ww_canvas_lns/2; 
+        end
+        if place_x >= 3*ww_canvas_lns/4 
+            shift_to_x=ww_canvas_lns; 
+        end 
 end
-if (place_x >= ww_canvas_lns/2)&&(place_x < 3*ww_canvas_lns/4)
-    shift_to_x=ww_canvas_lns/2; 
-end
-if place_x >= 3*ww_canvas_lns/4 
-    shift_to_x=ww_canvas_lns; 
-end 
 LX=(linspace(place_x, shift_to_x,100*abs(place_x-shift_to_x)))';
-
-
-         
-         
-         

@@ -1,11 +1,12 @@
-function ok_sel=get_forbiddenXY_from_areas(random_XX_realpix,random_YY_realpix,forbidden_im)
+function ok_sel=get_okayXY_from_areas(random_XX_realpix,random_YY_realpix,forbidden_im)
 %coordinates in, work in image
 if nargin<1
         %build an forbidden_im:
     nme='canvas_Card_V0.1.0.tif';
     pth='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\';
     im1_3D=imread([pth nme]);
-    im1_2D=sum(im1_3D,3);     
+    im1_2D=sum(im1_3D,3); 
+    [rr,cc]=size(im1_2D);
     %find(canvas_norm>0&canvas_norm<0.5);    
     block_im=1.0*(im1_2D<max(im1_2D(:)));  %all borders
     %im1=1.0*(im1_2D<0.5*max(im1_2D(:)));  %hard borders
@@ -18,7 +19,7 @@ if nargin<1
     random_XX_realpix=cc/2+pixperlane/10*cumsum(randn(100000,1));
     random_YY_realpix=rr/2+pixperlane/10*cumsum(randn(100000,1)); 
 end
-    ok_sel=0*random_XX_realpix+1;
+    ok_sel=1*random_XX_realpix+1;
     [rr,cc]=size(forbidden_im);
     %crop it:
     sel_inside_edges=find((random_XX_realpix>1&random_XX_realpix<cc)&(random_YY_realpix>1&random_YY_realpix<rr));    
@@ -32,7 +33,7 @@ end
     to_block=sel_inside_edges(sub_sel);
     ok_sel(to_block)=0;
 
-if  0% nargin<1
+if   nargin<1
     close all;
     imshow(forbidden_im); hold on;
     plot(random_XX_realpix(to_block),random_YY_realpix(to_block), 'ro-');

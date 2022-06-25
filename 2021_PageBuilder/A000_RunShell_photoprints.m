@@ -7,11 +7,11 @@ switch 3
         themename='catalogue';
     case 2
         catname='Book_All';  %first book!
-        versionname='Catalogus 0.0.test';
+        versionname='Catalogus 0.0.6';
         themename='catalogue';
     case 3
         catname='Book_Card';  %quick check
-        versionname='Card Vxxxxx';
+        versionname='Catalogus Card 0.1.0';
         themename='card';
     case 4
         catname='Zutphen'; %

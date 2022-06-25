@@ -24,4 +24,4 @@ function workset=worksetAdapt(workset,initval,ArtDesign,action,runsettings)
              workset.placed=structAdapt_Nm_Im_Db(workset.to_place,runsettings.placed);
              workset.not_placed=structAdapt_Nm_Im_Db(workset.to_place,runsettings.not_placed);
      end
-    
+    dum=1;
