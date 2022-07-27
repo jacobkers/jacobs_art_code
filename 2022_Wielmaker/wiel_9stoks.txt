@@ -1,0 +1,23 @@
+rim: 10
+N_stok: 9
+L_stok: 600
+omtrek: 5400
+R0: 859.44
+diameter: 1718.9
+tussenruimte: 20
+zijruimte: 50
+zoom_buisjes: 50
+zoom_bovenonder: 15
+snijplan_lengtes_mm: [588 1105 1489 1693 1489 1105 588]
+snijplan_hoogtes_mm: [159 239 290 308 290 239 159]
+
+
+snijplan_lengte_hoogte_mm =
+
+588         159
+1105        239
+1489        290
+1693        308
+1489        290
+1105        239
+588        159
