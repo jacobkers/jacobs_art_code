@@ -1,0 +1,21 @@
+                   rim: 10
+                 N_stok: 8
+                 L_stok: 600
+                 omtrek: 4800
+                     R0: 763.94
+               diameter: 1527.9
+           tussenruimte: 20
+              zijruimte: 50
+           zoom_buisjes: 50
+        zoom_bovenonder: 15
+    snijplan_lengtes_mm: [298 849 1270 1499 1270 849 298]
+    snijplan_hoogtes_mm: [124 221 285 308 285 221 124]
+snijplan
+	lengte      hoogte_mm =
+         298         124
+         849         221
+        1270         285
+        1499         308
+        1270         285
+         849         221
+         298         124
