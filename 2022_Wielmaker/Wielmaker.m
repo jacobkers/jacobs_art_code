@@ -1,0 +1,267 @@
+function Wielmaker
+%functie om cirkel-lijst uit te rekenen
+%Jacob Kers 2022
+clc;
+close all;
+format short g
+%wiel:
+wiel.rim=10; %mm
+wiel.N_stok=8;
+wiel.L_stok=600;  %mm
+wiel.omtrek=wiel.N_stok*wiel.L_stok;
+wiel.R0=wiel.omtrek/2/pi;
+wiel.diameter=2*wiel.R0;
+%doek:
+doek.tussenruimte=20;
+doek.zijruimte=50;
+doek.zoom_buisjes=50;
+doek.zoom_bovenonder=15;
+%metselkoord:
+koord_doek.lus_eenvinger=70;
+koord_doek.lus_tweevingers=110;
+koord_doek.stopknoop=20;  %plus vrij eindje
+koord_doek.omslagverlies_klassiek=25+wiel.rim;  %buitenom
+
+%2 mm zwart spankoord:
+koord_wiel.lus_eenvinger=70;
+koord_wiel.lus_tweevingers=110;
+koord_wiel.stopknoop=20;
+koord_wiel.centrummarge=150;  %diameter van 'velg'
+%spanners:
+spanners.modus='spin-klassiek';
+spanners.modus='bungee-direct';
+spanners.spin_L=680;
+spanners.spin_L_gerekt=760;
+spanners.bungee_direkt_haak=15;  % mm naar binnen
+spanners.bungee_direkt_rek=20;  % percentage oprekken
+spanners.bungee_direkt_TW_connect=20;  % verbinding verlies
+
+N_full_blokslots=((wiel.N_stok/4)*2)-1;  %N=mid+top
+doek.N_stroken=(N_full_blokslots)*2+1;
+
+anglepersstrook=360/wiel.N_stok/2;
+radsperstrook=anglepersstrook*pi/180;
+
+if strcmp(spanners.modus, 'bungee-direct')
+    R0_eff=wiel.R0-spanners.bungee_direkt_haak;  %doek correctie
+else
+    R0_eff=wiel.R0;
+end
+
+
+hoogte(1)=wiel.R0*sin(radsperstrook/2);
+lengte(1)=2*wiel.R0*cos(radsperstrook/2);
+for ii=1:N_full_blokslots
+    hoogte(ii+1)=R0_eff*sin(radsperstrook/2+ii*radsperstrook);
+    lengte(ii+1)=2*R0_eff*cos(radsperstrook/2+ii*radsperstrook);
+end
+
+stroken_ruimte_H=([fliplr(diff(hoogte)) 2*hoogte(1) diff(hoogte)]');
+stroken_gestikt_H=stroken_ruimte_H-doek.tussenruimte;
+stroken_te_snijden_H=stroken_gestikt_H+2*doek.zoom_bovenonder;
+
+stroken_ruimte_L=([fliplr((lengte))  lengte(2:end)]');
+stroken_gestikt_L=stroken_ruimte_L-2*doek.zijruimte;  %vanaf bovenblok
+stroken_te_snijden_L=stroken_gestikt_L+2*doek.zoom_buisjes;
+
+
+%% bouw beeld
+%ring
+rr=round(2*wiel.R0*1.2);
+template_im=zeros(rr,rr)+1;
+[XX,YY]=meshgrid(1:rr, 1:rr);
+RR=((XX-rr/2).^2+((YY-rr/2).^2)).^0.5;
+sel=find((RR<wiel.R0+wiel.rim/2) & (RR>wiel.R0-wiel.rim/2));
+template_im(sel)=0;
+figure;
+pcolor(template_im); colormap bone; shading flat; axis equal; axis tight
+hold on;
+title([spanners.modus, '; ' num2str(wiel.N_stok), ' stokken']);
+
+%buisjes
+a0=0;
+for ix=1:wiel.N_stok
+    busje.ai(ix)=a0+(ix-1)*radsperstrook*2;
+    busje.x(ix)=rr/2+wiel.R0*cos(busje.ai(ix));
+    busje.y(ix)=rr/2+wiel.R0*sin(busje.ai(ix));
+    plot(busje.x,busje.y, 'ksq', 'MarkerSize', 4, 'MarkerFaceColor', 'y');
+end
+
+%blokjes
+a0=radsperstrook/2;
+for ix=1:2*wiel.N_stok
+    blokjes.ai(ix)=a0+(ix-1)*radsperstrook;
+    blokjes.x(ix)=wiel.R0*cos(blokjes.ai(ix));
+    blokjes.y(ix)=wiel.R0*sin(blokjes.ai(ix));
+    plot(rr/2+blokjes.x,rr/2+blokjes.y, 'ko', 'MarkerSize', 5,'MarkerFaceColor', 'w');
+end
+
+%voorspanners
+
+koord_wiel.werkstraal=wiel.R0-koord_wiel.centrummarge/2;
+for ix=1:2*wiel.N_stok
+    x0=rr/2+blokjes.x(ix);
+    y0=rr/2+blokjes.y(ix);
+    ai_mid_i=busje.ai(ceil(ix/2))+radsperstrook;
+    x1=rr/2+(wiel.R0-koord_wiel.werkstraal)*cos(ai_mid_i);
+    y1=rr/2+(wiel.R0-koord_wiel.werkstraal)*sin(ai_mid_i);    
+    koord_wiel.werklengte=2*((x1-x0)^2+(y1-y0)^2)^0.5;
+    plot([x0 x1],[y0 y1], 'k--', 'LineWidth', 1);
+end
+
+knoopextra=koord_wiel.lus_tweevingers+koord_wiel.stopknoop;
+koord_wiel.kniplengte=koord_wiel.werklengte+2*(knoopextra);
+
+%midstrook:
+strook_i=1;
+x_R=rr/2+lengte(1)/2-doek.zijruimte;
+x_L=rr/2-lengte(1)/2+doek.zijruimte;
+y_T=rr/2+hoogte(1)-doek.tussenruimte/2;
+y_B=rr/2-hoogte(1)+doek.tussenruimte/2;
+plot_rectangle(x_R, x_L, y_T,y_B);
+LTRB=[x_L y_T x_R y_B]-rr/2;
+
+koordlengtes=zeros(doek.N_stroken,1);
+mid_i=round((doek.N_stroken-1)/2)+1;
+koordlengtes(mid_i)=calc_koordlengte(strook_i,LTRB, wiel, blokjes, koord_doek, spanners, rr,spanners.modus);
+
+
+
+%hoekpunten stroken boven-onder
+for strook_i=2:N_full_blokslots+1
+    x_R=rr/2+lengte(strook_i)/2-doek.zijruimte;
+    x_L=rr/2-lengte(strook_i)/2+doek.zijruimte;
+    %boven
+    y_T1=rr/2+(hoogte(strook_i)-doek.tussenruimte/2);
+    y_B1=rr/2+(hoogte(strook_i-1)+doek.tussenruimte/2);
+    %onder
+    y_T2=rr/2-(hoogte(strook_i)-doek.tussenruimte/2);
+    y_B2=rr/2-(hoogte(strook_i-1)+doek.tussenruimte/2);
+      
+    plot_rectangle(x_R, x_L, y_T1,y_B1);
+    plot_rectangle(x_R, x_L, y_T2,y_B2);
+    
+    LTRB1=[x_L y_T1 x_R y_B1]-rr/2;
+    LTRB2=[x_L y_T2 x_R y_B2]-rr/2;
+    
+    koordlengtes(mid_i+strook_i-1)=calc_koordlengte(strook_i,LTRB1, wiel, blokjes, koord_doek, spanners,rr,spanners.modus); 
+    koordlengtes(mid_i-strook_i+1)=calc_koordlengte(strook_i,LTRB2, wiel, blokjes, koord_doek, spanners,rr,spanners.modus);
+
+end
+
+canvas_snijplan_lengte_hoogte_koord_mm=round([stroken_te_snijden_L stroken_te_snijden_H koordlengtes] );
+
+
+%lijnwerk
+disp('wiel');
+disp(wiel);
+disp('doek');
+disp(doek);
+disp('koord_wiel');
+disp(koord_wiel);
+disp('koord_doek');
+disp(koord_doek);
+disp('spanners');
+disp(spanners);
+disp('canvas_lengte_hoogte_koord_mm');
+disp(canvas_snijplan_lengte_hoogte_koord_mm);
+
+function plot_rectangle(x_R, x_L, y_T, y_B)
+Lw=1;
+plot([x_L x_L],[y_B y_T], 'r-','LineWidth', Lw);
+plot([x_L x_R],[y_T y_T], 'r-','LineWidth', Lw);
+plot([x_R x_R],[y_B y_T], 'r-', 'LineWidth', Lw);
+plot([x_R x_L],[y_B y_B], 'r-', 'LineWidth', Lw);
+
+function L_koord=calc_koordlengte(ID_plus,LTRB, wiel, blokjes, koord_doek, spanners, rr, modus);
+%nodig: 
+%wiel, blokje, hoekpunten, koord_doek, spanners
+% blokje.ai(ix)  %hoek blokje 1 en 2 en halfway
+%calc:
+%punten voor 1 koord:
+% 1: top buisje
+% 2: top blokje (midpunt)
+% 3: spanner punt (bij spin klassiek)
+% 4: bot blokje(midpunt)
+% 5: bot buisje
+
+if LTRB(2)<0 %mirror bottom
+    ID=length(blokjes.ai)-ID_plus+1;
+    to_equator=-1;
+else
+    ID=ID_plus;
+    to_equator=+1;
+end
+
+koord_x1=LTRB(3);
+koord_y1=LTRB(2);
+koord_x2=blokjes.x(ID);
+koord_y2=blokjes.y(ID);
+koord_x5=koord_x1;
+koord_y5=LTRB(4);
+
+if ID==1   
+ alpha_mid=(blokjes.ai(ID)+(blokjes.ai(end))-2*pi)/2;
+    koord_y4=blokjes.y(end);
+    koord_x4=blokjes.x(end);
+else    
+    alpha_mid=(blokjes.ai(ID)+blokjes.ai(ID-to_equator))/2;
+    koord_y4=blokjes.y(ID-to_equator);
+    koord_x4=blokjes.x(ID-to_equator);;
+end
+
+
+switch modus %specifieke gedeelte:
+    case 'spin-klassiek'
+        koord_x3=(spanners.spin_L_gerekt/2)*cos(alpha_mid);
+        koord_y3=(spanners.spin_L_gerekt/2)*sin(alpha_mid);
+        dist01=abs(koord_y5-koord_y1);
+        dist12=((koord_x2-koord_x1)^2+(koord_y2-koord_y1)^2)^0.5;
+        dist23=((koord_x3-koord_x2)^2+(koord_y3-koord_y2)^2)^0.5;
+        dist34=((koord_x4-koord_x3)^2+(koord_y4-koord_y3)^2)^0.5;
+        dist45=((koord_x5-koord_x4)^2+(koord_y5-koord_y4)^2)^0.5;
+        LR=[-1 1];  %boven en onder
+        for lri=1:2
+             plot(rr/2+LR(lri)*[koord_x1 koord_x2], rr/2+[koord_y1 koord_y2],'b-');
+            plot(rr/2+LR(lri)*[koord_x4 koord_x5], rr/2+[koord_y4 koord_y5],'b-');
+            plot(rr/2+LR(lri)*[koord_x2 koord_x3], rr/2+[koord_y2 koord_y3],'b-');
+            plot(rr/2+LR(lri)*[koord_x3 koord_x4], rr/2+[koord_y3 koord_y4],'b-');
+        end
+        L_koord=dist01+ dist12+dist23+dist34+dist45+...
+                koord_doek.omslagverlies_klassiek+ ...
+                koord_doek.stopknoop;
+     case 'bungee-direct'
+        %haakjes       
+        alphaT=blokjes.ai(ID);
+        if ID==1   
+            alphaB=blokjes.ai(end)-2*pi;           
+        else    
+            alphaB=blokjes.ai(ID-to_equator);
+        end
+        %haakjes:
+        koord_x2h=koord_x2-abs(spanners.bungee_direkt_haak*cos(alphaT));
+        koord_y2h=koord_y2-to_equator*abs(spanners.bungee_direkt_haak*sin(alphaT));
+        koord_x4h=koord_x4-abs(spanners.bungee_direkt_haak*cos(alphaB));
+        koord_y4h=koord_y4-to_equator*abs(spanners.bungee_direkt_haak*sin(alphaB));
+        
+        
+         dist01=abs(koord_y5-koord_y1);
+         dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5;
+         dist2h4h=((koord_x4h-koord_x2h)^2+(koord_y4h-koord_y2h)^2)^0.5;
+         dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5;
+%         
+        
+        LR=[-1 1];  %boven en onder
+        for lri=1:2
+            plot(rr/2+LR(lri)*[koord_x1 koord_x2h], rr/2+[koord_y1 koord_y2h],'b-');
+            plot(rr/2+LR(lri)*[koord_x2h koord_x4h], rr/2+[koord_y2h koord_y4h],'b-');
+            plot(rr/2+LR(lri)*[koord_x5 koord_x4h], rr/2+[koord_y5 koord_y4h],'b-');
+        end
+        oprek=(1/(1+spanners.bungee_direkt_rek/100));
+         L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
+                  spanners.bungee_direkt_TW_connect;  % mm naar binnen
+%                 koord_doek.omslagverlies_klassiek+ ...
+%                 koord_doek.stopknoop;
+        dum=1;
+end
+
