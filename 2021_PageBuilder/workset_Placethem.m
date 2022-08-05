@@ -23,7 +23,7 @@ for jj=1:N_to_tryplacing;
                     placing_succes=1;                   
                     place_y=RY(firstok);
                     place_x=RX(firstok);
-                    LX=set_shiftline(place_x,ww_canvas_lns);   
+                    LX=set_shiftline(place_x,ww_canvas_lns,initval);   
                     LY=place_y*ones(length(LX),1);
                     sideok=Find_FreePositions(LX,LY,placelist,IM_field,DB_props,jj,hh_canvas_lns,ww_canvas_lns,canvas_hard,canvas_soft,artdesign.pixperlane);
                     sidemost_ok=max(find(sideok==1)); %sidemost place that fits
@@ -34,6 +34,7 @@ for jj=1:N_to_tryplacing;
         end
         if placing_succes
                 placed=[placed ; jj];
+                [place_y place_x jj]
                 placelist=[placelist; [place_y place_x jj]];
         else
             not_placed=[not_placed ; jj];  
@@ -41,9 +42,9 @@ for jj=1:N_to_tryplacing;
         
 end
 
-function LX=set_shiftline(place_x,ww_canvas_lns)
+function LX=set_shiftline(place_x,ww_canvas_lns,initval)
 %leftshift or rightshift, 100 per unit width
-layout_option='all_centershift';
+layout_option=initval.artdesign.justification; 
 switch layout_option
     case 'all_centershift'
        shift_to_x=ww_canvas_lns/2;;   

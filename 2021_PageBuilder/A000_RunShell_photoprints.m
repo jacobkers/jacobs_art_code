@@ -1,6 +1,6 @@
 function A000_RunShell_photoprints
 %run all main programs in specified order
-switch 3
+switch 2
     case 1
         catname='Book_Klad';  %quick check
         versionname='Catalogus Klad';

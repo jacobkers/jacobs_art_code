@@ -18,6 +18,7 @@
     switch startpos
         case 'center', x0=ww/2;  y0=hh/2;
         case 'BM',     x0=ww/2;  y0=1;
+        case 'TL',     x0=1;  y0=hh;
     end
     
     %set up a random walk step length based on the expected image size

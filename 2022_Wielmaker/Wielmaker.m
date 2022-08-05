@@ -6,8 +6,8 @@ close all;
 format short g
 %wiel:
 wiel.rim=10; %mm
-wiel.N_stok=8;
-wiel.L_stok=600;  %mm
+wiel.N_stok=10;
+wiel.L_stok=500;  %mm
 wiel.omtrek=wiel.N_stok*wiel.L_stok;
 wiel.R0=wiel.omtrek/2/pi;
 wiel.diameter=2*wiel.R0;
@@ -16,6 +16,8 @@ doek.tussenruimte=20;
 doek.zijruimte=50;
 doek.zoom_buisjes=50;
 doek.zoom_bovenonder=15;
+doek.kg_per_meter=2;  %om het strak te trekken (ca. 500 g doek)
+
 %metselkoord:
 koord_doek.lus_eenvinger=70;
 koord_doek.lus_tweevingers=110;
@@ -29,12 +31,16 @@ koord_wiel.stopknoop=20;
 koord_wiel.centrummarge=150;  %diameter van 'velg'
 %spanners:
 spanners.modus='spin-klassiek';
-spanners.modus='bungee-direct';
-spanners.spin_L=680;
-spanners.spin_L_gerekt=760;
+spanners.modus='bungee4mm-direct';
+
+spanners.spin_L0=680;  %vaste lengte onbelast
+
 spanners.bungee_direkt_haak=15;  % mm naar binnen
-spanners.bungee_direkt_rek=20;  % percentage oprekken
 spanners.bungee_direkt_TW_connect=20;  % verbinding verlies
+
+spanners.spin_Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
+spanners.bungee4mm_Ksq=0.45;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
+spanners.bungee6mm_Ksq=0.50;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
 
 N_full_blokslots=((wiel.N_stok/4)*2)-1;  %N=mid+top
 doek.N_stroken=(N_full_blokslots)*2+1;
@@ -42,12 +48,11 @@ doek.N_stroken=(N_full_blokslots)*2+1;
 anglepersstrook=360/wiel.N_stok/2;
 radsperstrook=anglepersstrook*pi/180;
 
-if strcmp(spanners.modus, 'bungee-direct')
+if strcmp(spanners.modus, 'bungee4mm-direct')
     R0_eff=wiel.R0-spanners.bungee_direkt_haak;  %doek correctie
 else
     R0_eff=wiel.R0;
 end
-
 
 hoogte(1)=wiel.R0*sin(radsperstrook/2);
 lengte(1)=2*wiel.R0*cos(radsperstrook/2);
@@ -59,7 +64,6 @@ end
 stroken_ruimte_H=([fliplr(diff(hoogte)) 2*hoogte(1) diff(hoogte)]');
 stroken_gestikt_H=stroken_ruimte_H-doek.tussenruimte;
 stroken_te_snijden_H=stroken_gestikt_H+2*doek.zoom_bovenonder;
-
 stroken_ruimte_L=([fliplr((lengte))  lengte(2:end)]');
 stroken_gestikt_L=stroken_ruimte_L-2*doek.zijruimte;  %vanaf bovenblok
 stroken_te_snijden_L=stroken_gestikt_L+2*doek.zoom_buisjes;
@@ -97,7 +101,6 @@ for ix=1:2*wiel.N_stok
 end
 
 %voorspanners
-
 koord_wiel.werkstraal=wiel.R0-koord_wiel.centrummarge/2;
 for ix=1:2*wiel.N_stok
     x0=rr/2+blokjes.x(ix);
@@ -213,8 +216,11 @@ end
 
 switch modus %specifieke gedeelte:
     case 'spin-klassiek'
-        koord_x3=(spanners.spin_L_gerekt/2)*cos(alpha_mid);
-        koord_y3=(spanners.spin_L_gerekt/2)*sin(alpha_mid);
+        %reken hier de benodigde spanning uit (per doek), daarna de rek
+        rek=100*(76-68)/68;
+        oprek=(1/(1+rek/100));
+        koord_x3=(oprek*spanners.spin_L0/2)*cos(alpha_mid);
+        koord_y3=(oprek*spanners.spin_L0/2)*sin(alpha_mid);
         dist01=abs(koord_y5-koord_y1);
         dist12=((koord_x2-koord_x1)^2+(koord_y2-koord_y1)^2)^0.5;
         dist23=((koord_x3-koord_x2)^2+(koord_y3-koord_y2)^2)^0.5;
@@ -230,7 +236,7 @@ switch modus %specifieke gedeelte:
         L_koord=dist01+ dist12+dist23+dist34+dist45+...
                 koord_doek.omslagverlies_klassiek+ ...
                 koord_doek.stopknoop;
-     case 'bungee-direct'
+     case 'bungee4mm-direct'
         %haakjes       
         alphaT=blokjes.ai(ID);
         if ID==1   
@@ -257,7 +263,9 @@ switch modus %specifieke gedeelte:
             plot(rr/2+LR(lri)*[koord_x2h koord_x4h], rr/2+[koord_y2h koord_y4h],'b-');
             plot(rr/2+LR(lri)*[koord_x5 koord_x4h], rr/2+[koord_y5 koord_y4h],'b-');
         end
-        oprek=(1/(1+spanners.bungee_direkt_rek/100));
+        %reken hier de benodigde spanning uit (per doek), daarna de rek
+        rek=20;
+        oprek=(1/(1+rek/100));
          L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
                   spanners.bungee_direkt_TW_connect;  % mm naar binnen
 %                 koord_doek.omslagverlies_klassiek+ ...
