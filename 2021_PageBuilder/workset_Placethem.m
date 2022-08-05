@@ -34,7 +34,6 @@ for jj=1:N_to_tryplacing;
         end
         if placing_succes
                 placed=[placed ; jj];
-                [place_y place_x jj]
                 placelist=[placelist; [place_y place_x jj]];
         else
             not_placed=[not_placed ; jj];  

@@ -13,10 +13,41 @@ function A100_Post_VerhalenVerzamelaar_Latex(last_saved_path,initval)
 
 %it outputs a raw order of images
 %with name & location and type (A,L,X)
+
+
+if nargin<2
+switch 1
+    case 1
+        catname='Book_All';  %first book!
+        versionname='Catalogus 0.0.6';
+        themename='catalogue'; 
+        initval=A001_Get_initvals(catname,versionname,themename);
+        initval.collect.specify_context_per_work='columns_All';
+        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeAugust_05_2022_13_26\'];
+        last_saved_path=bookdir;
+    case 2
+        catname='Book_kLAD';  %first book!
+        versionname='Catalogus XXX';
+        themename='catalogue'; 
+        initval=A001_Get_initvals(catname,versionname,themename);
+        initval.cataloguename='Book_Klad';
+        initval.collect.specify_context_per_work='columns_All';
+        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
+        bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_All_madeAugust_05_2022_13_26\'];
+        last_saved_path=bookdir;
+end
+else
+     bookname=initval.cataloguename;
+     bookdir=last_saved_path;    
+end
+
+% paths to photoprint output to use
 catalogus_name=initval.versionname;
 drukdatum='\date{June 2022}';
 showit=1;
 max_page=10E6;  %to cut last partial page; be sure it is only filled with 'art' types
+
 
 %% 1) links
 %close all;
@@ -33,28 +64,9 @@ Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
 Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\');
  
 
-% paths to photoprint output to use
-if nargin<2
-switch 2
-    case 1
-        initval.cataloguename='Book_All';
-        initval.collect.specify_context_per_work='columns_All';
-        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeApril_14_2022_13_55\'];
-    case 2
-        initval.cataloguename='Book_Klad';
-        initval.collect.specify_context_per_work='columns_All';
-        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_Klad_madeApril_21_2022_17_33\'];
-  
-end
-else
-     bookname=initval.cataloguename;
-     bookdir=last_saved_path;    
-end
+
 
 bookmatdir=[bookdir '\cat_mats\'];
-formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
 load([bookmatdir,'PlacedPerPage.mat'],'PlacedPerPage');
 load([story_indir ,initval.cataloguename,'.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
 
@@ -524,6 +536,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     
   function set_up_Latex(catalogus_name, drukdatum, bookdir, initval)
     %%starting formats Latex
+    formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
     switch initval.style
         case 'catalogue' 
             diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
