@@ -6,8 +6,8 @@ close all;
 format short g
 %wiel:
 wiel.rim=10; %mm
-wiel.N_stok=10;
-wiel.L_stok=500;  %mm
+wiel.N_stok=8;
+wiel.L_stok=600;  %mm
 wiel.omtrek=wiel.N_stok*wiel.L_stok;
 wiel.R0=wiel.omtrek/2/pi;
 wiel.diameter=2*wiel.R0;
@@ -16,7 +16,7 @@ doek.tussenruimte=20;
 doek.zijruimte=50;
 doek.zoom_buisjes=50;
 doek.zoom_bovenonder=15;
-doek.kg_per_meter=2;  %om het strak te trekken (ca. 500 g doek)
+doek.kg_per_meter=1.7;  %om het strak te trekken (ca. 500 g doek)
 
 %metselkoord:
 koord_doek.lus_eenvinger=70;
@@ -125,10 +125,13 @@ plot_rectangle(x_R, x_L, y_T,y_B);
 LTRB=[x_L y_T x_R y_B]-rr/2;
 
 koordlengtes=zeros(doek.N_stroken,1);
+rekking=zeros(doek.N_stroken,1);
 mid_i=round((doek.N_stroken-1)/2)+1;
-koordlengtes(mid_i)=calc_koordlengte(strook_i,LTRB, wiel, blokjes, koord_doek, spanners, rr,spanners.modus);
 
 
+[L_koord, rek]=calc_koordlengte(strook_i,LTRB, doek, blokjes, koord_doek, spanners, rr,spanners.modus);
+koordlengtes(mid_i)=L_koord;
+rekking(mid_i)=rek;
 
 %hoekpunten stroken boven-onder
 for strook_i=2:N_full_blokslots+1
@@ -146,13 +149,17 @@ for strook_i=2:N_full_blokslots+1
     
     LTRB1=[x_L y_T1 x_R y_B1]-rr/2;
     LTRB2=[x_L y_T2 x_R y_B2]-rr/2;
-    
-    koordlengtes(mid_i+strook_i-1)=calc_koordlengte(strook_i,LTRB1, wiel, blokjes, koord_doek, spanners,rr,spanners.modus); 
-    koordlengtes(mid_i-strook_i+1)=calc_koordlengte(strook_i,LTRB2, wiel, blokjes, koord_doek, spanners,rr,spanners.modus);
-
+    %onder:
+    [L_koord, rek]=calc_koordlengte(strook_i,LTRB1, doek, blokjes, koord_doek, spanners,rr,spanners.modus);    
+    koordlengtes(mid_i+strook_i-1)=L_koord;
+    rekking(mid_i+strook_i-1)=rek;
+    %boven:
+    [L_koord, rek]=calc_koordlengte(strook_i,LTRB2, doek, blokjes, koord_doek, spanners,rr,spanners.modus);
+    koordlengtes(mid_i-strook_i+1)=L_koord;
+    rekking(mid_i-strook_i+1)=rek;
 end
 
-canvas_snijplan_lengte_hoogte_koord_mm=round([stroken_te_snijden_L stroken_te_snijden_H koordlengtes] );
+canvas_snijplan_lengte_hoogte_koord_mm=round([stroken_te_snijden_L stroken_te_snijden_H koordlengtes rekking] );
 
 
 %lijnwerk
@@ -166,7 +173,7 @@ disp('koord_doek');
 disp(koord_doek);
 disp('spanners');
 disp(spanners);
-disp('canvas_lengte_hoogte_koord_mm');
+disp('canvas_lengte_hoogte_koord_mm rek%');
 disp(canvas_snijplan_lengte_hoogte_koord_mm);
 
 function plot_rectangle(x_R, x_L, y_T, y_B)
@@ -176,7 +183,7 @@ plot([x_L x_R],[y_T y_T], 'r-','LineWidth', Lw);
 plot([x_R x_R],[y_B y_T], 'r-', 'LineWidth', Lw);
 plot([x_R x_L],[y_B y_B], 'r-', 'LineWidth', Lw);
 
-function L_koord=calc_koordlengte(ID_plus,LTRB, wiel, blokjes, koord_doek, spanners, rr, modus);
+function [L_koord, rek]=calc_koordlengte(ID_plus,LTRB, doek, blokjes, koord_doek, spanners, rr, modus);
 %nodig: 
 %wiel, blokje, hoekpunten, koord_doek, spanners
 % blokje.ai(ix)  %hoek blokje 1 en 2 en halfway
@@ -264,7 +271,12 @@ switch modus %specifieke gedeelte:
             plot(rr/2+LR(lri)*[koord_x5 koord_x4h], rr/2+[koord_y5 koord_y4h],'b-');
         end
         %reken hier de benodigde spanning uit (per doek), daarna de rek
-        rek=20;
+        langste_overbrugging=koord_x4*2;
+        kg_nodig=doek.kg_per_meter*langste_overbrugging/1000;  %in m
+        spanners.bungee4mm_Ksq=0.45;  
+        %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
+        %--> rek = [kg/Ksq]^2; 
+        rek=(kg_nodig/spanners.bungee4mm_Ksq).^2; %in rek percentage
         oprek=(1/(1+rek/100));
          L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
                   spanners.bungee_direkt_TW_connect;  % mm naar binnen
