@@ -30,18 +30,19 @@ savit=1;
 shoit=0;
 enhance_it=1;
 write_cat=1;
+scale_it=3000; %max size any direction
 close all;
 
 sourcetype='Works';
 %sourcetype='Examples';  %'Works'
 %sourcetype='Manual';
-InPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
+InPath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 curpath=pwd; cd ..,cd('tools'); addpath(pwd); addpath(curpath);
 
 switch sourcetype
     case 'Works', 
-        ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_Works\';
-        ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
+        ImageSourcePath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_Works\');
+        ImageOutPath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2022_Selected_Works\');
     case 'Examples', ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\Examples\';
         ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
         ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
@@ -79,7 +80,7 @@ if (strcmp(sourcetype, 'Examples'))|(strcmp(sourcetype, 'Manual'))   %raw mode: 
     cd(cur_code_pth);
 else %use DB
 
- switch 1
+ switch 14
     case 1, row_candidates=find(all_entries.Ranking>2); 
     case 2, row_candidates=find((strcmp(all_entries.Technique,'B/W Drawing')&(all_entries.Ranking>=3))); 
     case 5, row_candidates=find((strcmp(all_entries.Type,'panorama'))&(strcmp(Technique,'B/W Drawing')));             
@@ -91,10 +92,8 @@ else %use DB
     case 11,row_candidates=find(strcmp(all_entries.Type,'portrait/model')&(Ranking==0)); 
     case 12,row_candidates=find(strcmp(all_entries.Type,'postcard')&(all_entries.Ranking>60)); 
     case 13, row_candidates=find((strcmp(all_entries.Type,'quicknotes'))&strcmp(all_entries.Place,'Frankrijk'));  
-    case 14, row_candidates=find((strcmp(all_entries.Place,'Den Haag'))&...
-                                 strcmp(all_entries.Type,'quicknotes')&...
-                                 all_entries.Length>20&...
-                                 all_entries.Ranking>2);    
+    case 14, row_candidates=find((strcmp(all_entries.Place,'Den Haag')) & all_entries.Ranking>2&...
+                                         all_entries.Length>50);    
  end
    NameList=all_entries.FileNames(row_candidates);  
  
@@ -112,15 +111,18 @@ end
      outpathfilname=strcat(ImageOutPath,FileNameOut);
      %check if it already exists in outpath, i.e. was done
      if loadit
-         if ~isfile(outpathfilname)
-             outim=imread(strcat(ImageSourcePath,FileName));    
+         if exist(outpathfilname)~=2
+             outim=imread(strcat(ImageSourcePath,FileName));
+             if scale_it>0
+                 outim=Scale_it(outim,scale_it,scale_it);
+             end
              if enhance_it
             %DBinfo
                 DB_props_thisim.Type=entries.Type(idx);
                 DB_props_thisim.Technique=entries.Technique(idx); 
                 outim=Enhance_it_usingDB(double(outim),DB_props_thisim);
              end
-
+             
              if shoit,          imshow(outim);    pause(0.2);    title(FileName)
              end
 
