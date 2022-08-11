@@ -11,12 +11,13 @@ function DB031_click_an_art_page
     %     yhdist=(this_Lanes_to_cover)/2;
 curpth=pwd;
 mainpath=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-switch 5
+switch 6
     case 1, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_all_aboverank_3\'];
     case 2, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_nostory_and_cursus\'];
     case 3, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_ding_dier_curi_sci\'];
     case 4, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_madeJanuary_goodones_left\'];
     case 5, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_24_2022_20_26\'];
+    case 6, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeAugust_05_2022_13_26\'];
 end
 cd(clickpath);
 pagefiles=dir('*.jpg');
@@ -40,8 +41,8 @@ for pgi=last_page+1:LP
     clicked_names(1)={'No Name'};
     while but==1;
         [cpix,rpix,but]=ginput(1);
-            r0=(rpix/pagemat.pixperlane);
-            c0=(cpix/pagemat.pixperlane);
+            r0=(rpix/pagemat.artdesign.pixperlane);
+            c0=(cpix/pagemat.artdesign.pixperlane);
             ri=pagemat.placelist(:,1);
             ci=pagemat.placelist(:,2);
             radii=((ri-r0).^2+(ci-c0).^2).^0.5;
