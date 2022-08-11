@@ -62,8 +62,8 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
         borderRGB=[0 0 255 ];  %blue box
         artim=add_borderline(artim, borderRGB,4);       
     end  
-    if  strcmp(char(extrainfo.type),'A')
-        borderRGB=[0 0 0 ];  %red box
+    if  0&strcmp(char(extrainfo.type),'A')
+        borderRGB=[0 0 0 ];  %black
         artim=add_borderline(artim, borderRGB, 1);       
     end 
     if  0 && extrainfo.hasboxstory
