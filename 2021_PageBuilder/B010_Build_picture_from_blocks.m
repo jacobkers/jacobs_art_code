@@ -7,8 +7,8 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,artdesign,hh_canv
         %single-page, makes catname, save all inputs for this page:
         cat_outname_path=strcat(swap_path(initval.outpath), 'Catalogue_',initval.cataloguename,'_made',dt,'\');
         if ~isfolder(cat_outname_path),mkdir(cat_outname_path); end
-        cat_outname_mat=strcat('Jacob Kerssemakers_catalogue_',initval.cataloguename,'_page',num2str(pg,'%03.0f'));
-        cat_outname_txt=strcat('Jacob Kerssemakers_catalogue_',initval.cataloguename);
+        cat_outname_mat=strcat('Jacob_Kers_Cat_',initval.cataloguename,'_page',num2str(pg,'%03.0f'));
+        cat_outname_txt=strcat('Jacob_Kers_Cat_',initval.cataloguename);
         Np=1;
         start_page=pg;
         stop_page=pg;

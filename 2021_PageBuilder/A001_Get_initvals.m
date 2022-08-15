@@ -81,10 +81,10 @@ switch initval.style
     case 'catalogue'   
         %% global page layout
         artdesign.canvas='none';  %no canvas image
-        artdesign.AspectRatioImage=1.66;   %A4: 1.4142, 'catalogue=1.66', foliant=2.1875; 
-        artdesign.lanes_per_page=7+2; %'catalogue:7+2, foliant:6+2'
+        artdesign.AspectRatioImage=1.4142 %1.66;   %A4/A3: 1.4142, 'catalogue=1.66', foliant=2.1875; 
+        artdesign.lanes_per_page=9+2; % 'catalogue 5 :7+2, foliant:6+2'
         artdesign.BackGroundColor=[255 255 255];  %white
-        artdesign.startpos='TL';  %Top left
+        artdesign.startpos='BM';  %bottom middle
         artdesign.add_lines=0; 
         artdesign.heights_framestrip=0.08; %spacing above and below images
         artdesign.block_choice='realpics'; %tiles or realpics     

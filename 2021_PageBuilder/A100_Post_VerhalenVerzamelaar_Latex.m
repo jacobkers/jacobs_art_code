@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeAugust_05_2022_13_26\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeAugust_15_2022_20_04\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_kLAD';  %first book!
@@ -84,8 +84,7 @@ switch run_no
     case 2, run_diary =1;
 end   
 if run_diary 
-    set_up_Latex(catalogus_name, drukdatum, bookdir, initval);
-    
+    set_up_Latex(catalogus_name, drukdatum, bookdir, initval); 
 end
 
 
@@ -236,9 +235,27 @@ for ch_i=1:L_Chapt
             end
         end
     end
-    end
+end
+    
+%% add graphics
     if run_diary
-        %disp('\end{multicols}{2}');
+        disp('\end{multicols}{3}');
+        disp('\begin{center}');
+        thischapter=['\chapter{', 'Afbeeldingen', '}'];
+        disp(thischapter); 
+        disp('\pagebreak}');
+        %for all pages:
+        N_pages=max(PlacedPerPage.PageNos_num);
+        for pgi=1:N_pages
+            pagename=['Jacob_Kers_Cat_Book_All_page' num2str(pgi, '%03.0f') '.jpg'];
+            disp(['\includegraphics[width=37cm]{' pagename '}']);
+        end
+        
+        disp('\end{center}');
+
+        
+        
+ %% close the text document       
         %disp('\end{landscape}');
         disp('\end{document}');
         diary off;
@@ -541,10 +558,12 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
         case 'catalogue' 
             diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
             disp('\documentclass[oneside]{book}');
-            disp('\usepackage[utf8]{inputenc}');
-            disp('\usepackage[framemethod=TikZ]{mdframed}');
-            %disp('\usepackage{lscape}');
-            %disp('\usepackage{multicol}');
+            disp('\\usepackage{layout}');
+            disp('\usepackage[utf8]{inputenc}');  
+            disp('\usepackage[framemethod=TikZ]{mdframed}');            
+            disp('\usepackage{geometry}');
+            disp('\usepackage{multicol}');
+            disp('\geometry{a3paper, landscape, margin=1in}');
             disp('\setlength{\columnsep}{1cm}');
             disp(['\title{\Huge ',catalogus_name,'}']);
             disp('\author{\Large Jacob Kerssemakers }');
@@ -558,8 +577,11 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             disp('\begin{document}');
             %disp('\begin{landscape}');
             disp('\maketitle');
+            disp('\begin{multicols}{2}');
             disp('\tableofcontents');
-            %disp('\newpage');
+            disp('\end{multicols}');
+            disp('\pagebreak');           
+            disp('\begin{multicols}{3}');
             disp('\renewcommand*\chaptername{Hoofdstuk}');
             disp('');
             disp('\mdfdefinestyle{MyFrame}{%');
@@ -573,6 +595,8 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             %disp('backgroundcolor=gray!50!white}');    
             disp('backgroundcolor=white}');
             %disp('\begin{multicols}{2}');
+            
+        
         case 'card'
                         diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
             disp('\documentclass[oneside]{book}');
