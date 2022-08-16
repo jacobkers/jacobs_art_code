@@ -558,7 +558,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
         case 'catalogue' 
             diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
             disp('\documentclass[oneside]{book}');
-            disp('\\usepackage{layout}');
+            disp('\usepackage{layout}');
             disp('\usepackage[utf8]{inputenc}');  
             disp('\usepackage[framemethod=TikZ]{mdframed}');            
             disp('\usepackage{geometry}');

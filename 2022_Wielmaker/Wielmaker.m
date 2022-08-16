@@ -6,8 +6,8 @@ close all;
 format short g
 %wiel:
 wiel.rim=10; %mm
-wiel.N_stok=8;
-wiel.L_stok=600;  %mm
+wiel.N_stok=10;
+wiel.L_stok=500;  %mm
 wiel.omtrek=wiel.N_stok*wiel.L_stok;
 wiel.R0=wiel.omtrek/2/pi;
 wiel.diameter=2*wiel.R0;
@@ -19,16 +19,17 @@ doek.zoom_bovenonder=15;
 doek.kg_per_meter=1.7;  %om het strak te trekken (ca. 500 g doek)
 
 %metselkoord:
-koord_doek.lus_eenvinger=70;
-koord_doek.lus_tweevingers=110;
-koord_doek.stopknoop=20;  %plus vrij eindje
-koord_doek.omslagverlies_klassiek=25+wiel.rim;  %buitenom
+metselkoord.lus_eenvinger=70;
+metselkoord.lus_tweevingers=110;
+metselkoord.stopknoop=20;  %plus vrij eindje
+metselkoord.omslagverlies_klassiek=25+wiel.rim;  %buitenom
 
 %2 mm zwart spankoord:
-koord_wiel.lus_eenvinger=70;
-koord_wiel.lus_tweevingers=110;
-koord_wiel.stopknoop=20;
-koord_wiel.centrummarge=150;  %diameter van 'velg'
+koord2mm.lus_eenvinger=70;
+koord2mm.lus_tweevingers=140;
+koord2mm.paalsteek=140;
+koord2mm.stopknoop=20;
+koord2mm.centrummarge=150;  %diameter van 'velg'
 %spanners:
 spanners.modus='spin-klassiek';
 spanners.modus='bungee4mm-direct';
@@ -101,19 +102,20 @@ for ix=1:2*wiel.N_stok
 end
 
 %voorspanners
-koord_wiel.werkstraal=wiel.R0-koord_wiel.centrummarge/2;
+koord2mm.werkstraal=wiel.R0-koord2mm.centrummarge/2;
 for ix=1:2*wiel.N_stok
     x0=rr/2+blokjes.x(ix);
     y0=rr/2+blokjes.y(ix);
     ai_mid_i=busje.ai(ceil(ix/2))+radsperstrook;
-    x1=rr/2+(wiel.R0-koord_wiel.werkstraal)*cos(ai_mid_i);
-    y1=rr/2+(wiel.R0-koord_wiel.werkstraal)*sin(ai_mid_i);    
-    koord_wiel.werklengte=2*((x1-x0)^2+(y1-y0)^2)^0.5;
-    plot([x0 x1],[y0 y1], 'k--', 'LineWidth', 1);
+    x1=rr/2+(wiel.R0-koord2mm.werkstraal)*cos(ai_mid_i);
+    y1=rr/2+(wiel.R0-koord2mm.werkstraal)*sin(ai_mid_i);    
+    koord2mm.werklengte=2*((x1-x0)^2+(y1-y0)^2)^0.5;
+    plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
 end
 
-knoopextra=koord_wiel.lus_tweevingers+koord_wiel.stopknoop;
-koord_wiel.kniplengte=koord_wiel.werklengte+2*(knoopextra);
+%knoopextra=koord2mm.lus_tweevingers+koord2mm.stopknoop;
+knoopextra=koord2mm.paalsteek;
+koord2mm.kniplengte=koord2mm.werklengte+2*(knoopextra);
 
 %midstrook:
 strook_i=1;
@@ -126,12 +128,14 @@ LTRB=[x_L y_T x_R y_B]-rr/2;
 
 koordlengtes=zeros(doek.N_stroken,1);
 rekking=zeros(doek.N_stroken,1);
+spankracht=zeros(doek.N_stroken,1);
 mid_i=round((doek.N_stroken-1)/2)+1;
 
 
-[L_koord, rek]=calc_koordlengte(strook_i,LTRB, doek, blokjes, koord_doek, spanners, rr,spanners.modus);
+[L_koord, rek, kg_nodig]=calc_koordlengte(strook_i,LTRB, doek, blokjes, metselkoord, spanners, rr,spanners.modus);
 koordlengtes(mid_i)=L_koord;
 rekking(mid_i)=rek;
+spankracht(mid_i)=kg_nodig;
 
 %hoekpunten stroken boven-onder
 for strook_i=2:N_full_blokslots+1
@@ -150,17 +154,18 @@ for strook_i=2:N_full_blokslots+1
     LTRB1=[x_L y_T1 x_R y_B1]-rr/2;
     LTRB2=[x_L y_T2 x_R y_B2]-rr/2;
     %onder:
-    [L_koord, rek]=calc_koordlengte(strook_i,LTRB1, doek, blokjes, koord_doek, spanners,rr,spanners.modus);    
+    [L_koord, rek,kg_nodig]=calc_koordlengte(strook_i,LTRB1, doek, blokjes, metselkoord, spanners,rr,spanners.modus);    
     koordlengtes(mid_i+strook_i-1)=L_koord;
     rekking(mid_i+strook_i-1)=rek;
+    spankracht(mid_i+strook_i-1)=kg_nodig;
     %boven:
-    [L_koord, rek]=calc_koordlengte(strook_i,LTRB2, doek, blokjes, koord_doek, spanners,rr,spanners.modus);
+    [L_koord, rek,kg_nodig]=calc_koordlengte(strook_i,LTRB2, doek, blokjes, metselkoord, spanners,rr,spanners.modus);
     koordlengtes(mid_i-strook_i+1)=L_koord;
     rekking(mid_i-strook_i+1)=rek;
+    spankracht(mid_i-strook_i+1)=kg_nodig;
 end
 
-canvas_snijplan_lengte_hoogte_koord_mm=round([stroken_te_snijden_L stroken_te_snijden_H koordlengtes rekking] );
-
+canvas_snijplan_lengte_hoogte_koord_mm=round(10*[stroken_te_snijden_L stroken_te_snijden_H koordlengtes rekking spankracht])/10;
 
 %lijnwerk
 disp('wiel');
@@ -168,22 +173,22 @@ disp(wiel);
 disp('doek');
 disp(doek);
 disp('koord_wiel');
-disp(koord_wiel);
+disp(koord2mm);
 disp('koord_doek');
-disp(koord_doek);
+disp(metselkoord);
 disp('spanners');
 disp(spanners);
-disp('canvas_lengte_hoogte_koord_mm rek%');
+disp('canvas_lengte_hoogte_koord_mm rek% kg');
 disp(canvas_snijplan_lengte_hoogte_koord_mm);
 
 function plot_rectangle(x_R, x_L, y_T, y_B)
 Lw=1;
-plot([x_L x_L],[y_B y_T], 'r-','LineWidth', Lw);
-plot([x_L x_R],[y_T y_T], 'r-','LineWidth', Lw);
-plot([x_R x_R],[y_B y_T], 'r-', 'LineWidth', Lw);
-plot([x_R x_L],[y_B y_B], 'r-', 'LineWidth', Lw);
+plot([x_L x_L],[y_B y_T], 'k-','LineWidth', Lw);
+plot([x_L x_R],[y_T y_T], 'k-','LineWidth', Lw);
+plot([x_R x_R],[y_B y_T], 'k-', 'LineWidth', Lw);
+plot([x_R x_L],[y_B y_B], 'k-', 'LineWidth', Lw);
 
-function [L_koord, rek]=calc_koordlengte(ID_plus,LTRB, doek, blokjes, koord_doek, spanners, rr, modus);
+function [L_koord, rek, kg_nodig]=calc_koordlengte(ID_plus,LTRB, doek, blokjes, metselkoord, spanners, rr, modus);
 %nodig: 
 %wiel, blokje, hoekpunten, koord_doek, spanners
 % blokje.ai(ix)  %hoek blokje 1 en 2 en halfway
@@ -224,6 +229,7 @@ end
 switch modus %specifieke gedeelte:
     case 'spin-klassiek'
         %reken hier de benodigde spanning uit (per doek), daarna de rek
+        kg_nodig=2;
         rek=100*(76-68)/68;
         oprek=(1/(1+rek/100));
         koord_x3=(oprek*spanners.spin_L0/2)*cos(alpha_mid);
@@ -241,8 +247,8 @@ switch modus %specifieke gedeelte:
             plot(rr/2+LR(lri)*[koord_x3 koord_x4], rr/2+[koord_y3 koord_y4],'b-');
         end
         L_koord=dist01+ dist12+dist23+dist34+dist45+...
-                koord_doek.omslagverlies_klassiek+ ...
-                koord_doek.stopknoop;
+                metselkoord.omslagverlies_klassiek+ ...
+                metselkoord.stopknoop;
      case 'bungee4mm-direct'
         %haakjes       
         alphaT=blokjes.ai(ID);
@@ -280,8 +286,6 @@ switch modus %specifieke gedeelte:
         oprek=(1/(1+rek/100));
          L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
                   spanners.bungee_direkt_TW_connect;  % mm naar binnen
-%                 koord_doek.omslagverlies_klassiek+ ...
-%                 koord_doek.stopknoop;
         dum=1;
 end
 
