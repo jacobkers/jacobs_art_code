@@ -44,26 +44,30 @@ end
 
 % paths to photoprint output to use
 catalogus_name=initval.versionname;
-drukdatum='\date{June 2022}';
+drukdatum='\date{August 2022}';
 showit=1;
-max_page=10E6;  %to cut last partial page; be sure it is only filled with 'art' types
+max_page=10E6;  %to cut
+
+%last partial page; be sure it is only filled with 'art' types
 
 
 %% 1) links
 %close all;
 curpth=pwd; cd ..; cd 'tools\'; addpath(pwd); cd(curpth);
 story_indir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
-
 DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
-Txt_pth=swap_path('JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\');
-DB_art_pth=[DB_pth 'DataBase_Works\'];
-DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];
 DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
-Ez_xls='Jacob Kerssemakers Ezels overzicht.xlsx';
-Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
-Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\');
- 
-
+Illu_pth=[curpth, '\Book_texts\illustraties\'];
+Illu_xls='illustraties.xlsx'; 
+if 0  %not used?
+    Txt_pth=swap_path('JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\');
+    DB_art_pth=[DB_pth 'DataBase_Works\'];
+    DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];
+    
+    Ez_xls='Jacob Kerssemakers Ezels overzicht.xlsx';
+    Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
+    Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\');    
+end
 
 
 bookmatdir=[bookdir '\cat_mats\'];
@@ -75,7 +79,9 @@ load([story_indir ,initval.cataloguename,'.mat'], 'Chapters','NameList', 'DirLis
 [~, ~,DB_props]=fetch_entries_book_art(catnumbers,catstrings, initval);
 DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});  %just a hack
 DB_fullstats = analyze_DB(DB_props);
-    
+
+%% get illustrations
+[~,Illu_list]=xlsread(strcat(Illu_pth,Illu_xls));
 
 %% first, we run a 'diagnosis' run to get statistics, then the actual text-building is done
 for run_no=1:2
@@ -107,7 +113,9 @@ for ch_i=1:L_Chapt
         ctxstorysource=swap_path(Chapters(ch_i).Sections(sc_i).story_path);    
         this_section=['\section{', char(Chapters(ch_i).Sections(sc_i).story_name), '}'];               
         if run_diary
-            disp(this_section);  disp(' ');              
+            disp(this_section);  disp(' '); 
+            ctx_name=char(Chapters(ch_i).Sections(sc_i).story_filename);
+            check_and_insert_graphics(ctx_name,Illu_list);
             display_filetext_lines(ctxstorysource);           
             disp('\\');
             disp('\\');
@@ -139,12 +147,12 @@ for ch_i=1:L_Chapt
                 boxstorysource=swap_path([box_text_dir, '\',box_text_name]);                          
                 if run_diary
                     disp('\begin{small}');
-                    disp(['\textbf{' box_text_title '}']);
+                    disp(['\textbf{' box_text_title '}']);  
                     LBX=length(box_text_title);
                     rule_cm=calc_title_line(LBX); 
-                    
                     disp(['\noindent\rule{' rule_cm 'cm}{0.4pt}']);
                     disp('\\');
+                    check_and_insert_graphics(box_text_name,Illu_list);
                     display_filetext_lines(boxstorysource);
                     disp('\\');
                     workname=Replace_underscores(box_artline);                   
@@ -646,3 +654,16 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             case 2    
                 rule_cm=num2str(8-(round(0.21*L_boxtitle)));
         end
+        
+    function check_and_insert_graphics(box_text_name,Illu_list);
+              illu_filnames=Illu_list(2:end,1);
+              illu_insert=Illu_list(2:end,2);
+              has_illu=find(strcmp(box_text_name, Illu_list(:,2))) ;
+              if ~isempty(has_illu)
+                  illuname=char(Illu_list(has_illu,1));
+                  disp('\\');
+                  disp(['\includegraphics[width=8.5cm]{'...
+                      illuname '}']);
+                  disp('\\');
+                  dum=1;
+              end
