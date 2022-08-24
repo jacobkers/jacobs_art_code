@@ -1,0 +1,4 @@
+-textbreedte op 4-coloms A3 (=8cm)
+-1 per text blok max
+-naam als textblok maar spaties vervangen door '-'
+-of, voeg een illustratieveld toe

@@ -1,4 +1,4 @@
-~max 1600 woorden/A3 3-koloms, 500 /kolom
+~max 1600 woorden/A3 4-koloms, 400 /kolom
 
 
 8.1 'dit boek' 
