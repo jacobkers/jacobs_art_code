@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeAugust_15_2022_20_04\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeAugust_16_2022_17_02\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_kLAD';  %first book!
@@ -140,7 +140,9 @@ for ch_i=1:L_Chapt
                 if run_diary
                     disp('\begin{small}');
                     disp(['\textbf{' box_text_title '}']);
-                    rule_cm=num2str(12-(round(0.21*length(box_text_title))));
+                    LBX=length(box_text_title);
+                    rule_cm=calc_title_line(LBX); 
+                    
                     disp(['\noindent\rule{' rule_cm 'cm}{0.4pt}']);
                     disp('\\');
                     display_filetext_lines(boxstorysource);
@@ -239,11 +241,11 @@ end
     
 %% add graphics
     if run_diary
-        disp('\end{multicols}{3}');
+        disp('\end{multicols}{4}');
         disp('\begin{center}');
         thischapter=['\chapter{', 'Afbeeldingen', '}'];
         disp(thischapter); 
-        disp('\pagebreak}');
+        disp('\pagebreak');
         %for all pages:
         N_pages=max(PlacedPerPage.PageNos_num);
         for pgi=1:N_pages
@@ -563,6 +565,9 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             disp('\usepackage[framemethod=TikZ]{mdframed}');            
             disp('\usepackage{geometry}');
             disp('\usepackage{multicol}');
+            disp('\usepackage{graphicx}');
+            disp('\graphicspath{ {./B_beeldbladen/} {./A_text_illustraties/}}');
+            %\usepackage{wrapfig}
             disp('\geometry{a3paper, landscape, margin=1in}');
             disp('\setlength{\columnsep}{1cm}');
             disp(['\title{\Huge ',catalogus_name,'}']);
@@ -581,7 +586,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             disp('\tableofcontents');
             disp('\end{multicols}');
             disp('\pagebreak');           
-            disp('\begin{multicols}{3}');
+            disp('\begin{multicols}{4}');
             disp('\renewcommand*\chaptername{Hoofdstuk}');
             disp('');
             disp('\mdfdefinestyle{MyFrame}{%');
@@ -633,3 +638,11 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             disp('backgroundcolor=white}');
             %disp('\begin{multicols}{2}');
     end
+    
+    function rule_cm=calc_title_line(L_boxtitle);
+        switch 2 
+            case 1    %original: 1column A4 standing
+                rule_cm=num2str(12-(round(0.21*L_boxtitle)));
+            case 2    
+                rule_cm=num2str(8-(round(0.21*L_boxtitle)));
+        end
