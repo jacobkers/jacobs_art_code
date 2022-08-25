@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeAugust_16_2022_17_02\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeAugust_25_2022_15_26\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_kLAD';  %first book!
@@ -81,7 +81,7 @@ DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});  %just a hack
 DB_fullstats = analyze_DB(DB_props);
 
 %% get illustrations
-[~,Illu_list]=xlsread(strcat(Illu_pth,Illu_xls));
+[Illu_num,Illu_list]=xlsread(strcat(Illu_pth,Illu_xls));
 
 %% first, we run a 'diagnosis' run to get statistics, then the actual text-building is done
 for run_no=1:2
@@ -115,7 +115,7 @@ for ch_i=1:L_Chapt
         if run_diary
             disp(this_section);  disp(' '); 
             ctx_name=char(Chapters(ch_i).Sections(sc_i).story_filename);
-            check_and_insert_graphics(ctx_name,Illu_list);
+            check_and_insert_graphics(ctx_name,Illu_list,Illu_num);
             display_filetext_lines(ctxstorysource);           
             disp('\\');
             disp('\\');
@@ -152,7 +152,7 @@ for ch_i=1:L_Chapt
                     rule_cm=calc_title_line(LBX); 
                     disp(['\noindent\rule{' rule_cm 'cm}{0.4pt}']);
                     disp('\\');
-                    check_and_insert_graphics(box_text_name,Illu_list);
+                    check_and_insert_graphics(box_text_name,Illu_list,Illu_num);
                     display_filetext_lines(boxstorysource);
                     disp('\\');
                     workname=Replace_underscores(box_artline);                   
@@ -655,15 +655,16 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
                 rule_cm=num2str(8-(round(0.21*L_boxtitle)));
         end
         
-    function check_and_insert_graphics(box_text_name,Illu_list);
-              illu_filnames=Illu_list(2:end,1);
-              illu_insert=Illu_list(2:end,2);
+    function check_and_insert_graphics(box_text_name,Illu_list,illu_widths);
               has_illu=find(strcmp(box_text_name, Illu_list(:,2))) ;
               if ~isempty(has_illu)
                   illuname=char(Illu_list(has_illu,1));
+                  illu_cm=(illu_widths(has_illu-1));  %due to header...
                   disp('\\');
-                  disp(['\includegraphics[width=8cm]{'...
+                  disp('\begin{center}');
+                  disp(['\includegraphics[width=', num2str(illu_cm) , 'cm]{'...
                       illuname '}']);
+                  disp('\end{center}');
                   disp('\\');
                   dum=1;
               end

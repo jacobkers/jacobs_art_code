@@ -1,21 +1,3 @@
-Context Texten
-Jacob Kerssemakers 7-4-2022
-
-Toelichting
-Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
-Format per box (moet precies):
-1.	Regel i: filename met suffix voor herkenning
-2.	Regel i+1: Hoofdstuk/Thema
-3.	Regel i+2: context code
-4.	Regel i+3: titel
-5.	Regel i+4: startcode
-6.	Regel i+….: tekst
-7.	Regel i+….: stopcode
-
-Jacob feb 2022.
-
-Inleiding
-
 Ctx_INTRO Inleiding.txt
 Inleiding
 INTRO
@@ -30,7 +12,24 @@ CIJFERS
 Getallen
 Begin TEXT
 Lijstjes bijhouden is een gewoonte die ook wel geassocieerd met een jeugdbrilletje, exacte vakken, onhandig klasgedrag en interesse in dinosaurussen (maar mijn opa deed het gelukkig ook). Ik houd dan ook graag een kunstbestand bij dat bijna elke eigenschap per gemaakt werk beschrijft. Ik houd de maten bij, de techniek, de datum, de verkoop, het type, de plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik het eigenlijk nooit meer wil zien, tot vier, waarbij ik het goed vind. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van na 2000.
+Einde TEKST
+
+Ctx_NERD Boekgeneratie.txt
+Inleiding
+NERD
+Dit boek
+Begin TEXT
+Dit boek is als volgt gemaakt: 
+\\ I. Al mijn plaatjes, goed of slecht, heb ik in een groot Excelbestand dat zo ongeveer elke eigenschap per kunstwerk beschrijft, inclusief rapportcijfer. Daarnaast heb ik een berg korte tekstjes, per afbeelding of per thema. 
+\\ II. met “Matlab”, een wetenschappelijke programmeertaal, verzamel ik de stukjes in verhalende volgorde, per hoofdstuk en met bijbehorende afbeeldingen. Met deze plaatsingslijst bouw ik vervolgens pagina’s met beelden. 
+\\ III. Pagina’s bouw met een zogeheten ‘Random Walk’ algoritme. De computer neemt een afbeelding en plaatst deze op de pagina, binnen vooraf bepaalde stroken. De eerste zal altijd passen. De tweede start op hetzelfde beginpunt, maar die ruimte is al bezet. Van daaruit mag dit tweede beeld vrij zwerven tot het in een vrije ruimte past. Dit herhaalt voor alle beelden. Met enig herschikken geeft dit een verrassend efficiënt gepakt patroon van plaatjes, in globaal de verhalende volgorde maar verder per keer onvoorspelbaar betegeld. Dit herhaal ik per pagina, ervoor zorgend dat de hele plaatsingslijst een plek vindt. De procedure geeft mij zowel alle beeld pagina’s als een lijst van paginanummer per beeld.
+\\ IV. Weer met Matlab, genereer ik vervolgens de volledige tekst, in de juiste volgorde en met correcte paginaverwijzingen. De tekst wordt automatisch voorzien van annotaties en commando’s in Latex en Overleaf, een wetenschappelijke tekstverwerkingsomgeving.
+\\ V. Uiteindelijk heb ik zo een tekst met een volledig gekoppelde serie beeldpagina’s. Het fijnere werk zit, zoals altijd, in het balanceren van tekst- en beeldinhoud. 
+\\ VI. Alle gebruikte computercode zit onder versiecontrole in GitHub. Het onvoorstelbaar nerdy gehalte van dit geheel is onbekommerd nagestreefd.
 Einde TEXT
+ 
+ 
+
  
  
 Ctx_LEGENDA Zo werkt het.txt
@@ -56,30 +55,31 @@ Einde TEXT
  
  In de Buurt
 
-Ctx_REIS Naar Buiten.txt
-In de Buurt
-REIS
-De paden op
-Begin TEXT
-Natuurlijk kan je van elke foto een schilderij maken alsof je er zelf bij was, maar dat is maar saai. Het inpakken van kwasten, kleding, eten en het nieuwste alweer alles oplossende tekensetje: plein air werk heeft een hoog kampeergehalte. Daar hoort ook bij dat ik altijd iets vergeten ben, het weer zich anders gedraagt dan gedacht of dat er iets anders onverwacht voorvalt. Alles bij elkaar beurt het op om op schilder-pad te gaan, zelfs voor de eerste streek gezet is.
-Einde TEXT
- 
- 
 Ctx_Klo21 Kloostertuin.txt
 In de Buurt
 Klo21
 Kloostertuin
 Begin TEXT
-De Kloostertuin is een mooie openbare tuin naast de Barthkapel, aan het eind van zo'n Haagse unheimische inrit. Centraal in de tuin staat een wat duistere grillige kersenboom met korte stam en uitpuilend middel; twee weken per jaar ontploft hij met witte bloemen. Er zijn gezellige perkjes, kleine houtwallen en pittoreske hoekjes. De hogere fauna beperkt zich tot zwarte kat Drakie, twee grijze katten, vogels en de uitlaathonden. In de nacht hoor je alleen in de verte de tram brommen. Ook 's zomers voor achten is de tuin een oase van rust, daarna komen mensen die met kopstem in volzinnen tegen hun ontalige hond praten. Er klinken verder regelmatig barse geluiden uit de aangrenzende boksschool en soms orkestgeluiden en gezang van boven uit de kapel. Verder zijn er plantenliefhebbers, drugsverslaafden, picknickpubers en meer of minder getergde omwonenden. Er worden belangrijke futiliteiten besproken: het gedrag per hond, de toestand van gras of andere vegetatie, en natuurlijk alle recente bezoekers. Het gaat dan vooral over lopende kwesties; gelopen zaken bepalen vooral of je überhaupt nog met elkaar praat. Een vrijplaats is het ook niet: onzichtbare territoria kruipen door de tuin heen en weer; soms met duidelijke bakens, soms gewoon als uitgesleten sta- en zitplekken. Het gaat mis als een territorium zich te snel verplaatst. Er zijn zelfs aangiftes over en weer gedaan, over het omhakken van heesters, over het besmeuren met olie en het al dan niet legaal bewonen van een huis. Er zijn ramen gezwart, kettingen doorgeknipt en tirades in app-groepjes gehouden. Er wordt wel eens gebruikt, geslapen of genomen. Een Hof van Eden zal de Kloostertuin dus wel nooit worden.
+De Kloostertuin is een mooie openbare tuin naast de Barthkapel, aan het eind van zo'n Haagse unheimische inrit. Centraal in de tuin staat een wat duistere grillige kersenboom met korte stam en uitpuilend middel; twee weken per jaar ontploft hij met witte bloemen. Er zijn gezellige perkjes, kleine houtwallen en pittoreske hoekjes. De hogere fauna beperkt zich tot zwarte kat Drakie, twee grijze katten, vogels en de uitlaathonden. In de nacht hoor je alleen in de verte de tram brommen. Ook 's zomers voor achten is de tuin een oase van rust, daarna komen mensen die met kopstem in volzinnen tegen hun ontalige hond praten. Er klinken verder regelmatig barse geluiden uit de aangrenzende boksschool en soms orkestgeluiden en gezang van boven uit de kapel. Verder zijn er plantenliefhebbers, drugsverslaafden, picknickpubers en meer of minder getergde omwonenden. Er wordt veel besproken: hondengedrag, stand van vegetatie en alle recente bezoekers. Het gaat dan vooral over lopende kwesties; gelopen zaken bepalen vooral of je überhaupt nog met elkaar praat. De tuin is geen vrijplaats: territoria kruipen door de tuin heen en weer; soms met duidelijke bakens, soms slechts als uitgesleten sta- en zitplekken. Het gaat mis als een territorium zich te snel verplaatst. Er zijn zelfs aangiftes over en weer gedaan, over het omhakken van heesters, over het besmeuren met olie en het al dan niet legaal bewonen van een huis. Er zijn ramen gezwart, kettingen doorgeknipt en tirades in app-groepjes gehouden. Er wordt wel eens gebruikt, geslapen of genomen. Een Hof van Eden zal de Kloostertuin dus wel nooit worden, maar levendig is het er wel.
 Einde TEXT
  
+Ctx_HS Sleutelbos.txt
+In de Buurt
+HS
+Sleutelbos
+Begin TEXT
+Een paar jaar terug nam ik mijn sleutelbos eens door in mijn dagboekje. Van elke sleutel maakte ik een schetsje en beschreef in het kort wat er mee openging. In die tijd waren dat enkele tientallen sleutels voor allerlei plekken in allerlei steden, wat een wat onbestemd gevoel van fragmentatie opriep. Tegelijk geeft zo’n oefening een heel compleet en redelijk objectief overzicht van het dagelijks leven op dat moment, omdat de sleutelbos niet oneindig groot kan worden en dus voor de sleutels een licht competitieve plek is. Je zou het elke paar jaar eens moeten doen om te zien hoe ook de sleutels komen en gaan.
+Einde TEXT
  
+
+
+
 Ctx_DH Hofstad.txt
 In de Buurt
 DH
 Hofstad
 Begin TEXT
-Den Haag is een grote verzameling prachtige plekken verbonden door soms nogal grauwe straten. In mijn eerste jaren hier overheersten die stroken van altijd maar natte bruine baksteen en asfalt, maar naarmate ik de stad per kwast of wandelschoen beter leerde kennen bleek er naast natuurlijk alle bossen, parken en duingebieden ook steeds meer moois of interessants te vinden in de stad zelf. Hoe langzamer je loopt, hoe beter je kijkt en hoe meer je ziet.
+Den Haag is een grote verzameling prachtige plekken verbonden door soms nogal grauwe straten. In mijn eerste jaren hier overheersten die stroken van altijd maar natte bruine baksteen en asfalt. Echter, naarmate ik de stad per kwast of wandelschoen beter leerde kennen bleek er naast natuurlijk alle bossen, parken en duingebieden ook steeds meer moois of interessants te vinden in de stad zelf. Hoe langzamer je loopt, hoe beter je kijkt en hoe meer je ziet, vooral in de zijstraten.
 Einde TEXT
  
  
@@ -92,6 +92,17 @@ In de buurt van mijn woonstad zijn er twee vaarroutes naar de zee: Rotterdam en 
 Einde TEXT
  
 Verderop
+
+
+Ctx_REIS Naar Buiten.txt
+Verderop
+REIS
+De paden op
+Begin TEXT
+Het inpakken van kwasten, kleding, eten en het nieuwste nu dan echt alles oplossende tekensetje: plein air werk heeft een hoog kampeergehalte. Natuurlijk kan je van elke foto een schilderij maken alsof je er zelf bij was, maar dat is maar saai. Het plein air schilderen brengt opwinding mee: ik ben altijd iets vergeten, het weer gedraagt zich anders dan gedacht of er valt zich iets anders onverwachts voor: eendenpoep-bombardementen, tegen de ezel plassende honden, bizarre opmerkingen, het wegrijden van het onderwerp, verboden toegang en zo voort. Alles bij elkaar beurt het op om op schilder-pad te gaan, zelfs voor de eerste streek gezet is.
+Einde TEXT
+ 
+
 
 Ctx_DELF Delft.txt
 Verderop
@@ -107,7 +118,7 @@ Verderop
 OLIJFJE
 De Kaag
 Begin TEXT
-Begin 2020, in de eerste lockdown, viel er zomaar een bootje op ons bord. De naam is Olijfje, een Dehler Varianta uit 1973 en nu liggend in een prachtig hoekje van Nederland aan de rand van de Kager Plassen. Inmiddels zijn we veel lockdowns verder, en ben ik me zeer gaan hechten aan zowel de boot als de omgeving, met in elk seizoen alle mooie luchten en vergezichten die je je maar kan wensen. 
+Begin 2020, in de eerste lockdown, viel er zomaar een bootje op ons bord. De naam is Olijfje, een Dehler Varianta uit 1973 en nu liggend in een prachtig hoekje van Nederland aan de rand van de Kager Plassen. Inmiddels zijn we veel lockdowns verder, en ben ik me zeer gaan hechten aan zowel de boot als de omgeving, met in elk seizoen alle mooie luchten en vergezichten die men zich maar kan wensen. 
 Einde TEXT
  
  
@@ -116,7 +127,7 @@ Verderop
 KATW
 Katwijk
 Begin TEXT
-Ik heb jaren meegedaan aan de Katwijkse Plein Air week, elk jaar georganiseerd door een enthousiaste groep vrijwilligers voor een klein aantal schilders, die op uitnodiging een week komen schilderen. Kunstkatwijkers zijn leuk, een beetje netjes maar niet vies van gezonde spot. Katwijk heeft veel te bieden qua schilderen. Op het eerste gezicht zijn er de opgewekte elementen van zorgeloos kustvertier: de huisjes, de strandtenten, vlaggen, mensen op het strand. Om de zomerse invasie in toom te houden is er zelfs langs de hele boulevard een kunstmatig duingebied aangelegd over een verstopte parkeergarage. Ernaast kronkelt ondergronds het omgetrokken restant van de lokale Atlantik Wall, als een betonnen serpent uit een duister verleden. Er zijn meer plekken rond Katwijk waar beton herinnert aan andere tijden, soms ook alweer overgeschilderd in de kleuren van de lokale winnende voetbalclub. In het streekmuseum is het weemoedige verleden van een hardwerkend vissersdorp te zien. Veel gebouwen gaan hier aan de kust van glorie naar verval naar herontwikkeling: Villa Allegonda, op een dag wellicht de Visserijschool en misschien nog verder in de toekomst ook die spiegelende parkeergarage, maar dat is allemaal toch beter dan het lot van de verzonken Brittenburg, ergens onder water voor de kust.
+Ik heb jaren meegedaan aan de Katwijkse Plein Air week, elk jaar georganiseerd door een enthousiaste groep vrijwilligers voor een klein aantal schilders, die op uitnodiging een week komen schilderen. Kunstkatwijkers zijn leuk, een beetje netjes maar niet vies van gezonde spot. Katwijk heeft veel te bieden qua schilderen. Op het eerste gezicht zijn er de opgewekte elementen van zorgeloos kustvertier: de huisjes, de strandtenten, vlaggen, mensen op het strand. Om de zomerse invasie in toom te houden is er zelfs langs de hele boulevard een kunstmatig duingebied aangelegd over een verstopte parkeergarage. Ernaast kronkelt ondergronds het omgetrokken restant van de lokale Atlantik Wall, als een betonnen serpent uit een duister verleden. Er zijn meer plekken rond Katwijk waar beton herinnert aan andere tijden, soms ook alweer overgeschilderd in de kleuren van de winnende voetbalclub. In het streekmuseum is het weemoedige verleden van een hardwerkend vissersdorp te zien. Veel gebouwen gaan hier aan de kust van glorie naar verval naar herontwikkeling: Villa Allegonda, op een dag wellicht de Visserijschool en misschien nog verder in de toekomst ook die spiegelende parkeergarage, maar dat is allemaal toch beter dan het lot van de verzonken Brittenburg, ergens onder water voor de kust.
 Einde TEXT
  
  
@@ -134,8 +145,7 @@ Verderop
 NWS
 Noordwijk
 Begin TEXT
-Noordwijk is vergeleken met Katwijk een tikkeltje mondainer: veel wit en blauw in de kleren, shorts, slippers, zonnebrillen in coupe soleil en een rijke afzetmarkt voor zonnebrandcrème. Elk jaar is er een strak georganiseerd Schilderfestival. Het evenement is een dankbaar trefpunt voor een flink deel van de Nederlandse plein air gemeenschap, met de sociale dynamiek van een conferentie van marktkooplieden. In 2012 won ik er de eerste prijs, voor en na mij vele anderen. Je komt als bezoeker naar Noordwijk Aan Zee voor die zee en het strand, dus het ligt voor de hand om die dan ook te schilderen. Met tientallen jaren en schilders levert dat dus duizenden en duizenden zeezichtjes op, naast veel vuurtorens, duinzichten, zonnende mensen, vrolijke zonneschermen en zo nu en dan een notabel hoofd. Elk schilderijtje vindt zijn eigen muurtje of opslaghok, dus er is allemaal niets mis mee. Toch is er echt wel meer te zien dan strand. 
- 
+Noordwijk is vergeleken met Katwijk een tikkeltje mondainer: veel wit en blauw in de kleren, shorts, slippers, zonnebrillen in coupe soleil en een rijke afzetmarkt voor zonnebrandcrème. Elk jaar is er een strak georganiseerd Schilderfestival. Het evenement is een dankbaar trefpunt voor een flink deel van de Nederlandse plein air gemeenschap, met de sociale dynamiek van een conferentie. In 2012 won ik er de eerste prijs, voor en na mij vele anderen. Je komt als bezoeker naar Noordwijk Aan Zee voor die zee en het strand, dus het ligt voor de hand om die dan ook te schilderen. Met tientallen jaren en schilders levert dat dus duizenden en duizenden zeezichtjes op, naast veel vuurtorens, duinzichten, zonnende mensen, vrolijke zonneschermen en zo nu en dan een notabel hoofd. Elk schilderijtje vindt zijn eigen muurtje of opslaghok, dus er is allemaal niets mis mee. Toch is er echt wel veel meer te zien dan strand. 
 Einde TEXT
  
  
@@ -144,7 +154,7 @@ Verderop
 AMS
 Amsterdam
 Begin TEXT
-Ik heb twee decennia in Amsterdam gewoond en deed er ook mijn kunstlessen, dus ik heb er een hoop geproduceerd. Los van die pragmatische redenen is er in Amsterdam sowieso nooit gebrek aan schilderonderwerpen. Het aardige is dat er ook een lange traditie is van niet-zo-bekende tekenaars die de stad door de eeuwen vastlegden, wat een mooie beeldbank in het Stadsarchief oplevert. Ik heb er ook een paar liggen wat een zeer plezierig gevoel van geborgenheid geeft.
+Ik heb twee decennia in Amsterdam gewoond en deed er ook mijn kunstlessen, dus ik heb er een hoop geproduceerd. Los van die pragmatische redenen is er in Amsterdam sowieso nooit gebrek aan schilderonderwerpen. Amsterdam is mooi maar ook uitgewoond door de bewoners en uitgeloogd door de toeristen, het is er daarmee altijd levendig en doorwoeld.  Dat is al heel lang zo. Het aardige is dat er dan ook een lange traditie is van niet-zo-bekende tekenaars die al dat rumoer door de eeuwen vastlegden, wat een mooie beeldbank in het Stadsarchief oplevert. Ik heb er ook een paar liggen, wat een zeer plezierig gevoel van geborgenheid geeft.
 Einde TEXT
  
  
@@ -153,7 +163,7 @@ Verderop
 Kano14
 Kajak Kunst
 Begin TEXT
-In het voorjaar en de zomer van 2014 schilderde ik vanuit een kajak met een zelfgebouwde rolezel. Ik schilderde met mijn eigen toerkano in het voorjaar in de morsige grachten van Amsterdam en in de zomer te midden van riet en waterlelies bij Nieuwkoop en Noorden, in een geleende kano van een sympathieke leliekweker. Schilderen in de kano is lastig maar de moeite waard. Het uitzicht is van eeuwen terug, want door het lage standpunt is moderne infrastructuur aan wal, zoals het wegennet, vrijwel onzichtbaar. Er zijn allerlei spiegeleffecten, spannende hoekjes en er is niemand die ongevraagd een praatje aanknoopt. 
+In het voorjaar en de zomer van 2014 schilderde ik vanuit een kajak met een zelfgebouwde rol-ezel. Ik schilderde met mijn eigen toerkano in het voorjaar in de morsige grachten van Amsterdam en in de zomer te midden van riet en waterlelies bij Nieuwkoop en Noorden, in een geleende kano van een sympathieke leliekweker. Schilderen in de kano is lastig maar de moeite waard. Het uitzicht is van eeuwen terug, want door het lage standpunt is moderne infrastructuur aan wal, zoals het wegennet, vrijwel onzichtbaar. Er zijn allerlei spiegeleffecten, spannende hoekjes en er is niemand die ongevraagd een praatje aanknoopt. 
 Einde TEXT
  
  
@@ -171,7 +181,7 @@ Verderop
 Zut20
 Zutphen
 Begin TEXT
-Zutphen is een mooie kleine stad waar de meeste reuring nog van de langsstromende IJssel komt. Het heeft een uit een glorietijd stammend fraai ommuurd centrum. In 2020 bezocht ik Zutphen bijna wekelijks voor een duo-kunstproject. We zochten de buitenwijken op om over te schilderen en te schrijven. Vanwege de lockdown dwaalden we meestal door een stille, gesloten stad, de onderwerpen moesten gehaald worden. Zo bleken naast de voor de hand liggende schoonheden ook de banaalste hoekjes veel onderwerpen te bieden. Ik heb er het witte aanzicht van de IJsselkade geschilderd maar ook de met graffiti bespoten bruggen over de rivier en de gevangenis op een mooie zomerse dag. Hoe meer we keken, hoe meer er te zien viel en hoe meer we zagen, hoe meer er over Zutphen te zeggen viel. We hebben er dus een boek over gemaakt, 'De Andere Stad'.
+Zutphen is een mooie kleine stad waar de meeste reuring nog van de erlangs stromende IJssel komt. Het heeft een uit een glorietijd stammend fraai ommuurd centrum. In 2020 bezocht ik Zutphen bijna wekelijks voor een duo-kunstproject. We zochten de buitenwijken op om over te schilderen en te schrijven. Vanwege de lockdown dwaalden we meestal door een stille, gesloten stad, de onderwerpen moesten gehaald worden. Zo bleken naast de voor de hand liggende schoonheden ook de banaalste hoekjes veel onderwerpen te bieden. Ik heb er het witte aanzicht van de IJsselkade geschilderd maar ook de met graffiti bespoten bruggen over de rivier en de gevangenis op een mooie zomerse dag. Hoe meer we keken, hoe meer er te zien viel en hoe meer we zagen, hoe meer er over Zutphen te zeggen viel. We hebben er dus een boek over gemaakt, 'De Andere Stad'.
 Einde TEXT
  
  
@@ -185,12 +195,13 @@ Einde TEXT
  
  Ver weg
 
+
 Ctx_SCIL Isles of Scilly.txt
 Ver weg
 SCIL
 De Scillies
 Begin TEXT
-The “Isles of Scilly” is archipel onder de zuidwestpunt van Engeland, te bereiken met ferry “Scillonian III” vanaf het vooral in de regen mistroostige Penzance. Het was ooit een groot eiland, nu liggen er een achthonderd scheepswrakken op voormalige heuveltoppen. Eenmaal per jaar verdriedubbelt de eilandpopulatie als de roeiers van de “pilot gigs”, een klassiek lokaal roeiboottype, zich verzamelen. Die komen van her en der komen om tussen de eilanden hun officieuze wereldkampioenschap te houden en zo kwam ik er ook. Het is een wereld op zichzelf, met St. Mary's als het minivasteland met alles erop en eraan: baaien, overdadig begroeide binnenvalleien en minidorpjes, maar met een paar uur rond te lopen. De andere eilanden zijn nog kleiner, bespikkeld met gehuchtjes, kluizenaarseilanden of kale rotsen: wie nog niet poëtisch was wordt het hier vanzelf. Het grootste deel van het jaar zijn de eilanden het domein van de lokale economie, gevoed door bejaarde vogelaars met camera’s, stevige schoenen en slappere hoedjes. Vroeger waren die er niet en was de lokale bevolking arm, men leefde van wat landbouw, visserij, jutterij en loods-en-smokkelwerk, dat laatste in die pilot gigs. De Scillies zijn zo'n plek die hetzij elke tien meter een kunstwerk biedt, hetzij je in de stemming brengt om dat te denken. Verder dronk ik veel koffie zonder diepe gedachten of gesprek maar met dagboekje, een geliefde toestand.
+The “Isles of Scilly” liggen onder de zuidwestpunt van Engeland. Ooit was de eilandengroep een groot eiland, nu liggen er minstens achthonderd scheepswrakken op de voormalige heuveltoppen. De Scilies vormen een wereld op zichzelf, met grootste eiland St. Mary's als het minivasteland met alles erop en eraan: baaien, overdadig begroeide binnenvalleien en minidorpjes, maar met een paar uur rond te lopen. De andere eilanden zijn nog kleiner, bespikkeld met gehuchtjes, kluizenaarseilanden of kale rotsen. Eenmaal per jaar verdriedubbelt de eilandpopulatie als de roeiers van de “pilot gigs”, een klassiek lokaal roeiboottype, zich verzamelen, zo kwam ik er ook. De roeiers komen met de ferry “Scillonian III” vanaf het vooral in de regen mistroostige Penzance om tussen de eilanden hun officieuze WK te houden. Buiten die week van roeigekte zijn  de eilanden het domein van de lokale economie, gevoed door bejaarde vogelaars met camera’s, stevige schoenen en slappe hoedjes. Vroeger waren zelfs die er niet en was de lokale bevolking arm. Men leefde van wat landbouw, visserij, jutterij en loods-en-smokkelwerk, dat laatste in die pilot gigs. De Scillies is zo'n plek die hetzij elke tien meter een kunstwerk biedt, hetzij je in de stemming brengt om dat te denken: wie nog niet poëtisch was wordt het hier vanzelf. Toen alle roeiers weg waren dronk ik veel koffie zonder diepe gedachten of gesprek maar met dagboekje, een geliefde toestand.
 Einde TEXT
  
  
@@ -199,7 +210,7 @@ Ver weg
 IrCL19
 Ballinskelligs
 Begin TEXT
-In november 2019 reisde ik met een vriend naar het kunstdorp Cill Rialaig aan de westkust van Ierland om daar een week te schilderen. Het land was rotsig, leeg, groen en doorkruist met eindeloze netwerken van muurtje en ruïnes , allen gebouwd van dezelfde korstmossige stenen en te zwaar gestapeld om even op te ruimen. De nachten waren te donker om mijn voeten te zien. Ik vond het behoorlijk winderig en nat, maar volgens de lokale bewoners hadden we uitzonderlijk goed weer. We zaten in huisjes halverwege een rotsige helling aan zee.Ik schilderde er met mijn hoge staander in smalle stroken en met mijn oude Kenia-ezel voor de horizontaler formaten. Dankbare onderwerpen waren de gestapelde muren, het verlaten fort en klooster bij Ballinskelligs en het voortdurend veranderende weer boven de nabije Skelligs, een klifeiland-mirakel. In de loop van de week leken die muurtjes wel wat minder pittoresk. Ze waren tenslotte steen voor steen in hele levens van armoede neergelegd teneinde een laatste lapje grond om van te leven af te scheiden van de buren, veel te veel steen en gewicht voor zulke kleine postzegels. Het lokale dorpje Ballinskelligs, was een weemoedige kruimel van de geschiedenis, alleen het vervallen fort wees op een periode van enigszins belang ooit. Nu werd er gewoon gedorpt: twee cafés, gedoe om een felblauwe verfbeurt en wachten op toeristen van de zomer.
+In november 2019 reisde ik met een vriend naar het kunstdorp Cill Rialaig aan de westkust van Ierland om daar een week te schilderen. Het land was rotsig, leeg, groen en doorkruist met eindeloze netwerken van muurtje en ruïnes, allen gebouwd van dezelfde korstmossige stenen en te zwaar gestapeld om even op te ruimen. De nachten waren te donker om mijn voeten te zien. Ik vond het behoorlijk winderig en nat, maar volgens de lokale bewoners hadden we uitzonderlijk goed weer. We zaten in huisjes halverwege een rotsige helling aan zee. Ik schilderde er strook voor strook met mijn hoge staander en de horizontale formaten met mijn oude Kenia-ezel. Dankbare onderwerpen waren de gestapelde muren, het verlaten fort en klooster en het voortdurend veranderende weer boven het nabije Skellig Michael, een klifeiland-mirakel. In de loop van de week leken die muurtjes wel wat minder pittoresk. Ze waren tenslotte steen voor steen in hele levens van armoede neergelegd teneinde een laatste lapje grond om van te leven af te scheiden van de buren, veel te veel steen en gewicht voor zulke kleine postzegels. Het lokale dorpje Ballinskelligs, was een weemoedige kruimel van de geschiedenis, alleen dat vervallen fort wees op een periode van enigszins belang ooit. Nu werd er gewoon gedorpt: twee cafés, gedoe om een felblauwe verfbeurt en wachten op toeristen van de zomer.
 Einde TEXT
  
  
@@ -208,7 +219,7 @@ Ver weg
 BER
 Berlijn
 Begin TEXT
-Rond 2005 zag ik vanuit de trein op weg naar Dresden de achterkant van de spoorwegwijken in Berlijn. Het was het lelijkste uitzicht dat ik in Oost-Duitsland zag en dat wil wat zeggen. Echter, iets later rond 2006 woonde ik een tijdje in Berlijn, op de Karl-Marx Allee. Sinds die tijd dweep ik met de stad, in al haar lelijke en mooie hoeken, de geschiedenis, het eten en de extravagante graffiti. Het is zo'n plek in de wereld waar gewoon rondlopen al eigenlijk helemaal voldoende is en tekenen en schilderen je daar maar van af houdt. Maar toch, ik heb er veel gewerkt.
+Rond 2005 zag ik vanuit de trein op weg naar werkplek Dresden altijd de achterkant van de spoorwegwijken in Berlijn. Het was het lelijkste uitzicht dat ik in Oost-Duitsland zag en dat wil wat zeggen. Echter, iets later rond 2006 woonde ik een tijdje in Berlijn, op de Karl-Marx Allee. Sinds die tijd ben ik verkocht en dweep ik met de stad in al haar lelijke en mooie hoeken, de geschiedenis, het eten en de extravagante graffiti. Het is zo'n plek in de wereld waar gewoon rondlopen al eigenlijk helemaal voldoende is en tekenen en schilderen je daar maar van af houdt. Maar toch, ik heb er veel gewerkt.
 Einde TEXT
  
  
@@ -217,7 +228,7 @@ Ver weg
 IJsL
 IJsland
 Begin TEXT
-In september 2011 reisde ik voor het eerst naar IJsland. Het land is woest en groots, met elke meter een fantastisch onderwerp. Het was er minder koud dan de naam suggereert, maar met zeer variabel weer van uur tot uur. Ik nam mijn kleine houten rolezel mee en tekende met aquarelverf en Oost-Indische inkt op rollen van 20 cm hoog en meestal rond de twee meter lang. Ik tekende in de buurt van de grote rondweg langs de kust, onder andere een wolkeloze Hekla. Dat was een gelukje: Hekla betekent zoiets als 'De bedekte' vanwege de eeuwige bewolking. Ik stond tussen de eindeloze stenen donskussens van de Eldhraun lavavelden, bij de Godafoss waterval en het al te bekende gletchermeer Jokulsarlon. De laatste tekende ik zonder al die toeristen, wat niet helemaal realistisch was maar wel veel mooier. Verder tekende ik tussen de regen door op de eindeloze kale vlakten van Modrudallsfjardar en ademde muggen terwijl ik de bizarre rotsformaties bij Dimmuborgir tekende. Het was in IJsland vooral beslissen welke tientallen onderwerpen ik die dag niet zou doen, naast dat het tekenwerk wat de tijd toeliet. In 2013 reisde ik weer af naar IJsland, nu met olieverf en canvas, en ook later ben ik er nog eens geweest.
+In september 2011 reisde ik voor het eerst naar IJsland. Het land is woest en groots, met elke meter een fantastisch onderwerp. Het was er minder koud dan de naam suggereert, maar met zeer variabel weer van uur tot uur. Ik nam mijn net gemaakte kleine houten rolezel mee en tekende met aquarelverf en Oost-Indische inkt op rollen van 20 cm hoog en meestal rond de twee meter lang. Ik tekende in de buurt van de grote rondweg langs de kust, onder andere een wolkeloze Hekla, een gelukje. Ik stond tussen de eindeloze stenen donskussens van de Eldhraun lavavelden, bij de Godafoss waterval en het al te bekende gletsjermeer Jokulsarlon. De laatste tekende ik zonder al die toeristen, wat niet helemaal realistisch was maar wel veel mooier. Verder tekende ik tussen de regen door op de eindeloze kale vlakten van Modrudallsfjardar en ademde muggen bij de bizarre rotsformaties van Dimmuborgir. Ik moest in IJsland tot mijn lichte frustratie vooral vaak beslissen welke tientallen onderwerpen ik die dag niet zou doen, naast het tekenwerk wat de beperkte tijd toeliet. In 2013 reisde ik weer af naar IJsland, nu met olieverf en canvas, en ook later ben ik er nog eens geweest.
 Einde TEXT
  
  
@@ -226,7 +237,7 @@ Ver weg
 KEN13
 Kenia I
 Begin TEXT
-In februari 2013 reisde ik naar het kustdorpje Shella, een Keniaans kustdorpje nabij Lamu Town, een oudere handelsstad op een gelijknamig schiereiland. Er was en is daar een bijna jaarlijks schilderevenement, waarbij een mix van lokale en Europese schilders enkele weken 'plein air' schildert. Het was pas mijn tweede keer in Afrika. De indrukken waren overweldigend. Shella is een wirwar van nauwe straatjes, de ezel is het centrale vervoermiddel. Enkele rijken der aarde hebben er hun bemuurde paradijzen en vastgoedhobby's aangelegd, de rest werkt voor ze, leeft in een ander universum of wacht op de toeristen. Die bleven al jaren weg, zo vlak onder de Somalische grens en de dreiging van Al Shabaab. Nu komt er olie en de Chinezen. Lamu Town zelf is een glorieus vervallen stad aan het water, vol met invloeden van de Swahili cultuur, de Arabieren en de Westerse kolonisatie, uitgewoond, doorgebouwd en intens actief. Ik sliep in Shella naast de moskee, het keelschrapen van de imam in de microfoon bereidde mij nog net voor op het volle register van de oproep tot gebed. Schilderen was goed te doen als je eenmaal gewend was aan de halve cirkel omstanders. Waar in Nederland iedere tweede toeschouwer het gesprek aanzwengelt via een snuffelend hondje of genoten tekencursus, werd je hier in de drukke straten van Lamu gewoon aan het werk gelaten. De stegen, de moskee, houten boten geankerd of op het strand, Maweni met de stenendragers, het afgelegen Matondoni en natuurlijk overal de woest kronkelende baobabs. 
+In februari 2013 reisde ik naar het kustdorpje Shella, een Keniaans kustdorpje nabij Lamu Town, een oudere handelsstad op een gelijknamig schiereiland. Er was en is daar een bijna jaarlijks schilderevenement, waarbij een mix van lokale en Europese schilders enkele weken 'plein air' schildert. Het was pas mijn tweede keer in Afrika, de indrukken waren overweldigend. Shella is een wirwar van nauwe straatjes, de ezel is het centrale vervoermiddel. Enkele rijken der aarde hebben er hun ommuurde paradijzen en vastgoedhobby's aangelegd, de rest werkt voor ze, leeft in een ander universum of wacht op de toeristen. Die bleven al jaren weg, zo vlak onder de Somalische grens en de dreiging van Al Shabaab. Nu komt er olie en de Chinezen. Lamu Town zelf is een glorieus vervallen stad aan het water, vol met invloeden van de Swahili cultuur, de Arabieren en de Westerse kolonisatie, uitgewoond, doorgebouwd en intens actief. Ik sliep in Shella naast de moskee, het keelschrapen van de imam in de microfoon bereidde mij nog net voor op het volle register van de oproep tot gebed, rond een uur of vijf in de ochtend. Schilderen was goed te doen als je eenmaal gewend was aan de halve cirkel omstanders. Waar in Nederland iedere tweede toeschouwer het gesprek aanzwengelt via een snuffelend hondje of een genoten tekencursus, werd je hier in de drukke straten van Lamu gewoon aan het werk gelaten. Ik schilderde de stegen, de moskee, houten boten geankerd of op het strand, Maweni met de stenendragers, het afgelegen Matondoni en natuurlijk overal de woest kronkelende baobabs. 
 Einde TEXT
  
  
@@ -236,7 +247,7 @@ KEN14
 Kenia II
 Begin TEXT
 Begin 2014 reisde ik voor het tweede opeenvolgende jaar naar Lamu, Kenia. Ik bleek er onverwacht de enige schilder te zijn, dus het kwam neer op een beperkte groep van fotograaf, organisator, schilder en enkele medereizigers. Dat maakte het veel intensiever, alles draaide veel meer om mijn schilderdoelen: de planning, de tips, de hulp en de sociale interactie. Er was een plan, uitgaande van mijn werken van het jaar ervoor, om een rondreis te maken per dhow en wat meer lokale plaatsen op panorama's vast te leggen. Terzijde was er  ook het verzoek dit jaar wat preciezer te werken en wat meer kleur te gebruiken. Ik schilderde vanaf de daken te Shella en Lamu en Kipongani, te Matondoni, Kiwayu en Maweni. In het afgelegen Mkokoni schilderde ik op het strand, naast Mararani wat te dicht bij het openbaar WC terrein. Daarnaast de ruïnes en voddenhekken op Pate Island en baobabs op Manda Island.
-Ook dit jaar maakte ik na afloop de opspanrekken, die we aan het eind op het strand van het Peponi Hotel exposeerden -een geweldig beeld. Zoals onvermijdelijk bij herhaalde evenementen, was de magie van de eerste keer wat minder aanwezig. Een derde keer erheen, of nog vaker, zou je wat mij betreft moeten doen vanwege een diepere affectie met de plek of de gemeenschap. Die affectie had de expat-achtige groep van breed pluimage die daar al jaren kwam of woonde duidelijk wel. Als ik schrijver was en op zoek naar nogal kleurrijke karakters voor een zweterige roman, dan was ik zeker teruggekomen, maar twee keer schilderen was nu wel genoeg. 
+Ook dit jaar maakte ik na afloop de opspanrekken, die we aan het eind op het strand van het Peponi Hotel exposeerden -een geweldig beeld. Zoals onvermijdelijk bij herhaalde evenementen, was de magie van de eerste keer wat minder aanwezig. Een derde keer erheen, of nog vaker, zou je wat mij betreft moeten doen vanwege een diepere affectie met de plek of de gemeenschap. Die affectie had de expat-achtige groep van breed pluimage die daar al jaren kwam of woonde duidelijk wel. Als ik schrijver was en op zoek naar kleurrijke karakters voor een roman, dan was ik zeker teruggekomen, maar twee keer schilderen was nu wel genoeg. 
 Einde TEXT
  
  
@@ -245,16 +256,16 @@ Ver weg
 Laz11
 Lanzarote
 Begin TEXT
-Wie geen geld heeft voor een Marsticket kan nog altijd naar gortdroog vulkaaneiland Lanzarote. In december 2011 tekende ik er een week. De zon was fel, de wolken schaars en de wind als een föhn op hoge stand. Rode, zwarte en grijze lavavlakten wisselden hele en halve vulkaankegels af. Ik tekende er op mijn nieuwe grote rol-ezel die net aan de bagage-eisen voldeed, het zuinig inpakken kostte me de reserveschoenen voor de scherpe lavavlaktes. Ik werkte met Oost-Indische en Japanse inkt en aquarel, op 40 cm hoge papierrollen van rond de vier, vijf meter lang. Ik tekende de eindeloze kale vlaktes vanaf een berg met uitkijkpost te Timanfaya. Bij La Geria vond ik een grijze stenen zee met zwarte versteende schuimkoppen die elk een wijnstok beschermden; bij Lago de Los Clicos een enorme halve vulkaanbaai en bij El Golfo een lavaveld van eindeloze pikzwarte stenen broccoli.
+Wie geen geld heeft voor een Marsticket kan nog altijd naar Lanzarote. In december 2011 tekende ik er een week. De zon was fel, de wolken schaars en de wind als een föhn op hoge stand. Rode, zwarte en grijze lavavlakten wisselden af met hele en halve vulkaankegels. Ik tekende er op mijn nieuwe grote rol-ezel die maar net aan de bagage-eisen voldeed, het zuinig inpakken kostte me de reserveschoenen voor de scherpe lavavlaktes. Ik werkte met Oost-Indische en Japanse inkt en aquarel, op 40 cm hoge papierrollen van rond de vier, vijf meter lang. Ik tekende de eindeloze kale vlaktes vanaf een berg met uitkijkpost te Timanfaya. Bij La Geria vond ik een grijze stenen zee met zwarte versteende schuimkoppen die elk een wijnstok beschermden; bij Lago de Los Clicos een enorme halve vulkaanbaai en bij El Golfo een lavaveld van eindeloze pikzwarte stenen broccoli.
 Einde TEXT
  
  
-Ctx_Fra11 Frankrijk.txt
+Ctx_FRAZ Frankrijk.txt
 Ver weg
-Fra11
+FRAZ
 Frankrijk
 Begin TEXT
-In augustus 2011 reisde ik twee weken met de auto langs de kust van Normandië tot in Bretagne. Het was het gebruikelijk variabele Atlantische weer: wisselend warm en zonnig of winderig en nat. Ik was op pad met mijn kleine houten rol-ezel, inkt en aquarel; daarnaast had ik wat schilderspullen mee. Ik tekende op het stenenstrand tussen Cap Griz Nez en Blanc Nez, in een droogvallende baai vol rotsen en langs de granietrotsen bij Ploumanach. Daarnaast tekende ik bovenop de voetgangersbrug van de Pont de Normandy en de witte krijtrotsen bij Etretat en Fecamp. Hoogtepunt waren de oeroude megalieten van Carnac.
+In augustus 2011 reisde ik twee weken met de auto voor het eerst langs de kust van Normandië tot in Bretagne. Het was het gebruikelijk variabele Atlantische weer: wisselend warm en zonnig of winderig en nat. Ik was op pad met mijn kleine houten rol-ezel, inkt en aquarel; daarnaast had ik wat schilderspullen mee. Ik tekende op het stenenstrand tussen Cap Griz Nez en Blanc Nez, in een droogvallende baai vol rotsen en langs de granietrotsen bij Ploumanach. Daarnaast tekende ik bovenop de voetgangersbrug van de Pont de Normandy en de witte krijtrotsen bij Etretat en Fecamp. Hoogtepunt waren de oeroude megalieten van Carnac. Ook in recente jaren ben ik er nog vaak geweest per auto of -en dat is toch het mooiste- per fiets met tent en het kleinste aquarelsetje.
 Einde TEXT
  
  
@@ -263,7 +274,7 @@ Ver weg
 GLOB
 Wereldwijd
 Begin TEXT
-Behalve de specifieke teken- of schilderreizen, heb ik bijna altijd wel heel opportunistisch teken- of schilderspullen meegenomen op reizen die om andere redenen deed, de reis is tenslotte al geboekt. Afhankelijk van de te verwachten vrije tijd was dit klein schetsspul of wat uitgebreidere sets. Ik was in Montreal, Roemenië, de UK, de VS, Frankrijk, Duitsland, The Gambia, Marokko en elders.
+Behalve de specifieke teken- of schilderreizen, heb ik bijna altijd wel teken- of schilderspullen meegenomen op reizen die om andere redenen deed, de reis is tenslotte al geboekt. Afhankelijk van de te verwachten vrije tijd was dit klein schetsspul of wat uitgebreidere sets. Ik was in Montreal, Roemenië, de UK, de VS, Frankrijk, Duitsland, The Gambia, Marokko en elders.
 Einde TEXT
  
  
@@ -272,7 +283,7 @@ Ver weg
 QUIX
 Reisschetsjes
 Begin TEXT
-De reisschets hoeft helemaal niet goed te zijn. Ze is dienstbaar aan het aanwezig zijn, als een souvenir, grondiger en selectiever vergaard dan een snelle foto, maar niet zo zwaar gekozen als een langduriger plein air schilderij of tekenwerk. Ter plekke win je meestal niet van het echte aanzicht, want dat heeft weidsheid, weer, geur en licht. Thuisgekomen echter roept het eerst misschien niet zo speciale schetsje juist dat hele zintuigelijke pakket op, en wordt daarmee ineens een stuk aantrekkelijker - net alsof je er weer bent.
+De reisschets mag goed te zijn, maar het is geen moetje. Ze herinnert aan het aanwezig zijn, een souvenir. Ze is selectiever binnengehaald dan de snellere foto, maar niet zo zwaar gekozen als een langduriger plein air schilderij of tekenwerk. Voor de laatste moet je echt een tijdje gaan staan, en de neiging is dan waar voor je schildertijd te willen hebben met alle theatrale gevolgen van dien. De schets heeft niet zo’n ondergrens van pretentie, soms is het maar net vanaf de plek waar je neerplofte voor een drankje kijkend in de richting die de stoel je wijst . Leuk als je raak schiet, ook prima als het resultaat schonkiger oogt dan de aanleiding, als plaatst, datum en tijd er maar opstaan. Ter plekke win je dan ook meestal niet van het echte aanzicht, want het landschap zelf heeft het weer, weidsheid, geur en licht. Echter bij thuiskomst roept ook dat niet zo speciale schetsje juist dat hele zintuigelijke pakket op dat je die tien minuten al tekende absorbeerde, en wordt daarmee ineens een stuk aantrekkelijker - net alsof je er weer bent.
 Einde TEXT
 
 Binnen
@@ -282,7 +293,7 @@ Binnen
 INTERN
 Naar Binnen
 Begin TEXT
-Daar zijn we weer binnenshuis, de horizon is weg en daarmee de weidsheid, maar er is meer comfort. Er is de geborgenheid van een mooie hoek, de beweeglijkheid van dieren, een prettig tastbaar voorwerp binnen handbereik. Dan is er ook nog de fantasie, die het juist beter doet zonder al die weidse vergezichten. Zitten en fantaseren over curiosa, allegorieën, fabels en associaties, en zo langzaam gaande naar de vrije formalisaties van de wetenschap.
+Daar zijn we weer binnenshuis, de horizon is weg en daarmee de weidsheid, maar er is meer comfort. Er is de geborgenheid van een mooie hoek, de beweeglijkheid van dieren of een prettig pakbaar voorwerp binnen handbereik. Dan is er ook nog de fantasie, die het juist beter doet zonder al die weidse vergezichten. Dus zo maak je dan de dingen: zittend en fantaseren over curiosa, allegorieën, fabels en associaties. Van daaruit is het helemaal niet zo ver weg meer naar de fantasieën die de onderwerpen van de wetenschap oproepen.
 Einde TEXT
  
  
@@ -291,7 +302,7 @@ Binnen
 CAVE
 Ateliers
 Begin TEXT
-Tot 2009 werkte ik ergens in een hoek van de woonkamer, vervolgens versleet ik een rits plekken te Amsterdam. Mijn eerste externe plek was een onderhuurd hoekje rond 2009 in De Witte Bijl te Amsterdam. Rond 2010 deelde ik een hok in Amsterdam-West te DW10, daarna, in 2011 huurde ik een hokje aan het Oosterspoorplein te 'Atelier 04'. Op Middenweg 22 zat ik tussen 2012 en 2018, met wat overlap daarna te BK49 tot vlak voor de eerste lockdown tot 2020. Inmiddels woonde ik in Den Haag, waar ik vanaf 2015 een plek opbouwde en waar ik vanaf 2018 alles bijeen had. Daarnaast huurde ik her en der wel eens een toonruimte of -hal, met het idee geïnteresseerden professioneel rond te kunnen leiden (wat vrijwel nooit voorkwam). 
+Tot 2009 werkte ik ergens in een hoek van de woonkamer, vervolgens versleet ik een rits plekken te Amsterdam. Mijn eerste externe plek was een onderverhuurd hoekje rond 2009 in De Witte Bijl te Amsterdam. Rond 2010 deelde ik een hok in Amsterdam-West te DW10, daarna, in 2011 huurde ik een hokje aan het Oosterspoorplein te 'Atelier 04'. Op Middenweg 22 zat ik tussen 2012 en 2018, met wat overlap daarna te BK49 tot vlak voor de eerste lockdown tot 2020. Inmiddels woonde ik in Den Haag, waar ik vanaf 2015 een plek opbouwde en waar ik vanaf 2018 alles bijeen had. Daarnaast huurde ik her en der wel eens een toonruimte of -hal, met het idee geïnteresseerden professioneel rond te kunnen leiden (wat vrijwel nooit voorkwam). 
 \\ 
 \\ 
 ateliers: \\ 
@@ -325,7 +336,7 @@ Binnen
 DING
 Dingen
 Begin TEXT
-Er zou eigenlijk altijd een Tekening Van De Dag moeten zijn, want het kalmpjes natekenen van voorwerpen doe ik graag. Ik kijk eens in de rariteiten-kast en zoek een schelpje, een fossiel, een kleiwerkje of een ander ding waar ik nou net zin in had. Zeker als ze prettig aanvatten met de ene hand terwijl je met de andere hand tekent, is het een tijdeloze en niet-pretentieuze bezigheid, elke keer in een andere stand. Je kijkt en tekent tot je die specifieke vorm of textuur te pakken hebt, en met de wereld erbuiten heb intussen niets te maken. Soms gaan ze mee op reis, zo tekenen is een ideale bezigheid in doodse vertrekhallen of in een vliegtuigstoel. 
+Er zou eigenlijk altijd een Tekening Van De Dag  - de ‘TvdD’ - moeten zijn, want het kalmpjes natekenen van voorwerpen doe ik graag. Ik kijk eens in mijn rariteiten-kast en zoek een schelpje, een fossiel, een kleiwerkje of een ander ding waar ik nou net zin in had. Zeker als ze prettig aanvatten met de ene hand terwijl je met de andere hand tekent, is het een tijdeloze en niet-pretentieuze bezigheid, elke keer in een andere stand. Je kijkt en tekent tot je die specifieke vorm of textuur precies goed te pakken hebt, en met de wereld buiten deze Platonische cocon heb je intussen niets te maken. Soms gaan de tekenschelpjes mee op reis, want zo tekenen is een ideale bezigheid in doodse vertrekhallen of in een vliegtuigstoel. 
 Einde TEXT
  
  
@@ -343,7 +354,7 @@ Binnen
 CURI
 Curiosa
 Begin TEXT
-Curiosa zijn voor mij een breed begrip. Enerzijds zijn er de zaken die de moeite zijn om op te rapen, en dat zijn er altijd veel geweest. Anderzijds bedoel ik specifiek dingen die ikzelf heb gemaakt en vaak een mengsel van fantasie en fauna zijn, in zeefdruk, klei of anders. Als kind kon ik er hele werelden mee bij elkaar fantaseren. Sinds enige tijd hou ik het allemaal niet meer weggestopt in al die foeilelijke verhuisdozen, maar heb het onbekommerd uitgestald in een rariteitenkabinet. Bijkomend voordeel is dat alles dan natuurlijk ook weer nagetekend kan worden.
+Curiosa zijn voor mij een breed begrip. Enerzijds zijn er de zaken die de moeite zijn om van straat, strand of elders op te rapen, en dat zijn er altijd veel geweest. Anderzijds bedoel ik specifiek dingen die ikzelf heb gemaakt en vaak een mengsel van fantasie en fauna zijn, in zeefdruk, klei of anders. Als kind kon ik er hele werelden mee bij elkaar fantaseren. Sinds enige tijd hou ik het allemaal niet meer weggestopt in al die foeilelijke verhuisdozen, maar heb het allemaal onbekommerd uitgestald in een rariteitenkabinet voor dagelijks genot en veel, veel stof. Een bijkomend voordeel is dat alles dan natuurlijk ook weer nagetekend kan worden.
 Einde TEXT
  
  
@@ -352,7 +363,7 @@ Binnen
 THES
 Proefschriften
 Begin TEXT
-Een aparte vorm van wetenschapsillustratie is de voorkant van een proefschrift. Een proefschrift is op zichzelf een mooi voorbeeld van de klassieke meesterproef, waarbij het tonen van de kunde van het maken ervan belangrijker is dan het bestaansrecht van het meesterwerk zelf. In Nederland dient het proefschrift dan ook vooral als visitekaartje rond de promotie, en de kaft is daarbij de artistieke kers op de taart. Los van zulk ouwelijk gesikkeneur is het vaak prachtig om er aan te werken, omdat het vaak om een heel persoonlijke uitbeelding van de onderzoeker over zijn of haar onderwerp gaat.
+Een aparte vorm van wetenschapsillustratie is de voorkant van een proefschrift. Een proefschrift is op zichzelf een mooi voorbeeld van de klassieke meesterproef, waarbij het tonen van de kunde van het maken ervan belangrijker is dan het bestaansrecht van het meesterwerk zelf. In Nederland dient het proefschrift dan ook vooral als visitekaartje rond de promotie, en de kaft is daarbij de artistieke kers op de taart. Los van zulk ouwelijk sikkeneuren is het vaak prachtig om er aan te werken, omdat het vaak om een heel persoonlijke uitbeelding van de onderzoeker over zijn of haar onderwerp gaat.
 Einde TEXT
  
  
@@ -361,13 +372,13 @@ Binnen
 SCIENCE
 Frivole Fysica
 Begin TEXT
-Ik heb Technische Natuurkunde gestudeerd in Delft , een promotie gedaan in Groningen, drie postdocs in Amsterdam en Dresden en werk nu als deeltijdtechnicus in Delft. Bij elkaar is dat meer dan drie decennia wetenschap. Ik heb in al die tijd nog lang niet de vinger achter het artistieke aspect van wetenschap gekregen. Er is genoeg voorhanden: academia zit ondanks het wat klinisch imago vol organische denk-processen, religieuze geloven, duistere pech en intense menselijke emotie; daarbij maken we ook nog eens heel veel plaatjes. De uitdaging is er kunst van te maken die verder komt dan illustratie van die wetenschap zelf: zowel het onderzoek als het onderzochte is zelf al van een functionele, formalistische schoonheid en dan is de 'artist impression' nog al eens spuit elf. Hoe dan ook sijpelt uit die hoek het methodische karakter en het ingenieursgeknutsel al lang door in mijn kunstenmakerij. Toch is het jammer dat beide vakgebieden in rituelen zo uit elkaar zijn gelopen sinds de tijd dat je gewoon onbekommerd de homo universalis kon proberen uit te hangen.
+Ik heb Technische Natuurkunde gestudeerd in Delft , een promotie gedaan in Groningen, drie postdocs in Amsterdam en Dresden en werk nu als technicus in Delft. Bij elkaar is dat meer dan drie decennia wetenschap. Ik heb in al die tijd nog lang niet de vinger achter het artistieke aspect van wetenschap gekregen. Er is genoeg voorhanden: academia zit ondanks het wat klinisch imago boordevol organische denk-processen, semi-religieuze geloven, duistere pech en intense menselijke emoties; daarbij maken we ook nog eens heel veel plaatjes. De uitdaging is er kunst van te maken die verder komt dan illustratie van die wetenschap zelf: zowel het onderzoek als het onderzochte is zelf al van een functionele, formalistische schoonheid en dan is de 'artist impression' nog al eens spuit elf. Hoe dan ook sijpelt uit die hoek de methodische aanpak en het optimistisch ingenieursgeknutsel al lang door in mijn kunstenmakerij. Toch is het jammer dat beide vakgebieden in de sociale rituelen zo uit elkaar zijn gegroeid sinds de tijd dat je gewoon onbekommerd de homo universalis kon proberen uit te hangen.
 Einde TEXT
  
-Benaderingen
+Maniertjes
 
 Ctx_BILD Beeldvorming.txt
-Benaderingen
+Maniertjes
 BILD
 Beeldvorming
 Begin TEXT
@@ -376,7 +387,7 @@ Einde TEXT
  
  
 Ctx_HerH Herhaling.txt
-Benaderingen
+Maniertjes 
 HerH
 Herhaling
 Begin TEXT
@@ -385,7 +396,7 @@ Einde TEXT
  
  
 Ctx_NotaB Nota Bene.txt
-Benaderingen
+Maniertjes
 NotaB
 Nota Bene
 Begin TEXT
@@ -394,62 +405,62 @@ Einde TEXT
  
  
 Ctx_VELO Fietsen.txt
-Benaderingen
+Maniertjes
 VELO
 Fietsen
 Begin TEXT
-Fietsen zijn een van mijn favoriete onderwerpen, en wel als meervoud. Je ziet ze ook vaker in groepjes dan alleen, een geïsoleerde fiets is als een zwak kalfje op de Serengeti, te aantrekkelijk voor roofdieren. Fietsen klitten samen, in rijen, kluwen of stapels als afgedankte Tinguely kunst. Rijen fietsen decoreren het forensenbestaan: barrels worden leep naast dure fietsen geplaatst, forensen zoeken hun ongemarkeerde zwarte fiets; ze hadden gewoon even een fotootje moeten maken. Weesfietsen kunnen jaren stilstaan, tot het gemeentevonnis erop geplakt wordt en ze naar de Domeinen gaan. De Nederlandse stations-fietsrekken zijn zo stalen kalligrafieën, waarbij niet de letters, maar de zinnen het geheel vormen. Zo'n rek teken je daarmee dus ook niet per fiets: je tekent een rij arabesken als sturen, een rij zadelvlekken, uitstekende wielbogen en de haakse buizen van verwarde frames. Eens in de zoveel tijd mag een enkele fiets teken-technisch wat meer aandacht krijgen, zoals interpunctie een tekst leesbaar maakt.
+Fietsen zijn een van mijn favoriete onderwerpen, en wel als meervoud. Je ziet ze ook vaker in groepjes dan alleen, een geïsoleerde fiets is als een zwak kalfje op de Serengeti, te aantrekkelijk voor roofdieren. Fietsen klitten samen, in rijen, kluwen of stapels als afgedankte Tinguely kunst. Rijen fietsen decoreren het forensenbestaan: barrels worden heel leep naast dure fietsen geplaatst, forensen die vergaten even een fotootje te maken zoeken hun ongemarkeerde zwarte fiets. Weesfietsen kunnen jaren stilstaan, tot het gemeentevonnis erop geplakt wordt en ze naar de Domeinen gaan. De Nederlandse stations-fietsrekken zijn zo kalligrafieën van hoekig metaal, waarbij niet de letters, maar de zinnen het geheel vormen. Zo'n rek teken je daarmee dus ook niet per fiets: je tekent een rij arabesken als sturen, een rij zadelvlekken, uitstekende wielbogen en de haakse buizen van verwarde frames. Eens in de zoveel tijd mag een enkele fiets teken-technisch wat meer aandacht krijgen, zoals interpunctie een tekst leesbaar maakt.
 Einde TEXT
  
  
 Ctx_Vor16 Voronois.txt
-Benaderingen
+Maniertjes
 Vor16
 Vakjes
 Begin TEXT
-Wie kijkt, die kiest: we zijn niet bepaald neutrale waarnemers. Probeer je een plek te herinneren, en er doemen bergketens op, knoestige stammen of een rode brandweerauto, maar niet het lelijke hekje, de liguster of het parket. Dus, stel dat je alleen vastlegt wat opvalt is en de rest negeert, wat krijg je dan? Natuurlijk zit de schilderkunst al vol met doezeltrucs, vervagingen en andere sturende listen, maar ik begon eens met vakjes. Buiten de schilderkunst bleek er allang meer over nagedacht, met zelfs een eigen naam: Voronoi diagrammen. Bij elke verzameling punten, kun je altijd vakjes tekenen rond elk punt, zodanig dat in dat vakje, dat ene punt altijd de dichtstbijzijnde is. Er was rond 1850 een heer Snow die op die manier liet zien, dat de meeste choleradoden in de buurt van een enkele, blijkbaar vervuilde, waterput zaten. Ikzelf maak eerst een onderschildering, prik mijn punten van aandacht of juist de saaie stukken, en werk die respectievelijk op met kleur en diepte, of af tot een grafisch restant.
+Wie kijkt, die kiest: we zijn niet bepaald neutrale waarnemers. Probeer je een plek te herinneren, en er doemen bergketens op, knoestige stammen of een rode brandweerauto, maar niet het lelijke hekje, de vale liguster of het Zweeds parket. Dus, stel dat je alleen vastlegt wat opvalt is en de rest negeert, wat krijg je dan? Natuurlijk zit de schilderkunst al vol met doezeltrucs, vervagingen en andere sturende listen, maar ik begon eens met vakjes. Buiten de schilderkunst bleek er allang meer over nagedacht, met zelfs een eigen naam: Voronoi diagrammen. Bij elke verzameling punten, kun je altijd vakjes tekenen rond elk punt, zodanig dat in dat vakje, dat ene punt altijd de dichtstbijzijnde is. Er was rond 1850 een heer Snow die op die manier liet zien, dat de meeste choleradoden in de buurt van een enkele waterput zaten. Ikzelf maak eerst een onderschildering, prik mijn punten van aandacht of juist de saaie stukken, en werk die respectievelijk op met kleur en diepte, of af tot een grafisch restant.
 Einde TEXT
  
  
 Ctx_STREAK Tijdsopnames.txt
-Benaderingen
+Maniertjes
 STREAK
 Tijdsopnames
 Begin TEXT
-Op rolschilderijen speelt tijd een rol: per lengte van papier of canvas verstrijkt de tijd en daarmee verandert het weer, het licht en doet zich allerlei andere dynamiek voor. Meestal verhul je dat in het buiten schilderen, maar je kan het ook benadrukken; hoe smaller het rol-blad, hoe scherper dat tijdsaspect naar voren komt. Voor dit soort tijdsschilderijen gebruik ik mijn smalste ezels, met niet meer dan twintig cm breedte. De reguliere rolplankjes en -ezels staan wat meer continu werken toe, hier is het echt segment voor segment, als een 'streak camera'. Ik kan niet meer zien hoe licht en weer in het voorgaande segment waren, dus ik werk in feite geheugenloos. Daarmee kun je subtiele weersveranderingen volgen, de bloei van bomen of het opkomen van het tij. Trage veranderingen die we normaal al schilderend enigszins wegmoffelen, worden zo expliciet. 
+Op rolschilderijen speelt tijd een rol: per lengte van papier of canvas verstrijkt de tijd en daarmee verandert het weer, het licht en doet zich allerlei andere dynamiek voor. Meestal verhul je dat in het schilderen, maar je kan het ook benadrukken: hoe smaller het rol-blad, hoe scherper dat tijdsaspect naar voren komt. Voor dit soort tijdsschilderijen gebruik ik mijn smalste ezels, met niet meer dan twintig cm breedte. De reguliere rolplankjes en -ezels staan nog wel continu werken toe maar hier is het echt segment voor segment, als een 'streak camera'. Ik kan niet meer zien hoe licht en weer in het voorgaande segment waren weergegeven, dus ik werk in feite geheugenloos. Daarmee kun je subtiele weersveranderingen volgen, de bloei van bomen of het opkomen van het tij. Trage veranderingen die we normaal al schilderend dus enigszins wegmoffelen, worden zo expliciet. 
 Einde TEXT
  
  
 Ctx_FRAM assemblages.txt
-Benaderingen
+Maniertjes
 FRAM
 Watermerk
 Begin TEXT
-Per vliegtuig naar Kenia in 2013 had ik veertig meter canvas rollen mee, maar om gewicht te besparen geen spielatten. Daarom moest ik iets verzinnen om de losse stukken canvas te presenteren. Ik bouwde van mangrove stokken en grof touw frames, waarin ik een viertal doeken boven elkaar spande. Het geheel oogde goed, dus later heb ik dit idee in een hoop varianten verder verkend. Het was logisch de losse beelden in meer of mindere mate met elkaar te verbinden met een doorlopend moederbeeld, een meer of minder prominent watermerk. Onderwerpen waren een boom met de naaste omgeving, een kerk of een strandhuisje, of de industriële textuur van een station of stalen brug. De losse stroken spande ik vrij in een frame, naar het oorspronkelijke idee in Kenia, of ik naaide ze na drogen weer aan elkaar. Ik heb het idee ook toegepast bij herhaalstudies van voorwerpen (zie daar).
+Per vliegtuig naar Kenia in 2013 had ik veertig meter aan canvas rollen mee, maar om gewicht te besparen geen spielatten. Daarom moest ik iets verzinnen om de losse stukken canvas te presenteren. Ik bouwde van mangrove stokken en grof touw frames, waarin ik een aantal doeken boven elkaar spande met bezemstelen en touw. Het geheel oogde verassend samenhangend, dus later heb ik dit idee in een hoop varianten verder verkend. Het was logisch de losse beelden in meer of mindere mate met elkaar te verbinden met een doorlopend moederbeeld, een meer of minder prominent watermerk. Onderwerpen waren een boom met de naaste omgeving, een kerk of een strandhuisje, of de industriële textuur van een station of stalen brug. De losse stroken spande ik vrij in een frame, naar het oorspronkelijke idee in Kenia, of ik naaide ze na drogen weer aan elkaar. Ik heb het idee ook toegepast bij herhaalstudies van voorwerpen (zie daar). Recent ben ik hetzelfde gaan doen met cirkelvormige lijsten gemaakt van losse tentstokken, wat  de oorspronkelijke aanleiding – volledige transporteerbaarheid – weer in ere herstelt.
 Einde TEXT
  
 Technieken
  
 Ctx_KNUTS Zelfbouw.txt
-Technieken
+Trucjes
 KNUTS
 Over zelfbouw
 Begin TEXT
-Al lang bouw ik mijn eigen tekenplankjes, rolplankjes, rol-ezels en tekenmapjes. Dat doe ik omdat het leuk is, maar ook vanuit de wat dubieuze ingenieursovertuiging dat het allemaal pas klopt als ik het zelf wel eventjes bouw. Dat is natuurlijk pedante onzin. Soms levert het prachtige plan een doodgeboren bouwsel op, waar ik na tientallen klusuren eens een halfwas schilderijtje mee doe en vervolgens wegzet, want het volgende bouwsel zal – nu echt – alles oplossen. Maar soms is een nieuwe ezel ook echt als een lekker zittende jas, waarbij alles goed werkt, alles voorhanden is en het geheel een verlengstuk wordt van mezelf.
+Al lang bouw ik mijn eigen tekenplankjes, rolplankjes, rol-ezels en tekenmapjes. Dat doe ik omdat het leuk is, maar ook vanuit de wat dubieuze ingenieurs-overtuiging dat het allemaal pas klopt als ik het zelf wel eventjes bouw. Dat is natuurlijk pedante onzin. Soms levert het prachtige plan een doodgeboren bouwsel op, waar ik na tientallen klusuren eens een halfwas schilderijtje mee doe en vervolgens wegzet, want het volgende bouwsel zal – nu echt – alles oplossen. Maar soms is een nieuwe ezel ook echt als een lekker zittende jas, waarbij alles goed werkt, alles voorhanden is en het geheel een verlengstuk wordt van mezelf.
 Einde TEXT
  
  
 Ctx_ROLT Roltekenen.txt
-Technieken
+Trucjes
 ROLT
 Roltekenen
 Begin TEXT
-In 2001 tekende ik eens een rol grafiekpapier - over van het lab, het was nog de tijd van echte plotters- vol met fantasie. Jaren later bedacht ik dat een rolplankje zo gemaakt is, van wat spielatjes en karton. Ik kon ermee naar buiten en lange horizonten langs-tekenen, wat erg plezierig bleek. Roltekenen lijkt meer op het voortplanten van een bestaande tekening, dan het elke keer weer opnieuw beginnen met een blanco papier. Het eerste is rustgevend, het tweede juist niet.
+In 2001 tekende ik eens een rol grafiekpapier - over van het lab, uit de tijd van echte plotters- vol met fantasie. Jaren later bedacht ik dat een rolplankje zo gemaakt is, van wat spielatjes en karton. Ik kon ermee naar buiten en lange horizonten langs-tekenen, wat erg plezierig bleek. Roltekenen lijkt meer op het voortplanten van een bestaande tekening, dan het elke keer weer opnieuw beginnen met een blanco papier. Het eerste is rustgevend, het tweede juist niet.
 Einde TEXT
  
  
 Ctx_ROLEZ Mijn ezels.txt
-Technieken
+Trucjes
 ROLEZ
 Rolezels
 Begin TEXT
@@ -458,34 +469,34 @@ Einde TEXT
  
  
 Ctx_ROLKA Plein Kano.txt
-Technieken
+Trucjes
 ROLKA
 Kano Rolezel
 Begin TEXT
-In 2014 bouwde ik een kano-ezel van hout, klittenband en veel tape. Dat was een oud idee, want naast schilderen heb ik vroeger ook veel in de kano gezeten. Het doel was nu om een redelijk eind te kunnen kanoën naar aangename locaties en dan de ezel uit te klappen en een panorama te schilderen. Ingeklapt is de ezel een compacte, driehoekige doos, met een spanbandje voor de kuip te monteren. Uitgeklapt kon ik er tot 30cm hoge rollen op vol schilderen. Ik heb het setje ingewerkt op de Amsterdamse grachten, waarna ik in de zomer een serie op de Nieuwkoopse Plassen maakte. Voor schilderen in de kano zijn er wel wat randvoorwaarden. Om te beginnen zal alles wat niet kan drijven ooit zinken. Daarnaast moest het schilderen met één hand kunnen, omdat ik de andere hand nodig had om met een handpeddeltje in positie te blijven (al boden waterlelies hier ook wel uitkomst).
+In 2014 bouwde ik een kano-ezel van triplex, klittenband en heel veel tape. Dat was een oud idee, want naast schilderen heb ik vroeger ook veel in de kano gezeten. Het doel was nu om een redelijk eind te kunnen kanoën naar aangename locaties en dan de ezel uit te klappen en een panorama te schilderen. Ingeklapt is de ezel een driehoekige doos, met een spanbandje voorop de kuip te monteren en compact genoeg om overheen te peddelen. Uitgeklapt kon ik er tot 30cm hoge rollen op vol schilderen. Ik heb het setje ingewerkt op de Amsterdamse grachten, waarna ik in die zomer een serie op de Nieuwkoopse Plassen maakte. Voor schilderen in de kano zijn er wel wat randvoorwaarden. Om te beginnen zal alles wat niet kan drijven ooit de kano verlaten en zinken. Daarnaast moest het schilderen met één hand kunnen, omdat ik de andere hand nodig had om met een handpeddeltje in positie te blijven (al boden waterlelies hier ook wel uitkomst).
 Einde TEXT
  
  
 Ctx_SPRTZ Verfspuiten.txt
-Technieken
+Trucjes
 SPRTZ
 Verfspuiten
 Begin TEXT
-Ik gebruik al jaren verfspuiten voor het grovere voorwerk. Ik koop 60 ml spuiten van de apotheek en zet een dunne pipetpunt op de spuitmond. Deze zet ik vast met een gelukkig precies passend rubber stoelpootdopje (er past heel veel per ongeluk, daar bestaat ook een gedicht over). De spuiten vul ik met basiskleuren acrylverf. Ik gebruik ze zowel voor het efficiënt opbrengen van verf voor de onderschildering als het tekenen van grof lijnwerk. Het zijn vergeleken met een pennetje enigszins ongetemde paarden, maar het dempen van zelfgemaakte chaos op het doek werkt prima voor de levendigheid van een schilderij.
+Ik gebruik al jaren verfspuiten voor het grovere voorwerk. Ik koop 60 ml spuiten van de apotheek en zet een dunne pipetpunt op de spuitmond. Deze zet ik vast met een gelukkig precies passend rubber stoelpootdopje (als je er maar op let, past er heel veel per ongeluk, daar bestaat ook een mooi gedicht over). De spuiten vul ik met basiskleuren acrylverf. Ik gebruik ze voor het efficiënt opbrengen van verf voor de onderschildering en het tekenen van grof lijnwerk. Spuiten zijn vergeleken met kwast of pen enigszins ongetemde paarden, maar voor de opzet is dat juist leuk: het dempen van zelfgemaakte chaos op een doek werkt prima voor de levendigheid van een schilderij.
 Einde TEXT
  
  
 Ctx_HMAP Mijn mapjes.txt
-Technieken
+Trucjes 
 HMAP
 Handmapjes
 Begin TEXT
-In 2010 maakte ik mijn eerste handmapje en sindsdien heb ik er een aantal gemaakt, voor snelle schetsen op klein formaat. De mapjes kunnen mee op reis, aan de wandel, op de fiets of in de boot; daarmee is het gebruik erg laagdrempelig. De schetsjes zijn soms ook handzame studies voor olieverfschilderijen die ik naderhand maak met paletmes, daar sluit de vlekkerige aquareltechniek onverwacht goed op aan.
+In 2010 maakte ik mijn eerste handmapje en sindsdien heb ik er een aantal gemaakt, voor snelle schetsen op klein formaat. De mapjes kunnen mee op reis, aan de wandel, op de fiets of in de boot; daarmee is het gebruik erg laagdrempelig. De schetsjes zijn soms ook handzame studies voor schilderijen die ik naderhand maak met paletmes, daar sluit de vlekkerige aquareltechniek onverwacht goed op aan.
 Einde TEXT
  
  
 Ctx_ZFS Zeefdruk.txt
-Technieken
+Trucjes
 ZFS
 Zeefdruk
 Begin TEXT
@@ -494,50 +505,33 @@ Einde TEXT
  
  
 Ctx_Klei.txt
-Technieken
+Trucjes
 Klei
 Kneedbaarheid
 Begin TEXT
-Een tijd na het zeefdrukken ging ik om gelijksoortige redenen op kleiles ('boetseren'). Het ging om de beestjes, ook hier met nu en dan een verband met de dagelijkse gang van zaken in het lab. 
+Een tijd na het zeefdrukken ging ik om gelijksoortige redenen op kleiles ('boetseren'). Het ging om de beestjes, ook hier met nu en dan een infantiliserend verband met de dagelijkse gang van zaken in het lab of gewoon banale fantasie. Het kneden van handgrote curiosa sluit op natuurlijke wijze aan op het naderhand weer voelen en tekenen ervan, zo blijven we van de straat.
 Einde TEXT
  
  
 Ctx_KYM Tempo.txt
-Technieken
+Trucjes 
 KYM
 Tekentempo
 Begin TEXT
-Alles is meetbaar, en elke meting geeft plezier. Het roltekenen heeft een eigen ritme, niet te snel en niet te langzaam. Wanneer draai je de ezel, wanneer draai je het papier? Het leek me aardig om dat eens uit te zoeken, dus ik monteerde een draag-arm op mijn ezel en maakte time-lapse opnames van mijn tekenen. Deze bewerkte ik vervolgens tot een 'kymograph', een soort plaats-tijd plot. Het aardige is dat je daar een hoop op kan zien: wanner je papier draait, waar je tekent etc. Je zou verwachten dat je het hele zichtbare gedeelte voltekent, dan doordraait enzovoort. Echter, het bleek dat ik vaak maar in een heel klein gedeelte van het zichtbare papier werk, en veel doordraai. Het is daarmee meer een continue aangroei van een al bestaand 'eindje tekening' . Later kwam hier het idee uit voort om eens met extra smalle ezels te werken.
+Alles is meetbaar en elke meting geeft plezier, zo zie ik dat. Het roltekenen heeft een eigen ritme, niet te snel en niet te langzaam. Wanneer draai je de ezel, wanneer draai je het papier? Het leek me aardig om dat eens uit te zoeken, dus ik monteerde een draag-arm op mijn ezel en maakte time-lapse opnames van mijn tekenen. Deze bewerkte ik vervolgens tot een 'kymograph', een grafische weergave van een gebeurtenis in plaats en tijd. Het aardige is dat je daar een hoop op kan zien: wanner je papier draait, waar je tekent etc. Je zou verwachten dat je het hele zichtbare gedeelte vol-tekent, dan pas doordraait enzovoort. Echter, het bleek dat ik vaak maar in een heel klein gedeelte van het zichtbare papier werk (orde 10 cm), en veel doordraai (elke paar minuten). Het roltekenen is dus een continue aanwas van een al bestaand 'eindje tekening' en dus ook een echt andere wijze van kijken en tekenen. Later kwam hier het idee uit voort om eens met extra smalle ezels te werken.
 Einde TEXT
  
  
 Ctx_SCHB Schetsboekjes.txt
-Technieken
+Trucjes
 SCHB
 De Boekjes
 Begin TEXT
-Vanaf 1998 ben ik min of meer gestructureerd dag- en schetsboekjes gaan bijhouden. Natuurlijk zijn ze genummerd; in januari 2022 ben ik aan nr. 123 begonnen. Ik schrijf er privézaken in, denk constructies uit en maak af en toe een schetsje van het een of ander. Een prettige bijkomstigheid van zowel de hoeveelheid als mijn kunstzinnige niet-beroemdheid is dat ik vrijelijk kan schrijven: niemand zal het ooit lezen, los van of het nou daadwerkelijk allemaal zo interessant is. In vrijblijvendheid lijkt het wat dat betreft op mijn reisschetsjes.
- 
- 
+Vanaf 1998 ben ik min of meer gestructureerd dag- en schetsboekjes gaan bijhouden. Natuurlijk zijn ze genummerd; in juli 2022 ben ik aan nr. 125 begonnen. Ik schrijf er privézaken in, denk er constructies in uit en maak af en toe een schetsje van het een of ander. Vroeger meende ik nog wel eens dat het uitschrijven van geestelijk gedoe helend werkte maar het blijkt vooral vervelend om terug te lezen, ik heb de laatste jaren dus meer een voorkeur voor het anekdotisch detail, die kleine zaken die leuk zijn om later te herontdekken. Een prettige bijkomstigheid van zowel de hoeveelheid als mijn schimmig bestaan is dat ik vrijelijk kan schrijven: het is de vraag of het nou daadwerkelijk allemaal zo interessant is en dan heb ik ook nog eens een nare linkspootkrabbel, dus normaal gesproken zal niemand het ooit nog lezen. In vrijblijvendheid lijkt het wat dat betreft op mijn reisschetsjes. 
 Einde TEXT
  
- Colofon
-
-Ctx_NERD Boekgeneratie.txt
 Colofon
-NERD
-Dit boek
-Begin TEXT
-Dit boek is als volgt gemaakt: 
-\\ I. Al mijn plaatjes, goed of slecht, heb ik in een groot Excelbestand dat zo ongeveer elke eigenschap per kunstwerk beschrijft, inclusief rapportcijfer. Daarnaast heb ik een berg korte tekstjes, per afbeelding of per thema. 
-\\ II. met “Matlab”, een wetenschappelijke programmeertaal, verzamel ik de stukjes in verhalende volgorde, per hoofdstuk en met bijbehorende afbeeldingen. Met deze plaatsingslijst bouw ik vervolgens pagina’s met beelden. 
-\\ III. Pagina’s bouw met een zogeheten ‘Random Walk’ algoritme. De computer neemt een afbeelding en plaatst deze op de pagina, binnen vooraf bepaalde stroken. De eerste zal altijd passen. De tweede start op hetzelfde beginpunt, maar die ruimte is al bezet. Van daaruit mag dit tweede beeld vrij zwerven tot het in een vrije ruimte past. Dit herhaalt voor alle beelden. Met enig herschikken geeft dit een verrassend efficiënt gepakt patroon van plaatjes, in globaal de verhalende volgorde maar verder per keer onvoorspelbaar betegeld. Dit herhaal ik per pagina, ervoor zorgend dat de hele plaatsingslijst een plek vindt. De procedure geeft mij zowel alle beeld pagina’s als een lijst van paginanummer per beeld.
-\\ IV. Weer met Matlab, genereer ik vervolgens de volledige tekst, in de juiste volgorde en met correcte paginaverwijzingen. De tekst wordt automatisch voorzien van annotaties en commando’s in Latex en Overleaf, een wetenschappelijke tekstverwerkingsomgeving.
-\\ V. Uiteindelijk heb ik zo een tekst met een volledig gekoppelde serie beeldpagina’s. Het fijnere werk zit, zoals altijd, in het balanceren van tekst- en beeldinhoud. 
-\\ VI. Alle gebruikte computercode zit onder versiecontrole in GitHub. Het onvoorstelbaar nerdy gehalte van dit geheel is onbekommerd nagestreefd.
-Einde TEXT
- 
- 
+
 Ctx_Slot als Laatste.txt
 Colofon
 Slot
@@ -619,4 +613,3 @@ Begin TEXT
 Te pruimen werken die nog niet aan een ander verhaal toegevoegd zijn.
 Einde TEXT
  
-
