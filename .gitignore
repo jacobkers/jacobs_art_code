@@ -1,7 +1,7 @@
 # Project docs
 *.ppt*
-*.xxxxdoc*
-*.xxxxxls*
+*.doc*
+*.xls*
 *.pdf
 *.ai
 

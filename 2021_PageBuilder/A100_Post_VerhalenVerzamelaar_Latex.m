@@ -662,7 +662,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
               if ~isempty(has_illu)
                   illuname=char(Illu_list(has_illu,1));
                   disp('\\');
-                  disp(['\includegraphics[width=7cm]{'...
+                  disp(['\includegraphics[width=8cm]{'...
                       illuname '}']);
                   disp('\\');
                   dum=1;
