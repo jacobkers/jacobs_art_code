@@ -114,15 +114,15 @@ for ch_i=1:L_Chapt
         this_section=['\section{', char(Chapters(ch_i).Sections(sc_i).story_name), '}'];               
         if run_diary
             disp(this_section);  disp(' '); 
-            ctx_name=char(Chapters(ch_i).Sections(sc_i).story_filename);
-            check_and_insert_graphics(ctx_name,Illu_list,Illu_num);
+            ctx_name=char(Chapters(ch_i).Sections(sc_i).story_filename);           
             display_filetext_lines(ctxstorysource);           
-            disp('\\');
+            disp('\\');           
             disp('\\');
             %%add statistics to this specific section
             if strcmp(this_section, '\section{Getallen}' )
                 display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats,catalogus_name);                
             end
+            check_and_insert_graphics(ctx_name,Illu_list,Illu_num);
         end
             
         %% 2) build and display the box texts
@@ -152,14 +152,16 @@ for ch_i=1:L_Chapt
                     rule_cm=calc_title_line(LBX); 
                     disp(['\noindent\rule{' rule_cm 'cm}{0.4pt}']);
                     disp('\\');
-                    check_and_insert_graphics(box_text_name,Illu_list,Illu_num);
+                    
                     display_filetext_lines(boxstorysource);
                     disp('\\');
                     workname=Replace_underscores(box_artline);                   
                     disp(['\textit{' workname '}']);
                     disp('\\');
-                    disp('\\');
+                    disp('\\');   
+                    check_and_insert_graphics(box_text_name,Illu_list,Illu_num);
                     disp('\end{small}');
+                    
                 end
              end
         end 
@@ -339,7 +341,7 @@ if LN>0
         %get figure number
         idx1=find(strcmp(artname, PlacedPerPage.NameList));
         artname_figno=char(PlacedPerPage.PageIndices(idx1));
-        artname_short=['Fig.', artname_figno,blanks(1), artname(1:end-4)];
+        artname_short=['Cat.Fig.', artname_figno,blanks(1), artname(1:end-4)];
         artname_short=Replace_underscores(artname_short);
         name_lines{ii}=artname_short;    
     end
@@ -362,7 +364,7 @@ DB_props_thisart=structAdapt(DB_props,idx2);
 width=num2str(DB_props_thisart.Length);
 height=num2str(DB_props_thisart.Height);
 tech=char(DB_props_thisart.Technique);
-artwork_lines=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
+artwork_lines=Replace_underscores(['Cat.Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
 tech,blanks(1), width, 'x',height,'cm', blanks(1),...
 '(',artname_date,')']);
 
@@ -460,7 +462,7 @@ if LN>0
             switch type_of_art
                 case 'primary' 
                     if 0
-                    catline_1=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
+                    catline_1=Replace_underscores(['Cat.Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
                      tech,blanks(1), width, 'x',height,'cm', blanks(1),...
                      '(',artname_date,');',blanks(1)]);
                     else
@@ -469,7 +471,7 @@ if LN>0
                     artwork_lines_primary=[artwork_lines_primary ,catline_1];
                 case 'secondary'
                     if 0
-                    catline_2=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
+                    catline_2=Replace_underscores(['Cat.Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
                         ';',blanks(1)]);
                     else
                         catline_2=Replace_underscores([artname_figno,blanks(1)]);
