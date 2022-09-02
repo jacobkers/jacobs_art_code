@@ -3,7 +3,7 @@ Inleiding
 INTRO
 Bijvangst
 Begin TEXT
-Sinds mijn jeugd ben ik dol op verzamelingen, feitjesboeken en encyclopedieën, het ‘’Guinness Book of World Records’’ kon ik dromen. Nog steeds maak ik graag lijstjes. De stijl van dit boek is een onvermijdelijk gevolg. Het materiaal zwierf al enige tijd rond. Wat je ziet of ervaart vastleggen via streek, pixel of letter is op zijn minst een middel alles wat bewuster te ervaren; hopelijk gaat de herinnering dan ook ietsje langer mee. De bijvangst is een eeuwig groeiende berg dagboekjes, foto’s en tekeningen. Dit boek is een selectie ervan, op eigen wijze bij elkaar geveegd met mijn wetenschappelijke gereedschapsdoos. Een klassiek kunstboek is het niet, het is meer een tussenrapport. Het zijn mijn tekeningen, schilderijen en min of meer functionele bouwsels om ze te maken of te presenteren. Ik beschrijf ze aan de hand van de context: een reis, een evenement, een bouwsel of een gedachte. Bij sommige werken horen wat anekdotes, die staan er per hoofdstuk als korte beschrijvingen bij.
+Sinds mijn jeugd ben ik dol op verzamelingen, feitjesboeken en encyclopedieën, het ‘’Guinness Book of World Records’’ kon ik dromen. Nog steeds maak ik graag lijstjes. Wat je ziet of ervaart vastleggen via streek, pixel of letter is op zijn minst een middel alles wat bewuster te ervaren. Hopelijk gaat ook de herinnering dan ook ietsje langer mee. De bijvangst is een eeuwig groeiende berg dagboekjes, foto’s en tekeningen. Dit boek is een onvermijdelijk gevolg, op eigen wijze bij elkaar geveegd met mijn wetenschappelijke gereedschapsdoos. Een klassiek kunstboek is het niet. Het is een verzameling van tekeningen, schilderijen en min of meer functionele bouwsels om alles te maken of te presenteren. Ik orden per context: een reis, een evenement, een bouwsel of een gedachte. Bij sommige werken horen wat anekdotes, die staan er per hoofdstuk als korte beschrijvingen bij.
 Einde TEXT
 
 Ctx_CIJFERS Getallen.txt
@@ -11,7 +11,7 @@ Inleiding
 CIJFERS
 Getallen
 Begin TEXT
-Lijstjes bijhouden is een gewoonte die ook wel geassocieerd met een jeugdbrilletje, exacte vakken, onhandig klasgedrag en interesse in dinosaurussen (maar mijn opa deed het gelukkig ook). Ik houd dan ook graag een kunstbestand bij dat bijna elke eigenschap per gemaakt werk beschrijft. Ik houd de maten bij, de techniek, de datum, de verkoop, het type, de plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik het eigenlijk nooit meer wil zien, tot vier, waarbij ik het goed vind. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van na 2000.
+Lijstjes bijhouden is een gewoonte die ook wel geassocieerd met een jeugdbrilletje, exacte vakken, onhandig klasgedrag en interesse in dinosaurussen. Mijn opa deed het gelukkig ook. Ik hou een kunstbestand bij dat bijna elke eigenschap per gemaakt werk beschrijft, met maten, techniek, datum, verkoop, type, plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik het eigenlijk nooit meer wil zien, tot vier, waarbij ik het goed vind. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van na 2000.
 Einde TEKST
 
 Ctx_NERD Boekgeneratie.txt
@@ -21,16 +21,12 @@ Dit boek
 Begin TEXT
 Dit boek is als volgt gemaakt: 
 \\ I. Al mijn plaatjes, goed of slecht, heb ik in een groot Excelbestand dat zo ongeveer elke eigenschap per kunstwerk beschrijft, inclusief rapportcijfer. Daarnaast heb ik een berg korte tekstjes, per afbeelding of per thema. 
-\\ II. met “Matlab”, een wetenschappelijke programmeertaal, verzamel ik de stukjes in verhalende volgorde, per hoofdstuk en met bijbehorende afbeeldingen. Met deze plaatsingslijst bouw ik vervolgens pagina’s met beelden. 
-\\ III. Pagina’s bouw met een zogeheten ‘Random Walk’ algoritme. De computer neemt een afbeelding en plaatst deze op de pagina, binnen vooraf bepaalde stroken. De eerste zal altijd passen. De tweede start op hetzelfde beginpunt, maar die ruimte is al bezet. Van daaruit mag dit tweede beeld vrij zwerven tot het in een vrije ruimte past. Dit herhaalt voor alle beelden. Met enig herschikken geeft dit een verrassend efficiënt gepakt patroon van plaatjes, in globaal de verhalende volgorde maar verder per keer onvoorspelbaar betegeld. Dit herhaal ik per pagina, ervoor zorgend dat de hele plaatsingslijst een plek vindt. De procedure geeft mij zowel alle beeld pagina’s als een lijst van paginanummer per beeld.
-\\ IV. Weer met Matlab, genereer ik vervolgens de volledige tekst, in de juiste volgorde en met correcte paginaverwijzingen. De tekst wordt automatisch voorzien van annotaties en commando’s in Latex en Overleaf, een wetenschappelijke tekstverwerkingsomgeving.
-\\ V. Uiteindelijk heb ik zo een tekst met een volledig gekoppelde serie beeldpagina’s. Het fijnere werk zit, zoals altijd, in het balanceren van tekst- en beeldinhoud. 
+\\ II. met “Matlab”, een wetenschappelijke programmeertaal, verzamel ik alles in verhalende volgorde, per hoofdstuk en met bijbehorende afbeeldingen. Met deze plaatsingslijst bouw ik vervolgens pagina’s met beelden. 
+\\ III. Pagina’s zet ik op met een zogeheten ‘random walk’ algoritme. De computer neemt een afbeelding en plaatst deze op de pagina, binnen vooraf bepaalde stroken. De eerste zal altijd passen. De tweede start op hetzelfde beginpunt, maar die ruimte is al bezet. Van daaruit mag dit tweede beeld vrij zwerven tot het in een vrije ruimte past. Dit herhalen we voor alle beelden. Met enig herschikken geeft dit een verrassend efficiënt gepakt patroon van plaatjes, in globaal de verhalende volgorde maar verder per keer onvoorspelbaar betegeld. Zo betegel ik elke pagina, ervoor zorgend dat de hele plaatsingslijst een plek vindt. 
+\\ IV. Weer met Matlab maak ik vervolgens de volledige tekst, in de juiste volgorde en met correcte paginaverwijzingen. De tekst wordt automatisch voorzien van annotaties en commando’s in Latex en Overleaf, een wetenschappelijke tekstverwerkingsomgeving.
+\\ V. Uiteindelijk heb ik zo een tekst met een volledig gekoppelde serie beeldpagina’s. Het fijnere werk zit in het balanceren van tekst- en beeldinhoud. 
 \\ VI. Alle gebruikte computercode zit onder versiecontrole in GitHub. Het onvoorstelbaar nerdy gehalte van dit geheel is onbekommerd nagestreefd.
 Einde TEXT
- 
- 
-
- 
  
 Ctx_LEGENDA Zo werkt het.txt
 Inleiding
@@ -50,9 +46,41 @@ ZFD: zeefdruk \\
 DIG: digitaal 	\\	
 VAR: diverse technieken 
 \\ 
-
 Einde TEXT
  
+
+Ctx_Slot als Laatste.txt
+Colofon
+Slot
+Dank
+Begin TEXT
+Dank aan: Wayne, met wie ik aangenaam en gericht inzicht vond over het nut en plezier van schrijvend formuleren en daarnaast reduceren van bergen data. Jaap, die vond dat men van het verhaal moet uitgaan. Jack en Annemarie, voor het hart onder de riem. Mijn collega's van het lab, voor de dagelijkse dosis scherpte en humor. Alle kopers voor het vertrouwen. Sander 'Bro' voor het drukwerk en meedenken. Henriëtte, voor het kritisch meelezen. Als laatste mijzelf voor dit verslag met als beoogd lezerspubliek nogmaals mijzelf, daarmee blijmoedig herinneringen aan mijn proefschrift oproepend.
+\\ 
+Jacob, maart 2022 
+Einde TEXT
+ 
+ 
+Ctx_JAC Resume.txt
+Colofon
+JAC
+Over de maker
+Begin TEXT
+Jacob Kerssemakers (1968). E-mail: jacobkerssemakers@gmail.com; 
+website: www.kunstkerssemakers.nl/ ; KVK: 57470669; 
+\\ \\	
+Kunstopleidingen \\ 
+2007-2012 Wackers Academie, Amsterdam \\ 
+1999-2001 Rietveld Academie, Amsterdam \\ 
+1999/2010 Diverse cursussen \\
+\\ \\ 
+Exposities/collecties, (selectie uit ca. 65)\\ 
+-Dat Bolwerck, Zutphen (2021) \\ 
+-Museum Katwijk (2017) \\ 
+-Katwijk En Plein Air (ca. 5x) \\
+-Schilderfestival Noordwijk (ca. 9x) \\
+- Museum Katwijk \\ 
+- Stadsarchief, Amsterdam \\ \\ \\ 
+Einde TEXT
  In de Buurt
 
 Ctx_Klo21 Kloostertuin.txt
@@ -60,7 +88,7 @@ In de Buurt
 Klo21
 Kloostertuin
 Begin TEXT
-De Kloostertuin is een mooie openbare tuin naast de Barthkapel, aan het eind van zo'n Haagse unheimische inrit. Centraal in de tuin staat een wat duistere grillige kersenboom met korte stam en uitpuilend middel; twee weken per jaar ontploft hij met witte bloemen. Er zijn gezellige perkjes, kleine houtwallen en pittoreske hoekjes. De hogere fauna beperkt zich tot zwarte kat Drakie, twee grijze katten, vogels en de uitlaathonden. In de nacht hoor je alleen in de verte de tram brommen. Ook 's zomers voor achten is de tuin een oase van rust, daarna komen mensen die met kopstem in volzinnen tegen hun ontalige hond praten. Er klinken verder regelmatig barse geluiden uit de aangrenzende boksschool en soms orkestgeluiden en gezang van boven uit de kapel. Verder zijn er plantenliefhebbers, drugsverslaafden, picknickpubers en meer of minder getergde omwonenden. Er wordt veel besproken: hondengedrag, stand van vegetatie en alle recente bezoekers. Het gaat dan vooral over lopende kwesties; gelopen zaken bepalen vooral of je überhaupt nog met elkaar praat. De tuin is geen vrijplaats: territoria kruipen door de tuin heen en weer; soms met duidelijke bakens, soms slechts als uitgesleten sta- en zitplekken. Het gaat mis als een territorium zich te snel verplaatst. Er zijn zelfs aangiftes over en weer gedaan, over het omhakken van heesters, over het besmeuren met olie en het al dan niet legaal bewonen van een huis. Er zijn ramen gezwart, kettingen doorgeknipt en tirades in app-groepjes gehouden. Er wordt wel eens gebruikt, geslapen of genomen. Een Hof van Eden zal de Kloostertuin dus wel nooit worden, maar levendig is het er wel.
+De Kloostertuin is een mooie openbare tuin naast de Barthkapel, aan het eind van zo'n Haagse unheimische inrit. Centraal in de tuin staat een wat duistere kersenboom met korte stam en uitpuilend middel; twee weken per jaar ontploft hij met witte bloemen. Er zijn gezellige perkjes, kleine houtwallen en pittoreske hoekjes. De hogere fauna beperkt zich tot zwarte kat Drakie, twee grijze katten, vogels en de uitlaathonden. In de nacht en ochtend hoor je alleen in de verte de tram brommen. Daarna komen mensen die met kopstem in volzinnen tegen hun ontalige hond praten. Er klinken verder regelmatig barse geluiden uit de aangrenzende boksschool en soms orkestgeluiden en gezang van boven uit de kapel. Verder zijn er plantenliefhebbers, drugsverslaafden, picknickpubers en meer of minder getergde omwonenden. Er wordt veel besproken: hondengedrag, stand van vegetatie en alle recente bezoekers. Het gaat over lopende kwesties; gelopen zaken bepalen vooral of je überhaupt nog met elkaar praat. De tuin is geen vrijplaats: territoria kruipen door de tuin heen en weer; soms met duidelijke bakens, soms slechts als uitgesleten sta- en zitplekken. Het gaat mis als een territorium zich te snel verplaatst. Er zijn zelfs aangiftes over en weer gedaan, over het omhakken van heesters, over het besmeuren met olie en het al dan niet legaal bewonen van een huis. Er zijn ramen gezwart, kettingen doorgeknipt en tirades in app-groepjes gehouden. Er wordt wel eens gebruikt, geslapen of genomen. Een Hof van Eden zal de Kloostertuin dus wel nooit worden, maar levendig is het er wel.
 Einde TEXT
  
 Ctx_HS Sleutelbos.txt
@@ -71,8 +99,6 @@ Begin TEXT
 Een paar jaar terug nam ik mijn sleutelbos eens door in mijn dagboekje. Van elke sleutel maakte ik een schetsje en beschreef in het kort wat er mee openging. In die tijd waren dat enkele tientallen sleutels voor allerlei plekken in allerlei steden, wat een wat onbestemd gevoel van fragmentatie opriep. Tegelijk geeft zo’n oefening een heel compleet en redelijk objectief overzicht van het dagelijks leven op dat moment, omdat de sleutelbos niet oneindig groot kan worden en dus voor de sleutels een licht competitieve plek is. Je zou het elke paar jaar eens moeten doen om te zien hoe ook de sleutels komen en gaan.
 Einde TEXT
  
-
-
 
 Ctx_DH Hofstad.txt
 In de Buurt
@@ -530,52 +556,7 @@ Begin TEXT
 Vanaf 1998 ben ik min of meer gestructureerd dag- en schetsboekjes gaan bijhouden. Natuurlijk zijn ze genummerd; in juli 2022 ben ik aan nr. 125 begonnen. Ik schrijf er privézaken in, denk er constructies in uit en maak af en toe een schetsje van het een of ander. Vroeger meende ik nog wel eens dat het uitschrijven van geestelijk gedoe helend werkte maar het blijkt vooral vervelend om terug te lezen, ik heb de laatste jaren dus meer een voorkeur voor het anekdotisch detail, die kleine zaken die leuk zijn om later te herontdekken. Een prettige bijkomstigheid van zowel de hoeveelheid als mijn schimmig bestaan is dat ik vrijelijk kan schrijven: het is de vraag of het nou daadwerkelijk allemaal zo interessant is en dan heb ik ook nog eens een nare linkspootkrabbel, dus normaal gesproken zal niemand het ooit nog lezen. In vrijblijvendheid lijkt het wat dat betreft op mijn reisschetsjes. 
 Einde TEXT
  
-Colofon
-
-Ctx_Slot als Laatste.txt
-Colofon
-Slot
-Dank
-Begin TEXT
-Tot slot wil ik een paar mensen bedanken. Vrienden die wijze dingen riepen. Wayne, met wie ik aangenaam en gericht inzicht vond over het nut en plezier van schrijvend formuleren en daarnaast reduceren van bergen data. Jaap, die vond dat men van het verhaal moet uitgaan. Jack en Annemarie, voor het hart onder de riem. Mijn collega's van het lab, voor de dagelijkse dosis scherpte en humor. Alle kopers voor het vertrouwen, het is belangrijk. Sander 'Bro' voor het drukwerk en meedenken. Henriëtte, voor het kritisch meelezen. Als laatste mijzelf voor het uitvoeren van dit verslag met als beoogd lezerspubliek nogmaals mijzelf, daarmee blijmoedige herinneringen aan mijn proefschrift oproepend.
-\\ 
-\\ 
-Jacob, maart 2022 
-Einde TEXT
- 
- 
-Ctx_JAC Resume.txt
-Colofon
-JAC
-Over de maker
-Begin TEXT
-Jacob Kerssemakers (1968) \\ 
-\\ \\ 
-Contact/website
-0613417042 /E-mail: jacobkerssemakers@gmail.com \\
-website: 	www.kunstkerssemakers.nl/ ; KVK: 57470669 \\
-Atelier/huis: 	Brouwersgracht 2p, 2512 ER, Den Haag \\
-\\ \\	
-Kunstopleidingen \\ 
-2007-2012 Wackers Academie, Amsterdam \\ 
-1999-2001 Rietveld Academie, Amsterdam \\ 
-1999/2010 Diverse cursussen \\
-\\ \\ 
-Exposities/evenementen, selectie (uit ca. 65)\\ 
--Dat Bolwerck, Zutphen (2021) \\ 
--Museum Katwijk (2017) \\ 
--Katwijk En Plein Air (ca. 5x) \\
--Schilderfestival Noordwijk (ca. 9x) \\
--CBK Oost, Amsterdam (2018)\\
-\\ \\ 
-Collecties \\ 
-- Museum Katwijk \\ 
-- Stadsarchief, Amsterdam \\ \\ \\ 
-
-
-Einde TEXT
- 
- Varia
+Varia
 
 Ctx_Aru85 Aruba Projecten.txt
 Varia
@@ -613,3 +594,4 @@ Begin TEXT
 Te pruimen werken die nog niet aan een ander verhaal toegevoegd zijn.
 Einde TEXT
  
+
