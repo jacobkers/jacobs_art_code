@@ -116,14 +116,15 @@ for ch_i=1:L_Chapt
             disp(this_section);  disp(' '); 
             ctx_name=char(Chapters(ch_i).Sections(sc_i).story_filename);           
             display_filetext_lines(ctxstorysource);           
-            disp('\\'); 
+            
             check_and_insert_graphics(ctx_name,Illu_list,Illu_num);           
             %%add statistics to this specific section
             if strcmp(this_section, '\section{Getallen}' )
                 disp('\\');
                 display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats,catalogus_name);                
             end
-            
+            disp('\\'); 
+            disp('\\'); 
         end
             
         %% 2) build and display the box texts
@@ -159,7 +160,7 @@ for ch_i=1:L_Chapt
                     workname=Replace_underscores(box_artline);                   
                     disp(['\textit{' workname '}']);
                     disp('\\');
-                    disp('\\');   
+                    disp('\\');
                     check_and_insert_graphics(box_text_name,Illu_list,Illu_num);
                     disp('\end{small}');
                     
