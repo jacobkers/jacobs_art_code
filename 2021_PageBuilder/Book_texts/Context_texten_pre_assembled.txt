@@ -1,9 +1,27 @@
+Context Texten
+Jacob Kerssemakers 7-4-2022
+
+Toelichting
+Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
+Format per box (moet precies):
+1.	Regel i: filename met suffix voor herkenning
+2.	Regel i+1: Hoofdstuk/Thema
+3.	Regel i+2: context code
+4.	Regel i+3: titel
+5.	Regel i+4: startcode
+6.	Regel i+….: tekst
+7.	Regel i+….: stopcode
+
+Jacob feb 2022.
+
+Inleiding
+
 Ctx_INTRO Inleiding.txt
 Inleiding
 INTRO
 Bijvangst
 Begin TEXT
-Sinds mijn jeugd ben ik dol op verzamelingen, feitjesboeken en encyclopedieën, het ‘’Guinness Book of World Records’’ kon ik dromen. Nog steeds maak ik graag lijstjes. Wat je ziet of ervaart vastleggen via streek, pixel of letter is op zijn minst een middel alles wat bewuster te ervaren. Hopelijk gaat ook de herinnering dan ook ietsje langer mee. De bijvangst is een eeuwig groeiende berg dagboekjes, foto’s en tekeningen. Dit boek is een onvermijdelijk gevolg, op eigen wijze bij elkaar geveegd met mijn wetenschappelijke gereedschapsdoos. Een klassiek kunstboek is het niet. Het is een verzameling van tekeningen, schilderijen en min of meer functionele bouwsels om alles te maken of te presenteren. Ik orden per context: een reis, een evenement, een bouwsel of een gedachte. Bij sommige werken horen wat anekdotes, die staan er per hoofdstuk als korte beschrijvingen bij.
+Sinds mijn jeugd ben ik dol op verzamelingen, feitjesboeken en encyclopedieën, het ‘’Guinness Book of World Records’’ kon ik dromen. Nog steeds maak ik graag lijstjes. Vastleggen via streek, pixel of letter is een goed middel om alles wat bewuster te ervaren, hopelijk gaat ook de herinnering dan ook ietsje langer mee. De bijvangst is een eeuwig groeiende berg dagboekjes, foto’s en tekeningen. Dit boek is een onvermijdelijk gevolg, bij elkaar geveegd met mijn wetenschappelijke gereedschapsdoos. Een klassiek kunstboek is het dus niet, meer een vertelling via tekeningen, schilderijen en bijbehorende  bouwsels om alles te maken of te presenteren. Ik orden per context: een reis, een evenement, een bouwsel of een gedachte. Bij sommige werken horen wat anekdotes, die staan er per hoofdstuk als korte beschrijvingen bij.
 Einde TEXT
 
 Ctx_CIJFERS Getallen.txt
@@ -11,7 +29,7 @@ Inleiding
 CIJFERS
 Getallen
 Begin TEXT
-Lijstjes bijhouden is een gewoonte die ook wel geassocieerd met een jeugdbrilletje, exacte vakken, onhandig klasgedrag en interesse in dinosaurussen. Mijn opa deed het gelukkig ook. Ik hou een kunstbestand bij dat bijna elke eigenschap per gemaakt werk beschrijft, met maten, techniek, datum, verkoop, type, plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik het eigenlijk nooit meer wil zien, tot vier, waarbij ik het goed vind. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van na 2000.
+Lijstjes bijhouden is een dierbare gewoonte,  mijn opa deed het ook. Ik hou een kunstbestand bij dat bijna elke eigenschap per gemaakt werk beschrijft, met maten, techniek, datum, verkoop, type, plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik het eigenlijk nooit meer wil zien, tot vier, waarbij ik het goed vind. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van na 2000.
 Einde TEXT
 
 Ctx_NERD Boekgeneratie.txt
@@ -19,13 +37,13 @@ Inleiding
 NERD
 Dit boek
 Begin TEXT
-Dit boek is als volgt gemaakt: 
-\\ I. Al mijn plaatjes, goed of slecht, heb ik in een groot Excelbestand dat zo ongeveer elke eigenschap per kunstwerk beschrijft, inclusief rapportcijfer. Daarnaast heb ik een berg korte tekstjes, per afbeelding of per thema. 
-\\ II. met “Matlab”, een wetenschappelijke programmeertaal, verzamel ik alles in verhalende volgorde, per hoofdstuk en met bijbehorende afbeeldingen. Met deze plaatsingslijst bouw ik vervolgens pagina’s met beelden. 
-\\ III. Pagina’s zet ik op met een zogeheten ‘random walk’ algoritme. De computer neemt een afbeelding en plaatst deze op de pagina, binnen vooraf bepaalde stroken. De eerste zal altijd passen. De tweede start op hetzelfde beginpunt, maar die ruimte is al bezet. Van daaruit mag dit tweede beeld vrij zwerven tot het in een vrije ruimte past. Dit herhalen we voor alle beelden. Met enig herschikken geeft dit een verrassend efficiënt gepakt patroon van plaatjes, in globaal de verhalende volgorde maar verder per keer onvoorspelbaar betegeld. Zo betegel ik elke pagina, ervoor zorgend dat de hele plaatsingslijst een plek vindt. 
-\\ IV. Weer met Matlab maak ik vervolgens de volledige tekst, in de juiste volgorde en met correcte paginaverwijzingen. De tekst wordt automatisch voorzien van annotaties en commando’s in Latex en Overleaf, een wetenschappelijke tekstverwerkingsomgeving.
-\\ V. Uiteindelijk heb ik zo een tekst met een volledig gekoppelde serie beeldpagina’s. Het fijnere werk zit in het balanceren van tekst- en beeldinhoud. 
-\\ VI. Alle gebruikte computercode zit onder versiecontrole in GitHub. Het onvoorstelbaar nerdy gehalte van dit geheel is onbekommerd nagestreefd.
+ Dit boek is als volgt gemaakt:                                                      
+\\ I. Al mijn plaatjes, goed of slecht, heb ik in een groot Excelbestand dat zo ongeveer elke eigenschap per kunstwerk beschrijft, inclusief rapportcijfer. Daarnaast heb ik een berg korte tekstjes, per afbeelding of per thema.                                                                                
+\\ II. met Excel en “Matlab”, een wetenschappelijke programmeertaal, verzamel ik alles in verhalende volgorde, per hoofdstuk en met bijbehorende afbeeldingen. Met deze plaatsingslijst bouw ik vervolgens pagina’s met beelden.                            
+\\ III. Pagina’s zet ik op met een zogeheten ‘random walk’ algoritme. De computer neemt een afbeelding en plaatst deze op de pagina, binnen vooraf bepaalde stroken. De eerste zal altijd passen. De tweede start op hetzelfde beginpunt, maar die ruimte is al bezet, dus zwerft dit beeld vrij tot het ergens past. Dit herhalen we voor alle beelden. Met enig herschikken geeft dit een efficiënt gepakt patroon van plaatjes, in globaal de verhalende volgorde maar elke keer onvoorspelbaar betegeld. Zo doe ik elke pagina, ervoor zorgend dat de hele plaatsingslijst een plek vindt. 
+\\ IV. Weer met Matlab maak ik vervolgens de volledige tekst aan, met correcte paginaverwijzingen. De tekst wordt automatisch voorzien van annotaties en commando’s in Latex en Overleaf. Alle gebruikte computercode zit onder versiecontrole in GitHub.                                               
+\\ V. Uiteindelijk heb ik zo een tekst met een volledig gekoppelde serie beeldpagina’s. Het fijnere werk zit in het balanceren van tekst- en beeldinhoud.               
+\\ Het onvoorstelbaar nerdy gehalte van dit geheel is onbekommerd nagestreefd.
 Einde TEXT
  
 Ctx_LEGENDA Zo werkt het.txt
@@ -33,7 +51,7 @@ Inleiding
 LEGENDA
 Legenda
 Begin TEXT
-Het verslag is verdeeld in beeldbladen en tekstbladen met elk eigen nummering. In de beeldbladen is links van elke figuur het figuurnummer aangegeven en het bijbehorende hoofdstuk in de tekst. De telling is per pagina: 'Figuur 2 van beeldblad 1, horend bij de tekst in Hoofdstuk 1, paragraaf 2' is genoteerd als 'Fig.2.1-H1.2'. Linksonder staan naam, maten en plaats waar het gemaakt is. Verder is per werk wat extra informatie toegevoegd in de vorm van een kleurenbalk links: de onderste kleur verwijst naar het bijbehorende hoofdstuk, zie daarvoor ook links onderaan elk blad. Een felgeel veld betekent dat bij dit werk een korte anekdote hoort in de betreffende paragraaf van de tekst. Een kleine rode stip betekent dat het werk ten tijde van deze druk al verkocht was. In de tekstbladen verwijzen de lijsten met figuurnummers naar de beeldbladen. 
+Het verslag is verdeeld in beeldbladen en tekstbladen met elk eigen nummering. In de beeldbladen staat links van elke figuur het figuurnummer en het bijbehorende hoofdstuk in de tekst: 'Figuur 2 van beeldblad 1, horend bij de tekst in Hoofdstuk 1, paragraaf 2' is genoteerd als 'Fig.2.1-H1.2'. Linksonder staan naam, maten en plaats waar het gemaakt is. Verder heeft elk werk een kleurenbalk links: de onderste kleur verwijst naar het bijbehorende hoofdstuk, zie legenda links onderaan elk blad. Een felgeel veld betekent dat bij dit werk een korte anekdote hoort in de betreffende paragraaf van de tekst. Een kleine rode stip betekent dat het werk ten tijde van deze druk al verkocht was. In de tekstbladen verwijzen de lijsten met figuurnummers naar de beeldbladen. 
 \\ 
 \\ 
 Verklaring van de afkortingen:
@@ -54,9 +72,10 @@ Colofon
 Slot
 Dank
 Begin TEXT
-Dank aan: Wayne, met wie ik aangenaam en gericht inzicht vond over het nut en plezier van schrijvend formuleren en daarnaast reduceren van bergen data. Jaap, die vond dat men van het verhaal moet uitgaan. Jack en Annemarie, voor het hart onder de riem. Mijn collega's van het lab, voor de dagelijkse dosis scherpte en humor. Alle kopers voor het vertrouwen. Sander 'Bro' voor het drukwerk en meedenken. Henriëtte, voor het kritisch meelezen. Als laatste mijzelf voor dit verslag met als beoogd lezerspubliek nogmaals mijzelf, daarmee blijmoedig herinneringen aan mijn proefschrift oproepend.
+Dank aan: Jaap, die vond dat men van het verhaal moet uitgaan. Jack en Annemarie, voor het hart onder de riem. Wayne, met wie ik aangenaam en gericht inzicht vond over het nut en plezier van schrijvend formuleren en daarnaast het reduceren van bergen data. Mijn collega's van het lab, voor de dagelijkse dosis scherpte en humor. Alle kopers voor het vertrouwen. Sander 'Bro' voor het drukwerk en meedenken. Henriëtte, voor het kritisch meelezen. Als laatste mijzelf voor dit verslag met als beoogd lezerspubliek nogmaals mijzelf, daarmee blijmoedige herinneringen aan mijn proefschrift oproepend.
 \\ 
-Jacob, maart 2022 
+\\
+Jacob, september 2022 
 Einde TEXT
  
  
@@ -65,8 +84,7 @@ Colofon
 JAC
 Over de maker
 Begin TEXT
-Jacob Kerssemakers (1968). E-mail: jacobkerssemakers@gmail.com; 
-website: www.kunstkerssemakers.nl/ ; KVK: 57470669; 
+Jacob Kerssemakers (1968); jacobkerssemakers@gmail.com; website: www.kunstkerssemakers.nl; KVK: 57470669  
 \\ \\	
 Kunstopleidingen \\ 
 2007-2012 Wackers Academie, Amsterdam \\ 
@@ -74,10 +92,10 @@ Kunstopleidingen \\
 1999/2010 Diverse cursussen \\
 \\ \\ 
 Exposities/collecties, (selectie uit ca. 65)\\ 
--Dat Bolwerck, Zutphen (2021) \\ 
--Museum Katwijk (2017) \\ 
--Katwijk En Plein Air (ca. 5x) \\
--Schilderfestival Noordwijk (ca. 9x) \\
+- Dat Bolwerck, Zutphen (2021) \\ 
+- Museum Katwijk (2017) \\ 
+- Katwijk En Plein Air (ca. 5x) \\
+- Schilderfestival Noordwijk (ca. 9x) \\
 - Museum Katwijk \\ 
 - Stadsarchief, Amsterdam \\ \\ \\ 
 Einde TEXT
@@ -195,11 +213,10 @@ Einde TEXT
  
 Ctx_NL_LND Nederland.txt
 Verderop
-NL_LND
+NL
 Nederlanden
 Begin TEXT
-Een deel van het plezier van plein air werk zit hem in de reis. Het inpakken heeft een hoog kampeergehalte, inclusief kilo-paranoia en het altijd maar weer vergeten van cruciale onderdelen. Het op pad gaan met de schildertas heeft wat opwindends, en alleen dat al draagt bij aan zin in schilderen of op zijn minst de druk om na alle voorbereiding niet onverrichterzake naar huis te gaan. De schildersessie begint dus al in de wind op de fiets, met alles in de auto of mijmerend in de trein naar een punt ergens verderop in Nederland.
-Einde TEXT
+Een deel van het plezier van plein air werk zit hem in de reis. Het inpakken heeft een hoog kampeergehalte, inclusief kilo-paranoia en het altijd maar weer vergeten van cruciale onderdelen. Het op pad gaan met de schildertas heeft wat opwindends, en alleen dat al draagt bij aan zin in schilderen of op zijn minst de druk om na alle voorbereiding niet onverrichterzake naar huis te gaan. De schildersessie begint dus al in de wind op de fiets, met alles in de auto of mijmerend in de trein naar een punt ergens verderop in Nederland. Einde TEXT
  
  
 Ctx_Zut20 Zutphen Bolwerck.txt
@@ -207,11 +224,11 @@ Verderop
 Zut20
 Zutphen
 Begin TEXT
-Zutphen is een mooie kleine stad waar de meeste reuring nog van de erlangs stromende IJssel komt. Het heeft een uit een glorietijd stammend fraai ommuurd centrum. In 2020 bezocht ik Zutphen bijna wekelijks voor een duo-kunstproject. We zochten de buitenwijken op om over te schilderen en te schrijven. Vanwege de lockdown dwaalden we meestal door een stille, gesloten stad, de onderwerpen moesten gehaald worden. Zo bleken naast de voor de hand liggende schoonheden ook de banaalste hoekjes veel onderwerpen te bieden. Ik heb er het witte aanzicht van de IJsselkade geschilderd maar ook de met graffiti bespoten bruggen over de rivier en de gevangenis op een mooie zomerse dag. Hoe meer we keken, hoe meer er te zien viel en hoe meer we zagen, hoe meer er over Zutphen te zeggen viel. We hebben er dus een boek over gemaakt, 'De Andere Stad'.
+Zutphen is een mooie kleine stad waar de meeste reuring nog van de erlangs stromende IJssel komt. Het heeft een uit een glorietijd stammend fraai ommuurd centrum. In 2020 bezocht ik Zutphen bijna wekelijks voor een duo-kunstproject. We zochten de buitenwijken op om over te schilderen en te schrijven. Vanwege de lockdown dwaalden we meestal door een stille, gesloten stad met nu en dan een biertje op een bankje, de onderwerpen moesten gehaald worden. Zo bleken naast de voor de hand liggende schoonheden ook de banaalste hoekjes veel onderwerpen te bieden. Ik heb er het witte aanzicht van de IJsselkade geschilderd maar ook de met graffiti bespoten bruggen over de rivier en de gevangenis op een mooie zomerse dag. Hoe meer we keken, hoe meer er te zien viel en hoe meer we zagen, hoe meer er over Zutphen te zeggen viel. We hebben er dus een boek over gemaakt, 'De Andere Stad'.
 Einde TEXT
  
  
-Ctx_NL_H2O Nederwater.txt
+xxx_Nx_H2O Nederwater.txt
 Verderop
 NL_H2O
 Nederwater

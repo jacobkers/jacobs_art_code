@@ -11,6 +11,7 @@ switch 3
     case 2
         filecontent=textread(storysource, '%s', 'delimiter', '\n','whitespace', '');
     case 3
+        storysource
         ctxfile = fopen(storysource,'r','n','UTF-8');
         filecontent = textscan(ctxfile,'%s', 'delimiter', '\n','whitespace', '');
         fclose(ctxfile);

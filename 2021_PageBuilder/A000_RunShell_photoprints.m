@@ -21,12 +21,12 @@ end
 initval=A001_Get_initvals(catname,versionname,themename);
 
 %% refresh source texts
-if 1, Box_texten_split_and_save; end
-if 0, Context_texten_split_and_save; end
+if 0, Box_texten_split_and_save; end
+if 1, Context_texten_split_and_save; end
  
 overwrite_improps=1; %skip if using identical imagelist
 %% story and graphics
-if 0, A000_Pre_VerhalenVerzamelaar(initval); end
+if 1, A000_Pre_VerhalenVerzamelaar(initval); end
 if 0, A002_getCatalogue(initval,overwrite_improps);end
 if 0, A003_Get_IM_Props(initval); end  %slow
 if 0, A004_Get_DB_Props_tune_IM_Props(initval); end
