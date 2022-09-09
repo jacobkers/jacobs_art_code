@@ -1,7 +1,9 @@
 ﻿Box Texten
 Jacob Kerssemakers 7-4-2022
+
 Toelichting
-Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat Matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
+Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat Matlab code splits ik die weer op in bruikbare individuele boxschotel
+jes, gekoppeld aan kunst of toelichting.
 Format per box:
 1.	Regel i: filename met suffix voor herkenning
 2.	Regel i+1: titel
@@ -13,17 +15,17 @@ Jacob feb 2022.
 ‘Extras’ Boxjes
 2006_11_26 Eerste rolplankjes.jpg
 De Eerste Rolplankjes
-In 2006 en 2007 maakte ik mijn eerste rolplankjes om buiten te tekenen, eerst gewoon met wat spielatjes, karton en elastiek. Een grotere versie van dit plankje gebruikte ik bijvoorbeeld om mijn eerste buitenpanorama te tekenen, van de Karl-Marx-Allee in Berlijn waar ik toen woonde. Het roltekenen doe ik bij voorkeur op stevig 185 grams papier. Met een ijzerzaagje zaag ik de rol op de gewenste hoogte af. Ik bevestig een eind op een houten klos of stuk pijp van zo'n 40mm diameter en rol daar de ca. 10 meter papier op. Ik monteer de lege rol links op de rolplank, het papier rolt dan van links naar rechts. Dat is het fijnst voor een linkshandige tekenaar. Eenmaal begonnen, plant de voorstelling zich vanzelf voort van rechts naar links. Omdat ik weinig vast kader heb, wordt alles ongeveer zo groot als ik het zie. Een volledig panorama komt dan uit op vier tot vijf meter lengte. Deze vuistregel - twee meter voor een halve bocht - gebruik ik voor het vooraf bepalen van compositie, start- en eindpunt van de tekening. Ik doe tussen de twee en vijf uur over een getekend panorama.
+In 2006 en 2007 maakte ik mijn eerste rolplankjes om buiten te tekenen, eerst gewoon met wat spielatjes, karton en elastiek. Een grotere versie van dit plankje gebruikte ik bijvoorbeeld om mijn eerste buitenpanorama te tekenen, van de Karl-Marx-Allee in Berlijn waar ik toen woonde. Het roltekenen doe ik bij voorkeur op stevig 185 grams papier. Met een ijzerzaagje zaag ik de rol op de gewenste hoogte af. Ik bevestig een eind op een houten klos of stuk pijp van zo'n 40mm diameter en rol daar de ca. 10 meter papier op. Dan monteer ik de lege rol links op de rolplank, het papier rolt dan van links naar rechts: voor een linkshandige tekenaar het fijnst. Eenmaal begonnen, plant de voorstelling zich vanzelf voort van rechts naar links. Omdat ik weinig vast kader heb, wordt alles ongeveer zo groot als ik het zie. Een volledig panorama komt dan uit op vier tot vijf meter lengte. Deze vuistregel - twee meter voor een halve bocht - gebruik ik voor het vooraf bepalen van compositie, start- en eindpunt van de tekening. Ik doe tussen de twee en vijf uur over een getekend panorama.
 X
 4
 2010_12_30 AquarelMapje.jpg
 Het Minimapje
-Van een paspoortmapje en wat kaartjes van hout, plastic en papier fabriceerde ik in 2010 een zo klein mogelijk aquarelsetje. Gootjes in een plaatje karton gaven voldoende ruimte voor de kleuren. Tekenen doe ik met een kwastje met waterreservoir en voor de accenten gebruik ik een pennetje. Ik vind het een van mijn meest gelukte bouwseltjes. Het setje is ideaal voor op reis, bij elke tekening schrijf ik tijd en plaats op, een kadertje benadrukt het documentair karakter. Een tekening kost een minuutje of tien per stuk en is daarmee zo laagdrempelig als het maar zijn kan. Ze zijn niet voor de verkoop en of ze goed worden of niet is nauwelijks belangrijk: dat is heerlijk tekenen. Ik heb er tot 2021 bijna duizend schetsjes mee gemaakt.
+Van een paspoortmapje en wat kaartjes van hout, plastic en papier fabriceerde ik in 2010 een zo klein mogelijk aquarelsetje. Gootjes in een plaatje karton gaven voldoende ruimte voor de kleuren. Tekenen doe ik met een kwastje met waterreservoir en voor de accenten gebruik ik een pennetje. Ik vind het een van mijn meest gelukte bouwseltjes. Het setje is ideaal voor op reis, bij elke tekening schrijf ik tijd en plaats op, een kadertje benadrukt het documentair karakter. Een tekening kost een minuutje of tien en is daarmee zo laagdrempelig als het maar zijn kan. Ze zijn niet voor de verkoop en of ze goed worden of niet is nauwelijks belangrijk: dat is heerlijk tekenen. Ik heb er tot 2021 bijna duizend schetsjes mee gemaakt.
 X
 4
 2013_01_10 SuperEzel.jpg
 De Super Ezel I
-Eind 2012 en begin 2013 besteedde ik maanden knutsel-manie aan een lichtgewicht demontabele ezel, omdat ik in februari naar Kenia zou vliegen. Gewichtsbesparing was cruciaal. Ik maakte poten van tentstokken, een schilderplaat van dun oprolbaar triplex en een opbergschort van een tuinafvalzak. Daarnaast een maakte ik een tweebladig paletboekje, met de aardse en felle kleuren apart gehouden. Het geheel bleek een zeer bruikbaar ontwerp en gaat al bijna tien jaar mee. Ik heb ook een tweede, iets grotere variant gemaakt, maar de eerste trek ik toch altijd wel weer uit de schappen.
+Eind 2012 en begin 2013 besteedde ik maanden knutsel-manie aan een lichtgewicht demontabele ezel, omdat ik in februari naar Kenia zou vliegen. Gewichtsbesparing was cruciaal. Ik maakte poten van tentstokken, een schilderplaat van dun oprolbaar triplex en een opbergdoek van een tuinafvalzak. Daarnaast een maakte ik een tweebladig paletboekje, met de aardse en felle kleuren apart gehouden. Het geheel bleek een zeer bruikbaar ontwerp en gaat al bijna tien jaar mee. Ik heb ook een tweede, iets grotere variant gemaakt, maar de eerste trek ik toch altijd wel weer uit de schappen.
 X
 4
 2019_06_03 Hoge Staander.jpg
@@ -40,7 +42,7 @@ X
 
 1999_00_00 aq_Terschel2_zandslierten3.jpg
 Meanders
-Dit is één van mijn vroegste buitenwerken, in 1999 op het strand van Terschelling gemaakt bij harde wind. Wie kent het niet, de slierten die dan onder je langs flitsen en je korte-broek-kuiten zandstralen? Het is een beetje hypnotiserend: het geweld van de harde wind en daarbij het toch weer zachte meanderen van de slierten om je heen, als Witte Wieven met haast. 
+Wie kent het niet bij harde wind aan het strand, de slierten die dan onder je langs flitsen en je kuiten zandstralen? Dit is één van mijn vroegste buitenwerken, gemaakt in 1999 op Terschelling. Het is een beetje hypnotiserend: het geweld van de harde wind en daarbij het toch weer zachte meanderen van de slierten om je heen, als Witte Wieven met haast. 
 A
 3.2
 1999_00_00 vettigknopje.jpg
@@ -91,7 +93,7 @@ A
 3.1
 2008_08_01 Kadijksbrug 2.jpg
 IJzerbrug
-De statige toegangspoort tot het Kadijks-eiland is van ijzer en zonder tierelantijnen of decoratieve snoertjes van peertjes, een echte werkbrug. Het eiland zelf heeft ook nog wat industriële restanten die dezelfde functionele sfeer uitademen. Eens in de zoveel jaar sluit er daar wel weer eentje van, tot ook dit werkeiland verhit door de huizenmarkt wordt. 
+De statige toegangspoort tot het Kadijks-eiland is van ijzer en zonder tierelantijnen of decoratieve snoertjes van peertjes, een echte werkbrug. Het eiland zelf heeft ook nog wat industriële restanten die dezelfde functionele sfeer uitademen. Eens in de zoveel jaar sluit er daar wel weer eentje van, tot ook dit werkeiland wordt verhit door de huizenmarkt. 
 A
 3.2
 2008_05_26 MC_Durgerdam4.jpg
@@ -146,7 +148,7 @@ A
 3.7
 2010_01_01 Mijn Rechterhand.jpg
 Handbereik
-Als je links schildert, is de rechterhand voor de poetslap of spuitfles. Met tekenen van voorwerpen promoveert hij tot grijper, taster en draaier van het onderwerp in kwestie. Er is dan toch een intiemere verbinding, het zal met tastzin en proprioceptie te maken hebben. Dat zijn net weer wat zintuigen erbij, net zoals een gesprek in levende lijve eindeloos leuker is dan een appje.
+Als je links schildert, is de rechterhand voor de poetslap of spuitfles. Met tekenen van voorwerpen promoveert hij tot grijper, taster en draaier van het onderwerp in kwestie. Er is dan toch een intiemere verbinding, het zal met tastzin en proprioceptie te maken hebben. Dat zijn net weer wat zintuigen erbij, net zoals een gesprek in levende lijve eindeloos leuker is dan een tekstbericht.
 A
 3.2
 2010_02_00 Berlin Hauptbahnhof.jpg
@@ -185,8 +187,8 @@ Er komen een hoop werelden samen op de NDSM werf: Er lag een oude Russische onde
 A
 3
 2011_09_00 Iceland Godafoss.jpg
-Godenval 
-Tekenen in een T-shirt op IJsland, naast een bulderende waterval, waar een oude IJslander ooit zijn afgodsbeelden in wierp. De naam werd dus Godafoss, ofwel Godenwaterval. Ook hier is het echte ding beduidend meer toeristisch dan deze tekening suggereert.  Al tekenend stel je je voor dat je de allereerste bezoeker was – en ook toen viel het water in een veelkleurig landschap.
+Godenval
+Tekenen in een T-shirt op IJsland, naast een bulderende waterval, waar een oude IJslander ooit zijn afgodsbeelden in wierp. De naam werd dus Godafoss, ofwel Goden-waterval. Ook hier is het echte ding beduidend meer toeristisch dan deze tekening suggereert.  Al tekenend stel je je voor dat je de allereerste bezoeker was – en ook toen viel het water in een veelkleurig landschap.
 A
 3.1
 2011_09_00 Zicht op Tasnad.jpg
@@ -221,12 +223,12 @@ A
 3.2
 2011_11_00 TUD_TNW_D009_1.jpg
 Lego
-Een experimenteel laboratorium is een vaak een krappe omgeving, je armen spreiden kan niet zomaar, wel kan je er aangenaam rondkijken. Er zijn altijd veel leuke gadgets te zien op de dure optische tafels, als Lego voor volwassenen: lenshouders, filters, spiegelstukken, afschermplaten, lasers en hier en daar een microscoop:.
+Een experimenteel laboratorium is een vaak een krappe omgeving, je armen spreiden kan niet zomaar, wel kan je er aangenaam rondkijken. Er zijn altijd veel leuke gadgets te zien op de dure optische tafels, als Lego voor volwassenen: lenshouders, filters, spiegelstukken, afschermplaten, lasers en hier en daar een microscoop.
 A
 3.1
 2011_12_00 Lanzarote La Geria.jpg
 Sikkels
-Op deze gortdroge winderige vlakte op Lanzarote beschermen halvemaanvormige boogjes ieder een enkele druivenstok tegen de heersende windrichting. De druivenstok moet het verder van de dauw hebben, een heel wat ruiger bestaan dan zo’n luxestokje uit de Elzas. Als geheel is het prachtige onbedoelde landschapskunst, als een neolithisch ritueel in de geest van de megalieten van Carnac.
+Op deze gortdroge winderige vlakte op Lanzarote beschermen halvemaanvormige boogjes ieder een enkele druivenstok tegen de heersende windrichting. De druivenstok moet het verder van de dauw hebben en heeft dus een heel wat ruiger bestaan dan zo’n luxestokje uit de Elzas. Als geheel is het prachtige onbedoelde landschapskunst, als een neolithisch ritueel in de geest van de megalieten van Carnac.
 A
 3.7
 2012_01_00 Schellingwoude.jpg
@@ -246,7 +248,7 @@ A
 3.5
 2012_03_00 Istanbul Gouden Hoorn.jpg
 Gouden Hoorn
-Bij elke aankomst van de naastgelegen veerpont had ik een nieuw publiek van meestal stoere mannen met grote snorren, die me -met de hand op hart op het hart- vertelden hoe mooi het was dat ik hun grootse Istanbul tekende. Het was fijn voor het ego, maar bij de belangrijkste gebouwen in zicht, het Topkapi Paleis en de moskee, voelde ik toch wel de druk van correcte weergave onder ieders blik. Verder is er bij roltekenen altijd die publiek ongemakkelijke fase waarin je nog steeds naast diezelfde schitterende bouwwerken staat maar alleen maar een onooglijk scootertje in de hoek lijkt te tekenen, wat dan weer wat verbazing wekt.
+Bij elke aankomst van de naastgelegen veerpont had ik een nieuw publiek van meestal stoere mannen met grote snorren, die me met de hand op hart vertelden hoe mooi het was dat ik hun grootse Istanbul tekende. Het was fijn voor het ego, maar bij de belangrijkste gebouwen in zicht, het Topkapi Paleis en de moskee, voelde ik toch wel de druk van correcte weergave onder ieders blik. Verder is er bij roltekenen altijd die publiek ongemakkelijke fase waarin je nog steeds naast diezelfde schitterende bouwwerken staat maar je alleen maar respectloos een onooglijk scootertje in de hoek lijkt te tekenen.
 A
 3.5
 2012_06_00 Noordwijk Anatomie van de wolken 1.jpg
@@ -256,7 +258,7 @@ A
 3.3
 2012_06_00 Noordwijk Restaurant Vuurtoren.jpg
 Vergane glorie
-Ruimte is kostbaar aan de kust, dus er zijn ontwikkelingsconflicten en de daarbij horende verpaupering als treitermiddel, het zijn de coulissen van de kusteconomie. Wordt er dan eindelijk gebouwd, dan worden het van die fascinerend lelijke stapels die als een Japanse Duizendknoop langs de hele Nederlandse kust woekeren. Hier boven één van de triestere pleinen van de kust was het nog allemaal niet zo ver en was elke glorie van een restaurant aan zee vergaan tot een schemerdonkere ruimte met dubieuze graffiti (‘kutjebef’), vlakbij het vrolijk strandvertier.
+Ruimte is kostbaar aan de kust, dus er zijn ontwikkelingsconflicten en de daarbij horende verpaupering als treitermiddel, het zijn de coulissen van de kusteconomie. Wordt er dan eindelijk gebouwd, dan worden het van die fascinerend lelijke stapels die als een Japanse Duizendknoop langs de hele Nederlandse kust woekeren. Hier boven één van de triestere pleinen aan de kust was het nog allemaal niet zo ver en was elke glorie van een restaurant-aan-zee vergaan tot een schemerdonkere ruimte met dubieuze graffiti (‘kutjebef’) vlakbij het vrolijk strandvertier.
 A
 3.8
 2012_06_00 Triton voor Vlieland.jpg
@@ -266,15 +268,15 @@ A
 3
 2012_07_27 Noordwijk Naderend Onweer II.jpg
 Weerfront
-Soms moet je al buiten schilderende behoorlijk snel klaar zijn. Vooral in de zomer kan een blauwe lucht onmerkbaar verlopen tot het ineens een gigantische wand van naderend onweer blijkt te zijn.. Wel is het uitzicht dan zeer de moeite aard, met dat nare vaalgele schijnsel dat je midden in de donkerte van de monsterwolk kan zien. 
+Soms moet je al buiten schilderende behoorlijk snel klaar zijn. Vooral in de zomer kan een blauwe lucht onmerkbaar verlopen tot het ineens een gigantische wand van naderend onweer blijkt te zijn.. Wel is het uitzicht dan zeer de moeite aard, met dat harde vaalgele schijnsel dat je midden in de donkerte van de monsterwolk kan zien. 
 A
 3
 2012_08_22 Kootwijkerzand Heide.jpg
 Heide
-De Veluwe is een mooi landschap opgebouwd uit een beperkt aantal steeds terugkerende elementen, iets wat voor wel meer delen van Nederland geldt. De lucht hier bij Kootwijkerzand was licht en hoog, het zand daaronder lichtgelig met hier en daar een paarsige lap heide. De bomen zijn donkere randen die het geheel omzomen en af en toe wat verwaaid in hun eentje staan te staan.
+De Veluwe is een mooi landschap opgebouwd uit een beperkt aantal steeds terugkerende elementen, iets wat voor wel meer delen van Nederland geldt (zie Marsman). De lucht hier bij Kootwijkerzand was licht en hoog, het zand daaronder lichtgelig met hier en daar een paarsige lap heide. De bomen zijn donkere randen die het geheel omzomen en af en toe wat verwaaid in hun eentje staan te staan.
 A
 3
-2012_09_14 Driesprong Bospad Asselse Heide.jpg
+Not_used_2012_09_14 Driesprong Bospad Asselse Heide.jpg
 Motregen
 Ook dit is zo’n tekening waarbij de kalme sfeer niet helemaal conform de ervaring was. Ik stond op een mooie driesprong bij de Asselse Heide. Het begon helaas al snel te miezeren, wat nogal desastreus is voor inkt op papier. Het was een uurtje rijden, dus ik wilde ook wel echt een tekening afkrijgen om nog wat aan de dag te hebben. Ik zette dus de ezel onder mijn enige paraplu en stond er zelf een paar uur voor; ik ben er nog vies verkouden van geworden. 
 A
@@ -296,7 +298,7 @@ A
 3.2
 2013_02_06 Satellite dishes.jpg
 Luxehobby
-Roestig, heet en stoffig boven op een dak in Lamu Town, vormden deze twee satellietschotels een kunststellage die niet zou misstaan in mueum Voorlinden – maar hier zou bijna niemand dat zien, er was ja ook wel wat beters te doen dan een beetje lopen te luxe-mijmeren over dode voorwerpen.
+Roestig, heet en stoffig boven op een dak in Lamu Town, vormden deze twee satellietschotels een kunststellage die niet zou misstaan in museum Voorlinden – maar hier zou bijna niemand dat zien, er was ja ook wel wat beters te doen dan een beetje lopen te luxe-mijmeren over dode voorwerpen.
 A
 3.4
 2013_02_10 Shela low tide.jpg
@@ -331,7 +333,7 @@ A
 3.3
 2013_07_04 Iceland Hoffelsjokull Rainy Day.jpg
 Regen, regen
-Dit werk zou eigenlijk gesigneerd moeten worden met ‘IJslands Weer’. Het was echt een onmogelijke schildersessie, met elke paar minuten nieuwe regen in de lucht; het is dan ook een nogal vlekkerig schilderij geworden. 
+Dit werk had eigenlijk gesigneerd moeten worden door ‘IJsland Klimaat’. Het was echt een onmogelijke schildersessie, met elke paar minuten nieuwe regen in de lucht; het is dan ook een nogal vlekkerig schilderij geworden. 
 A
 3.3
 2013_08_20 Amsterdam CS Spoor Twee
@@ -351,7 +353,7 @@ A
 3.3
 2014_03_04 Shella Alley No5.jpg
 Steegjes
-Tegen het einde van mijn schilderweken in Kenia besteedde ik mijn laatste rol canvas aan een steegjesserie, ook wel om niet een rol leeg canvas heen en weer gevlogen te hebben. Ik fabriceerde een verticale rolezel van een plankje en ging zitten in de nauwe steegjes van Shella. In zo’n dominant vast centraal perspectief bleek het nog verassend variabele beelden op te leveren. 
+Tegen het einde van mijn schilderweken in Kenia besteedde ik mijn laatste rol canvas aan een steegjesserie, ook wel om niet een rol ongebruikt heen en weer gevlogen te hebben. Ik fabriceerde een verticale rolezel van een plankje en ging zitten in de nauwe steegjes van Shella. In zo’n dominant vast centraal perspectief bleek het nog verassend variabele beelden op te leveren. 
 A
 3.1
 2014_04_25 Fietsenrek Close Up.jpg
@@ -361,7 +363,7 @@ A
 3.5
 2014_07_07 Katwijk Vanaf de Vuurbaak.jpg
 Dak Textuur
-Nauwelijks ruimte om een ezel neer te zaten, maar een heerlijk punt. Hier vermeed ik om dak voor dak te gaan doen, maar schilderde eerder de algemene structuur zodanig dat het oog van de kijker er later wel een verzameling van daken van zou maken. Dit schilderij hangt volgens het laatste nieuws inmiddels in mijn geboortestad Nijmegen, wat ik best leuk vind.
+Nauwelijks ruimte om een ezel neer te zetten, maar een heerlijk punt. Hier vermeed ik om dak voor dak te gaan doen, maar schilderde eerder de algemene structuur zodanig dat het oog van de kijker er later wel een verzameling van daken van zou maken. Dit schilderij hangt volgens het laatste nieuws inmiddels in mijn geboortestad Nijmegen, wat ik best leuk vind.
 A
 3
 2014_07_10 Atlantikwall.jpg
@@ -371,7 +373,7 @@ A
 3
 2014_08_10 Oranje Vrijstaatplein.jpg
 Ramen
-Ik had niet zoveel met de gevels dit soort nieuwbouw, tot ik de ramen ging tekenen. Die vormen met hun moderne  driedubbel geïsoleerde grote oppervlakken een architectonisch weefpatroon wat toch elke keer net een beetje anders is. Zo tekent het dan ook: een kozijn, een donker gat of juist een open gedeelte of zelfs maar een rij streepjes: als het maar ongeveer op de goede plek komt vormt het geheel naderhand de hele rij gebouwen.
+Ik had niet zoveel met de gevels dit soort nieuwbouw, tot ik de ramen ging tekenen. Die vormen met hun moderne  driedubbel geïsoleerde grote oppervlakken een architectonisch weefpatroon dat toch elke keer net een beetje anders is. Zo tekent het dan ook: een kozijn, een donker gat of juist een open gedeelte of zelfs maar een rij streepjes: als het maar ongeveer op de goede plek komt vormt het geheel naderhand de hele rij gebouwen.
 A
 3
 2014_10_11 Boston Northern Avenue Foot Bridge.jpg
@@ -426,7 +428,7 @@ A
 3
 2016_02_05 Den Haag Buitenhof.jpg
 Hofbruin
-Den Haag heeft een patent op drabbig bruine straten, vooral in winter, voor- en najaar ogen een hoop straten als grauwe veengronden van baksteen. In de zomer komt op veel plekken het groen er gelukkig overheen, maar het blijft behelpen in sommige wijken.
+Den Haag heeft een patent op drabbig bruine straten, vooral in winter, voor- en najaar ogen een hoop straten als grauwe zand-en-veengronden van baksteen. In de zomer komt op veel plekken het groen er gelukkig overheen, maar het blijft behelpen in sommige wijken.
 A
 3
 2016_02_18 Pier van Scheveningen.jpg
@@ -446,7 +448,7 @@ A
 3
 2016_05_06 Katwijk Strandhuisjes.jpg
 Hokjesgeest
-Het is een ritmisch patroon op een hoop plaatsen langs de Nederlands kust, de strandhuisjes. Ze beschermen de tere mens die toch een dagje strand wil tegen weer en wind.
+Het is een ritmisch patroon op een hoop plaatsen langs de Nederlands kust, de strand-huisjes. Ze beschermen de tere mens die toch een dagje strand wil tegen weer en wind.
 A
 3
 2016_05_15 Holocaust Denkmal.jpg
@@ -471,12 +473,12 @@ A
 3.6
 2017_02_02 Grote Knoflookdans.jpg
 Superstreng
-Een streng knoflook heeft datzelfde woest organische karakter als verlepte zonnebloemen. Je kan genieten van de sierlijke bochten of verdwalen in de donkere knopen en knoppen. Natuurlijk kan ik ook naar de psycholoog om wat aan die groot-kindse fantasieën te doen, maar waarom zou ik?
+Een streng knoflook heeft datzelfde woest organische karakter als verlepte zonnebloemen. Je kan genieten van de sierlijke bochten of verdwalen in de donkere knopen en knoppen. En ja, natuurlijk kan ik ook eens naar de psycholoog om wat aan die groot-kindse fantasieën te doen.
 A
 3
 2017_03_03 Koorhandjes Repetitie.jpg
 Koorhandjes
-Zangkoren zijn dol op eenvoudige kleurenschema’s. Allemaal in het zwart, dames rode jurk heren iets roods, witte kraagjes, wapentje op en des knaapjes’ blazer, noem maar op. In dit geval vielen door de stemmige dresscode de blauwe zangmappen op en vooral hoe iedereen die net weer wat anders vasthield. Ik hou van handen en ben helaas muzikaal nogal ongetraind dus in dit geval was de aandacht oneigenlijk maar had ik daarmee wel dit schilderij.
+Zangkoren zijn dol op eenvoudige kleurenschema’s. Allemaal in het zwart, dames rode jurk heren iets roods, witte kraagjes, wapentje op des knaapjes’ blazer, noem maar op. In dit geval vielen door de stemmige dresscode de blauwe zangmappen op en vooral hoe iedereen die net weer wat anders vasthield. Ik hou van handen en ben helaas muzikaal nogal ongetraind dus in dit geval was de aandacht oneigenlijk maar had ik daarmee wel dit schilderij.
 A
 3.3
 2017_05_03 Scilly Halangy Entrance Grave.jpg
@@ -496,7 +498,7 @@ A
 3.5
 2017_07_26 Katwijk Blanke top Der Duinen.jpg
 Blanke top
-Schitteren in de zonnegloed doet het zeker, maar het is bepaald geen natuurlijk duin, de ondergrondse parkeergarage. Als een wolf in schaapskleren schijnt het een wollig duintje, maar binnen staat de WC, de automaat en de trap omlaag naar catacomben met rijen auto’s. Wel is het echt goed gevonden, gegeven dat je de drommen strandbezoekers en de lokale bewoners het zicht op de auto’s wil ontnemen maar toch zoveel mogelijk mensen een natuurlijk dagje aan zee wil doen ervaren. De parkeergarage sluit daarmee nauw aan op de Oostvaardersplassen, de Marker Wadden, het Amsterdamse Bos en andere beschavings-camouflageprojecten.
+Schitteren in de zonnegloed doet het zeker, maar het is bepaald geen natuurlijk duin, deze ondergrondse parkeergarage. Als een wolf in schaapskleren schijnt het een wollig duintje, maar binnen staat de WC, de automaat en de trap omlaag naar catacomben met rijen auto’s. Wel is het echt goed gevonden, gegeven dat je de drommen strandbezoekers en de lokale bewoners het zicht op de auto’s wil ontnemen maar toch zoveel mogelijk mensen een natuurlijk dagje aan zee wil doen ervaren. De parkeergarage sluit daarmee nauw aan op de Oostvaardersplassen, de Marker Wadden, het Amsterdamse Bos en andere beschavings-camouflageprojecten.
 A
 3.4
 2017_08_15 Oosterscheldekering Bloemen.jpg
@@ -516,7 +518,7 @@ A
 3
 2017_11_30 Waterkoud en Buien 4C NW2.jpg
 Sjeu
-Deze weeropname maakte ik segment voor segment uitkijkend op het noorden vanuit mijn 3x3 m volgepakte transitieatelier in een ateliercomplex BK49 in mijn nadagen in Amsterdam. Het waren melancholieke dagen als ik daar was, te weinig om het atelier sjeu te laten houden. Dat is jammer, want het was van zichzelf een mooie contemplatieve plek, ondanks de kleinheid. Op de valreep van de eerste lock-down heb ik alles verhuisd naar Den Haag, en daarmee was mijn laatste verbinding met Amsterdam afgelopen.
+Deze weeropname maakte ik in mijn nadagen in Amsterdam, segment voor segment uitkijkend op het noorden vanuit mijn 3x3 m volgepakte transitieatelier. Het waren melancholieke dagen als ik daar was, te weinig om het atelier sjeu te laten houden. Dat is jammer, want het was van zichzelf een mooie contemplatieve plek, ondanks de kleinheid. Op de valreep van de eerste lock-down heb ik alles verhuisd naar Den Haag, en daarmee was mijn laatste verbinding met Amsterdam afgelopen.
 A
 3.7
 2018_02_15 Den Haag Bosjes Van Poot.jpg
@@ -531,17 +533,17 @@ A
 3
 2018_05_09 T1210 Scilly Lantic.jpg
 Gig Lantic
-Na afloop van het officieuze wereldkampioenschap nichesport, te weten de ‘Pilot gig’ roeiboten op de Isles of Scilly, liggen de boten nog een tijdje op veldjes en hier op de boulevard, waar ze om ruimte te winnen over de hoge kade uitsteken. De reden is dat het icoon van het eilandtransport, de ‘Scillonian III’, maar drie boten per keer aan boord kan takelen om naar het vasteland te varen. Met twee diensten per dag en 120 boten duurt dat wel even, dus tijd genoeg in de dagen erna om de mooie lijnen van deze boten in de lucht te zien priemen.
+Na afloop van het officieuze WK nichesport, te weten de ‘Pilot Gig’ roeiboten op de Isles of Scilly, liggen de boten nog een tijdje op veldjes en hier op de boulevard, waar ze om ruimte te winnen over de hoge kade uitsteken. De reden is dat het icoon van het eilandtransport, de ‘Scillonian III’, maar drie boten per keer aan boord kan takelen om naar het vasteland te varen. Met twee diensten per dag en 120 boten duurt dat wel even, dus tijd genoeg in de dagen na afloop om de mooie lijnen van deze boten in de lucht te zien priemen.
 A
 3.4
 2018_05_10 T1255 Scilly St Martin Great Arthur.jpg
 Eiland
-Tussen de Isles of Scilly neem je een pontje om van eilandsteiger naar eilandsteiger te hopsen. Het vertrek is soms in verband met het grote getijdeverschil vanaf een steiger een baai verderop, het is allemaal een piepkleine wereld. Hier op het kleine St. Martin zou ik een tekening maken van eiland Great Arthur iets verderop, speciaal voor een naamgenoot van het eiland. Omdat je met de talloze eilandjes hier zo in de war raakt, heb ik het correcte aanzicht nog wel dubbel nagevraagd.
+Tussen de Isles of Scilly neem je een pontje om van eilandsteiger naar eilandsteiger te hopsen. Het vertrek is soms in verband met het grote getijdeverschil weer vanaf een steiger een baai verderop, het is allemaal een piepkleine wereld. Hier op het kleine St. Martin zou ik een tekening maken van eiland Great Arthur iets verderop, speciaal voor een naamgenoot van het eiland. Omdat je met de talloze eilandjes hier zo in de war raakt, heb ik het correcte aanzicht nog wel dubbel nagevraagd.
 A
 3
 2018_05_16 Bristol Harbour Railway.jpg
 Zijspoor
-Op weg terug van de Isles of Scilly reisde ik via Bristol, zelf al een machtig boeiende Engelse stad-van-betere-tijden. Een treinstation is altijd goed, met zijn weefpatroon van 19e eeuw-techniek, met rails als schering en biezen de inslag. Daarnaast sta je altijd goed op de lichtelijk vereenzaamde verre uitlopers van het perron. In dit geval was het allemaal wat meer museaal, op een zijspoor met mooie oude wagons.
+Op weg terug van de Isles of Scilly reisde ik via Bristol, zelf al een machtig boeiende Engelse stad-van-betere-tijden. Een treinstation is altijd goed, met zijn weefpatroon van 19e eeuw-techniek, met rails en bielzen als schering en inslag. Daarnaast sta je altijd goed op de lichtelijk vereenzaamde verre uitlopers van het perron. In dit geval was het allemaal wat meer museaal, op een zijspoor met mooie oude wagons.
 A
 3.1
 2018_06_22 NW18_08 Opklaring.jpg
@@ -561,12 +563,12 @@ A
 3.3
 2018_11_12 T1610 Iceland Vestmannaeyar.jpg
 Informatie
-Een schetsje als deze, gemaakt in een minuutje vanaf de langs kliffen varende pont, stelt niet veel voor maar is al voldoende om er later een schilderij uit te trekken. Dat werkt beter dan een foto, want onder tijdsdruk moet je selecteren, wat het belangrijkste in het aanzicht, de hele scene met een vlekje of vier en half uit een wegvarend beeld.
+Een schetsje als deze, gemaakt in een minuutje vanaf de langs kliffen varende pont, stelt niet veel voor maar is al voldoende om er later een schilderij uit te trekken. Dat werkt beter dan een foto, want onder tijdsdruk moet je selecteren wat het belangrijkste in het aanzicht is: de hele scene met een streek of vijf.
 A
 3.5
 2018_11_20 Iceland Vestmannaeyar Cliffs.jpg
 Steenstroom
-Het eiland Vestmannaeyar is in de jaren zeventig hard getroffen door een vulkaan-uitbarsting. Als gevolg van die uitbarsting vaar je bij aankomst door een nauwe corridor, met aan bakboord het lavapakket voor altijd over een deel van het dorp gedrapeerd en aan stuurboord deze hoge kliffen. Van die kliffen zagen we later nog een groot stuk met donderend geraas in de baai storten. In IJsland realiseer je je voortdurend dat ook rotsen bewegen in de tijd.
+Het eiland Vestmannaeyar is in de jaren zeventig getroffen door een vulkaan-uitbarsting. Als gevolg van die uitbarsting vaar je bij aankomst door een nauwe corridor, met aan bakboord het lavapakket voor altijd over een deel van het dorp gedrapeerd en aan stuurboord deze hoge kliffen. Van die kliffen zagen we later nog een groot stuk met donderend geraas in de baai storten. In IJsland realiseer je je voortdurend dat ook rotsen bewegen in de tijd.
 A
 3.5
 2018_12_21 Schuilscharen.jpg
@@ -581,22 +583,22 @@ A
 3.1
 2019_02_27 Kruithuis Delft.jpg
 Kruithuis
-Ooit gebouwd na de Delftse Donderslag, is het voor mij vooral de plek waar mijn studentenroeiclub in de jaren negentig huisde, ze zitten nu aan de overkant. Het was een kleine havenstad op zichzelf, compleet met mysterieuze medebewoners als de rugbyers, de padvinders en de kampeerclub die zichzelf de Delfste Zwervers noemden. Dat laatste vond ik altijd een beetje vreemd met zo’n afgesloten toren, ik dacht eerder aan Ugolino.
+Ooit gebouwd na de Delftse Donderslag, is het voor mij vooral de plek waar mijn studentenroeiclub in de jaren negentig huisde, ze zitten nu aan de overkant. Het was een kleine havenstad op zichzelf, compleet met mysterieuze medebewoners als de rugbyers, de padvinders en kampeerclub de Delftsche Zwervers. Die laatste naam vond ik altijd een beetje vreemd met zo’n afgesloten toren, ik dacht eerder aan Ugolino.
 A
 3.1
 2019_03_09 Donostia.jpg
 Cocon
-De naam Donostia, bij voorkeur lokaal te gebruiken, is de Baskische term voor San Sebastian,. We draaiden een paar dagen mee met  roeibootwedstrijden in de prachtige 16 mans ‘traineras’, in een prachtige coconwereld van uitgebreide trainingsfaciliteiten, pronkkamers in plaats van prijzenkastjes en verenigings-coryfeeën die ook in de stad zelf eeuwige helden waren.
+Donostia is de Baskische naam voor San Sebastian, dus bij voorkeur lokaal te gebruiken. We draaiden een paar dagen mee met  roeibootwedstrijden in de imposante 16 mans ‘traineras’, in een prachtige coconwereld van uitgebreide trainingsfaciliteiten, pronkkamers in plaats van prijzenkastjes en verenigings-coryfeeën die ook in de stad zelf eeuwige helden waren.
 A
 3
 2019_03_22 De Hef.jpg
 Hef
-Zo’n prachtige Rotterdamse plek was dit met ijzeren bruggen rondom. Ingewikkelde structuren zijn daarnaast altijd een genot om in inkt aan te pakken, veel te ingewikkeld om in beperkte tijd exact te krijgen, maar als je gewoon met de vlekken de textuur volgt, is het resultaat meestal geloofwaardig. Dat geld voor bruggenvakwerk, maar ook voor bladlover en fietsenrekken: als je de aard van het patroon te pakken hebt, ben je zo klaar. 
+Zo’n prachtige Rotterdamse plek was dit met ijzeren bruggen rondom. Ingewikkelde structuren zijn daarnaast altijd een genot om in inkt aan te pakken, veel te ingewikkeld om in beperkte tijd exact te krijgen, maar als je gewoon met de vlekken de textuur volgt, is het resultaat meestal geloofwaardig. Dat geld voor bruggenvakwerk, maar ook voor bladlover en fietsenrekken: je bent er als je de aard van het patroon te pakken hebt. 
 A
 3.3
 2019_06_29 Amsterdam Centraal Front.jpg
 Frontje
-Een frontzicht in regenboogkleuren van een in het echt vrij bruinig station. Dat is niet onvergelijkbaar met hoe de stad Amsterdam zelf is: verheerlijkt door alles en iedereen en daardoor in een permanente staat van veelkleurige opwinding, maar ook eigenlijk een wat overprijst rommeltje. 
+Een frontzicht in regenboogkleuren van een in het echt vrij bruinig station. Dat is niet onvergelijkbaar met hoe de stad Amsterdam zelf is: verheerlijkt door alles en iedereen en daardoor in een permanente staat van veelkleurige opwinding, maar ook eigenlijk een wat overgeprijst rommeltje. 
 A
 3.1
 2019_08_15 T1800 Fietsvakantie Arromanches.jpg
@@ -606,12 +608,12 @@ A
 3.2
 2019_11_17 Kilrelig Famine Village.jpg
 Hongersnood
-Een landstreek waar ooit een hongersnood huishield. Het wegvallen van het enige voedselgewas, de onmacht van ieder om er wat aan te doen, de verschrikkingen. Nu zijn het vooral pittoresk ogende resten, maar af en toe denk je er wel anders over en beneemt de hardheid van het gebeurde je de adem.
+Een landstreek waar ooit een hongersnood huishield. Na het wegvallen van het enige voedselgewas en de onmacht van ieder om er wat aan te doen waren er de verschrikkingen. Nu zijn er alleen nog de bouwresten, pittoresk ogend maar af en toe denk je er wel anders over en beneemt de hardheid van wat er gebeurde je de adem.
 A
 3.4
 2019_11_20 Kilrelig McCarthy Blues.jpg
 Baken
-Een ruïne van een fort, of fortje in een stille westelijke baai van de Ierse westkust. Ooit was het zinvol ditte bouwen, als gebalde vuist tegen piraten. Dan moet er echter wel wat te roven zijn en dat valt nu nogal tegen. Desondanks is er daarom nu toch een baken in het landschap bij.
+Een ruïne van een fort, of fortje in een stille westelijke baai van de Ierse westkust. Ooit was het zinvol dit te bouwen, als gebalde vuist tegen piraten. Dan moet er echter wel wat te roven zijn en dat valt nu nogal tegen. Desondanks is er daarom nu toch een baken in het landschap bij.
 A
 3.1
 2019_11_26 Youghal Watergate.jpg
@@ -626,7 +628,7 @@ A
 3
 2020_01_06 Marokko Sidi Kaouki Mausoleum.jpg
 Geschiedenis
-Een lomig surfersdorp waar we even zaten, het mausoleum herinnerde aan grootsere tijden. In dat opzicht deed het er denken aan het fort in het Ierse Ballinskelligs en het sultanaat van Pate eiland in Kenia: een in belang afgegleden plek met ruïnes als brevet van melancholisch stemmend verval.
+Een lomig surfersdorp waar we even zaten, het mausoleum herinnerde aan grootsere tijden. In dat opzicht deed het er denken aan het fort in het Ierse Ballinskelligs en het sultanaat van Pate eiland in Kenia: een in belang afgegleden plek met ruïnes als een brevet van ooit-vermogen.
 A
 3.1
 2020_04_30 Zutphen PI Achterhoek.jpg
@@ -651,17 +653,17 @@ A
 3.1
 2021_02_11 BioNanoScience.jpg
 Polarisatie
-Het lab waar ik werk, een vierkantig gebouw met kleurige ramen, waar ik de laatste jaren niet heel veel binnen was met die hele pandemie. Dit panorama maakte ik in twee sessies begin februari 2021, bij de tweede lag er mooi sneeuw. Het is doorspekt met wat bijgedachten, meningen en wat lokale waarnemingen over het terrein, het lab en de pandemie.
+Dit panorama maakte ik in twee sessies begin februari 2021, bij de tweede lag er mooi sneeuw. Het is het lab waar ik werk, een vierkantig gebouw met kleurige ramen, waar ik de laatste jaren niet heel veel binnen was met die hele pandemie. Het werk is doorspekt met bijgedachten, meningen en wat lokale waarnemingen over het terrein, het lab en de pandemie.
 A
 3.5
 2021_02_13 T1210 WA Baan IJs.jpg
 Schaatsdag
-Ook dit is zo’n tekening die meer herinnering dan kunstwerk is, en daardoor niet speciaal onnoemelijk geslaagd hoeft te zijn. Het had eindelijk voldoende gevroren om te schaatsen, ik kocht op Marktplaats een paar combinoren en het was een onvergetelijke middag.
+Ook dit is zo’n tekening die meer herinnering dan kunstwerk is, en daardoor niet speciaal onnoemelijk geslaagd hoeft te zijn. Het had eindelijk voldoende gevroren om te schaatsen, ik kocht op Marktplaats een paar combinoren en het was een onvergetelijke middag met onder andere halfbevroren waterverf.
 A
 3.2
 2021_05_13 Noorden ZevenHoven.jpg
 Complement
-Het Nederlands landschap bevat een hoop groen. De vele groen-variaties zijn ook nog eens best  lastig om er goed op te krijgen, dus je kan het wel eens beu worden om de blauwen en gelen te mengen. In zo’n bui kan je zomaar tot de conclusie komen dat je de rest van het aanzicht eigenlijk ook wel met rood kan doen.
+Het Nederlands landschap bevat een hoop groen-variaties die nog best lastig zijn om er goed op te krijgen, dus je kan het wel eens beu worden om de blauwen en gelen te mengen. In zo’n bui kan je zomaar tot de conclusie komen dat je de rest van het aanzicht eigenlijk ook wel met rood kan doen.
 A
 3
 2021_07_23 T1455 Hooibalen voorbij Lemud.jpg
@@ -677,17 +679,17 @@ A
 3
 2021_11_19 Kaag Oude Kooi.jpg
 Oude Kooi
-Een plek die ik nog maar net aan het ontdekken ben, de zompige maar o zo mooie oevers van de Kaag, met erboven die gigantische luchten. In de zomer deel je het water voor vijven met velen, maar in de avond en winter heb je een exclusief privé-meer.
+Een plek die ik nog maar net aan het ontdekken ben, de zompige maar o zo mooie oevers van de Kaag, met erboven die gigantische luchten. In de zomer deel je het water voor vijven met velen, maar in de zomeravonden en winterdagen heb je een exclusief privé-meer.
 A
 3
 2006_00_00 Karl Marx Allee Berlin.jpg
 Karl Marx
-Dit is de allereerste roltekening die ik buiten maakte en ook één van de langste. Het is een aantal malen rondkijkend op de Karl-Marx Allee in Berlijn, vlak voor het appartementje waar ik toen woonde. Ik tekende met een markerstift een soort draadframes van de straat en de gebouwen. Deze straat is klassiek Oost-Duits totalitair, maar evengoed zeer indrukwekkend en ook best mooi. Stomtoevallig zag ik laatst nog eens dat de slotscène van de schaakserie ‘’The Queen ’s Gambit’ in een fictief Russisch oord, gewoon naast mijn voordeur op de Allee opgenomen was.
+Dit is de allereerste roltekening die ik buiten maakte en ook één van de langste. Het is een aantal malen rondkijkend op de Karl-Marx Allee in Berlijn, vlak voor het appartementje waar ik toen woonde. Ik tekende met een markerstift een soort draadframes van de straat en de gebouwen. Deze straat is klassiek Oost-Duits totalitair, maar evengoed zeer indrukwekkend en ook best mooi. Stomtoevallig zag ik laatst nog eens dat het fictief Russisch oord uit de slotscène van de schaakserie ‘’The Queen ’s Gambit’ gewoon naast mijn voormalige voordeur op de Allee opgenomen was.
 A
 3.8
 2008_00_00 Brand_BouwKunde_Delft_001.jpg
 Prometheus
-In 2008 brandde de faculteit Bouwkunde van de Technische Universiteit Delft geheel uit, na kortsluiting in een koffieautomaat, er waren gelukkig geen doden of gewonden. Ik werkte een paar gebouwen verderop bij Technische Natuurkunde en zag vanaf het dak van de bieb een angstaanjagend grote Delftse fakkel. Enkele dagen later ben ik rond het gigantische doodse karkas tekeningen gaan maken en later naar aanleiding daarvan enkele schilderijen, waaronder deze.
+In 2008 brandde de faculteit Bouwkunde van de Technische Universiteit Delft geheel uit na kortsluiting in een koffieautomaat, er waren gelukkig geen doden of gewonden. Ik werkte een paar gebouwen verderop bij Technische Natuurkunde en zag vanaf het dak van de bieb een angstaanjagend grote Delftse fakkel. Enkele dagen later ben ik rond het gigantische doodse karkas tekeningen gaan maken en later naar aanleiding daarvan enkele schilderijen, waaronder deze.
 A
 3.4
 2009_00_00 Zeeland Palen.jpg
@@ -702,7 +704,7 @@ A
 3.3
 2011_01_01 Opslag Natuurkunde.jpg
 Voorgeborchte
-Wetenschappelijke apparaten gaan nauwelijks langer mee dan de onderzoekers die ze bedienen. Terwijl de laatste zich transformeren tot jonge groepsleider of consultant, overkomt de apparaten iets ergers: ze worden op een dag gewoon niet meer aangezet, omdat het project klaar is of omdat er een beter model aangeschaft is. Dan huizen ze nog wel eens een tijdje in of rond een steeds meer gestripte werkloze opstelling, maar uiteindelijk is er de opslag, waar nog maar een miniem deel uit ontsnapt, als Hawking straling uit een zwart gat. Zo’n opslaghok oogt als een ongeplunderd faraograf, met alles gestouwd en opgestapeld omdat zomaar weggooien –nog- niet kies voelt.
+Wetenschappelijke apparaten gaan nauwelijks langer mee dan de onderzoekers die ze bedienen. Terwijl de laatste transformeren tot jonge groepsleider of consultant, overkomt de apparaten iets ergers: ze worden op een dag gewoon niet meer aangezet, omdat het project klaar is of omdat er een beter model aangeschaft is. Dan huizen ze nog wel eens een tijdje in of rond een steeds meer gestripte werkloze opstelling, maar uiteindelijk is er de opslag, waar nog maar een miniem deel uit ontsnapt. Zo’n opslaghok oogt als een nog niet geplunderd faraograf, met alles gestouwd en opgestapeld omdat zomaar weggooien nog niet kies was.
 A
 3.6
 2011_06_00 Parallax Panorama Hondekop.jpg
@@ -712,22 +714,22 @@ A
 3.7
 2011_08_00 Apeldoorn De Verzetsstrijders II.jpg
 Voetstuk
-Soms hoef je om de grootte van iets bevatten alleen maar het onderstuk te zien. Dat heb je staand in Californië bij de Sequoia’s, maar als je in Apeldoorn in het Verzetsstrijderspark op de grond naast een boom gaat zitten, kom je met een beetje fantasie ook een heel eind.
+Soms hoef je om de grootte van iets te bevatten alleen maar het onderstuk te zien. Dat heb je staand in Californië bij de Sequoia’s, maar als je in Apeldoorn in het Verzetsstrijderspark op de grond naast een boom gaat zitten, kom je met een beetje fantasie ook een heel eind.
 A
 3.3
 2011_08_00 Delft CS.jpg
 Doorontwikkeld
-Een uitzicht waar nu, een tiental jaar verder, nog maar heel weinig van over is. De oerlelijke stalen loopbrug is weg, de huisjesmelkershuizen ook. Het oude station wacht de invulling af, het nieuwe vult de ruimte. Reptielenhuis Serpo is weg, het ooit zo voorlijke treinviaduct is veranderd in een ondergrondse doorgang met een nepgrachtje erboven. De smoezelstraat is nu ineens een fraai stadsfrontzicht.
+Een uitzicht waar nu, een tiental jaar verder, nog maar heel weinig van over is. De oerlelijke stalen loopbrug is weg, de huisjesmelkershuisjes ook. Het oude station wacht de invulling af, het nieuwe vult de ruimte. Reptielenhuis Serpo is weg, het ooit zo voorlijke treinviaduct is veranderd in een ondergrondse doorgang met een nepgrachtje erboven. De smoezelstraat is nu ineens een fraai stadsfrontzicht.
 A
 3.3
 2011_08_00 France Carnac Petit Menec.jpg
 Mini megalieten
-In Bretagne tekende ik de megalithische monumenten bij Carnac in Bretagne. Bij de meest bekende stenenrijen moest je buiten de omheining blijven zodat zoveel mogelijk generaties mystieke gevoelens kunnen hebben, maar in een bosje bij Petit Menec stond zomaar een anoniemere rij, hobbit-hoog in de toeristische luwte van hun grotere zusjes. Zonder er een druïde van te worden, bedenk ik bij neolithische resten toch altijd dat ze voor het laatst bewogen moeten hebben door mensenhanden, lang geleden.
+In Bretagne tekende ik de megalithische monumenten bij Carnac in Bretagne. Bij de meest bekende stenenrijen moest je buiten de omheining blijven zodat zoveel mogelijk generaties mystieke gevoelens kunnen hebben. In een bosje bij Petit Menec stond echter zomaar een anoniemere rij stenen, hobbit-hoog in de toeristische luwte van hun grotere zusjes. Zonder er een druïde van te worden, bedenk ik bij neolithische resten toch altijd dat ze voor het laatst bewogen moeten hebben door mensenhanden, lang geleden.
 A
 3.5
 2011_08_00 France Ploumanach 2.jpg
 Rotstij
-Buitentekeningen ogen nogal eens kalm en tijdeloos maar dat is een vorm van visueel jokken. ErIsAltijdsDruk! Meestal heeft dat te maken met de dagtrip, ondergaande zon, opkomende regen, of een graag te halen pont of trein, soms gewoon met er wel klaar mee zijn. Deze keer was het weer wat anders, aan de Normandische kust met de enorme getijdenverschillen. Ik zat op een krukje tussen de granieten rotsen van een spectaculair drooggevallen baai te Ploumanach die spoedig net zo spectaculair weer zou vollopen, wat mij een praktisch tijdsraam gaf van een uurtje of drie.
+Buitentekeningen ogen nogal eens kalm en tijdeloos maar dat is een vorm van visueel jokken: erisaltijdsdruk. Meestal heeft dat te maken met de dagtrip, ondergaande zon, opkomende regen, of een graag te halen pont of trein, soms gewoon met het er wel klaar mee zijn. Deze keer was het weer wat anders, aan de Normandische kust met de enorme getijdenverschillen. Ik zat op een krukje tussen de granieten rotsen van een spectaculair drooggevallen baai te Ploumanach die spoedig net zo spectaculair weer zou vollopen, wat mij een praktisch tijdsraam gaf van een uurtje of drie.
 A
 3.6
 2011_09_00 Iceland Dimmuborgir.jpg
@@ -737,7 +739,7 @@ A
 3.4
 2011_09_00 Iceland Jokulsarlon.jpg
 IJsmeer illusie
-Jokulsarlon is een gletsjermeer aan de zuidkust van IJsland. Het is een toeristen-trekker wegens i) dat er een James Bond scène opgenomen is, ii) dat het bereikbaar is per per touringcar en iii) dat het ook echt schitterend is. Het zal niet lang duren voor de smeltende gletsjer zich afscheidt van het meer en dan zijn de selfies en de kantelende blauwe ijsbergen verleden tijd. Nu varen er nog rare amfibievoertuigen en zijn de oevers bezaaid met toeristen. Gelukkig is een voordeel van schilderen dat je onwelgevallige elementen naar hartenlust kan weglaten, dus ik heb er zowel in 2011 als in 2013 een woest en ledig ijsmeer van gemaakt.
+Jokulsarlon is een gletsjermeer aan de zuidkust van IJsland. Het is een toeristen-trekker wegens i) dat er een James Bond scène opgenomen is, ii) dat het bereikbaar is per touringcar en iii) dat het ook echt schitterend is. Het zal niet lang duren voor de smeltende gletsjer zich afscheidt van het meer en dan zijn de selfies en de kantelende blauwe ijsbergen verleden tijd. Nu varen er nog rare amfibievoertuigen en zijn de oevers bezaaid met toeristen. Gelukkig is een voordeel van schilderen dat je onwelgevallige elementen naar hartenlust kan weglaten, dus ik heb er zowel in 2011 als in 2013 een woest en ledig ijsmeer van gemaakt.
 A
 3.5
 2011_11_00 Panorama Blue.jpg
@@ -757,7 +759,7 @@ A
 3.4
 2012_02_00 Leuvehaven.jpg
 Historische haven
-Deze tekening van de Leuvenhaven is mijn langste kleurentekening, een meter of zes, gemaakt in evenzoveel uren. Dat is redelijk aan de grenzen van wat nog leuk tekenen is, hoewel het een heerlijke industriële setting was en ik netjes elk uur vijf minuten pauzes inlaste. De crux is de opkomende vermoeidheid en het ongeduld- niet te laten doorsijpelen in het staartje van de tekening - of in de gesprekken met omstanders.
+Deze tekening van de Leuvenhaven is mijn langste kleurentekening, een meter of zes, gemaakt in evenzoveel uren. Dat is redelijk aan de grenzen van wat nog leuk tekenen is, hoewel het een heerlijke industriële setting was en ik netjes elk uur vijf minuten pauze inlaste. De crux is de opkomende vermoeidheid en het ongeduld- niet te laten doorsijpelen in het staartje van de tekening - of in de gesprekken met omstanders.
 A
 3.4
 2013_01_01 The Garden of Earthly Delights.jpg
@@ -767,12 +769,12 @@ A
 3.5
 2013_01_15 Amsterdam CS Sneeuw.jpg
 Zijspoor
-Dit panorama is een rondzicht vanaf het meest oostelijke eind van perron vier te Amsterdam Centraal. Het was winter en er viel nattige sneeuw die nog mooie vlekken heeft achtergelaten in de onderschildering. Verder was er erg veel zwart en blauwgrijs staal met grauw grijsbruin beton te zien, wat lekker door schildert. In een uurtje of twee kon ik aan de warme chocolademelk op perron 1. In het schilderij is dat links, waar ook nog de beruchte hogesnelheidstrein Fyra al op het zijspoor staat.
+Dit panorama is een rondzicht vanaf het meest oostelijke eind van perron vier te Amsterdam Centraal. Het was winter en er viel nattige sneeuw die nog mooie vlekken heeft achtergelaten in de onderschildering. Verder was er erg veel zwart en blauwgrijs staal met grauw grijsbruin beton te zien, wat lekker door schildert; in een uurtje of twee kon ik aan de warme chocolademelk op perron 1. In het schilderij is dat links, waar ook nog de beruchte hogesnelheidstrein Fyra al op het zijspoor staat.
 A
 3.5
 2013_02_06 Lamu Alley.jpg
 Acrobatiek
-Lamu Town is een doolhof voor de buitentaander. De straten zijn nauw, het vervoer is vaak per zwaarbepakte ezel, met vracht links en rechts op de schoften is de straat al over de breedte vol. Het vergde dus nogal wat acrobatiek om er een schilderij te maken. Uiteindelijk vond ik een half verzonken portiek en met periodiek ruimte geven en een langzaam stijver wordende nek heb ik dit verticale werk gemaakt.
+Lamu Town is een doolhof voor de buitenstaander. De straten zijn nauw, het vervoer is vaak per zwaarbepakte ezel, met vracht links en rechts op de schoften is de straat al over de breedte vol. Het vergde dus nogal wat acrobatiek om er een schilderij te maken. Uiteindelijk vond ik een half verzonken portiek en met periodiek ruimte geven en een langzaam stijver wordende nek heb ik dit verticale werk gemaakt.
 A
 3.3
 2013_02_17 Lamu Town Panorama.jpg
@@ -782,17 +784,17 @@ A
 3.6
 2013_06_02 Begraafplaats Zeeburg.jpg
 Zerken in het riet
-In 1998 fietste ik dagelijks naar mijn werk via de Valentijnkade te Amsterdam. Een keer keek ik eens achterom en zag tot mijn verbazing net achter een blinde muur een grafzerk uit het weidse rietveld steken. Pas jaren later las ik over het schrijnende verhaal achter deze enorme Joodse begraafplaats, overwoekerd en lang vergeten –of weggestopt- door de maatschappij. Inmiddels is er een stichting die onderhoud pleegt en enkele zerken uit het riet heeft vrijgemaakt. Ik heb er een aantal keren getekend en geschilderd, het is een erg weemoedige plek.
+In 1998 fietste ik dagelijks naar mijn werk via de Valentijnkade te Amsterdam. Een keer keek ik eens achterom en zag tot mijn verbazing net achter een blinde muur een grafzerk uit het weidse rietveld steken. Pas jaren later las ik over het schrijnende verhaal achter deze enorme Joodse begraafplaats, overwoekerd en lang vergeten –of weggestopt- door de maatschappij. Inmiddels is er een stichting die onderhoud pleegt en steeds meer zerken uit het riet vrijmaakt. Ik heb er een aantal keren getekend en geschilderd, het is een erg weemoedige plek.
 A
 3.7
 2013_08_29 Countless bikes.jpg
 Veel fietsen
-Hoe meer fietsen, hoe liever het me is. Dit is een doorlopende roltekening van de eindeloze fietsenrekken die destijds voor Amsterdam Centraal stonden. Samen lopen de stroken door een watermerk van fietsen heen. Al doende filmde ik mezelf in een tijdsopname, wat enerzijds een hilarisch filmpje opleverde, maar anderzijds ook goed liet zien hoe zo’n onderwerp meer het overschrijven van rekken-kluwens is, dan het tekenen van individuele fietsen. Verder was het natuurlijk voor Amsterdam Centraal, dus druk met soms wat bevreemdende gesprekken met langslopend publiek (“would you like to see my book?”).
+Hoe meer fietsen, hoe liever het me is. Dit is een doorlopende roltekening van de eindeloze fietsenrekken die destijds voor Amsterdam Centraal stonden. Samen lopen de stroken door een watermerk van fietsen heen. Al doende filmde ik mezelf in een tijdsopname, wat enerzijds een hilarisch filmpje opleverde, maar anderzijds ook goed liet zien hoe zo’n onderwerp meer het overschrijven van rekken-kluwens is, dan het tekenen van individuele fietsen. Verder was het natuurlijk voor Amsterdam Centraal, dus veel soms wat bevreemdende gesprekken met langslopend publiek (“would you like to see my book?”).
 A
 3.8
 2013_12_06 Gele Vertrekstaten.jpg
 Gele vertrekstaten
-Ik ben opgegroeid met de gele borden, ofwel ‘vertrekstaten’ op de Nederlandse perrons. Nederland was te klein toen een ze aantal jaar geleden dreigden te verdwijnen, ze kregen dus nog enige tijd respijt. Dit schilderij was bedoeld als historische documentatie. Daarnaast is het altijd aangenaam werken op een station, met komende en gaande treinen die periodiek een bult mensen oprispen, als een slokdarm in peristaltieke beweging. Dat zie je pas als je dat doet wat je als forens probeert te vermijden: een paar uur stilstaan op een perron.
+Ik ben opgegroeid met de gele borden, ofwel ‘vertrekstaten’ op de Nederlandse perrons. Nederland was te klein toen een ze aantal jaar geleden dreigden te verdwijnen, ze kregen uiteindelijk nog enig respijt. Dit schilderij was bedoeld als historische documentatie. Daarnaast is het altijd aangenaam werken op een station, met komende en gaande treinen die periodiek een bult mensen oprispen, als de peristaltiek van een slokdarm. Dat zie je pas als je dat doet wat je als forens probeert te vermijden: een paar uur stilstaan op een perron.
 A
 3.7
 2014_02_20 Pate Ruins.jpg
@@ -817,7 +819,7 @@ A
 3.5
 2014_06_07 Valreep.jpg
 Valreep
-Het was de gebruikelijke cyclus: het gebouw was functioneel neergezet met het doel, dierenasiel, mooi klassiek in de gevel geletterd. Daarna verpauperde en verviel het met de omgeving, waarna het gered werd door de krakers. Toen die vervolgens door de projectontwikkeling hartelijk bedankt werden voor bewezen diensten, restte de krakers nog alleen een op het laatst voorgesteld legaal buurtplan en het gemeentelijk afwimpelen ervan. Zo kwamen toch de ME en de steigers en staat het nu uiteindelijk het zoveelste Grand Café te wezen. Ik tekende De Valreep tijdens het laatste krakersfeest, daags voor de ontruiming.
+Het was de gebruikelijke cyclus: het gebouw was functioneel neergezet met als dierenasiel, mooi klassiek in de gevel geletterd. Daarna verpauperde en verviel het met de omgeving, waarna het gered werd door de krakers. Toen die vervolgens door de projectontwikkeling hartelijk bedankt werden voor bewezen diensten, restte de krakers nog alleen een op het laatst voorgesteld legaal buurtplan en het gemeentelijk afwimpelen ervan. Zo kwamen toch de ME en de steigers en staat het nu uiteindelijk het zoveelste Grand Café te wezen. Ik tekende De Valreep tijdens het laatste krakersfeest, daags voor de ontruiming.
 A
 3.5
 2014_07_06 Andere Tijden.jpg
@@ -832,37 +834,37 @@ A
 3.3
 2014_08_05 Veeneilanden _of boetedoening.jpg
 Boete
-Peddelend langs Noorden zag ik veenhompen die vanuit het lage kanozicht wel mini-eilanden leken, dus ik voer er heen, positioneerde mijzelf ernaast en ging schilderen. Ik had iets te weinig opgelet, want na enige tijd ronkte een lokale Bromsnor per motorboot langs en kende geen genade, ik had de bordjes kunnen zien –inderdaad- en kreeg dus negentig Euro boete. Diep in mij sprong een klein boos Kunstenaartje op en neer dat ik toch niet in overtreding kon zijn omdat ik Hogere Doelen had, maar zo werkt het natuurlijk niet, er zijn in Nederland ook op het water gewoon verkeersregels.
+Peddelend langs Noorden zag ik veenhompen die vanuit het lage kanozicht wel mini-eilanden leken, dus ik voer er heen, positioneerde mijzelf ernaast en ging schilderen. Ik had iets te weinig opgelet, want na enige tijd ronkte een lokale Bromsnor per motorboot aan en kende geen genade, ik had inderdaad de bordjes kunnen zien en kreeg dus negentig Euro boete. Diep in mij sprong een klein boos Kunstenaartje op en neer dat ik toch niet in overtreding kon zijn omdat ik Hogere Doelen had, maar zo werkt het natuurlijk niet, er zijn in Nederland ook op het water gewoon verkeersregels.
 A
 4
 2014_08_16 De horizon in Noorden.jpg
 Deinkijken
-Dit lange werk is volledig in de kajak gemaakt, in een lange en nogal stram makende sessie. De horizon golft op en neer al naar gelang ik omhoog of omlaag keek, naar het mooie waterleliepatroon of het vergezicht. Je zou dat met een normaal canvas nooit zo doen, maar op de rol schilderend is het volstrekt natuurlijk om daar te kijken waar het uitzicht het meest interessant is. Verder waren die waterlelies natuurlijk ook erg handig om de kano in elke gewenste positie te fixeren.
+Dit lange werk is volledig in de kajak gemaakt, in een langdurige en nogal stram makende sessie. De horizon golft op en neer al naar gelang ik omhoog of omlaag keek, naar het mooie waterleliepatroon of het vergezicht. Je zou dat met een normaal canvas nooit zo doen, maar op de rol schilderend is het volstrekt natuurlijk om daar te kijken waar het uitzicht het meest interessant is. Verder waren die waterlelies natuurlijk ook erg handig om de kano in elke gewenste positie te fixeren.
 A
 3.5
 2015_04_02 Fietsenkettingen.jpg
 Fietsenketting
-Er zijn plein air schilders die altijd een gebeitelde glimlach en vriendelijk woord hebben voor omstanders. Dat kunnen ze denk ik omdat ze welgemeend zijn, klein ondernemend of beide. Het lukt mij helaas niet altijd, tekenen is al lastig genoeg en bezoek van omstanders voelt alsof ik onder toeziend oog mijn lenzen moet indoen; ik word er kriebelig van. Nurks ben ik al helemaal als ik spullen vergeten ben en het grijs en koud is. Halverwege deze fietsenrekken bij station Amstel zou ik ook nog eens een interview met een schrijver hebben, ik wentelde mij vooraf in ultiem chagrijn. Dat verdampte toen het een hele aardige man bleek te zijn en het werk prima geslaagd. 
+Er zijn plein air schilders die altijd een gebeitelde glimlach en vriendelijk woord hebben voor omstanders. Dat kunnen ze denk ik omdat ze welgemeend zijn, klein ondernemend of beide. Het lukt mij helaas niet altijd, tekenen is al lastig genoeg en bezoek van omstanders voelt alsof ik onder toeziend oog mijn lenzen moet indoen; ik word er kriebelig van. Nurks ben ik al helemaal als ik spullen vergeten ben en het grijs en koud is. Halverwege deze fietsenrekken bij station Amstel zou ik ook nog eens een interview met een schrijver hebben, ik wentelde mij vooraf in ultiem chagrijn. Dat verdampte toen het een hele aardige man bleek te zijn en achteraf het werk prima geslaagd. 
 A
 3.8
 2015_06_11 AtelierBinnenBuiten.jpg
 Keet Wee
-Een stroken-schilderij als dit is een overzicht van een bepaalde plek op een bepaalde tijd. Dit zijn afwisselend binnen- en buiten-panorama’s van de tuin en het atelier op de Middenweg 22 in Amsterdam, waar ik zo tussen 2012 en 2018 mijn mooiste atelier had, een lekkende keet in een paradijselijke tuin en geweldige medebewoners. Aankomen in een goed atelier stuurt echt de inspiratie, wat je durft te gaan maken en vervolgens onbekommerd in de berging opslaat en nooit was dat alles beter dan daar. Helaas, keten zijn uiteindelijk altijd tijdelijk, dus ook hier moesten we weg.
+Een stroken-schilderij als dit is een overzicht van een bepaalde plek op een bepaalde tijd. Dit zijn afwisselend binnen- en buiten-panorama’s van de tuin en het atelier op de Middenweg 22 in Amsterdam, waar ik zo tussen 2012 en 2018 mijn mooiste atelier had, een lekkende keet in een paradijselijke tuin en leuke medebewoners. Aankomen in een goed atelier stuurt echt de inspiratie, wat je durft te gaan maken en vervolgens onbekommerd in de oneindige bergingscatacomben opslaat en nooit was dat alles beter dan daar. Helaas, keten zijn uiteindelijk altijd tijdelijk, dus ook hier moesten we weg.
 A
 3.6
 2015_08_22 De Dansende Tuinen van Elsgeest.jpg
 Volkstuin dans
-Soms is een werk niet eens zo bijster gelukt, maar wel de uitkomst van een voor mij boeiend experiment en daarom houd ik het resultaat er toch bij. Zo ook deze, dit is een rolschildering die ik al langzaam lopend door de volkstuintjes van Elsgeest maakte. Je kan niet elke beweging maken en het is vrij desoriënterend werken. Ik kijk en schilder van rechts naar links en voor mij uit en zodoende golft de voorstelling als een tekendans door mijn zichtveld. 
+Soms is een werk niet eens zo bijster gelukt, maar wel de uitkomst van een voor mij boeiend experiment en daarom houd ik het resultaat er toch bij. Zo ook deze, dit is een rolschildering die ik al langzaam lopend door de volkstuintjes van Elsgeest maakte. Je kan niet elke beweging tekenen en het is vrij desoriënterend werken. Ik kijk en schilder van rechts naar links en terug en zodoende golft de voorstelling als een tekendans voor mij uit door mijn zichtveld. 
 A
 3.5
 2015_10_21 Struis 4van9.jpg
 Avatar
-Ooit zag ik een ontroerende afbeelding van een struisvogel, die tekende ik na en drukte ik later als zeefdruk af. Antropo-projectie riskerende, lijkt het beest op allerlei manieren de wereld in te kijken: verbijsterd, angstig, zacht, gereserveerd, gestrest, onschuldig en het soms enigszins niet meer bevattende. Ik mag deze graag als avatar gebruiken, of het ook een alter ego is valt te bezien.
+Ooit zag ik een ontroerende afbeelding van een struisvogel, die tekende ik na en drukte ik later als zeefdruk af. Antropo-projectie riskerende, lijkt het beest op allerlei manieren de wereld in te kijken: verbijsterd, angstig, zacht, gereserveerd, gestrest, onschuldig en het soms enigszins niet meer bevattende. Ik mag deze graag als avatar gebruiken, of het ook een alter ego is, is mijn zaak.
 A
 3.3
 2015_12_20 Peer Review total04print03.jpg
-Lab loeren
-Dit werk beeldt ons academische loergedrag uit. Het lokale wetenschapsveld is soms net een dorp: we kijken we niet alleen maar door de microscoop of in de boeken, we kijken ook veel, heel veel naar elkaar. Wie deed iets nieuws in het veld, wie is er bij wie gaan werken, werd ik wel bedankt of geciteerd, wie was potverdorie deze anonieme reviewer, waarom praat de professor altijd met jou en nooit met mij, hoezo ik werd niet geCCd?.
+Labloeren
+Dit werk beeldt ons academische loergedrag uit. Het lokale wetenschapsveld is soms net een dorp: we kijken we niet alleen maar door de microscoop of in de boeken, we kijken ook veel, heel veel naar elkaar. Wie deed iets nieuws in het veld, wie is er bij wie gaan werken, werd ik wel bedankt of geciteerd, wie was potverdorie deze anonieme reviewer, waarom praat de professor altijd met jou en nooit met mij, hoezo ik werd niet geCCd?
 A
 3.7
 2015_12_23 Synthetic Cell total08print08.jpg
@@ -877,12 +879,12 @@ A
 3.5
 2016_04_29 Night of the Dwell Times total05print02.jpg
 Klokkenspel
-In de biofysica zijn we dol op tijd. De moleculen waar we naar kijken worden gevormd, springen, klappen open en dicht, dansen met elkaar en vallen weer uit elkaar. Dat alles gebeurt op allerlei tijdsduren, als een klok die niet alleen een wijzer voor uren, minuten of seconden heeft, maar een krankzinnig tikkend tandradwerk is met alle tijdschalen door elkaar.
+In de biofysica zijn we dol op tijd. De moleculen waar we naar kijken worden gevormd, springen, klappen open en dicht, dansen met elkaar en vallen weer uit elkaar. Dat alles gebeurt op allerlei tijdsduren, als een klok die niet alleen een wijzer voor uren, minuten of seconden heeft, maar een krankzinnig tikkend tandradwerk vormt met alle tijdschalen door elkaar.
 A
 3.3
 2016_08_05 Scheveningen Haven.jpg
 Rauwe omber
-Bij twijfel, gebrande omber eronder. Deze warme geelbruine tint is de groene zeep van de plein air gemeenschap, het werkt namelijk altijd wel. Groot was dus mijn chagrijn bij het begin van deze sessie toen ik deze bleek te zijn vergeten. Dan maar rauwe omber, wat alles wat minder zonovergoten maakt. Dat bleek prima uit te pakken en was nog maar eens het bewijs dat het humeur over de mate van invulling van randvoorwaarden meer een bijgelovig of wat autistisch trekje is, dan daadwerkelijk een voorwaarde voor het laten lukken van een schilderij. 
+Bij twijfel, gebrande omber eronder. Deze warme geelbruine tint is de groene zeep of  het glijmiddel van de plein air gemeenschap, het werkt namelijk altijd wel. Groot was dus mijn chagrijn bij het begin van deze sessie toen ik deze basistint bleek te zijn vergeten. Dan maar rauwe omber, wat alles wat minder zonovergoten maakt. Dat bleek voor dit havenzicht prima uit te pakken en was nog maar eens het bewijs dat het humeur over de mate van invulling van randvoorwaarden meer een bijgelovig of wat autistisch trekje is, dan daadwerkelijk een voorwaarde voor het laten lukken van een schilderij. 
 A
 3.5
 2016_10_23 Tien Zonnebloemen.jpg
@@ -892,7 +894,7 @@ A
 3.8
 2016_11_03 Een Krab.jpg
 Zeelucht
-Ik ben dol op ongewervelde bestaansvormen, dus ik kocht een grote krab op de Dappermarkt om hem eens goed groot en vaak te gaan schilderen. Het ene voorwerp is echter het andere niet: strandhuisjes staan altijd op leuke locaties en zonnebloemen zijn geurloos, maar deze krab was andere koek. Schilderen kost tijd, na een dag was ik halverwege en de studio vulde zich langzaamaan met een weeïg zoete geur van rotting. Na een nacht in de diepvries herhaalde dat proces zich de volgende dag nog wat intenser. Ik prees ik me gelukkig dat ik niet Soutine ben, want dan was het een hele os geweest.
+Ik ben dol op ongewervelde beesten, dus ik kocht een grote krab op de Dappermarkt om hem eens goed groot en vaak te gaan schilderen. Het ene voorwerp is echter het andere niet: strandhuisjes staan altijd op leuke locaties en zonnebloemen zijn geurloos, maar deze krab was andere koek. Schilderen kost tijd, na een dag was ik halverwege en de studio vulde zich langzaamaan met een weeïg zoete geur van rotting. Na een nacht in de diepvries herhaalde dat proces zich de volgende dag nog wat intenser.
 A
 4
 2017_05_02 Scilly Old Harry Rebel Spurr.jpg
@@ -907,17 +909,17 @@ A
 3.7
 2017_08_06 Katwijk Vloedlijn.jpg
 Vloedtijd
-Hier zat ik aan het strand, met een smalle rolezel en een stoeltje. Er was niks te zien dan zand lucht. Ik begon gewoon te schilderen wat ik zag, strook voor strook. Met de smalle segmenten kon ik niet zien wat ik eerder schilderde, en ook geen overgangen verdoezelen. Al doende leek het allemaal volstrekt hetzelfde, maar thuisgekomen rolde ik het doek uit en bleken de verschillen verrassend groot: het komen en gaan van wolken, het verschieten van het namiddaglicht en het opkomen van het tij. 
+Hier zat ik aan het strand, met een smalle rolezel en een stoeltje. Er was niks te zien dan zand en lucht. Ik begon gewoon te schilderen wat ik zag, strook voor strook. Met de smalle segmenten kon ik niet zien wat ik eerder schilderde, en ook geen overgangen verdoezelen. Al doende leek het allemaal meer van hetzelfde, maar thuisgekomen rolde ik het doek uit en bleken de verschillen verrassend groot: het komen en gaan van wolken, het verschieten van het namiddaglicht en het opkomen van het tij. 
 A
 3.7
 2017_08_11 Katwijk Alle Tijden.jpg
 Memento
-Een schilderij van een kunstwerk maken is een beetje glibberig, want wat moet je eigenlijk nog zeggen over andermans werk zonder spuit elf te zijn? In dit geval had ik geen kunstzinnige bijbedoelingen: het is een herdenkingswerk van de door de eeuwen heen omgekomen zeelieden van Katwijk. Het trof me hoe vaak ik mijn eigen naam daar las; overleden naamgenoten van alle jaartallen en leeftijden.
+Een schilderij van een kunstwerk maken is een beetje glibberig, want wat moet je eigenlijk nog zeggen over andermans werk zonder spuit elf te zijn? In dit geval had ik geen kunstzinnige bijbedoelingen: het is een herdenkingswerk van de door de eeuwen heen omgekomen zeelieden van Katwijk. Het trof me hoe vaak ik mijn eigen naam daar las: overleden naamgenoten van alle jaartallen en leeftijden.
 A
 3.6
 2017_08_16 Koudekerke.jpg
 Verdronken
-Koudekerke is een plek is die Schouwen-Duiveland samenvat. Achter me de moderne pijlerdam, aan de horizon het door tekortgeschoten budget gevormde silhouet van de Sint-Lievensmonstertoren van Zierikzee, ofwel de ‘Dikke Toren’. Daartussen een dijkweg met rechts het water boven het ooit verdronken Koudekerke, links de bijbehorende inlaag. Op de dijk staat als enig restant de Plompe Toren, alleen bewaard omdat het zo’n handig baken was en trouwens slanker dan bovengenoemde. Ik heb het allemaal aan het eind van de dag geschilderd, van rechts naar links in het langzaam verdwijnende licht.
+Koudekerke is een plek is die Schouwen-Duiveland samenvat. Achter me de moderne pijlerdam, aan de horizon het door tekortgeschoten budget gevormde silhouet van de Sint-Lievensmonstertoren van Zierikzee, ofwel de ‘Dikke Toren’. Daartussen een dijkweg met rechts het water boven het ooit verdronken Koudekerke, links de bijbehorende inlaag. Op de dijk staat als enig restant de Plompe Toren, alleen bewaard omdat het zo’n handig baken was en trouwens een stuk slanker dan bovengenoemde. Ik heb het allemaal aan het eind van de dag geschilderd, van rechts naar links in het langzaam verdwijnende licht.
 A
 3.5
 2017_09_07 Murad Hassil Blokjes.jpg
@@ -927,7 +929,7 @@ A
 3.4
 2018_05_11 Scilly History Museum.jpg
 Streekmuseum
-De samenvatting van het uitgebreide historisch drama van de “Isles of Scilly” is te vinden in zo’n karakteristiek ongelooflijk heerlijk streekmuseum, tot de nok volgeladen met themahoekjes, opgezette dieren, steentijdspul en opgeviste scheepsresten en zelfs een heuse zeilende ‘Pilot gig’. Verder een bloemlezing van de nalatenschap van het halve overleden eiland en is het geheel gecompleteerd met een oudere dame die keurig een kartonnen kaartje overhandigt bij betaling.
+De samenvatting van het uitgebreide historisch drama van de “Isles of Scilly” is te vinden in zo’n karakteristiek ongelooflijk heerlijk streekmuseum, tot de nok volgeladen met themahoekjes, opgezette dieren, steentijdspul en opgeviste scheepsresten en zelfs een heuse zeilende ‘Pilot gig’. Verder is het een bloemlezing van de nalatenschap van het halve overleden eiland en is het geheel gecompleteerd met een oudere dame die keurig een kartonnen kaartje overhandigt bij betaling.
 A
 3.4
 2018_05_12 Scilly Porthcressa Bay Panorama.jpg
@@ -977,7 +979,7 @@ A
 3.6
 2020_06_18 Zutphen Schoonschrift.jpg
 Paarden
-Ik stond in een weide een brugpijler met rode graffiti te schilderen, na de boer om opgang gevraagd te hebben, 'de paarden zijn nieuwsgierig maar doen niets'. Na de opzet kwam een groot dampend jong dier tegen mij en mijn geurend olieverfpalet aanschurken en begon aan mijn schilderezel te knabbelen. Ik ben paarden- noch alfaman, ontmoedigen lukte niet. Paard twee speelde met mijn stoeltje en schildertas, ingrijpen zou het einde van mijn ezel betekenen. Bij dieren drie en vier gaf ik het op, klom ik met alle spullen terug over het weidehek en deed het rood maar vanuit een rustiger standpunt.
+Ik stond in een weide een brugpijler met rode graffiti te schilderen, na de boer om opgang gevraagd te hebben, 'de paarden zijn nieuwsgierig maar doen niets'. Na de opzet kwam een groot dampend jong dier tegen mij en mijn geurend olieverfpalet aanschurken en begon aan mijn schilderezel te knabbelen. Ik ben paarden- noch alfaman, ontmoedigen lukte niet. Paard twee speelde met mijn stoeltje en schildertas, ingrijpen zou het einde van mijn ezel betekenen. Bij dieren drie en vier gaf ik het op, klom met alle spullen terug over het weidehek en deed het rood maar vanuit een rustiger standpunt.
 A
 3.8
 2020_06_25 Zutphen Skyline Berghelaan Centrum.jpg
@@ -992,12 +994,12 @@ A
 3.4
 2020_06_28 Kites na Asperges.jpg
 Strandgebruik
-Een normale Katwijkse zomerse stranddag, anno 2020: zonnebaders als menselijke amoeben en hier de hippe kiters met hun geparkeerde vleugels: vrolijke kleuren alom. Op oude zwart-wit foto's ziet het er wel even anders uit: dan staan hier overal metalen anti-landings-constructies die wat eufemistisch 'asperges' worden genoemd. Vooral als je de moeite doet zulke foto’s ter plekke in het echt voor te stellen is dat nogal een verschil in strandgebruik.
+Een normale Katwijkse zomerse stranddag, anno 2020: zonnebaders als menselijke amoeben en hier de hippe kiters met hun geparkeerde vleugels: vrolijke kleuren alom. Op oude zwart-wit foto's ziet het er wel even anders uit: dan staan hier overal metalen anti-landings-constructies die wat eufemistisch 'asperges' werden genoemd. Vooral als je de moeite doet zulke foto’s ter plekke in het echt voor te stellen is dat nogal een verschil in strandgebruik.
 A
 3.4
 2020_07_09 Zutphens Blauw.jpg
 Gedenk tekst
-Niet alle graffiti is een manisch rondgesproeide geurvlag van een ontbolsterend ego, soms moet je er even over nadenken. Dan zie je een naam met twee jaartallen en soms een hartenkreet erachter. Ik heb dat meerdere keren gezien, deze in Zutphen, een andere te Noordwijk. Wat is er gebeurd, een ziekte, een ongeluk? Het zijn grafschriften van een jongere generatie, niet als inscriptie op natuursteen, maar met woeste ronde letters per spuitbus op beton, verscholen want strafbaar. Het zijn denk ik roep- of vriendennamen, ik heb nog wel eens online gezocht, maar er nooit wat over gevonden.
+Niet alle graffiti is een manisch rondgesproeide geurvlag van een ontbolsterend ego, soms moet je er even bij stilstaan. Dan zie je een naam met twee jaartallen en soms een hartenkreet erachter. Ik heb dat meerdere keren gezien, deze in Zutphen, een andere te Noordwijk. Wat is er gebeurd, een ziekte, een ongeluk? Het zijn grafschriften van een jongere generatie, niet als inscriptie op natuursteen, maar met woeste ronde letters per spuitbus op beton, verscholen want strafbaar. Het zijn denk ik roep- of vriendennamen, ik heb nog wel eens online gezocht, maar er nooit wat over gevonden.
 A
 3.8
 2020_08_13 Zutphen Ruys de Beerenbrouck.jpg
@@ -1012,7 +1014,7 @@ A
 3.7
 2020_10_29 Zutphen DNA Noordveen.jpg
 Tekst Tapijt
-In consequent Zutphens zou Noordveen zoiets als Nortphen moeten heten. Het is een sobere flatbaai, te bereiken via toegangsweg of fietstunnel met nogal armetierige graffiti. Anders bekeken is zo’n galerijflat best een mooi patroon van wit, grijs, zwart en oranje, een betonnen quilt. Ik liep die dagen te denken over wat de bewoners allemaal lezen over Zutphen in lokaal blad Contact, de advertenties en aankondigingen, waar die dag langs te gaan voor de uitverkoop enzovoorts. Die teksten zijn hier over de gevelplaten gedrapeerd, als een krantenpagina vol kleurige leidmotieven. 
+In consequent Zutphens zou Noordveen zoiets als Nortphen moeten heten. Het is een sobere flatbaai, te bereiken via toegangsweg of een fietstunnel met nogal armetierige graffiti. Anders bekeken is zo’n galerijflat zelf best een mooi patroon van wit, grijs, zwart en oranje, een betonnen quilt. Ik liep die dagen te denken over wat de bewoners allemaal lezen over Zutphen in lokaal blad Contact, de advertenties en aankondigingen, waar die dag langs te gaan voor de uitverkoop enzovoorts. Die teksten zijn hier over de gevelplaten gedrapeerd, als een krantenpagina vol kleurige leidmotieven. 
 A
 3.7
 1999_00_00 thijshandje3.jpg
@@ -1063,7 +1065,7 @@ A
 3.2
 2010_10_01 Holocaust Denkmal.jpg
 Blokgolf
-Een imposant herdenkingsmonument als dit kun je alleen maar natekenen zoals het is. Elke artistieke toevoeging of interpretatie is mosterd na de maaltijd en bijna ongepast. Dat vond ik tenminste terwijl ik er stond te tekenen. Tegelijk zag ik ook wel met lichte verbazing dat dit oorlogsmonument voor een hoop toeristen een soort vrolijk golvend labyrint met comfortabele zitbankjes rondom was, de aanwezige suppoosten hadden er hun handen vol aan.
+Een imposant herdenkingsmonument als dit kun je alleen maar natekenen zoals het is: elke artistieke toevoeging of interpretatie is mosterd na de maaltijd en bijna ongepast. Dat vond ik tenminste terwijl ik er stond te tekenen. Tegelijk zag ik ook wel met lichte verbazing dat dit oorlogsmonument voor een hoop toeristen een soort vrolijk golvend labyrint met comfortabele zitbankjes rondom was, de aanwezige suppoosten hadden er hun handen vol aan.
 A
 3.4
 2012_02_00 Schellingwoude motregen.jpg

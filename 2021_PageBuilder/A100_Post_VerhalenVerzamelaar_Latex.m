@@ -44,7 +44,7 @@ end
 
 % paths to photoprint output to use
 catalogus_name=initval.versionname;
-drukdatum='\date{August 2022}';
+drukdatum='\date{September 2022}';
 showit=1;
 max_page=10E6;  %to cut
 
