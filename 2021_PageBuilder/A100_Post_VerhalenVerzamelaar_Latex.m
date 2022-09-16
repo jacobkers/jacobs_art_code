@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeAugust_25_2022_15_26\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeSeptember_12_2022_16_22\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_kLAD';  %first book!
