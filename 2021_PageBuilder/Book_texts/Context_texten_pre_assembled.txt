@@ -1,7 +1,3 @@
-Context Texten
-Jacob Kerssemakers 12-9-2022
-
-
 Toelichting
 Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
 Format per box (moet precies):
@@ -144,7 +140,7 @@ Verderop
 REIS
 De paden op
 Begin TEXT
-Het inpakken van kwasten, kleding, eten en het nieuwste nu dan echt alles oplossende tekensetje: plein air werk heeft een hoog kampeergehalte. Natuurlijk kan je van elke foto een schilderij maken alsof je er zelf bij was, maar dat is maar saai. Het plein air schilderen brengt opwinding mee: ik ben altijd iets vergeten, het weer gedraagt zich anders dan gedacht of er valt zich iets anders onverwachts voor: eendenpoep-bombardementen, tegen de ezel plassende honden, bizarre opmerkingen, het wegrijden van het onderwerp, verboden toegang en zo voort. Alles bij elkaar beurt het op om op schilder-pad te gaan, zelfs voor de eerste streek gezet is.
+ Natuurlijk kan je van elke foto een schilderij maken alsof je er zelf bij was, maar dat is maar saai. Het inpakken van kwasten, kleding, eten en het nieuwste nu dan echt alles oplossende tekensetje: plein air werk heeft een hoog kampeergehalte. Het plein air schilderen brengt opwinding mee: ik ben altijd iets vergeten, het weer gedraagt zich anders dan gedacht of er valt zich iets anders onverwachts voor: eendenpoep-bombardementen, tegen de ezel plassende honden, bizarre opmerkingen, het wegrijden van het onderwerp, verboden toegang en zo voort. Alles bij elkaar beurt het op om op schilder-pad te gaan, zelfs voor de eerste streek gezet is.
 Einde TEXT
  
 
@@ -172,7 +168,7 @@ Verderop
 KATW
 Katwijk
 Begin TEXT
-Ik heb jaren meegedaan aan de Katwijkse Plein Air week, elk jaar georganiseerd door een enthousiaste groep vrijwilligers voor een klein aantal schilders, die op uitnodiging een week komen schilderen. Kunstkatwijkers zijn leuk, een beetje netjes maar niet vies van gezonde spot. Katwijk zelf heeft veel te bieden qua schilderen. Op het eerste gezicht zijn er de opgewekte elementen van zorgeloos kustvertier: de huisjes, de strandtenten, vlaggen, mensen op het strand. Om de zomerse invasie in toom te houden is er zelfs langs de hele boulevard een kunstmatig duingebied aangelegd over een verstopte parkeergarage. Ernaast kronkelt ondergronds het omgetrokken restant van de lokale Atlantik Wall, als een betonnen serpent uit een duister verleden. Er zijn meer plekken rond Katwijk waar beton herinnert aan andere tijden, soms ook alweer overgeschilderd in de kleuren van de winnende voetbalclub. In het streekmuseum is het weemoedige verleden van een hardwerkend vissersdorp te zien. Veel gebouwen gaan hier aan de kust van glorie naar verval naar herontwikkeling: Villa Allegonda, op een dag wellicht de Visserijschool en misschien nog verder in de toekomst ook die spiegelende parkeergarage, maar dat is allemaal toch beter dan het lot van de verzonken Brittenburg, ergens onder water voor de kust.
+Ik heb jaren meegedaan aan de Katwijkse Plein Air week, elk jaar georganiseerd door een enthousiaste groep vrijwilligers voor een klein aantal schilders, die op uitnodiging een week komen werken. Kunstkatwijkers zijn leuk, een beetje netjes maar niet vies van gezonde spot. Katwijk zelf heeft veel te bieden qua schilderen. Op het eerste gezicht zijn er de opgewekte elementen van zorgeloos kustvertier: de huisjes, de strandtenten, vlaggen, mensen op het strand. Om de zomerse invasie in toom te houden is er zelfs langs de hele boulevard een kunstmatig duingebied aangelegd over een verstopte parkeergarage. Maar ernaast kronkelt ondergronds het omgetrokken restant van de lokale Atlantik Wall, als een betonnen serpent uit een duister verleden. Er zijn meer plekken rond Katwijk waar beton herinnert aan andere tijden, soms ook alweer overgeschilderd in de kleuren van de winnende voetbalclub. In het streekmuseum is het weemoedige verleden van een hardwerkend vissersdorp te zien. Veel gebouwen gaan hier aan de kust van glorie naar verval naar herontwikkeling: Villa Allegonda, op een dag wellicht de Visserijschool en misschien nog verder in de toekomst ook die spiegelende parkeergarage, maar dat is allemaal toch beter dan het lot van de verzonken Brittenburg, ergens onder water voor de kust.
 Einde TEXT
  
  
@@ -246,7 +242,7 @@ Ver weg
 SCIL
 De Scillies
 Begin TEXT
-The “Isles of Scilly” liggen onder de zuidwestpunt van Engeland. Ooit was de eilandengroep een groot eiland, nu liggen er minstens achthonderd scheepswrakken op de voormalige heuveltoppen. De Scilies vormen een wereld op zichzelf, met grootste eiland St. Mary's als het minivasteland met alles erop en eraan: havens, baaien, overdadig begroeide binnenvalleien en minidorpjes, maar met een paar uur rond te lopen. De andere eilanden zijn nog kleiner, bespikkeld met gehuchtjes, kluizenaarseilanden of kale rotsen. Eenmaal per jaar verdriedubbelt de eilandpopulatie als de roeiers van de “pilot gigs”, een klassiek lokaal roeiboottype, zich verzamelen en zo kwam ik er ook. De roeiers komen met de ferry “Scillonian III” vanaf het vooral in de regen mistroostige Penzance om tussen de eilanden hun officieuze WK te houden. Buiten die week van roeigekte zijn  de eilanden het domein van de lokale economie, gevoed door bejaarde vogelaars met camera’s, stevige schoenen en slappe hoedjes. Vroeger waren zelfs die er niet en was de lokale bevolking arm. Men leefde van wat landbouw, visserij, jutterij en loods-en-smokkelwerk, dat laatste in die pilot gigs. De Scillies is zo'n plek die hetzij elke tien meter een kunstwerk biedt, hetzij je in de stemming brengt om dat te denken: wie nog niet poëtisch was wordt het hier vanzelf. Toen alle roeiers weg waren dronk ik veel koffie zonder diepe gedachten of gesprek maar met dagboekje, een geliefde toestand.
+The “Isles of Scilly” liggen onder de zuidwestpunt van Engeland. Ooit was de eilandengroep een groot eiland, nu liggen er minstens achthonderd scheepswrakken op de voormalige heuveltoppen. De Scilies vormen een wereld op zichzelf, met grootste eiland St. Mary's als het minivasteland met alles erop en eraan: havens, baaien, overdadig begroeide binnenvalleien en minidorpjes, maar met een paar uur rond te lopen. De andere eilanden zijn nog kleiner en bespikkeld met gehuchtjes, of het zijn kluizenaarseilanden en kale rotsen. Eenmaal per jaar verdriedubbelt de eilandpopulatie als de roeiers van de “pilot gigs”, een klassiek lokaal roeiboottype, zich verzamelen en zo kwam ik er ook. De roeiers komen met de ferry “Scillonian III” vanaf het ietwat mistroostige Penzance om tussen de eilanden hun officieuze WK te houden. Buiten die week van roeigekte zijn  de eilanden het domein van de lokale economie, gevoed door bejaarde vogelaars met camera’s, stevige schoenen en slappe hoedjes. Vroeger waren zelfs die er niet en was de lokale bevolking arm. Men leefde van wat landbouw, visserij, jutterij en loods-en-smokkelwerk, dat laatste in die pilot gigs. De archipel is zo'n plek die hetzij elke tien meter een kunstwerk biedt, hetzij je in de stemming brengt om dat te denken. Toen alle roeiers weg waren dronk ik veel koffie zonder diepe gedachten of gesprek maar met dagboekje, een geliefde toestand.
 Einde TEXT
  
  
@@ -255,7 +251,7 @@ Ver weg
 IrCL19
 Ballinskelligs
 Begin TEXT
-In november 2019 reisde ik met een vriend naar het kunstdorp Cill Rialaig aan de westkust van Ierland om daar een week te schilderen. Het land was rotsig, leeg, groen en doorkruist met eindeloze netwerken van muurtje en ruïnes, allen gebouwd van dezelfde korstmossige stenen en te zwaar gestapeld om even op te ruimen. De nachten waren te donker om mijn voeten te zien. Ik vond het behoorlijk winderig en nat, maar volgens de lokale bewoners hadden we uitzonderlijk goed weer. We zaten in huisjes halverwege een rotsige helling aan zee. Ik schilderde er strook voor strook met mijn hoge staander en de horizontale formaten met mijn oude Kenia-ezel. Dankbare onderwerpen waren de gestapelde muren, het verlaten fort en klooster en het voortdurend veranderende weer boven het nabije Skellig Michael, een klifeiland-mirakel. In de loop van de week leken die muurtjes wel wat minder pittoresk. Ze waren tenslotte steen voor steen in hele levens van armoede neergelegd teneinde een laatste lapje grond om van te leven af te scheiden van de buren, veel te veel steen en gewicht voor zulke kleine postzegels. Het lokale dorpje Ballinskelligs is een melancholieke kruimel van de geschiedenis, alleen dat vervallen fort wees op een periode van enigszins belang ooit. Nu werd er gewoon gedorpt: twee cafés, gedoe om een felblauwe verfbeurt en wachten op toeristen van de zomer.
+In november 2019 reisde ik met een vriend naar het kunstdorp Cill Rialaig aan de westkust van Ierland om daar een week te schilderen. Het land was rotsig, leeg, groen en doorkruist met eindeloze netwerken van muurtje en ruïnes, allen gebouwd van dezelfde korstmossige stenen en te zwaar gestapeld om even op te ruimen. De nachten waren te donker om mijn voeten te zien. Volgens de lokale bewoners hadden we uitzonderlijk goed weer, ikzelf vond het winderig en nat. We zaten in huisjes halverwege een rotsige helling aan zee. Ik schilderde er strook voor strook met mijn hoge staander en de horizontale formaten met mijn oude Kenia-ezel. Dankbare onderwerpen waren de gestapelde muren, het verlaten fort en klooster en het voortdurend veranderende weer boven het nabije Skellig Michael, een klifeiland-mirakel. In de loop van de week leken die muurtjes wel wat minder pittoresk. Ze waren tenslotte steen voor steen in hele levens van armoede neergelegd teneinde een laatste lapje grond om van te leven af te scheiden van de buren, veel te veel steen en gewicht voor zulke kleine postzegels. Het lokale dorpje Ballinskelligs is een melancholieke kruimel van de geschiedenis, alleen dat vervallen fort wees op een periode van enigszins belang ooit. Nu werd er gewoon gedorpt: twee cafés, gedoe om een felblauwe verfbeurt en wachten op toeristen van de zomer.
 Einde TEXT
  
  
@@ -326,9 +322,9 @@ Einde TEXT
 Ctx_QUIX Reisschetsjes.txt
 Ver weg
 QUIX
-Reisschetsjes
+Souvenirs
 Begin TEXT
-De reisschets mag goed te zijn, maar dat is geen moetje. Ze herinnert aan het aanwezig zijn, een souvenir. Ze is selectiever binnengehaald dan de snellere foto, maar niet zo zwaar gekozen als een langduriger plein air schilderij of tekenwerk. Voor de laatste moet je echt een tijdje gaan staan, en de neiging is dan waar voor je schildertijd te willen hebben met alle theatrale gevolgen van dien. De schets heeft niet zo’n ondergrens van pretentie, soms is het maar net vanaf de plek waar je neerplofte voor een drankje kijkend in de richting die de stoel je wijst . Leuk als je raak schiet, ook prima als het resultaat schonkiger oogt dan de aanleiding, als plaats, datum en tijd er maar opstaan. Ter plekke win je dan ook meestal niet van het echte aanzicht, want het landschap zelf heeft het weer, weidsheid, geur en licht. Echter bij thuiskomst roept ook dat niet zo speciale schetsje juist dat hele zintuigelijke pakket op dat je die tien minuten al tekenend absorbeerde, en wordt daarmee ineens een stuk aantrekkelijker - net alsof je er weer bent.
+De reisschets kan goed te zijn, maar dat is geen moetje. Ze herinnert aan het aanwezig zijn, een souvenir. Ze is selectiever binnengehaald dan de snellere foto, maar niet zo zwaar gekozen als een langduriger plein air schilderij of tekenwerk. Voor de laatste moet je echt een tijdje gaan staan, en de neiging is dan waar voor je schildertijd te willen hebben met alle theatrale gevolgen van dien. De schets heeft niet zo’n ondergrens van pretentie, soms is het maar net vanaf de plek waar je neerplofte voor een drankje kijkend in de richting die de stoel je wijst. Leuk als je raak schiet, ook prima als het resultaat schonkiger oogt dan de aanleiding, als plaats, datum en tijd er maar opstaan. Ter plekke win je toch zelden van het echie, want daarbij hoort het weer, de weidsheid, de geur en het licht. Echter bij thuiskomst roept ook dat niet zo speciale schetsje juist dat hele zintuigelijke pakket op dat je die tien minuten al tekenend absorbeerde, en wordt daarmee ineens een stuk aantrekkelijker - net alsof je er weer bent.
 Einde TEXT
 
 Binnen
@@ -347,7 +343,7 @@ Binnen
 CAVE
 Ateliers
 Begin TEXT
-Tot 2009 werkte ik ergens in een hoek van de woonkamer, vervolgens versleet ik een rits plekken te Amsterdam. Mijn eerste externe plek was een onderverhuurd hoekje rond 2009 in De Witte Bijl te Amsterdam. Rond 2010 deelde ik een hok in Amsterdam-West te DW10, daarna in 2011 huurde ik een hokje aan het Oosterspoorplein te 'Atelier 04'. Op Middenweg 22 zat ik tussen 2012 en 2018, met wat overlap daarna te BK49 tot vlak voor de eerste lockdown in 2020. Inmiddels woonde ik in Den Haag, waar ik vanaf 2015 een plek opbouwde en waar ik vanaf 2020 alles bijeen had. Daarnaast huurde ik her en der wel eens een toonruimte of -hal, met het idee geïnteresseerden professioneel rond te kunnen leiden (wat vrijwel nooit voorkwam). 
+Tot 2009 werkte ik ergens in een hoek van de woonkamer, vervolgens versleet ik een rits plekken te Amsterdam. Mijn eerste externe plek was een onderverhuurd hoekje rond 2009 in De Witte Bijl te Amsterdam. Rond 2010 deelde ik een hok in Amsterdam-West te DW10, in 2011 huurde ik een hokje aan het Oosterspoorplein te 'Atelier 04'. Op Middenweg 22 zat ik tussen 2012 en 2018, met wat overlap daarna te BK49 tot vlak voor de eerste lockdown in 2020. Inmiddels woonde ik in Den Haag, waar ik vanaf 2015 een plek opbouwde en waar ik vanaf 2020 alles bijeen had. Daarnaast huurde ik her en der wel eens een toonruimte of -hal, met het idee geïnteresseerden professioneel rond te kunnen leiden (wat vrijwel nooit voorkwam). 
 \\ 
 \\ 
 ateliers: \\ 
@@ -417,7 +413,7 @@ Binnen
 SCIENCE
 Frivole Fysica
 Begin TEXT
-Ik heb Technische Natuurkunde gestudeerd in Delft , een promotie gedaan in Groningen, drie postdocs in Amsterdam en Dresden en werk nu als technicus in Delft. Bij elkaar is dat meer dan drie decennia wetenschap. Ik heb in al die tijd nog lang niet de vinger achter het artistieke aspect van wetenschap gekregen. Er is genoeg voorhanden: academia zit ondanks het wat klinisch imago boordevol organische denk-processen, semi-religieuze geloven, duistere pech en intense menselijke emoties; daarbij maken we ook nog eens heel veel plaatjes. De uitdaging is er kunst van te maken die verder komt dan illustratie van die wetenschap zelf: zowel het onderzoek als het onderzochte is zelf al van een functionele, formalistische schoonheid en dan is de 'artist impression' nog al eens spuit elf. Hoe dan ook sijpelt uit die hoek de methodische aanpak en het optimistisch ingenieursgeknutsel al lang door in mijn kunstenmakerij. Toch is het jammer dat beide vakgebieden in de sociale rituelen zo uit elkaar zijn gegroeid sinds de tijd dat men onbekommerd de homo universalis kon proberen uit te hangen.
+Ik heb Technische Natuurkunde gestudeerd in Delft, een promotie gedaan in Groningen, drie postdocs in Amsterdam en Dresden en werk nu als technicus in Delft. Bij elkaar is dat meer dan drie decennia wetenschap. Ik heb in al die tijd nog lang niet de vinger achter het artistieke aspect van wetenschap gekregen. Er is genoeg voorhanden: academia zit ondanks het wat klinisch imago boordevol organische denk-processen, semi-religieuze geloven, duistere pech en intense menselijke emoties; daarbij maken we ook nog eens heel veel plaatjes. De uitdaging is er kunst van te maken die verder komt dan illustratie van die wetenschap zelf: zowel het onderzoek als het onderzochte is zelf al van een functionele, formalistische schoonheid en dan is de 'artist impression' nog al eens spuit elf. Hoe dan ook sijpelt uit die hoek de methodische aanpak en het optimistisch ingenieursgeknutsel al lang door in mijn kunstenmakerij. Toch is het jammer dat beide vakgebieden zo uit elkaar zijn gegroeid sinds de tijd dat men onbekommerd de homo universalis kon uithangen.
 Einde TEXT
  
 Maniertjes
@@ -427,7 +423,7 @@ Maniertjes
 BILD
 Beeldvorming
 Begin TEXT
-Waarom ziet een schilderij er uit zoals het er uitziet? Je hebt het onderwerp, de techniek, maar ook wat je vervolgens met die twee doet: Pollock deed hele andere dingen met een liter verf dan Ingres. Helemaal uit elkaar trekken kun je het nooit maar in dit hoofdstuk gaat het over het maken van bepaalde soorten beelden, of mijn voorliefde voor bepaalde onderwerpen.
+Waarom ziet een schilderij er uit zoals het er uitziet? Je hebt het onderwerp, de techniek, maar ook wat je vervolgens met die twee doet: Pollock deed hele andere dingen met een liter verf dan Ingres. Helemaal uit elkaar trekken kun je het nooit maar in dit hoofdstuk gaat het over het maken van bepaalde soorten beelden en mijn voorliefde voor bepaalde onderwerpen.
 Einde TEXT
  
  
@@ -509,7 +505,7 @@ Trucjes
 ROLEZ
 Rolezels
 Begin TEXT
-Door de jaren heb ik een twintigtal rolezels gebouwd: plankjes gedragen met een schouderband, staande houten driepoten, fancy demontabele lichtgewicht reisezels van oprolbaar hout en tentstokken en zelfs een ezel voor gebruik in een kano. Ik heb gehoord dat ze op een Thora leken, een katheder, visgerei en zelfs een palingrokerij (dat was de “Hoge Staander”).
+Door de jaren heb ik een twintigtal rolezels gebouwd: plankjes gedragen met een schouderband, staande houten driepoten, fancy demontabele lichtgewicht reisezels van oprolbaar hout en tentstokken en zelfs een ezel voor gebruik in een kano. Ik heb gehoord dat ze op een Thora leken, een katheder, visgerei en zelfs een palingrokerij.
 Einde TEXT
  
  
@@ -582,7 +578,7 @@ Varia
 Aru85
 Aruba Activa
 Begin TEXT
-Van mijn tiende tot mijn zeventiende, groeide ik op Aruba op. Ik tekende en maakte dingen, met wisselend functioneel succes. Technisch geslaagd was mijn kruisboog, gemaakt van wat hout en een bundel PVC buizen, ik schoot er dartpijltjes mee op blikjes. Verder bouwde ik een skatesurfer en kluste ik aan een batterij surfplanken waaronder een gebroken Dufour die ik tot een volslagen onbevaarbaar zinkertje ombouwde. Het eiland lag verder vol met boeiende objecten, die ik grif verzamelde en dankzij het decennia trouw bewaren door mijn lieve ouders nog allemaal heb. daarbij mijn loodverzameling (15 kg) uit stukjes balanslood die ik gebruikte voor allerhande afgietsels.  Daaronder mijn eigen hand, en, via één van de vele geiten-schedels op het eiland, de hersenen van een geit.
+Van mijn tiende tot mijn zeventiende, groeide ik op Aruba op. Ik tekende en maakte dingen, met wisselend functioneel succes. Technisch geslaagd was mijn kruisboog, gemaakt van wat hout en een bundel PVC buizen, ik schoot er dartpijltjes mee op flesjes. Verder bouwde ik een skatesurfer en kluste ik aan een batterij surfplanken waaronder een gebroken “Dufour“ die ik tot een volslagen onbevaarbaar zinkertje ombouwde. Het eiland lag verder vol met boeiende objecten, die ik grif verzamelde en dankzij het decennia trouw bewaren door mijn lieve ouders nog allemaal heb. Daarbij mijn loodverzameling van 15 kg uit stukjes balanslood en oude telefoonkabels. Deze gebruikte ik voor allerhande afgietsels zoals mijn eigen hand en via één van de vele geiten-schedels op het eiland, de hersenen van een geit.
 Einde TEXT
  
  
