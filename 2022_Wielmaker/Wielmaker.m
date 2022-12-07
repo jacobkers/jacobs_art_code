@@ -6,14 +6,15 @@ close all;
 format short g
 %wiel:
 wiel.rim=10; %mm
-wiel.N_stok=10;
-wiel.L_stok=500;  %mm
+wiel.N_stok=8;
+wiel.L_stok=600;  %mm
 wiel.omtrek=wiel.N_stok*wiel.L_stok;
 wiel.R0=wiel.omtrek/2/pi;
 wiel.diameter=2*wiel.R0;
 %doek:
-doek.tussenruimte=20;
-doek.zijruimte=50;
+doek.tussenruimte=20; %doek-doek verticaal
+doek.zijruimte=50;    %kleinste afstand doek tot lijst
+doek.zijruimte=150;    %kleinste afstand doek tot lijst
 doek.zoom_buisjes=50;
 doek.zoom_bovenonder=15;
 doek.kg_per_meter=1.7;  %om het strak te trekken (ca. 500 g doek)
@@ -33,11 +34,14 @@ koord2mm.centrummarge=150;  %diameter van 'velg'
 %spanners:
 spanners.modus='spin-klassiek';
 spanners.modus='bungee4mm-direct';
+spanners.modus='bungee4mm-stopknoop';
 
 spanners.spin_L0=680;  %vaste lengte onbelast
 
-spanners.bungee_direkt_haak=15;  % mm naar binnen
-spanners.bungee_direkt_TW_connect=20;  % verbinding verlies
+spanners.bungee_direkt_haak=15;  % mm naar binnen wegens haakje
+spanners.bungee_direkt_TW_connect=20;  % verbinding verlies (tiewrap overlap)
+spanners.bungee_direkt_stopknoop=20;  %  stopknoop verlies
+
 
 spanners.spin_Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
 spanners.bungee4mm_Ksq=0.45;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
@@ -110,7 +114,9 @@ for ix=1:2*wiel.N_stok
     x1=rr/2+(wiel.R0-koord2mm.werkstraal)*cos(ai_mid_i);
     y1=rr/2+(wiel.R0-koord2mm.werkstraal)*sin(ai_mid_i);    
     koord2mm.werklengte=2*((x1-x0)^2+(y1-y0)^2)^0.5;
-    plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
+    if abs(sin(ai_mid_i))> 0.4
+        plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
+    end
 end
 
 %knoopextra=koord2mm.lus_tweevingers+koord2mm.stopknoop;
@@ -228,6 +234,7 @@ end
 
 switch modus %specifieke gedeelte:
     case 'spin-klassiek'
+        %rek met spinnen achteraan op metselkoord-lussen
         %reken hier de benodigde spanning uit (per doek), daarna de rek
         kg_nodig=2;
         rek=100*(76-68)/68;
@@ -250,7 +257,8 @@ switch modus %specifieke gedeelte:
                 metselkoord.omslagverlies_klassiek+ ...
                 metselkoord.stopknoop;
      case 'bungee4mm-direct'
-        %haakjes       
+        %bungee koord loopt als doorlopende lus voor de lijst door haakjes.
+        %haakjes:
         alphaT=blokjes.ai(ID);
         if ID==1   
             alphaB=blokjes.ai(end)-2*pi;           
@@ -286,6 +294,46 @@ switch modus %specifieke gedeelte:
         oprek=(1/(1+rek/100));
          L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
                   spanners.bungee_direkt_TW_connect;  % mm naar binnen
+        dum=1;
+        case 'bungee4mm-stopknoop'
+        %bungee koord loopt door de dubbele lijst heen en eindigt op
+        %stopknoop
+        %haakjes
+        %blokjes zijn hier gewoon de lijst-passeer punten
+        alphaT=blokjes.ai(ID);
+        if ID==1   
+            alphaB=blokjes.ai(end)-2*pi;           
+        else    
+            alphaB=blokjes.ai(ID-to_equator);
+        end
+        %haakjes:
+        koord_x2h=koord_x2;
+        koord_y2h=koord_y2;
+        koord_x4h=koord_x4;
+        koord_y4h=koord_y4;
+        
+         
+         dist01=abs(koord_y5-koord_y1);  %in buisje
+         dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5;  %top buisje naar lijst
+         dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5; % bot buisje naar lijst
+%         
+        
+        LR=[-1 1];  %boven en onder
+        for lri=1:2
+            plot(rr/2+LR(lri)*[koord_x1 koord_x2h], rr/2+[koord_y1 koord_y2h],'b-');
+            plot(rr/2+LR(lri)*[koord_x2h koord_x4h], rr/2+[koord_y2h koord_y4h],'b-');
+            plot(rr/2+LR(lri)*[koord_x5 koord_x4h], rr/2+[koord_y5 koord_y4h],'b-');
+        end
+        %reken hier de benodigde spanning uit (per doek), daarna de rek
+        langste_overbrugging=koord_x4*2;
+        kg_nodig=doek.kg_per_meter*langste_overbrugging/1000;  %in m
+        spanners.bungee4mm_Ksq=0.45;  
+        %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
+        %--> rek = [kg/Ksq]^2; 
+        rek=(kg_nodig/spanners.bungee4mm_Ksq).^2; %in rek percentage
+        oprek=(1/(1+rek/100));
+         L_koord=oprek*(dist01+ dist12h+dist4h5)+...
+                  2*spanners.bungee_direkt_stopknoop;  
         dum=1;
 end
 

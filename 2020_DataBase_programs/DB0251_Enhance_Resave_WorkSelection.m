@@ -92,8 +92,7 @@ else %use DB
     case 11,row_candidates=find(strcmp(all_entries.Type,'portrait/model')&(Ranking==0)); 
     case 12,row_candidates=find(strcmp(all_entries.Type,'postcard')&(all_entries.Ranking>60)); 
     case 13, row_candidates=find((strcmp(all_entries.Type,'quicknotes'))&strcmp(all_entries.Place,'Frankrijk'));  
-    case 14, row_candidates=find((strcmp(all_entries.Place,'Den Haag')) & all_entries.Ranking>2&...
-                                         all_entries.Length>50);    
+    case 14, row_candidates=find((strcmp(all_entries.Place,'Kaag')) & all_entries.Ranking>2);    
  end
    NameList=all_entries.FileNames(row_candidates);  
  
