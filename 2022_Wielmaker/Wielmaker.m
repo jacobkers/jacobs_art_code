@@ -8,14 +8,15 @@ close all;
 format short g
 %wiel:
 wiel.rim=10; %mm
-wiel.N_stok=10;
-wiel.L_stok=450;  %mm
+wiel.N_stok=9;
+wiel.L_stok=500;  %mm
 wiel.omtrek=wiel.N_stok*wiel.L_stok;
 wiel.R0=wiel.omtrek/2/pi;
 wiel.diameter=2*wiel.R0;
 %doek:
+doek.skips=1;
 doek.tussenruimte=20; %doek-doek verticaal
-doek.zijruimte=150;    %kleinste afstand doek tot lijst
+doek.zijruimte=120;    %kleinste afstand doek tot lijst
 doek.zoom_buisjes=50;
 doek.zoom_bovenonder=15;
 doek.kg_per_meter=1.7;  %om het strak te trekken (ca. 500 g doek)
@@ -168,7 +169,7 @@ rekking(mid_i)=rek;
 spankracht(mid_i)=kg_nodig;
 
 %hoekpunten stroken boven-onder
-for strook_i=2:N_full_blokslots+1
+for strook_i=2:N_full_blokslots+1-doek.skips
     x_R=rr/2+lengte(strook_i)/2-doek.zijruimte;
     x_L=rr/2-lengte(strook_i)/2+doek.zijruimte;
     %boven
@@ -201,15 +202,23 @@ end
 
 voorspanners=round(koord2mm.kniplengte(1:length(stroken_te_snijden_L)))/10;
 
-canvas_snijplan_lengte_hoogte_koord_mm=....
+if floor(wiel.N_stok/2)~=wiel.N_stok/2  %oneven
+    Lcor=2;
+else
+    Lcor=1;
+end
+
+canvas_snijplan_lengte_hoogte_koord_mm_spanners=....
     [stroken_te_snijden_L/10 ...
      stroken_te_snijden_H/10 ...
-     round(koordlengtes)/10 ...
-     round(rekking) ...
-     round(10*spankracht)/10 ...
+     round(koordlengtes(Lcor:end))/10 ...
+     round(rekking(Lcor:end)) ...
+     round(10*spankracht(Lcor:end))/10 ...
      voorspanners];
 
-totalen=sum(canvas_snijplan_lengte_hoogte_koord_mm);
+canvas_snijplan_lengte_hoogte_koord_mm_spanners=canvas_snijplan_lengte_hoogte_koord_mm_spanners(1+doek.skips:end-doek.skips, :);
+ 
+totalen=sum(canvas_snijplan_lengte_hoogte_koord_mm_spanners);
 
 %lijnwerk
 disp('wiel');
@@ -223,7 +232,7 @@ disp(metselkoord);
 disp('spanners');
 disp(spanners);
 disp('canvas_lengte_hoogte_koord_mm rek% kg voorspanners');
-disp(canvas_snijplan_lengte_hoogte_koord_mm);
+disp(canvas_snijplan_lengte_hoogte_koord_mm_spanners);
 disp('totalen')
 disp(totalen)
 
