@@ -16,7 +16,7 @@ wiel.diameter=2*wiel.R0;
 %doek:
 doek.skips=1;
 doek.tussenruimte=20; %doek-doek verticaal
-doek.zijruimte=120;    %kleinste afstand doek tot lijst
+doek.zijruimte=135;    %kleinste afstand doek tot lijst
 doek.zoom_buisjes=50;
 doek.zoom_bovenonder=15;
 doek.kg_per_meter=1.7;  %om het strak te trekken (ca. 500 g doek)
@@ -35,15 +35,23 @@ koord2mm.stopknoop=20;
 koord2mm.centrummarge=150;  %diameter van 'velg'
 
 %spanners:
-spanners.modus='spin-klassiek';
-spanners.modus='bungee4mm-direct';
-spanners.modus='bungee4mm-stopknoop';
+spanners.modus='backmount klassiek';
+spanners.backmount_L0=400;  %als geen spin
+spanners.material='dubbelbungee4mm' ; %'spin';
+%spanners.modus='bungee4mm-direct';
+%spanners.modus='bungee4mm-stopknoop';
 
-spanners.spin_L0=680;  %vaste lengte onbelast
+spanners.spinhaak=50;
+spanners.spin_L0=680-2*spanners.spinhaak;  %vaste lengte onbelast voor een standaard spin
+spanners.spin_Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
+
+spanners.backbungee_L0=680;  %lengte onbelast
+spanners.spin_Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
+
 spanners.bungee_direkt_haak=20;  % mm naar binnen wegens haakje
 spanners.bungee_direkt_TW_connect=20;  % verbinding verlies (tiewrap overlap)
 spanners.bungee_direkt_stopknoop=20;  %  stopknoop verlies
-spanners.spin_Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
+
 spanners.bungee4mm_Ksq=0.45;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
 spanners.bungee6mm_Ksq=0.50;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
 %voorspanners:
@@ -156,14 +164,16 @@ y_B=rr/2-hoogte(1)+doek.tussenruimte/2;
 plot_rectangle(x_R, x_L, y_T,y_B);
 LTRB=[x_L y_T x_R y_B]-rr/2;
 
+bungeelengtes=zeros(doek.N_stroken,1);
 koordlengtes=zeros(doek.N_stroken,1);
 rekking=zeros(doek.N_stroken,1);
 spankracht=zeros(doek.N_stroken,1);
 mid_i=round((doek.N_stroken-1)/2)+1;
 
 plot_koord=1;
-[L_koord, rek, kg_nodig]=calc_koordlengte(strook_i,LTRB, doek, blokjes, haakjes, metselkoord, spanners, rr,spanners.modus,plot_koord);
+[L_koord, rek, kg_nodig, L_bungee]=calc_koordlengte(strook_i,LTRB, doek, blokjes, haakjes, metselkoord, spanners, rr,spanners.modus,plot_koord);
 
+bungeelengtes(mid_i)=L_bungee;
 koordlengtes(mid_i)=L_koord;
 rekking(mid_i)=rek;
 spankracht(mid_i)=kg_nodig;
@@ -190,11 +200,14 @@ for strook_i=2:N_full_blokslots+1-doek.skips
     LTRB2=[x_L y_T2 x_R y_B2]-rr/2;
     %onder:
     [L_koord, rek,kg_nodig]=calc_koordlengte(strook_i,LTRB1, doek, blokjes, haakjes, metselkoord, spanners,rr,spanners.modus,plot_koord);    
+    
+    bungeelengtes(mid_i+strook_i-1)=L_bungee;
     koordlengtes(mid_i+strook_i-1)=L_koord;
     rekking(mid_i+strook_i-1)=rek;
     spankracht(mid_i+strook_i-1)=kg_nodig;
     %boven:
     [L_koord, rek,kg_nodig]=calc_koordlengte(strook_i,LTRB2, doek, blokjes, haakjes, metselkoord, spanners,rr,spanners.modus,plot_koord);
+    bungeelengtes(mid_i-strook_i+1)=L_bungee;
     koordlengtes(mid_i-strook_i+1)=L_koord;
     rekking(mid_i-strook_i+1)=rek;
     spankracht(mid_i-strook_i+1)=kg_nodig;
@@ -212,6 +225,7 @@ canvas_snijplan_lengte_hoogte_koord_mm_spanners=....
     [stroken_te_snijden_L/10 ...
      stroken_te_snijden_H/10 ...
      round(koordlengtes(Lcor:end))/10 ...
+     round(bungeelengtes(Lcor:end))/10 ...
      round(rekking(Lcor:end)) ...
      round(10*spankracht(Lcor:end))/10 ...
      voorspanners];
@@ -231,7 +245,7 @@ disp('koord_doek');
 disp(metselkoord);
 disp('spanners');
 disp(spanners);
-disp('canvas_lengte_hoogte_koord_mm rek% kg voorspanners');
+disp('canv_knipL_canv_knipH_knipkoord_knipbungee_rek%_kg_knipvoorspanners');
 disp(canvas_snijplan_lengte_hoogte_koord_mm_spanners);
 disp('totalen')
 disp(totalen)
@@ -243,7 +257,7 @@ plot([x_L x_R],[y_T y_T], 'k-','LineWidth', Lw);
 plot([x_R x_R],[y_B y_T], 'k-', 'LineWidth', Lw);
 plot([x_R x_L],[y_B y_B], 'k-', 'LineWidth', Lw);
 
-function [L_koord, rek, kg_nodig]=calc_koordlengte(ID_plus,LTRB, doek, blokjes, haakjes, metselkoord, spanners, rr, modus,plot_koord);
+function [L_koord, rek, kg_nodig, L_bungee_knip]=calc_koordlengte(ID_plus,LTRB, doek, blokjes, haakjes, metselkoord, spanners, rr, modus,plot_koord);
 %nodig: 
 %wiel, blokje, hoekpunten, koord_doek, spanners
 % blokje.ai(ix)  %hoek blokje 1 en 2 en halfway
@@ -279,16 +293,35 @@ else
     koord_y4=haakjes.y(ID-to_equator);
     koord_x4=haakjes.x(ID-to_equator);;
 end
+%% reken hier de benodigde spanning uit (per doek)
+langste_overbrugging=koord_x4*2;
+kg_nodig=doek.kg_per_meter*langste_overbrugging/1000;  %in m
 
+%bereken lengte koorden en elastiek:
 switch modus %specifieke gedeelte:
-    case 'spin-klassiek'
-        %rek met spinnen achteraan op metselkoord-lussen
-        %reken hier de benodigde spanning uit (per doek), daarna de rek
-        kg_nodig=2;
-        rek=100*(76-68)/68;
-        oprek=(1/(1+rek/100));
-        koord_x3=(oprek*spanners.spin_L0/2)*cos(alpha_mid);
-        koord_y3=(oprek*spanners.spin_L0/2)*sin(alpha_mid);
+    case 'backmount klassiek'
+        
+        switch spanners.material
+            case 'spin' %spinnen achteraan op metselkoord-lussen
+            %vast 2kgcanvas_lengte_hoogte_koord_mm rek% kg voorspanners
+            
+            rek=(kg_nodig/spanners.spin_Ksq).^2; %in rek percentage
+            L_bungee_knip=spanners.spin_L0; %elastisch gedeelte vaste lengte...
+            L_bungee_extra=2*spanners.spinhaak;  %niet-rekkend gedeelte
+            oprek=(1/(1+rek/100));
+            L_eff=oprek*L_bungee_knip+L_bungee_extra;
+                       
+            case 'dubbelbungee4mm'
+            rek=(kg_nodig/spanners.bungee4mm_Ksq).^2; %in rek percentage
+            L_bungee_knip=spanners.backmount_L0; %vaste kniplengte...
+            L_bungee_extra=-2*spanners.bungee_direkt_stopknoop;
+            oprek=(1/(1+rek/100));
+            L_eff=oprek*L_bungee_knip;  %don't count the knots
+        end
+        
+        %xy-3 is positie achter-spinhaken:
+        koord_x3=((L_eff/2))*cos(alpha_mid);
+        koord_y3=(koord_y5+koord_y1)/2;
         dist01=abs(koord_y5-koord_y1);
         dist12=((koord_x2-koord_x1)^2+(koord_y2-koord_y1)^2)^0.5;
         dist23=((koord_x3-koord_x2)^2+(koord_y3-koord_y2)^2)^0.5;
@@ -306,6 +339,7 @@ switch modus %specifieke gedeelte:
         L_koord=dist01+ dist12+dist23+dist34+dist45+...
                 metselkoord.omslagverlies_klassiek+ ...
                 metselkoord.stopknoop;
+        
      case 'bungee4mm-direct'
         %bungee koord loopt als doorlopende lus voor de lijst door haakjes.
         %haakjes:
@@ -336,17 +370,14 @@ switch modus %specifieke gedeelte:
                 plot(rr/2+LR(lri)*[koord_x5 koord_x4h], rr/2+[koord_y5 koord_y4h],'b-');
             end
         end
-        %reken hier de benodigde spanning uit (per doek), daarna de rek
-        langste_overbrugging=koord_x4*2;
-        kg_nodig=doek.kg_per_meter*langste_overbrugging/1000;  %in m
-        spanners.bungee4mm_Ksq=0.45;  
+     
         %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
         %--> rek = [kg/Ksq]^2; 
         rek=(kg_nodig/spanners.bungee4mm_Ksq).^2; %in rek percentage
         oprek=(1/(1+rek/100));
-         L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
+        L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
                   spanners.bungee_direkt_TW_connect;  % mm naar binnen
-        dum=1;
+        L_bungee_knip=L_koord;
         case 'bungee4mm-stopknoop'
         %bungee koord loopt door de dubbele lijst heen en eindigt op
         %stopknoop
@@ -380,13 +411,12 @@ switch modus %specifieke gedeelte:
         %reken hier de benodigde spanning uit (per doek), daarna de rek
         langste_overbrugging=koord_x4*2;
         kg_nodig=doek.kg_per_meter*langste_overbrugging/1000;  %in m
-        spanners.bungee4mm_Ksq=0.45;  
         %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
         %--> rek = [kg/Ksq]^2; 
         rek=(kg_nodig/spanners.bungee4mm_Ksq).^2; %in rek percentage
         oprek=(1/(1+rek/100));
          L_koord=oprek*(dist01+ dist12h+dist4h5)+...
                   2*spanners.bungee_direkt_stopknoop;  
-        dum=1;
+        L_bungee_knip=L_koord;
 end
 
