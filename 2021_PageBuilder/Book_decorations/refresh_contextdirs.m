@@ -64,6 +64,7 @@ contexts=[...
 curpth=pwd;
 workpath=('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_decorations\');
 cd(workpath)
+N_total=0;
 for ii=1:length(contexts)
     thissubdir=char(contexts{ii});
     if ~isdir(thissubdir)
@@ -73,6 +74,8 @@ for ii=1:length(contexts)
     piclist=dir('*.jpg');
     [Npic,~]=size(piclist);
     %Npic=size([piclist.name]);
+    N_total=N_total+Npic;
     disp([thissubdir, ':', num2str(Npic)]);
     cd(workpath);
 end
+disp(['Totaal:', num2str(N_total)]);
