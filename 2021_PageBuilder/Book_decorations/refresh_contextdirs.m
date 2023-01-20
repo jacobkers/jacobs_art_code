@@ -62,8 +62,17 @@ contexts=[...
 {'TIJG'}];
 
 curpth=pwd;
-cd('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_decorations');
+workpath=('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_decorations\');
+cd(workpath)
 for ii=1:length(contexts)
     thissubdir=char(contexts{ii});
-    if ~isdir(thissubdir), mkdir(thissubdir); end
+    if ~isdir(thissubdir)
+        mkdir(thissubdir); 
+    end
+    cd(thissubdir);
+    piclist=dir('*.jpg');
+    [Npic,~]=size(piclist);
+    %Npic=size([piclist.name]);
+    disp([thissubdir, ':', num2str(Npic)]);
+    cd(workpath);
 end
