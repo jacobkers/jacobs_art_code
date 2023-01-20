@@ -38,7 +38,7 @@ koord2mm.centrummarge=150;  %diameter van 'velg'
 spanners.modus='backmount klassiek';
 spanners.backmount_L0=400;  %als geen spin
 spanners.material='dubbelbungee4mm' ; %'spin';
-%spanners.modus='bungee4mm-direct';
+spanners.modus='bungee4mm-direct';
 %spanners.modus='bungee4mm-stopknoop';
 
 spanners.spinhaak=50;
@@ -48,7 +48,7 @@ spanners.spin_Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5)
 spanners.backbungee_L0=680;  %lengte onbelast
 spanners.spin_Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
 
-spanners.bungee_direkt_haak=20;  % mm naar binnen wegens haakje
+spanners.bungee_direkt_haak=15;  % mm naar binnen wegens haakje
 spanners.bungee_direkt_TW_connect=20;  % verbinding verlies (tiewrap overlap)
 spanners.bungee_direkt_stopknoop=20;  %  stopknoop verlies
 
@@ -199,7 +199,7 @@ for strook_i=2:N_full_blokslots+1-doek.skips
     LTRB1=[x_L y_T1 x_R y_B1]-rr/2;
     LTRB2=[x_L y_T2 x_R y_B2]-rr/2;
     %onder:
-    [L_koord, rek,kg_nodig]=calc_koordlengte(strook_i,LTRB1, doek, blokjes, haakjes, metselkoord, spanners,rr,spanners.modus,plot_koord);    
+    [L_koord, rek,kg_nodig,L_bungee]=calc_koordlengte(strook_i,LTRB1, doek, blokjes, haakjes, metselkoord, spanners,rr,spanners.modus,plot_koord);    
     
     bungeelengtes(mid_i+strook_i-1)=L_bungee;
     koordlengtes(mid_i+strook_i-1)=L_koord;

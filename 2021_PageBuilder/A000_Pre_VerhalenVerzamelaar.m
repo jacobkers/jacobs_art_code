@@ -66,7 +66,7 @@ if strcmp(initval.collect.collector, 'type_Book')
     for sc_i=1:L_sections
         %disp(L_sections-sc_i); pause(0.3);
         ctx=char(init_chapter(ch_i).sectionlist{sc_i}); 
-        %% get story
+        %% 1) get contextcode - related story
         % a (main) story always has an associated directory.  This can be a
         % general directory shared with more stories OR a project directory.
         this_story_info=get_story_info(ctx,all_story_entries_txt,all_story_entries_num,DB_stories_txt_pth);
@@ -82,7 +82,7 @@ if strcmp(initval.collect.collector, 'type_Book')
         Chapters(ch_i).Sections(sc_i).story_path_only=[story_source.folder '\'];
 
 
-        %% find selection of associated artworks
+        %% 2) find selection of contextcode - related artworks
         story_artidx=get_artwork(CatName,art_entries,ctx);
         cnt_art_pic=0;  %count art pictues
         cnt_loc_pic=0;  %count location pictures
@@ -91,16 +91,16 @@ if strcmp(initval.collect.collector, 'type_Book')
          cnt_txt=0; 
         if ~isempty(story_artidx)
             story_artworks=art_entries.FileNames(story_artidx);
-            La=length(story_artworks);
+            N_art=length(story_artworks);
             %build the list
             Chapters(ch_i).Sections(sc_i).artworks_names=story_artworks;       
-            Chapters(ch_i).Sections(sc_i).artworks_hasbox=repmat({0},La,1);        
-            for ia=1:La
+            Chapters(ch_i).Sections(sc_i).artworks_hasbox=repmat({0},N_art,1);        
+            for ia=1:N_art
                 Chapters(ch_i).Sections(sc_i).artworks_types{ia,1}='A';
                 Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=DB_art_pth;
-            end                              
-            for jj=1:La  %for each artwork
-                %% get art_linked location pics; these pictures have same name included followed by an underscore 
+            end
+            %% 2a get art_linked location pics; these pictures have same name included followed by an underscore
+            for jj=1:N_art  %for each artwork                
                 nme=story_artworks{jj};  %pick a name from the list
                 % collect location pics
                 art_template=[nme(1:end-4) '_*'];  %pic, note the underscore
@@ -114,7 +114,7 @@ if strcmp(initval.collect.collector, 'type_Book')
                     Chapters(ch_i).Sections(sc_i).locations_types{cnt_loc_pic,1}='L';
                     Chapters(ch_i).Sections(sc_i).locations_hasbox{cnt_loc_pic,1}=0;
                 end
-                 %% check if a box story exists
+                 %% check if an get art_linked box story exists
                  sel=find(strcmp(nme,names2use)==1);
                  has_usable_box=~isempty(sel);           
                  Chapters(ch_i).Sections(sc_i).artworks_hasbox{jj,1}=1.0*has_usable_box;
@@ -129,11 +129,11 @@ if strcmp(initval.collect.collector, 'type_Book')
             dum=1;
         end    
 
-        %% find related non-artwork images, the 'extras'
+        %% 3) find contextcode - related non-artwork images, the 'extras'
         infoX=get_extras_info(ctx,all_extras_entries_txt,all_extras_entries_num,initval);
         %transfer properties for later use
-        [Wx,~]=size(infoX.extras_titles);        
-        for ix=1:Wx
+        [N_extras,~]=size(infoX.extras_titles);        
+        for ix=1:N_extras
             nme=infoX.extras_filenames{ix};
             Chapters(ch_i).Sections(sc_i).extras_types{ix,1}='X';
             Chapters(ch_i).Sections(sc_i).extras_names{ix,1}=nme; 
@@ -154,8 +154,8 @@ if strcmp(initval.collect.collector, 'type_Book')
                 Chapters(ch_i).Sections(sc_i).boxtext_paths{cnt_txt,1}={char(box_info.pathname)};
             end
         end
-        %repeat: look for extra decorations ('D'). 
-        for ix=1:Wx
+        %% 3b per X (--> change to story) look for extra decorations ('D'). 
+        for ix=1:N_extras
             nme=infoX.extras_filenames{ix};
             % collect decoration pics
             thisXD_pth=swap_path(['Dropbox\', infoX.sourcepathnames{ix}, '\',infoX.sourceprojectnames{ix}, '\']);  %correct path    
@@ -178,7 +178,7 @@ if strcmp(initval.collect.collector, 'type_Book')
             end
         end
 
-        %% get used easel 
+        %% per story: get used easel 
         story_easels=sort(unique(art_entries.Easel(story_artidx)));
         easel_entries=get_easel_info(story_easels,all_eazel_entries);
         [we,~]=size(easel_entries.name);
@@ -191,7 +191,6 @@ if strcmp(initval.collect.collector, 'type_Book')
 
     %% Second loop, Repeat, log, show summary
     clc
-
     formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
     diary([outdir,CatName , '_',datestr(now,formatOut),'.txt']);   
 
