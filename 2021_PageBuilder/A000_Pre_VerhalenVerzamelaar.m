@@ -28,32 +28,31 @@ if strcmp(initval.collect.collector, 'type_Book')
     %% 1) links
     %close all;
     curpth=pwd; cd ..; cd 'tools\';, addpath(pwd); cd(curpth);
-    DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
-    DB_art_pth=[DB_pth 'DataBase_Works\'];  
-    DB_extras_pth=[DB_pth 'DataBase_Extras\'];
-    DB_stories_txt_pth=[curpth,  '\Book_texts\text_ctx_all\'];
-    DB_txt_pth=[curpth,  '\Book_texts\text_box_all\'];
-    DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
-    DB_extras_xls='Jacob KerssemakersExtrasDataBase.xlsx';
-    Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
-    Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\Ezeltje');
-
-    ImageSourcePath=swap_path('Dropbox\');
-
-    outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
+    myArtspaceDB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
+    myArtspaceDB_art_pth=[myArtspaceDB_pth 'DataBase_Works\'];  
+    myArtspaceDB_extras_pth=[myArtspaceDB_pth 'DataBase_Extras\'];
+    myArtspaceDB_stories_txt_pth=[curpth,  '\Book_texts\text_ctx_all\'];
+    myArtspaceDB_txt_pth=[curpth,  '\Book_texts\text_box_all\'];
+    myArtspaceDB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
+    myArtspaceDB_extras_xls='Jacob KerssemakersExtrasDataBase.xlsx';
+    myArtspaceStory_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
+    myArtspaceLoc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\Ezeltje');
+    myArtspace.Deco_pth=[curpth,  '\Book_decorations\'];
+    myArtspaceImageSourcePath=swap_path('Dropbox\');
+    myArtspaceOutdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
 
     %% get all info
     %read and pre-organize art properties
-    [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
+    [catnumbers,catstrings]=xlsread(strcat(myArtspaceDB_pth,myArtspaceDB_xls));
     [~, ~,art_entries]=fetch_entries_book_art(catnumbers,catstrings, initval);
 
     %read properties from other types
      %load story info from correct sheet   
-    [all_story_entries_num,all_story_entries_txt]=xlsread(strcat(curpth,  '\Book_texts\',Sty_xls), CatName);
-    [all_box_entries_num,all_box_entries_txt]=xlsread([DB_txt_pth,'box_list.xlsx']);
+    [all_story_entries_num,all_story_entries_txt]=xlsread(strcat(curpth,  '\Book_texts\',myArtspaceStory_xls), CatName);
+    [all_box_entries_num,all_box_entries_txt]=xlsread([myArtspaceDB_txt_pth,'box_list.xlsx']);
     [all_box_info, names2use]=get_all_box_info(all_box_entries_num,all_box_entries_txt);
-    [all_extras_entries_num,all_extras_entries_txt]=xlsread(strcat(DB_pth,DB_extras_xls),'Extras');
-    [~,all_eazel_entries]=xlsread(strcat(DB_pth,DB_extras_xls),'Ezels');
+    [all_extras_entries_num,all_extras_entries_txt]=xlsread(strcat(myArtspaceDB_pth,myArtspaceDB_extras_xls),'Extras');
+    [~,all_eazel_entries]=xlsread(strcat(myArtspaceDB_pth,myArtspaceDB_extras_xls),'Ezels');
     [Chapters, init_chapter]=build_book_from_excel(all_story_entries_num,all_story_entries_txt); 
     curpth=pwd;
 
@@ -65,15 +64,15 @@ if strcmp(initval.collect.collector, 'type_Book')
         L_sections=length(init_chapter(ch_i).sectionlist);
     for sc_i=1:L_sections
         %disp(L_sections-sc_i); pause(0.3);
-        ctx=char(init_chapter(ch_i).sectionlist{sc_i}); 
+        context_code=char(init_chapter(ch_i).sectionlist{sc_i}); 
         %% 1) get contextcode - related story
         % a (main) story always has an associated directory.  This can be a
         % general directory shared with more stories OR a project directory.
-        this_story_info=get_story_info(ctx,all_story_entries_txt,all_story_entries_num,DB_stories_txt_pth);
-        scrollpath=[ImageSourcePath char(this_story_info.prepath), '\', char(this_story_info.project), '\'];
-        cd(scrollpath); story_source=dir(['Ctx_' ctx '*.txt']); cd(curpth);
+        this_story_info=get_story_info(context_code,all_story_entries_txt,all_story_entries_num,myArtspaceDB_stories_txt_pth);
+        scrollpath=[myArtspaceImageSourcePath char(this_story_info.prepath), '\', char(this_story_info.project), '\'];
+        cd(scrollpath); story_source=dir(['Ctx_' context_code '*.txt']); cd(curpth);
         ptf=[story_source.folder '\' story_source.name];
-        Chapters(ch_i).Sections(sc_i).story_code=ctx;
+        Chapters(ch_i).Sections(sc_i).story_code=context_code;
         Chapters(ch_i).Sections(sc_i).story_color=this_story_info.color;
         Chapters(ch_i).Sections(sc_i).story_name=this_story_info.titel;
         Chapters(ch_i).Sections(sc_i).story_filename=this_story_info.file;
@@ -83,7 +82,7 @@ if strcmp(initval.collect.collector, 'type_Book')
 
 
         %% 2) find selection of contextcode - related artworks
-        story_artidx=get_artwork(CatName,art_entries,ctx);
+        story_artidx=get_artwork(CatName,art_entries,context_code);
         cnt_art_pic=0;  %count art pictues
         cnt_loc_pic=0;  %count location pictures
         cnt_deco_pic=0;  %count location pictures 
@@ -97,14 +96,14 @@ if strcmp(initval.collect.collector, 'type_Book')
             Chapters(ch_i).Sections(sc_i).artworks_hasbox=repmat({0},N_art,1);        
             for ia=1:N_art
                 Chapters(ch_i).Sections(sc_i).artworks_types{ia,1}='A';
-                Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=DB_art_pth;
+                Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=myArtspaceDB_art_pth;
             end
             for jj=1:N_art  %for each artwork       
                 %% 2a get art_linked location pics; these pictures have same name included followed by an underscore
                 nme=story_artworks{jj};  %pick a name from the list
                 % collect location pics
                 art_template=[nme(1:end-4) '_*'];  %pic, note the underscore
-                thisLoc_pth=[Loc_pth, ' ', art_template(1:4), '\'];  %correct year
+                thisLoc_pth=[myArtspaceLoc_pth, ' ', art_template(1:4), '\'];  %correct year
                 loc_source=Scroll_ImageDirs(thisLoc_pth,art_template);
                 [~,Wloc]=size(loc_source); %can be multiple and empty!
                 for xd_i=1:Wloc
@@ -120,7 +119,7 @@ if strcmp(initval.collect.collector, 'type_Book')
                  Chapters(ch_i).Sections(sc_i).artworks_hasbox{jj,1}=1.0*has_usable_box;
                  if has_usable_box %a 'box' exists!'                   
                         cnt_txt=cnt_txt+1;
-                        box_info=get_this_box_info(nme,all_box_entries_txt,DB_txt_pth);
+                        box_info=get_this_box_info(nme,all_box_entries_txt,myArtspaceDB_txt_pth);
                         Chapters(ch_i).Sections(sc_i).boxtext_titles{cnt_txt,1}={char(box_info.titel)};
                         Chapters(ch_i).Sections(sc_i).boxtext_names{cnt_txt,1}={char(box_info.filename)};
                         Chapters(ch_i).Sections(sc_i).boxtext_paths{cnt_txt,1}={char(box_info.pathname)};
@@ -130,14 +129,14 @@ if strcmp(initval.collect.collector, 'type_Book')
         end    
 
         %% 3) find contextcode - related non-artwork images, the 'extras'
-        infoX=get_extras_info(ctx,all_extras_entries_txt,all_extras_entries_num,initval);
+        infoX=get_extras_info(context_code,all_extras_entries_txt,all_extras_entries_num,initval);
         %transfer properties for later use
         [N_extras,~]=size(infoX.extras_titles);        
         for ix=1:N_extras
             nme=infoX.extras_filenames{ix};
             Chapters(ch_i).Sections(sc_i).extras_types{ix,1}='X';
             Chapters(ch_i).Sections(sc_i).extras_names{ix,1}=nme; 
-            Chapters(ch_i).Sections(sc_i).extras_paths{ix,1}=DB_extras_pth;
+            Chapters(ch_i).Sections(sc_i).extras_paths{ix,1}=myArtspaceDB_extras_pth;
             Chapters(ch_i).Sections(sc_i).extras_titles{ix,1}=infoX.extras_titles{ix};               
             Chapters(ch_i).Sections(sc_i).extras_sourcepaths{ix,1}=infoX.sourcepathnames{ix};
             Chapters(ch_i).Sections(sc_i).extras_sourceprojects{ix,1}=infoX.sourceprojectnames{ix};
@@ -148,7 +147,7 @@ if strcmp(initval.collect.collector, 'type_Book')
             Chapters(ch_i).Sections(sc_i).extras_hasbox{ix,1}=1.0*has_usable_box;
             if has_usable_box %a 'box' exists!'                   
                 cnt_txt=cnt_txt+1;
-                box_info=get_this_box_info(nme,all_box_entries_txt,DB_txt_pth);
+                box_info=get_this_box_info(nme,all_box_entries_txt,myArtspaceDB_txt_pth);
                 Chapters(ch_i).Sections(sc_i).boxtext_titles{cnt_txt,1}={char(box_info.titel)};
                 Chapters(ch_i).Sections(sc_i).boxtext_names{cnt_txt,1}={char(box_info.filename)};
                 Chapters(ch_i).Sections(sc_i).boxtext_paths{cnt_txt,1}={char(box_info.pathname)};
@@ -177,6 +176,8 @@ if strcmp(initval.collect.collector, 'type_Book')
                 Chapters(ch_i).Sections(sc_i).Xdecorations_lanes(ix,1)=1;
             end
         end
+        %% 4 get general decorations
+        Chapters=storybuild_add_Decorations_general(Chapters,myArtspace,context_code,ch_i,sc_i);
 
         %% per story: get used easel 
         story_easels=sort(unique(art_entries.Easel(story_artidx)));
@@ -186,6 +187,8 @@ if strcmp(initval.collect.collector, 'type_Book')
             Chapters(ch_i).Sections(sc_i).easel_name{ie,1}=char(easel_entries.name{ie});
             Chapters(ch_i).Sections(sc_i).easel_path{ie,1}=char(easel_entries.path{ie});
         end
+        
+        
         end
     end
 
@@ -194,7 +197,7 @@ if strcmp(initval.collect.collector, 'type_Book')
     %setup log (that will serve as draft text output):
     clc;
     formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
-    diary([outdir,CatName , '_',datestr(now,formatOut),'.txt']);   
+    diary([myArtspaceOutdir,CatName , '_',datestr(now,formatOut),'.txt']);   
 
     [~,L_Chapt]=size(Chapters);
     for ch_i=1:L_Chapt
@@ -332,7 +335,7 @@ if strcmp(initval.collect.collector, 'type_Book')
     OtherLists.paragraph_titles=ParagraphTitleList;
     disp('totaal aantal:'); disp(length(NameList));
     %save
-    save([outdir CatName '.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
+    save([myArtspaceOutdir CatName '.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
     pause(1);
     diary off;
 end

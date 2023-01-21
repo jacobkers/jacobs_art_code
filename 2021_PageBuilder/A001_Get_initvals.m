@@ -18,7 +18,7 @@ initval.artdesign=set_art_design(initval);
 
 %% set paths
 cur_code_pth=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools']);
-cd(cur_code_pth);
+cd(cur_code_pth); addpath(genpath(pwd));
 %Excel DB for general Art ('A') image information: 
 initval.DB_inpath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 initval.inpath=[initval.DB_inpath 'DataBase_Works\']; 
