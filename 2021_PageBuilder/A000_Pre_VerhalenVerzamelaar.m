@@ -99,8 +99,8 @@ if strcmp(initval.collect.collector, 'type_Book')
                 Chapters(ch_i).Sections(sc_i).artworks_types{ia,1}='A';
                 Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=DB_art_pth;
             end
-            %% 2a get art_linked location pics; these pictures have same name included followed by an underscore
-            for jj=1:N_art  %for each artwork                
+            for jj=1:N_art  %for each artwork       
+                %% 2a get art_linked location pics; these pictures have same name included followed by an underscore
                 nme=story_artworks{jj};  %pick a name from the list
                 % collect location pics
                 art_template=[nme(1:end-4) '_*'];  %pic, note the underscore
@@ -114,7 +114,7 @@ if strcmp(initval.collect.collector, 'type_Book')
                     Chapters(ch_i).Sections(sc_i).locations_types{cnt_loc_pic,1}='L';
                     Chapters(ch_i).Sections(sc_i).locations_hasbox{cnt_loc_pic,1}=0;
                 end
-                 %% check if an get art_linked box story exists
+                 %% 2b check if an get art_linked box story exists
                  sel=find(strcmp(nme,names2use)==1);
                  has_usable_box=~isempty(sel);           
                  Chapters(ch_i).Sections(sc_i).artworks_hasbox{jj,1}=1.0*has_usable_box;
@@ -154,19 +154,19 @@ if strcmp(initval.collect.collector, 'type_Book')
                 Chapters(ch_i).Sections(sc_i).boxtext_paths{cnt_txt,1}={char(box_info.pathname)};
             end
         end
-        %% 3b per X (--> change to story) look for extra decorations ('D'). 
+        %% 3b extras: look for related decorations ('D'). 
         for ix=1:N_extras
             nme=infoX.extras_filenames{ix};
             % collect decoration pics
             thisXD_pth=swap_path(['Dropbox\', infoX.sourcepathnames{ix}, '\',infoX.sourceprojectnames{ix}, '\']);  %correct path    
             switch 2
-                case 1
+               case 1
                     extras_template=[nme(1:end-4) '_*'];  %pic, note the underscore
                case 2
                    thisXD_pth=[thisXD_pth 'decoraties\'];
                    extras_template=['*.jpg'];  %pic, note the underscore
             end
-                    Xd_source=Scroll_ImageDirs(thisXD_pth,extras_template);
+            Xd_source=Scroll_ImageDirs(thisXD_pth,extras_template);
             [~,Wloc]=size(Xd_source); %can be multiple and empty!
             for xd_i=1:Wloc
                 cnt_deco_pic=cnt_deco_pic+1;
@@ -189,8 +189,10 @@ if strcmp(initval.collect.collector, 'type_Book')
         end
     end
 
-    %% Second loop, Repeat, log, show summary
-    clc
+    %% Second loop: textbuilding:
+    %repeat, build textlog, show summary
+    %setup log (that will serve as draft text output):
+    clc;
     formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
     diary([outdir,CatName , '_',datestr(now,formatOut),'.txt']);   
 
@@ -198,24 +200,18 @@ if strcmp(initval.collect.collector, 'type_Book')
     for ch_i=1:L_Chapt
         L_sections=length(Chapters(ch_i).Sections);
         for sc_i=1:L_sections
-            %handy to display when setting up new story
-            %disp(Chapters(ch_i).Sections(sc_i));  
+            %(handy to display when setting up new story:
+            %disp(Chapters(ch_i).Sections(sc_i))) 
             storyfilesource=Chapters(ch_i).Sections(sc_i).story_path;
-    %        ctxfile = fopen(storyfilesource,'r','n','UTF-8');
-    %        filecontent = fread(ctxfile, [1 inf], '*char');
-    %        fclose(ctxfile);       
-            %filecontent=textread(storyfile, '%s', 'delimiter', '\n','whitespace', ''); 
             disp(' ');        
             disp(char(Chapters(ch_i).Sections(sc_i).story_name));  disp(' ');              
             display_filetext_lines(storyfilesource);          
             disp(' '); 
-
              if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
                 [timeslot,artwork_lines]=make_art_lines(Chapters(ch_i).Sections(sc_i).artworks_names);           
                 disp(timeslot);                     disp(' ');
                 disp(['werken: ' artwork_lines]);                disp(' '); 
              end
-
             if isfield(Chapters(ch_i).Sections(sc_i),'extras_names')
                 extras_lines=make_list2lines(Chapters(ch_i).Sections(sc_i).extras_names);
             disp(['extras: ' extras_lines]);     
@@ -229,11 +225,7 @@ if strcmp(initval.collect.collector, 'type_Book')
                     box_text_dir=char(Chapters(ch_i).Sections(sc_i).boxtext_paths{jj});
                     disp(box_text_name(1:end-4));
                     disp('');
-                    boxstoryfilesource=[box_text_dir, '\',box_text_name];
-    %                 boxfile = fopen(boxstoryfilesource,'r','n','UTF-8');
-    %                 box_text_content = fread(boxfile, [1 inf], '*char');
-    %                 fclose(boxfile);
-                    %box_text_content=textread(boxstoryfile, '%s', 'delimiter', '\n','whitespace', '');         
+                    boxstoryfilesource=[box_text_dir, '\',box_text_name];         
                     display_filetext_lines(boxstoryfilesource);
                 end
             end
@@ -251,15 +243,19 @@ if strcmp(initval.collect.collector, 'type_Book')
     end
 
     %% Third loop: make and save the placelists
-    %initialize the full image list
-    NameList=[]; 
-    DirList=[];
-    TypeList=[];
-    HasBoxList=[];
-    ChapterList=[];
-    RGB_List=[];
-    ParagraphList=[];
-    ParagraphTitleList=[];
+    %initialize the full image list. By the way I sort:
+    % - extras, if existing, come first
+    % - art comes next, paired with...
+    % - ...similar-named location pics
+    % - then, the 'decorations' linked to the extras are added
+    % - only then, the general decorations, that will act as chapter
+    % fillers if nothig else fits
+    %-----------------------------------------
+    %inititialize:
+    NameList=[];     DirList=[];    TypeList=[];
+    HasBoxList=[];    ChapterList=[];    RGB_List=[];
+    ParagraphList=[];    ParagraphTitleList=[];
+    %per chapter:
     [~,L_Chapt]=size(Chapters);
     for ch_i=1:L_Chapt
         L_sections=length(Chapters(ch_i).Sections);
@@ -288,7 +284,7 @@ if strcmp(initval.collect.collector, 'type_Book')
             ThisHasBoxList=ThisHasBoxList(sortidx);
 
             %note: we put the extras in front per section - and their
-            %decorations, if existing, at the end!
+            %related decorations, if existing, at the end!
             if isfield(Chapters(ch_i).Sections(sc_i), 'extras_names');
                 ThisNameList=[Chapters(ch_i).Sections(sc_i).extras_names;
                               ThisNameList];
