@@ -25,12 +25,28 @@ initval.inpath=[initval.DB_inpath 'DataBase_Works\'];
 initval.inpath_enh=[initval.DB_inpath 'DataBase_Works_Enh\']; 
 initval.outpath_main=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
 initval.outpath= [initval.outpath_main, 'Output\', catname, '\'];
+initval.myArtspace=set_my_ArtSpace;
+
 if ~isfolder(initval.outpath), mkdir(initval.outpath); end
 
+function myArtspace=set_my_ArtSpace
+    %collect paths to get files from
+    myArtspace.DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
+    myArtspace.DB_art_pth=[myArtspace.DB_pth 'DataBase_Works\'];  
+    myArtspace.DB_extras_pth=[myArtspace.DB_pth 'DataBase_Extras\'];
+    myArtspace.DB_stories_txt_pth=[pwd,  '\Book_texts\text_ctx_all\'];
+    myArtspace.DB_txt_pth=[pwd,  '\Book_texts\text_box_all\'];
+    myArtspace.DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
+    myArtspace.DB_extras_xls='Jacob KerssemakersExtrasDataBase.xlsx';
+    myArtspace.Story_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
+    myArtspace.Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\Ezeltje');
+    myArtspace.Deco_pth=[pwd,  '\Book_decorations\'];
+    myArtspace.ImageSourcePath=swap_path('Dropbox\');
+    myArtspace.Outdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
 
 function collect=set_collecting_theme(initval)
-% set how images are collected
-switch initval.cataloguename
+    % set how images are collected
+    switch initval.cataloguename
     %use stories for structure
     case 'Book_Klad'
         collect.collector='type_Book';
