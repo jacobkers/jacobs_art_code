@@ -252,58 +252,91 @@ if strcmp(initval.collect.collector, 'type_Book')
     for ch_i=1:L_Chapt
         L_sections=length(Chapters(ch_i).Sections);
         for sc_i=1:L_sections
-            ThisNameList=[];
-            ThisDirList=[];
-            ThisTypeList=[];
-            ThisHasBoxList=[];
+            sectionNameList=[];
+            sectionDirList=[];
+            sectionTypeList=[];
+            sectionHasBoxList=[];
             %collect and sort per story 
            %extra figures       
             if isfield(Chapters(ch_i).Sections(sc_i), 'artworks_names')
-                ThisNameList=[ThisNameList ; Chapters(ch_i).Sections(sc_i).artworks_names];
-                ThisDirList= [ThisDirList;   Chapters(ch_i).Sections(sc_i).artworks_paths];
-                ThisTypeList= [ThisTypeList;   Chapters(ch_i).Sections(sc_i).artworks_types];
-                ThisHasBoxList=[ThisHasBoxList; Chapters(ch_i).Sections(sc_i).artworks_hasbox];
+                sectionNameList=[sectionNameList ; Chapters(ch_i).Sections(sc_i).artworks_names];
+                sectionDirList= [sectionDirList;   Chapters(ch_i).Sections(sc_i).artworks_paths];
+                sectionTypeList= [sectionTypeList;   Chapters(ch_i).Sections(sc_i).artworks_types];
+                sectionHasBoxList=[sectionHasBoxList; Chapters(ch_i).Sections(sc_i).artworks_hasbox];
             end
             if isfield(Chapters(ch_i).Sections(sc_i), 'locations_names')
-                ThisNameList=[ThisNameList ; Chapters(ch_i).Sections(sc_i).locations_names];
-                ThisDirList= [ThisDirList;   Chapters(ch_i).Sections(sc_i).locations_paths];
-                ThisTypeList= [ThisTypeList; Chapters(ch_i).Sections(sc_i).locations_types];
-                ThisHasBoxList=[ThisHasBoxList; Chapters(ch_i).Sections(sc_i).locations_hasbox];
+                sectionNameList=[sectionNameList ; Chapters(ch_i).Sections(sc_i).locations_names];
+                sectionDirList= [sectionDirList;   Chapters(ch_i).Sections(sc_i).locations_paths];
+                sectionTypeList= [sectionTypeList; Chapters(ch_i).Sections(sc_i).locations_types];
+                sectionHasBoxList=[sectionHasBoxList; Chapters(ch_i).Sections(sc_i).locations_hasbox];
             end
-            [ThisNameList,sortidx]=sort(ThisNameList);
-            ThisDirList=ThisDirList(sortidx);
-            ThisTypeList=ThisTypeList(sortidx);
-            ThisHasBoxList=ThisHasBoxList(sortidx);
+            [sectionNameList,sortidx]=sort(sectionNameList);
+            sectionDirList=sectionDirList(sortidx);
+            sectionTypeList=sectionTypeList(sortidx);
+            sectionHasBoxList=sectionHasBoxList(sortidx);
 
             %note: we put the extras in front per section - and their
             %related decorations, if existing, at the end!
             if isfield(Chapters(ch_i).Sections(sc_i), 'extras_names');
-                ThisNameList=[Chapters(ch_i).Sections(sc_i).extras_names;
-                              ThisNameList];
-                ThisDirList= [Chapters(ch_i).Sections(sc_i).extras_paths;
-                              ThisDirList];
-                ThisTypeList= [Chapters(ch_i).Sections(sc_i).extras_types;
-                              ThisTypeList];
-                ThisHasBoxList=[Chapters(ch_i).Sections(sc_i).extras_hasbox;
-                               ThisHasBoxList];
+                sectionNameList=[Chapters(ch_i).Sections(sc_i).extras_names;
+                              sectionNameList];
+                sectionDirList= [Chapters(ch_i).Sections(sc_i).extras_paths;
+                              sectionDirList];
+                sectionTypeList= [Chapters(ch_i).Sections(sc_i).extras_types;
+                              sectionTypeList];
+                sectionHasBoxList=[Chapters(ch_i).Sections(sc_i).extras_hasbox;
+                               sectionHasBoxList];
                 if isfield(Chapters(ch_i).Sections(sc_i), 'Xdecorations_names')
-                    ThisNameList=[ThisNameList; Chapters(ch_i).Sections(sc_i).Xdecorations_names];
-                    ThisDirList= [ThisDirList;  Chapters(ch_i).Sections(sc_i).Xdecorations_paths];
-                    ThisTypeList=[ThisTypeList; Chapters(ch_i).Sections(sc_i).Xdecorations_types];
-                    ThisHasBoxList=[ThisHasBoxList;Chapters(ch_i).Sections(sc_i).Xdecorations_hasbox];
+                    sectionNameList=[sectionNameList; Chapters(ch_i).Sections(sc_i).Xdecorations_names];
+                    sectionDirList= [sectionDirList;  Chapters(ch_i).Sections(sc_i).Xdecorations_paths];
+                    sectionTypeList=[sectionTypeList; Chapters(ch_i).Sections(sc_i).Xdecorations_types];
+                    sectionHasBoxList=[sectionHasBoxList;Chapters(ch_i).Sections(sc_i).Xdecorations_hasbox];
                 end
             end       
             %expand the list with the result of this section
-            NameList=[NameList ; ThisNameList]; 
-            DirList=[DirList ; ThisDirList];
-            TypeList=[TypeList ; ThisTypeList];
-            HasBoxList=[HasBoxList; ThisHasBoxList];        
-            LN=length(ThisNameList);
+            NameList=[NameList ; sectionNameList]; 
+            DirList=[DirList ; sectionDirList];
+            TypeList=[TypeList ; sectionTypeList];
+            HasBoxList=[HasBoxList; sectionHasBoxList]; 
+            
+            
+            %some final additions such as common chapter-and section numbers:
+            LN=length(sectionNameList);
             disp([char(Chapters(ch_i).Sections(sc_i).story_name), '_aantal:' num2str(LN)]);       
             RGB_List=[RGB_List; repmat((Chapters(ch_i).Sections(sc_i).story_color)',LN,1)];
             ChapterList=[ChapterList  ; ch_i+zeros(LN,1)];
             ParagraphList=[ParagraphList  ; sc_i+zeros(LN,1)];
             ParagraphTitleList=[ParagraphTitleList  ; repmat(Chapters(ch_i).Sections(sc_i).story_name, LN,1)];
+        end
+        %add the collected decorations at the END of the chapter list
+        %do this by just repeating the sections loop
+        %[UNDER CONSTRUCTION]
+        for sc_i=1:L_sections
+            %flush the section lists:
+            sectionNameList=[];
+            sectionDirList=[];
+            sectionTypeList=[];
+            sectionHasBoxList=[];
+            if isfield(Chapters(ch_i).Sections(sc_i), 'decorations_general_names')
+                sectionNameList=[sectionNameList; Chapters(ch_i).Sections(sc_i).decorations_general_names];
+                sectionDirList= [sectionDirList;  Chapters(ch_i).Sections(sc_i).decorations_general_paths];
+                sectionTypeList=[sectionTypeList; Chapters(ch_i).Sections(sc_i).decorations_general_types];
+                sectionHasBoxList=[sectionHasBoxList;Chapters(ch_i).Sections(sc_i).decorations_general_hasbox];
+            end
+            %repeat: expand the list with the result of this section
+            NameList=[NameList ; sectionNameList]; 
+            DirList=[DirList ; sectionDirList];
+            TypeList=[TypeList ; sectionTypeList];
+            HasBoxList=[HasBoxList; sectionHasBoxList]; 
+                       
+            %repeat: some final additions such as common chapter-and section numbers:
+            LN=length(sectionNameList);
+            disp([char(Chapters(ch_i).Sections(sc_i).story_name), '_aantal:' num2str(LN)]);       
+            RGB_List=[RGB_List; repmat((Chapters(ch_i).Sections(sc_i).story_color)',LN,1)];
+            ChapterList=[ChapterList  ; ch_i+zeros(LN,1)];
+            ParagraphList=[ParagraphList  ; sc_i+zeros(LN,1)];
+            ParagraphTitleList=[ParagraphTitleList  ; repmat(Chapters(ch_i).Sections(sc_i).story_name, LN,1)];
+            
         end
     end
     %remove multiple use; first placement counts, for now
