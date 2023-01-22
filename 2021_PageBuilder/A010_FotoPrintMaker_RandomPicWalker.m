@@ -33,18 +33,20 @@ for vv=1:reps  %repeats to select the nicest one
   
     while left_to_do>0
         pg=pg+1;
-        %% placement sequence
-        workset=worksetAdapt(workset, initval,ArtDesign,'pick hand');
-        workset=worksetAdapt(workset, initval,ArtDesign,'shuffle hand');        
-        workset=worksetAdapt(workset, initval,ArtDesign,'build what to place');      
-        [placed, not_placed, placelist,hh_canv_lns,ww_canv_lns]=workset_Placethem(workset,ArtDesign,initval);                       
-        runsettings.placed=placed;
-        runsettings.not_placed=not_placed;
-        workset=worksetAdapt(workset, initval,ArtDesign,'store placed/not_placed',runsettings);
- 
-        left_to_do=length(workset.stock.NameList)+...
-                      length(workset.not_placed.NameList);
-               
+        %% placement sequence 
+            workset=worksetAdapt(workset, initval,ArtDesign,'pick hand');
+            workset=worksetAdapt(workset, initval,ArtDesign,'shuffle hand');        
+            workset=worksetAdapt(workset, initval,ArtDesign,'build what to place');      
+            [placed, not_placed, placelist,hh_canv_lns,ww_canv_lns]=workset_Placethem(workset,ArtDesign,initval);                       
+            runsettings.placed=placed;
+            runsettings.not_placed=not_placed;
+            workset=worksetAdapt(workset, initval,ArtDesign,'store placed/not_placed',runsettings);
+
+            %to do: refine left-to do: all not equal to 'D'
+             left_to_do=length(find(~strcmp(workset.not_placed.IM_props.types, 'D')))+...;
+                        length(find(~strcmp(workset.stock.IM_props.types, 'D')));
+            %left_to_do=length(workset.stock.NameList)+...
+             %             length(workset.not_placed.NameList); 
         disp(['----------']);
         disp(['page', num2str(pg)]);
         disp(['left to do:', num2str(left_to_do)]);
