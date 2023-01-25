@@ -14,13 +14,14 @@ function DB032_readwrite_dataBase_add_clicked_names
 close all;
 InPath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
 mainpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-switch 6
+switch 7
     case 1, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_all_aboverank_3\'];
     case 2, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_nostory_and_cursus\'];
     case 3, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_ding_dier_curi_sci\'];
     case 4, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_madeJanuary_goodones_left\'];
     case 5, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_24_2022_20_26\'];
     case 6, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeAugust_05_2022_13_26\'];
+    case 7, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_23_2023_21_39\'];
 end
 %source database
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';

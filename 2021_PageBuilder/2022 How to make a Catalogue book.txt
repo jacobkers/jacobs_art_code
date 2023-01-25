@@ -32,9 +32,14 @@ Main run
 	-don't forget to update the versionname (top in shell)
 	-latest count: 2226 (V0.0.5, 7-4-2022)
 
-6) upload the new pages to Overleaf, just overwrite the old version
+NB: layout: 
+even links, oneven rechts;
+nieuw hoofdstuk rechts (oneven)
 
-7) build pdf
-*copy 'Latex' text file to overleaf, do fine-editing (repeat same edits in Word files for next time)
+Overleaf
+------------------------------------------------
+6) upload the new pages to Overleaf, just overwrite the old version
+7) build pdf: *copy 'Latex' text file to overleaf, 
+8) do fine-editing (repeat same edits in Word files for next time)
 
  
