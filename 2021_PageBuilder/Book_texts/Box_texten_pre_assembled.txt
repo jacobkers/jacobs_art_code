@@ -1,16 +1,4 @@
-﻿Toelichting
-Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat Matlab code splits ik die weer op in bruikbare individuele boxschotel
-jes, gekoppeld aan kunst of toelichting.
-Format per box:
-1.	Regel i: filename met suffix voor herkenning
-2.	Regel i+1: titel
-3.	Regel i+2: box test (in 1 paragraaf)
-4.	Regel i+3: type (A of X)
-5.	Regel i+4: ranking (1-4)
-Met de letters ‘XXX’in de box tekst (kladfase), wordt de hele box niet gebruikt
-Jacob feb 2022.
-‘Extras’ Boxjes
-2006_11_26 Eerste rolplankjes.jpg
+﻿2006_11_26 Eerste rolplankjes.jpg
 De Eerste Rolplankjes
 In 2006 en 2007 maakte ik mijn eerste rolplankjes om buiten te tekenen, eerst gewoon met wat spielatjes, karton en elastiek. Een grotere versie van dit plankje gebruikte ik bijvoorbeeld om mijn eerste buitenpanorama te tekenen, van de Karl-Marx-Allee in Berlijn waar ik toen woonde. Het roltekenen doe ik bij voorkeur op stevig 185 grams papier. Met een ijzerzaagje zaag ik de rol op de gewenste hoogte af. Ik bevestig een eind op een houten klos of stuk pijp van zo'n 40mm diameter en rol daar de ca. 10 meter papier op. Dan monteer ik de lege rol links op de rolplank, het papier rolt dan van links naar rechts: voor een linkshandige tekenaar het fijnst. Omdat ik weinig vast kader heb, wordt alles ongeveer zo groot als ik het zie. Een volledig panorama komt dan uit op vier tot vijf meter lengte. Deze vuistregel - twee meter voor een halve bocht - gebruik ik voor het vooraf bepalen van compositie, start- en eindpunt van de tekening. Ik doe tussen de twee en vijf uur over een getekend panorama.
 X
@@ -35,7 +23,161 @@ Het Mini Olie Setje
 In 2020 besloot ik een miniatuurversie van mijn olieverf-uitrusting te maken. Het doel was een handvol kleine rolschilderijtjes per dag te kunnen maken met een minimum aan het gebruikelijke gesjouw. Met wat inschatten en uitrekenen bleek dat er eigenlijk maar heel weinig verf en medium in zo’n schilderijtje gaat. Het palet kan dus ook navenant kleiner zijn, een beetje zoals de minidoosjes die je voor aquarel kan kopen. Het geheel past in een koffertje, handig voor in de trein.
 X
 4
-‘Art’ Boxjes
+Kaag
+
+2022_12_01 Kever Vanaf Balgerij.jpg
+All the leaves are brown
+Na een vrij lange schilderpauze, ging ik met deze weer van start op de Kaag, zittend voor de mast op de voorplecht van bootje ‘Olijfje’, geankerd in de vaart richting de Kever, aan het begin van de winter. Dat klinkt niet als een comfort zone maar is het wel: het winterbruin, blauw en wit is tomeloos mooi, het meer is stil op de ganzen na en het de rottende rietkragen zijn op hun allermooist. Geef mij maar de winter.
+A
+3.4
+2022_12_02 Kaag Kever NO.jpg
+Kan vriezen, kan dooien
+Deze is gemaakt op de voorplecht van 'Olijfje' tijdens een nogal koude maar erg mooie stille winterdag op de Kagerplassen, voor anker liggend in de Noordoostelijke luwte van de Kever. Het had dan ook alles van de perfecte plein air ervaring, tot een dagje later de nog te natte onderlaag gesso liggend op de ijskoude ateliervloer afschuwelijk verfrommeld bleek. Naast vogelpoep, regen, hondenplas, vergeten omber, buurtende straatgekken en zo meer was dit wel weer een nieuwe vermelding in het grote zwartboek van grote en kleine plein air rampen. In dit geval liep het met een sisser af: de strijkbout en het bijwerken deden wonderen en het werk leefde nog lang en gelukkig.
+A
+3
+2022_12_09 Kever Vriespunt OZW.jpg
+IJzige ochtend
+In de zomer deel je de Kever met velen, maar in de winterdagen heb je een exclusief privé-meer. De temperatuur was rond het vriespunt. De boot was zo spekglad dat ik toch maar aan een ‘lifeline’ ging denken, ondanks dat ik nou niet bepaald Kaap Hoorn rondde: ik lag voor anker naast het eiland van de Unie van Watertoeristen op een windstille dag op de Kever. De tenen werden koud, de koffie was warm en ik nam het mooie koude licht serieus: van uur tot uur schilderde ik met de klok mee wat ik zag in de kijkrichting en rolde het doek gestaag door, zonder terug te kijken. Zo werd het schilderij vanzelf het eerste weerbericht van die dag. Na een halve bocht en enkele uren had ik er nog steeds schik in en besloot ik aansluitend de rondgang af te maken met werk twee.
+A
+3
+2022_12_09 Kever Vriespunt WNO.jpg
+IJzige middag
+Dit tweede werk van de dag (zie de ochtend) was een logisch gevolg van een mooie tijdsopname. Het einde van de korte winterdag naderde en zo op twee-derde ging de zon onder en kwam een stevige mist op. Dit werd natuurlijk allemaal trouw nageschilderd, uiteindelijk met een hoofdlampje op om de kleuren in het donker te kunnen mengen. Het had wat mystieks om dat laatste stuk de spookachtige stammen van dichtbij te zien, terwijl de boot meer en meer in een cocon van dichte mist werd gepakt die tot de ochtend zou aanhouden. Na afloop warme knakworstjes op het pitje en een goede nacht in de dubbele slaapzak.
+A
+3
+2022_12_15 Kaag IJsschotsen.jpg
+Eindig IJs
+Er is nog maar zelden ijs in Nederland, en het mooie beeld van de opbrekende schotsen in een vaart is daarmee nog zeldzamer. Deze sessie was dus het equivalent van een goede zee voor de golfsurfer: alles laten vallen en dat schilderij binnenhalen. De winterse wolken en het mooie tegenlicht over de schotsen maakten het alleen maar mooier, zoals het tienjarig wandelaartje dat kwam buurten nogal snaaks opmerkte: misschien had hij al wel wat vaker buitenschilders meegemaakt.
+A
+3
+2022_12_15 Balgerij Laatste IJs.jpg
+TMI
+Een iets minder poëtisch aspect van plein air schilderen is het management van de persoonlijke hygiëne ofwel het ophouden van de plas. Koud weer, nattigheid en vorderende leeftijd verergeren de zaak: met de thermosfles bij de hand komt dat volgende warme kopje koffie niet zonder prijs. Wie graag weidse uitzichten schildert, zoals ik hier langs de kade nabij de Balgerij, kan ook niet even illegaal achter een boom zonder de ezel te alleen te laten. Om het mystiek-lyrische beeld van het buiten schilderen niet nog verder te ontkrachten laat ik de gevonden oplossingen hier maar in het midden.
+A
+3
+2022_12_22 Balgerij Weersomslag.jpg
+Weersomslag
+Ik heb nooit de wil of illusie gehad om een schilderij een momentopname te laten lijken, ook al is dat wel gebruikelijk in de plein air gemeenschap. Wat sneller beweegt dan ik kan schilderen neig ik te mijden (vandaar het gebrek aan mensen) maar het verloop van licht en weer volgen in verf verveelt nooit. In het stille seizoen op de winterse Kagerplas  is het variabele weer ook daarom aantrekkelijk. Zo ook hier, waar halverwege het blauwe niets-aan-de-hand-luchtje plots weggeschoven werd door een winters grijs wolkendek, met het onderliggend landshap navenant anders belicht.
+A
+3
+
+ 2022_12_23 Balgerij Opkomende Mist.jpg
+Spruit en vaarboom
+Halverwege de vaart richting de Kever ankerde ik naast het riet. Normaal gesproken leg ik dan een spuit aan op voor- en achter-kikker, zodat ik met het wisselend vieren en aantrekken van beide spruitlijnen de boot bijna over een halve bocht stabiel op de wind kan laten liggen. Dat is handig als je op de plecht zittend een panorama van 180 graden wil schilderen en bovendien een welkom pauzemomentje om de benen even te strekken. Echter, geen handigheidje dekt alles af: er stond nu geen zuchtje wind en de boot zwalkte loom om het anker. Gelukkig is het hier vrijwel overal ondiep, dus ik prikte de vaarboom in de modder om de boot in de gewenste richtingen te fixeren, terwijl ik al schilderend genoot van de mystiek van opkomende mist.
+A
+3
+
+2021_11_19 Kaag Oude Kooi.jpg
+De Kleine Ontdekkingsreis
+Een plek die ik nog maar net aan het ontdekken ben, de zompige maar o zo mooie oevers van de Kaag, met erboven die gigantische luchten. Hier ligt bootje Olijfje in een invaart van de Oude Kooi. Dit eiland is van de Unie van Watertoeristen, een naam die beelden oproept van Eendjes, caravans, sepiakleurenfoto’s, veel bruin in de kleren en garnalennetjes aan het strand. Los daarvan heeft het zoals zoveel stukjes land rond de Kagerplassen toch echt al die sfeer die bij elk eiland ter wereld hoort: afgescheiden, gericht op de eigen zaken en altijd mysterieuze hoekjes, hier gevormd door het ontoegankelijke moerasbos in het binnenste gedeelte. 
+A
+3.2
+2022_04_08 Kaag Keverhaven Uitgang.jpg
+Multiversum
+De Keverhaven ligt om de hoek van de Balgerij. Ik voer er vaak langs met het bootje ‘Olijfje’, maar vanwege een vrij onschuldig akkefietje in het voor-verleden van de boot fantaseerde ik altijd angstige gedachten bij elkaar over onwelkom zijn. Dus, op een dag maar gewoon met de roeivlet naar binnen, keurig aangemeld en liggeld betaald voor de vlet (hoewel ik er vriendelijk doch ferm op gewezen werd dat ik ook met deze vlet even bij het meldbord had moeten wachten). Heerlijk in de vlet getekend, die dag. Het bleek ook hier weer zo’n eigen universum te zijn: vanaf de snelweg lijkt dit hele gebied wel een matroesjka van in elkaar passende werelden, met achter elke vaart of sloot  weer een nieuwer, nog kleiner maar altijd uitnodigend universum .
+A
+3.2
+De Scillies
+
+2017_05_03 Scilly Halangy Entrance Grave.jpg
+Atlantis
+Een grafkamer boven aan een helling op St. Mary’s, het grootste eiland van de Isles of Scilly. Volgens een boekje over de lokale archeologie was de dichtheid van grafkamers er zo hoog omdat men in het Neolithicum de doden graag hoog op de heuvel begroef, en indertijd de zeespiegel zodanig laag was dat het hele water tussen de eilanden een laagvlakte was. Als je er staat en je stelt je dat voor, dan is de schattige verzameling eilandjes ineens een groots landschap, zomaar ondergelopen.
+A
+3.5
+2017_05_04 Scilly Hugh Town Low Tide.jpg
+Eb
+Eén van de vele charmes van de Isles of Scilly is net als langs de Normandische kust, het grote getijverschil. Een strand is dan als een waterklok, met elke paar uur een karakteristieke stand van al dan niet droogvallende schepen, ankerlijnen vol wier, boeien in kuilen en die typische rottingsgeur van laag water. Op de rotsen zie bovenaan de dapperste wiertjes en schelpjes, die een paar uur droogvallen wel aandurven.
+A
+3.2
+
+2018_05_09 T1210 Scilly Lantic.jpg
+Gig Lantic
+Na afloop van het officieuze WK nichesport, te weten de ‘Pilot Gig’ roeiboten op de Isles of Scilly, liggen de boten nog een tijdje op veldjes en hier op de boulevard, waar ze om ruimte te winnen over de hoge kade uitsteken. De reden is dat het icoon van het eilandtransport, de ‘Scillonian III’, maar drie boten per keer aan boord kan takelen om naar het vasteland te varen. Met twee diensten per dag en 120 boten duurt dat wel even, dus tijd genoeg in de dagen na afloop om de mooie lijnen van deze boten in de lucht te zien priemen.
+A
+3.4
+2018_05_10 T1255 Scilly St Martin Great Arthur.jpg
+Eiland
+Tussen de Isles of Scilly neem je een pontje om van eilandsteiger naar eilandsteiger te hopsen. Het vertrek is soms in verband met het grote getijdeverschil weer vanaf een steiger een baai verderop, het is allemaal een piepkleine wereld. Hier op het kleine St. Martin zou ik een tekening maken van eiland Great Arthur iets verderop, speciaal voor een dierbare naamgenoot van dat eiland. Omdat je met de talloze eilandjes hier zo in de war raakt, heb ik het correcte aanzicht nog wel dubbel nagevraagd.
+A
+3
+2017_05_02 Scilly Old Harry Rebel Spurr.jpg
+Heldenboten
+Het officieuze ‘Pilot gig’ wereldkampioenschap wordt gevaren in de voormalige werk-sloepen van Cornwall, met bootnamen als heldendichten. Poules die het halve alfabet beslaan en een stevig zangrepertoire van de deelnemende ploegen: Engelse sport op zijn allerbest. Na een klein weekje veegt veerpont ‘Scillonian III’ de roeiers weer op en gaat bijna iedereen weer naar het vasteland, waarbij het eiland zucht van verlichting. Ik bleef er een aantal keren achter, de overgang van een afgeladen wedstrijd naar een stille miniwereld is wat om mee te maken. Ik wandelde, nam pontjes en tekende intussen stille baaien, rotskusten en de achtergebleven roeiboten zelf natuurlijk.
+A
+3.7
+
+2018_05_11 Scilly History Museum.jpg
+Streekmuseum
+De samenvatting van het uitgebreide historisch drama van de “Isles of Scilly” is te vinden in zo’n karakteristiek Fheerlijk streekmuseum, tot de nok volgeladen met themahoekjes, opgezette dieren, steentijdspul en opgeviste scheepsresten en zelfs een heuse zeilende ‘Pilot gig’. Verder is het een bloemlezing van de nalatenschap van het halve overleden eiland en is het geheel gecompleteerd met een oudere dame die keurig een kartonnen kaartje overhandigt bij betaling.
+A
+3.4
+2018_05_12 Scilly Porthcressa Bay Panorama.jpg
+Serendipiteit
+Rondzwervend na het roeiweekend op de “Isles of Scilly” zag ik een foldertje van een tekenevenement, ik was al wat groot tekenwerk van plan en ik was welkom. Zo belandde ik in een kapel-annex in Hugh Town in een gezellige expositie met werk van enthousiaste kinderen, een fikse hand liefhebbers en de lokale broodschilders; ik had een grote inkttekening van de droogvallende rotsenbaai van Porthcressa. Hoewel ik hem erg goed gelukt vond, ben je van buiten nog wel eens minzaam gedoogde decoratie om een evenement 'Internationaal' te noemen, ik was dus blij verrast toen ik de eerste prijs ermee won.
+A
+3.7
+
+2018_05_16 Bristol Harbour Railway.jpg
+Zijspoor
+Op weg terug van de Isles of Scilly reisde ik via Bristol, zelf al een machtig boeiende Engelse stad-van-betere-tijden. Een treinstation is altijd goed, met zijn weefpatroon van 19e eeuw-techniek, met rails en bielzen als schering en inslag. Daarnaast sta je altijd goed op de lichtelijk vereenzaamde verre uitlopers van het perron. In dit geval was het allemaal wat meer museaal, op een zijspoor met mooie oude wagons.
+A
+3.1
+
+Kenia
+2013_02_04 Baitil Aman 2.jpg
+Drempelvrees
+Mijn eerste keer in Kenia was vanaf de landing in Nairobi een keten van overweldigende indrukken. Toen ik dan eindelijk op mijn verblijfsplek was aangekomen, hotel Baitil Aman te Shela, Lamu, wilde ik me het liefst even onder het bed verschuilen maar zo werkt dat niet op een plein air evenement, je moet meteen aan de bak. De eerste dag was het dus zekerheid vergaren en wennen aan het andere licht met schilderen voor de kamerdeur, de dagen daarna was het in het diepe duiken.
+A
+3.2
+2013_02_06 Satellite dishes.jpg
+Luxehobby
+Roestig, heet en stoffig boven op een dak in Lamu Town, vormden deze twee satellietschotels een kunststellage die niet zou misstaan in museum Voorlinden – maar hier zou bijna niemand dat zien, er was ja ook wel wat beters te doen dan een beetje lopen te luxe-mijmeren over dode voorwerpen.
+A
+3.4
+2013_02_10 Shela low tide.jpg
+Geloofskwestie
+Ik schilderde bootjes op het strand van Shella, met mijn rug naar de kademuur. Daar zaten de hangjongeren en dit was hun territorium. Na wat inleidende vragen over mijn schilderen, vroegen ze of ik in God geloofde en Christen was. Ze waren niet onvriendelijk, maar  ik had al gehoord dat ze fiks aan de drugs zaten en ze keken ook wel wat bloeddoorlopen. Het leek me dan ook beter het niet helemaal op de theologische spits te drijven, ik wilde gewoon mijn schilderij binnenhalen: “We geloven allemaal in een God”.
+A
+3.8
+2013_02_12 Takwa Ruins Baobab.jpg
+Baobab Blues
+Dit schilderij is gemaakt op een mysterieuze plek op Lamu, Kenia. Er was nogal wat tijdsdruk, we hadden anderhalf uur tot we terug moesten in verband met het tij. Dit schilderij heeft Lamu denk ik nooit verlaten: Het werd één van de zoals te doen gebruikelijk te geven geschenken aan de organisator. Deze schonk het weer aan de field manager, die het later nog eens wilde terug-verkopen aan hem.
+A
+3.3
+2013_02_18 Shela shoreline.jpg
+Ezelritje
+Bij dit schilderij diende een heuse act geënsceneerd te worden, om het klassieke vervoermiddel op Lamu in het zonnetje te zetten. Ik moest dus op een ezeltje komen aanrijden, afstappen, het schilderij maken en daarna weer wegrijden en dat alles gefilmd. Op het middenstuk na nogal tegen mijn zin, maar het resultaat is een toch vrij grappig filmpje dat nog wel op het net rondzwerft.
+A
+3.1
+
+2014_02_19 Mkokoni.jpg
+Dhow
+Dit schilderij heb ik gemaakt bij het afgelegen dorpje Mkokoni in Kenia, onder de grens van Somalië. De mast van de dhow moest meer voorover hellen, zei iemand die het schilderij in de maak zag en hij had natuurlijk gelijk, dat is een karakteristiek kenmerk van deze boten. Technische details moet je  correct weergeven of helemaal weglaten, anders is het net zo irritant als vroeger met de belachelijk getekende windsurfplanken in de Donald Duck.
+A
+3.4
+2014_03_01 Mararani.jpg
+Poep
+Een klein dorpje in Lamu, Kenia, gelegen in de duinen achter het rijkeluisdorpje Shella, geschilderd vanaf een stuk duin vlak buiten het dorp. Het schilderij is vrediger dan in het echt: hier geen gestucte muren en Masai wachtposten voor de afgesloten paradijsjes van rijken der aarde, maar gewoon halfopen riethutten in het zand. Volgens de organisator begon het zuipen in de middag en was iedereen elke dag dronken. Ikzelf had op iets meer dan alleen esthetische kenmerken moeten letten, want gaandeweg schilderend rook ik dat ik min of meer in het openbaar toilet van het dorp was gaan staan. Het was dus naast warm ook nogal stinkend en ik voelde me behoorlijk de dorpsgek, nuchter of niet.
+A
+3.3
+2014_03_04 Shella Alley No5.jpg
+Steegjes
+Tegen het einde van mijn schilderweken in Kenia besteedde ik mijn laatste rol canvas aan een steegjesserie, ook wel om niet een rol ongebruikt heen en weer gevlogen te hebben. Ik fabriceerde een verticale rolezel van een plankje en ging zitten in de nauwe steegjes van Shella. In zo’n dominant vast centraal perspectief bleek het nog verassend variabele beelden op te leveren. 
+A
+3.1
+2013_02_06 Lamu Alley.jpg
+Acrobatiek
+Lamu Town is een doolhof voor de buitenstaander. De straten zijn nauw, het vervoer is vaak per zwaarbepakte ezel, met vracht links en rechts op de schoften is de straat al over de breedte vol. Het vergde dus nogal wat acrobatiek om er een schilderij te maken. Uiteindelijk vond ik een half verzonken portiek en met periodiek ruimte geven en een langzaam stijver wordende nek heb ik dit verticale werk gemaakt.
+A
+3.3
+2013_02_17 Lamu Town Panorama.jpg
+Stadsfront
+Twee dagen lang schilderde ik het aanzicht van de oude stad Lamu, vanaf een klein deinend maar gelukkig overdekt bootje onder begeleiding van het hypnotische stadsgeluid. Na afloop hing het resultaat in naburig dorpje Shella op de buitenmuur van hotel Baitil Aman, als een zeven meter lang rolschilderij. Het is nog steeds één van mijn favoriete werken, hoewel ik na het verleggen van het bootje wel per ongeluk een gebouw gedubbeld had, wat genadeloos opgemerkt werd door de lokale bewoners.
+A
+3.6
+
+
+Varia
 
 1999_00_00 aq_Terschel2_zandslierten3.jpg
 Meanders
@@ -288,31 +430,6 @@ Leiden Nacht
 Ik woonde een half jaar op het Virulypad in Leiden in niet de allerbeste fase van mijn leven. Een positief aspect van het geheel was wel het mooie uitzicht vanuit de flat. In de donkere winternacht en ochtend zag je de rode lichtreflecties op de wolken boven de stad, met daaronder donkere silhouetten van gebouwen met daarin af en toe een verlicht raam.
 A
 3
-2013_02_04 Baitil Aman 2.jpg
-Drempelvrees
-Mijn eerste keer in Kenia was vanaf de landing in Nairobi een keten van overweldigende indrukken. Toen ik dan eindelijk op mijn verblijfsplek was aangekomen, hotel Baitil Aman te Shela, Lamu, wilde ik me het liefst even onder het bed verschuilen maar zo werkt dat niet op een plein air evenement, je moet meteen aan de bak. De eerste dag was het dus zekerheid vergaren en wennen aan het andere licht met schilderen voor de kamerdeur, de dagen daarna was het in het diepe duiken.
-A
-3.2
-2013_02_06 Satellite dishes.jpg
-Luxehobby
-Roestig, heet en stoffig boven op een dak in Lamu Town, vormden deze twee satellietschotels een kunststellage die niet zou misstaan in museum Voorlinden – maar hier zou bijna niemand dat zien, er was ja ook wel wat beters te doen dan een beetje lopen te luxe-mijmeren over dode voorwerpen.
-A
-3.4
-2013_02_10 Shela low tide.jpg
-Geloofskwestie
-Ik schilderde bootjes op het strand van Shella, met mijn rug naar de kademuur. Daar zaten de hangjongeren en dit was hun territorium. Na wat inleidende vragen over mijn schilderen, vroegen ze of ik in God geloofde en Christen was. Ze waren niet onvriendelijk, maar  ik had al gehoord dat ze fiks aan de drugs zaten en ze keken ook wel wat bloeddoorlopen. Het leek me dan ook beter het niet helemaal op de theologische spits te drijven, ik wilde gewoon mijn schilderij binnenhalen: “We geloven allemaal in een God”.
-A
-3.8
-2013_02_12 Takwa Ruins Baobab.jpg
-Baobab Blues
-Dit schilderij is gemaakt op een mysterieuze plek op Lamu, Kenia. Er was nogal wat tijdsdruk, we hadden anderhalf uur tot we terug moesten in verband met het tij. Dit schilderij heeft Lamu denk ik nooit verlaten: Het werd één van de zoals te doen gebruikelijk te geven geschenken aan de organisator. Deze schonk het weer aan de field manager, die het later nog eens wilde terug-verkopen aan hem.
-A
-3.3
-2013_02_18 Shela shoreline.jpg
-Ezelritje
-Bij dit schilderij diende een heuse act geënsceneerd te worden, om het klassieke vervoermiddel op Lamu in het zonnetje te zetten. Ik moest dus op een ezeltje komen aanrijden, afstappen, het schilderij maken en daarna weer wegrijden en dat alles gefilmd. Op het middenstuk na nogal tegen mijn zin, maar het resultaat is een toch vrij grappig filmpje dat nog wel op het net rondzwerft.
-A
-3.1
 2013_04_16 Oberbaumbruecke U_bahn.jpg
 Bovengronds
 De ‘U in ’U-bahn staat voor Untergrund, maar hier in Berlijn klopt dat niet altijd helemaal. Hele stukken gaan bovengronds over oude ijzeren viaducten die over schimmige parkeerplaatsen en Imbisses door de stad slingeren. Het is een prachtige toer door de stad voor bijna niks. Hier bij de Oberbaumbruecke buigt het spoor in een sierlijke bocht af naar het volgende station boven een wat rommelig stuk stad naast de Spree, alles in die rauwe industriële stijl die Berlijn zo vreselijk aantrekkelijk maakt.
@@ -336,21 +453,6 @@ A
 2013_08_20 Amsterdam CS Spoor Twee
 Komen en gaan
 Dit is een assemblage van uitzichten op de perrons van Amsterdam Centraal. Roltekenen op een station is erg plezierig: je staat zelf stil maar verder is alles om je heen in ritmische beweging, van het papier tot de plukken forens en de treinen. Het tekenen gaat gewoon mee in dat ritme: als er een trein voor je neus staat doe je de gele wand met deuren en ramen, tot de trein weer vertrekt. Dan ga je zonder overgang door op het even ontstane vergezicht.
-A
-3.1
-2014_02_19 Mkokoni.jpg
-Dhow
-Dit schilderij heb ik gemaakt bij het afgelegen dorpje Mkokoni in Kenia, onder de grens van Somalië. De mast van de dhow moest meer voorover hellen, zei iemand die het schilderij in de maak zag en hij had natuurlijk gelijk, dat is een karakteristiek kenmerk van deze boten. Technische details moet je  correct weergeven of helemaal weglaten, anders is het net zo irritant als vroeger met de belachelijk getekende windsurfplanken in de Donald Duck.
-A
-3.4
-2014_03_01 Mararani.jpg
-Poep
-Een klein dorpje in Lamu, Kenia, gelegen in de duinen achter het rijkeluisdorpje Shella, geschilderd vanaf een stuk duin vlak buiten het dorp. Het schilderij is vrediger dan in het echt: hier geen gestucte muren en Masai wachtposten voor de afgesloten paradijsjes van rijken der aarde, maar gewoon halfopen riethutten in het zand. Volgens de organisator begon het zuipen in de middag en was iedereen elke dag dronken. Ikzelf had op iets meer dan alleen esthetische kenmerken moeten letten, want gaandeweg schilderend rook ik dat ik min of meer in het openbaar toilet van het dorp was gaan staan. Het was dus naast warm ook nogal stinkend en ik voelde me behoorlijk de dorpsgek, nuchter of niet.
-A
-3.3
-2014_03_04 Shella Alley No5.jpg
-Steegjes
-Tegen het einde van mijn schilderweken in Kenia besteedde ik mijn laatste rol canvas aan een steegjesserie, ook wel om niet een rol ongebruikt heen en weer gevlogen te hebben. Ik fabriceerde een verticale rolezel van een plankje en ging zitten in de nauwe steegjes van Shella. In zo’n dominant vast centraal perspectief bleek het nog verassend variabele beelden op te leveren. 
 A
 3.1
 2014_04_25 Fietsenrek Close Up.jpg
@@ -478,16 +580,6 @@ Koorhandjes
 Zangkoren zijn dol op eenvoudige kleurenschema’s. Allemaal in het zwart, dames rode jurk en heren rode das, witte kraagjes, wapentje op des knaapjes’ blazer, en noem maar op. In dit geval vielen door de stemmige dresscode de blauwe zangmappen op en vooral hoe iedereen die net weer wat anders vasthield. Ik hou van handen en ben helaas muzikaal nogal ongetraind dus in dit geval was de aandacht oneigenlijk maar had ik daarmee wel dit schilderij.
 A
 3.3
-2017_05_03 Scilly Halangy Entrance Grave.jpg
-Atlantis
-Een grafkamer boven aan een helling op St. Mary’s, het grootste eiland van de Isles of Scilly. Volgens een boekje over de lokale archeologie was de dichtheid van grafkamers er zo hoog omdat men in het Neolithicum de doden graag hoog op de heuvel begroef, en indertijd de zeespiegel zodanig laag was dat het hele water tussen de eilanden een laagvlakte was. Als je er staat en je stelt je dat voor, dan is de schattige verzameling eilandjes ineens een groots landschap, zomaar ondergelopen.
-A
-3.5
-2017_05_04 Scilly Hugh Town Low Tide.jpg
-Eb
-Eén van de vele charmes van de Isles of Scilly is net als langs de Normandische kust, het grote getijverschil. Een strand is dan als een waterklok, met elke paar uur een karakteristieke stand van al dan niet droogvallende schepen, ankerlijnen vol wier, boeien in kuilen en die typische rottingsgeur van laag water. Op de rotsen zie bovenaan de dapperste wiertjes en schelpjes, die een paar uur droogvallen wel aandurven.
-A
-3.2
 2017_06_04 T1130 Regenton in Tuin.jpg
 Ton
 Deze regenton staat tegen mijn huis. Hij is na ietwat summier overleg van de toenmalige, breed ruziënde tuinonderhouds-commissie onder mijn regenpijp neergezet. Ze hebben nog ongevraagd een stuk regenpijp afgezaagd, wat de verhuurder weer nogal bijdehand vond. Achteraf was het natuurlijk ook terreinverlies in het eeuwig territoriale gevecht in de Kloostertuin.
@@ -528,21 +620,6 @@ Colonne
 Deze tekening is gemaakt in Frankendael Park te Amsterdam, achter Café Merkelbach. Aan de voorkant is een drukke uitvalsweg, maar hier achter zit je zomaar in een prieeltje met statig geschoren bomen voor je en een dichtgegroeid bosje iets verderop. Met tegenlicht zijn de bomen net een stille colonne die voor het bos in de houding staan.
 A
 3
-2018_05_09 T1210 Scilly Lantic.jpg
-Gig Lantic
-Na afloop van het officieuze WK nichesport, te weten de ‘Pilot Gig’ roeiboten op de Isles of Scilly, liggen de boten nog een tijdje op veldjes en hier op de boulevard, waar ze om ruimte te winnen over de hoge kade uitsteken. De reden is dat het icoon van het eilandtransport, de ‘Scillonian III’, maar drie boten per keer aan boord kan takelen om naar het vasteland te varen. Met twee diensten per dag en 120 boten duurt dat wel even, dus tijd genoeg in de dagen na afloop om de mooie lijnen van deze boten in de lucht te zien priemen.
-A
-3.4
-2018_05_10 T1255 Scilly St Martin Great Arthur.jpg
-Eiland
-Tussen de Isles of Scilly neem je een pontje om van eilandsteiger naar eilandsteiger te hopsen. Het vertrek is soms in verband met het grote getijdeverschil weer vanaf een steiger een baai verderop, het is allemaal een piepkleine wereld. Hier op het kleine St. Martin zou ik een tekening maken van eiland Great Arthur iets verderop, speciaal voor een dierbare naamgenoot van dat eiland. Omdat je met de talloze eilandjes hier zo in de war raakt, heb ik het correcte aanzicht nog wel dubbel nagevraagd.
-A
-3
-2018_05_16 Bristol Harbour Railway.jpg
-Zijspoor
-Op weg terug van de Isles of Scilly reisde ik via Bristol, zelf al een machtig boeiende Engelse stad-van-betere-tijden. Een treinstation is altijd goed, met zijn weefpatroon van 19e eeuw-techniek, met rails en bielzen als schering en inslag. Daarnaast sta je altijd goed op de lichtelijk vereenzaamde verre uitlopers van het perron. In dit geval was het allemaal wat meer museaal, op een zijspoor met mooie oude wagons.
-A
-3.1
 2018_06_22 NW18_08 Opklaring.jpg
 Opklaring
 Dit is een beeld in Noordwijk-Aan-Zee, maar het had net zo goed op de stille vlaktes van Groningen kunnen zijn. Een akkerpatroon met hier en daar een dak vormen het achtergrondkoortje voor de schallende lucht. We hadden Nederland Hogelucht moeten noemen toen we de kans hadden.
@@ -674,11 +751,6 @@ Buitenboordmotor
 Een verassend leuke stad waar wij naartoe fietsten. De Rijn raast er groots door, met hoge snelheid. De vrachtschepen kregen sleephulp om tegen de stroom op te kunnen boksen, voor dit stadszicht langs. Daarnaast heb ik zelden kleine bootjes gezien met zulke enorme buitenboordmotoren. 
 A
 3
-2021_11_19 Kaag Oude Kooi.jpg
-Oude Kooi
-Een plek die ik nog maar net aan het ontdekken ben, de zompige maar o zo mooie oevers van de Kaag, met erboven die gigantische luchten. In de zomer deel je het water voor vijven met velen, maar in de zomeravonden en winterdagen heb je een exclusief privé-meer.
-A
-3
 2006_00_00 Karl Marx Allee Berlin.jpg
 Karl Marx
 Dit is de allereerste roltekening die ik buiten maakte en ook één van de langste. Het is een aantal malen rondkijkend op de Karl-Marx Allee in Berlijn, vlak voor het appartementje waar ik toen woonde. Ik tekende met een markerstift een soort draadframes van de straat en de gebouwen. Deze straat is klassiek totalitair Oost-Duits, zeer indrukwekkend en toch ook best mooi. Stomtoevallig zag ik laatst nog eens dat het fictief Russisch oord uit de slotscène van de schaakserie “The Queen ’s Gambit” gewoon naast mijn voormalige voordeur op de Allee opgenomen was.
@@ -769,16 +841,6 @@ Zijspoor
 Dit panorama is een rondzicht vanaf het meest oostelijke eind van perron vier te Amsterdam Centraal. Het was winter en er viel nattige sneeuw die nog mooie vlekken heeft achtergelaten in de onderschildering. Verder was er erg veel zwart en blauwgrijs staal met grauw grijsbruin beton te zien, wat lekker door schildert; in een uurtje of twee kon ik aan de warme chocolademelk op perron 1. In het schilderij is dat links, waar ook nog de beruchte hogesnelheidstrein Fyra al op het zijspoor staat.
 A
 3.5
-2013_02_06 Lamu Alley.jpg
-Acrobatiek
-Lamu Town is een doolhof voor de buitenstaander. De straten zijn nauw, het vervoer is vaak per zwaarbepakte ezel, met vracht links en rechts op de schoften is de straat al over de breedte vol. Het vergde dus nogal wat acrobatiek om er een schilderij te maken. Uiteindelijk vond ik een half verzonken portiek en met periodiek ruimte geven en een langzaam stijver wordende nek heb ik dit verticale werk gemaakt.
-A
-3.3
-2013_02_17 Lamu Town Panorama.jpg
-Stadsfront
-Twee dagen lang schilderde ik het aanzicht van de oude stad Lamu, vanaf een klein deinend maar gelukkig overdekt bootje onder begeleiding van het hypnotische stadsgeluid. Na afloop hing het resultaat in naburig dorpje Shella op de buitenmuur van hotel Baitil Aman, als een zeven meter lang rolschilderij. Het is nog steeds één van mijn favoriete werken, hoewel ik na het verleggen van het bootje wel per ongeluk een gebouw gedubbeld had, wat genadeloos opgemerkt werd door de lokale bewoners.
-A
-3.6
 2013_06_02 Begraafplaats Zeeburg.jpg
 Zerken in het riet
 In 1998 fietste ik dagelijks naar mijn werk via de Valentijnkade te Amsterdam. Een keer keek ik eens achterom en zag tot mijn verbazing net achter een blinde muur een grafzerk uit het weidse rietveld steken. Pas jaren later las ik over het schrijnende verhaal achter deze enorme Joodse begraafplaats, overwoekerd en lang vergeten –of weggestopt- door de maatschappij. Inmiddels is er een stichting die onderhoud pleegt en steeds meer zerken uit het riet vrijmaakt. Ik heb er een aantal keren getekend en geschilderd, het is een erg weemoedige plek.
@@ -894,11 +956,6 @@ Zeelucht
 Ik ben dol op ongewervelde beesten, dus ik kocht een grote krab op de Dappermarkt om hem eens goed groot en vaak te gaan schilderen. Het ene voorwerp is echter het andere niet: strandhuisjes staan altijd op leuke locaties en zonnebloemen zijn geurloos, maar deze krab was andere koek. Schilderen kost tijd, na een dag was ik halverwege en de studio vulde zich langzaamaan met een weeïg zoete geur van rotting. Na een nacht in de diepvries herhaalde dat proces zich de volgende dag nog wat intenser.
 A
 4
-2017_05_02 Scilly Old Harry Rebel Spurr.jpg
-Heldenboten
-Het officieuze ‘Pilot gig’ wereldkampioenschap wordt gevaren in de voormalige werk-sloepen van Cornwall, met bootnamen als heldendichten. Poules die het halve alfabet beslaan en een stevig zangrepertoire van de deelnemende ploegen: Engelse sport op zijn allerbest. Na een klein weekje veegt veerpont ‘Scillonian III’ de roeiers weer op en gaat bijna iedereen weer naar het vasteland, waarbij het eiland zucht van verlichting. Ik bleef er een aantal keren achter, de overgang van een afgeladen wedstrijd naar een stille miniwereld is wat om mee te maken. Ik wandelde, nam pontjes en tekende intussen stille baaien, rotskusten en de achtergebleven roeiboten zelf natuurlijk.
-A
-3.7
 2017_07_28 Katwijk Reflectie.jpg
 Lachspiegel
 Hoeveel moeite moet je doen om een kustplaats een kustplaats te laten blijven lijken? Een nepduin met daaronder een parkeergarage, tegenover een oude kerk die op de oude schilderijen in het lokale museum aan een totaal andere kust lijkt te staan. Als je naast het spiegelglas staat zie je naast jezelf alles tegelijk, als in een lachspiegel van ruimtelijke ordening. En toch, het resultaat overtuigt en je kan makkelijk zien dat in de toekomst kerk, boulevard en hol duin toch weer een samenhangend geheel zullen vormen. 
@@ -924,16 +981,6 @@ Tempel
 De eerste keren dat ik langs dit Katwijks baken fietste vond ik het maar een vreemde uitstulping in het landschap. Door de jaren heen ben ik het mooi gaan vinden en ook als agnost vind ik de achterliggende beweging en geschiedenis sympathiek. Het is een mooie evenwichtige plek, zeker als je op het terrein zelf bent. Ik denk dat mijn eerste indruk een vooroordeel was over wat er in dit landschap hoort, want bij kerktorens, windmolens, skatebanen en zelfs bunkers heb ik er nooit zo over nagedacht. 
 A
 3.4
-2018_05_11 Scilly History Museum.jpg
-Streekmuseum
-De samenvatting van het uitgebreide historisch drama van de “Isles of Scilly” is te vinden in zo’n karakteristiek Fheerlijk streekmuseum, tot de nok volgeladen met themahoekjes, opgezette dieren, steentijdspul en opgeviste scheepsresten en zelfs een heuse zeilende ‘Pilot gig’. Verder is het een bloemlezing van de nalatenschap van het halve overleden eiland en is het geheel gecompleteerd met een oudere dame die keurig een kartonnen kaartje overhandigt bij betaling.
-A
-3.4
-2018_05_12 Scilly Porthcressa Bay Panorama.jpg
-Serendipiteit
-Rondzwervend na het roeiweekend op de “Isles of Scilly” zag ik een foldertje van een tekenevenement, ik was al wat groot tekenwerk van plan en ik was welkom. Zo belandde ik in een kapel-annex in Hugh Town in een gezellige expositie met werk van enthousiaste kinderen, een fikse hand liefhebbers en de lokale broodschilders; ik had een grote inkttekening van de droogvallende rotsenbaai van Porthcressa. Hoewel ik hem erg goed gelukt vond, ben je van buiten nog wel eens minzaam gedoogde decoratie om een evenement 'Internationaal' te noemen, ik was dus blij verrast toen ik de eerste prijs ermee won.
-A
-3.7
 2018_10_18 Leven van een appel.jpg
 Leven van een Appel
 Een fiets, een appel en een achtergrond, zo ging het. Ik begon bij het Malieveld met de hele appel (rechts) en tekende deze met de lokale achtergrond. Daarna fietste ik een stukje, nam een hap en hertekende, en bleef dit doen tot er rond Katwijk alleen nog maar een klokhuis over was. Normaal eet je een appel wel wat sneller, dus het bruin worden ervan is ook goed te zien.
@@ -1041,26 +1088,12 @@ Drostekraters
 De ene vulkaanpiek tekenen vanaf een andere, die had ik nog niet. Dit was op 3500 meter hoogte, net onder de top van de imposante Teide, richting de al even imposante krater van El Viejo. Dit alles omringd door een nog grootsere caldera van de al helemaal gigantische voorloper van de hele mikmak: dit landschap kende alleen maar superlatieven. Ik deed dan ook geen enkele poging om op een papiertje van 12 bij 7 centimeter met een waterverfje ook maar iets van die enormiteit te vangen, op de herinnering er aan na.
 A
 3 
-2022_12_02 Kaag Kever NO.jpg
-Kan vriezen, kan dooien
-Deze is gemaakt op de voorplecht van 'Olijfje' tijdens een nogal koude maar erg mooie stille winterdag op de Kagerplassen, voor anker liggend in de Noordoostelijke luwte van de Kever. Het had dan ook alles van de perfecte plein air ervaring, tot een dagje later de nog te natte onderlaag gesso liggend op de ijskoude ateliervloer afschuwelijk verfrommeld bleek. Of dit schilderij definitief geruïneerd is weet ik bij dit schrijven nog niet, maar naast vogelpoep, regen, hondenplas, vergeten omber, buurtende straatgek en zo meer was dit wel weer een eervolle vermelding in het grote zwartboek van grote en kleine plein air rampen.
-A
-3
 2010_01_01 Vis Met Citroenen.jpg
 Tweekleur
 Geen tekst
 A
 2
-2020_07_23 T1910 France Valsaintes.jpg
-Titel
-Geen tekst
-A
-2
-2020_07_24 T1555 France Rousillon.jpg
-Titel
-Geen tekst
-A
-2
+
 2014_02_13 Kipongani.jpg
 Ziek Zwak Misselijk
 Het was warm in het dorpje Kipongani te Lamu en ik had die dagen de traditionele diarree doorlopen, dus schilderde op een paar koekjes en wat slokken water. We begonnen laat omdat het dak van de moskee niet mocht van de dorps-ouderlingen. Verder stond naast mij iemand die een paraplu in de hand hield om me uit de zon te houden, wat ik in deze eerste dagen nogal een gênante situatie vond, ook al was het een aardige iemand en was het natuurlijk zo dat hij hiermee geld verdiende en ik dat geld had. Al met al voelde ik me knap ellendig, humeurig en opgelaten, wat gelukkig niet terug te zien is in dit vrolijke werk.
@@ -1087,26 +1120,3 @@ Blokgolf
 Een imposant herdenkingsmonument als dit kun je alleen maar natekenen zoals het is: elke artistieke toevoeging of interpretatie is mosterd na de maaltijd en bijna ongepast. Dat vond ik tenminste terwijl ik er stond te tekenen. Tegelijk zag ik ook wel met lichte verbazing dat dit oorlogsmonument voor een hoop toeristen een soort vrolijk golvend labyrint met comfortabele zitbankjes rondom was, de aanwezige suppoosten hadden er hun handen vol aan.
 A
 3.4
-2012_02_00 Schellingwoude motregen.jpg
-Miezer
-Geen tekst
-A
-2
-2012_02_00 Wittenburgervaart namiddag.jpg
-Wittenburgervaart
-Geen tekst
-A
-2
-2012_04_00 Zeeland 6.jpg
-Zeeland
-Geen tekst
-A
-2
-2011_11_00 Huisinterieur.jpg
-Ex-thuis
-Toen ik het tekende, was het een huiselijke omgeving, nu is het een herinnering aan een andere tijd.
-A
-2.6
-
-
-

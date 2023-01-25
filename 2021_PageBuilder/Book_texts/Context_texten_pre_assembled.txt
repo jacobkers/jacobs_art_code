@@ -1,18 +1,3 @@
-Toelichting
-Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
-Format per box (moet precies):
-1.	Regel i: filename met suffix voor herkenning
-2.	Regel i+1: Hoofdstuk/Thema
-3.	Regel i+2: context code
-4.	Regel i+3: titel
-5.	Regel i+4: startcode
-6.	Regel i+….: tekst
-7.	Regel i+….: stopcode
-
-Jacob feb 2022.
-
-Inleiding
-
 Ctx_INTRO Inleiding.txt
 Inleiding
 INTRO
@@ -159,7 +144,7 @@ Verderop
 OLIJFJE
 De Kaag
 Begin TEXT
-Begin 2020, in de eerste lockdown, viel er zomaar een bootje op ons bord. De naam is Olijfje, een Dehler Varianta uit 1973 en nu liggend in een prachtig hoekje van Nederland aan de rand van de Kager Plassen. Inmiddels zijn we veel lockdowns verder, en ben ik me zeer gaan hechten aan zowel de boot als de omgeving, met in elk seizoen alle mooie luchten en vergezichten die men zich maar kan wensen. 
+Begin 2020, in de eerste lockdown, viel er zomaar een bootje op ons bord. De naam is Olijfje, een Dehler Varianta uit 1973 en nu liggend in een prachtig hoekje van Nederland aan de rand van de Kagerplassen. Inmiddels zijn we veel lockdowns verder, en ben ik me zeer gaan hechten aan zowel de boot als de omgeving, met in elk seizoen alle mooie luchten en vergezichten die men zich maar kan wensen. Daarnaast is het schilderen vanaf boot of vlet een plezierige aanleiding om weer een hele nieuwe set van praktische schildertrucs te ontwikkelen.
 Einde TEXT
  
  
