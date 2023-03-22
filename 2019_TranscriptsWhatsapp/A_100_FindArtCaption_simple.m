@@ -1,6 +1,6 @@
 function captions=A_100_FindArtCaption_simple(projectpath,do_singledir);
 %JWJK_A:-------------------------------------------------------------------
-%it also outputs a list of filenames, to be used as a link to the art pictures
+%outputs a list of filenames, to be used as a link to the art pictures
 %the data provides a full adress to find the text that belongs to the
 %artwork.
 %The text was dictated to Whatsapp and therefore includes the need for some extra interpretation
@@ -14,7 +14,7 @@ function captions=A_100_FindArtCaption_simple(projectpath,do_singledir);
 % caption.start: list of start indices of the caption
 % captions.stats_words
 % captions.stats_sentences
-
+%%JWJK_A:-------------------------------------------------------------------
 
 clc
 clear all

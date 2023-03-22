@@ -298,7 +298,7 @@ switch researcher
     case 'Jacob_Art'
     init.do_singledir=0;
     mainprojectdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art\');
-    projectdirlist={''};
+    projectdirlist=[{'2021_PageBuilder'},  {'2022_Wielmaker'},  {'2020_DataBase_programs'}];
 end
  
 function outstring=Replace_slash(instring)

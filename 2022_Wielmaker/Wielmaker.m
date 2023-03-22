@@ -1,5 +1,14 @@
 function Wielmaker
-%functie om cirkel-lijst uit te rekenen
+%JWJK_A:---------------------------------------------------
+% ### Wielmaker
+% description: functie om cirkel-lijst uit te rekenen
+%    
+% approach: gewoon geometrie plus wat rek-eigenschappen.    
+%
+% references: Jacob Kerssemakers, 2022
+%:JWJK_A---------------------------------------------------
+
+%
 %Jacob Kers 2022
 
 
