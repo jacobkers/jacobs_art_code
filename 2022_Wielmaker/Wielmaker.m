@@ -8,8 +8,8 @@ close all;
 format short g
 %wiel:
 wiel.rim=10; %mm
-wiel.N_stok=9;
-wiel.L_stok=500;  %mm
+wiel.N_stok=8;
+wiel.L_stok=560;  %mm
 wiel.omtrek=wiel.N_stok*wiel.L_stok;
 wiel.R0=wiel.omtrek/2/pi;
 wiel.diameter=2*wiel.R0;
@@ -35,10 +35,11 @@ koord2mm.stopknoop=20;
 koord2mm.centrummarge=150;  %diameter van 'velg'
 
 %spanners:
-spanners.modus='backmount klassiek';
+%spanners.modus='backmount klassiek';
 spanners.backmount_L0=400;  %als geen spin
 spanners.material='dubbelbungee4mm' ; %'spin';
-spanners.modus='bungee4mm-direct';
+
+spanners.modus='bungee4mm-direct-loop';
 %spanners.modus='bungee4mm-stopknoop';
 
 spanners.spinhaak=50;
@@ -49,8 +50,8 @@ spanners.backbungee_L0=680;  %lengte onbelast
 spanners.spin_Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
 
 spanners.bungee_direkt_haak=15;  % mm naar binnen wegens haakje
-spanners.bungee_direkt_TW_connect=20;  % verbinding verlies (tiewrap overlap)
-spanners.bungee_direkt_stopknoop=20;  %  stopknoop verlies
+spanners.bungee_direkt_tiewrap_connect=20;  % verbinding verlies (tiewrap overlap)
+spanners.bungee_direkt_stopknoop=20;  %  stopknoop verlies (1 knoop)
 
 spanners.bungee4mm_Ksq=0.45;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
 spanners.bungee6mm_Ksq=0.50;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
@@ -63,7 +64,7 @@ doek.N_stroken=(N_full_blokslots)*2+1;
 anglepersstrook=360/wiel.N_stok/2;
 radsperstrook=anglepersstrook*pi/180;
 
-if strcmp(spanners.modus, 'bungee4mm-direct') || ...
+if strcmp(spanners.modus, 'bungee4mm-direct-loop') || ...
    strcmp(spanners.modus, 'bungee4mm-stopknoop')
     wiel.R0_eff=wiel.R0-spanners.bungee_direkt_haak;  %doek correctie
 else
@@ -340,8 +341,9 @@ switch modus %specifieke gedeelte:
                 metselkoord.omslagverlies_klassiek+ ...
                 metselkoord.stopknoop;
         
-     case 'bungee4mm-direct'
+     case 'bungee4mm-direct-loop'
         %bungee koord loopt als doorlopende lus voor de lijst door haakjes.
+        %met twee stopknoopjes vast.
         %haakjes:
         alphaT=haakjes.ai(ID);
         if ID==1   
@@ -376,9 +378,13 @@ switch modus %specifieke gedeelte:
         rek=(kg_nodig/spanners.bungee4mm_Ksq).^2; %in rek percentage
         oprek=(1/(1+rek/100));
         L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
-                  spanners.bungee_direkt_TW_connect;  % mm naar binnen
+                  2*spanners.bungee_direkt_stopknoop;  % mm naar binnen
         L_bungee_knip=L_koord;
-        case 'bungee4mm-stopknoop'
+        
+    
+    
+    
+    case 'bungee4mm-stopknoop'
         %bungee koord loopt door de dubbele lijst heen en eindigt op
         %stopknoop
         %haakjes

@@ -18,11 +18,15 @@ ideeen
 -Catalogue mass print 
 	- serie versie
 	- think of portable version	
--Catalogue unica
+-Catalogue unica 
 	-plan modifications v0.0.nxt
 	-layout
 	-story	
 	-text leuker
+	-tekst per hoofdstuk
+	-kaders terug? (TRvE)
+	-details weer naar tekst? (TRvE)
+	-kleurenbalkje weer weg? (TRvE)
 
 
 checklist voor V0.0.nxt:
