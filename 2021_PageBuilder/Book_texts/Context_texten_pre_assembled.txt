@@ -82,7 +82,6 @@ Exposities/collecties, (selectie uit ca. 65)\\
 - Stadsarchief, Amsterdam \\ \\ \\ 
 Einde TEXT
  In de Buurt
-
 Ctx_Klo21 Kloostertuin.txt
 In de Buurt
 Klo21
@@ -127,8 +126,6 @@ De paden op
 Begin TEXT
  Natuurlijk kan je van elke foto een schilderij maken alsof je er zelf bij was, maar dat is maar saai. Het inpakken van kwasten, kleding, eten en het nieuwste nu dan echt alles oplossende tekensetje: plein air werk heeft een hoog kampeergehalte. Het plein air schilderen brengt opwinding mee: ik ben altijd iets vergeten, het weer gedraagt zich anders dan gedacht of er valt zich iets anders onverwachts voor: eendenpoep-bombardementen, tegen de ezel plassende honden, bizarre opmerkingen, het wegrijden van het onderwerp, verboden toegang en zo voort. Alles bij elkaar beurt het op om op schilder-pad te gaan, zelfs voor de eerste streek gezet is.
 Einde TEXT
- 
-
 
 Ctx_DELF Delft.txt
 Verderop
@@ -219,8 +216,16 @@ Begin TEXT
 Een speciale categorie van het Nederlandse landschap is toch het gedeelte dat bepaald wordt door het water: wallekanten, oevers en kusten. Het is sowieso rustgevend als de helft van het uitzicht een streep lucht boven water is. Daarnaast is water altijd zijn eigen donkere zelf, een spiegeling van alles erboven, of een intrigerend rimpelende wirwar van beiden. Het land ernaast is altijd een respons: je vindt er beschermingswerken, beschoeiingen, golfbrekers, duinen, gewoon strandplezier en soms de herinnering aan stormvloeden.
 Einde TEXT
  
- Ver weg
+Ver weg
 
+Ctx_CARIB Aruba en Curaçao.txt
+Ver weg
+CARIB
+Aruba en Curaçao
+Begin TEKST
+Begin  2023 bezochten we Aruba voor vakantie en aansluitend Curaçao, bij elkaar een maand. Aruba was naast vakantie een terugkeer, ik heb er van mijn 10e tot mijn 18e gewoond. Dat was voor mijn schilderend leven, dus het plan was om toch eens ook op het eiland van mijn jeugd geschilderd te hebben. Op Curaçao deed ik mee aan een schilderfestival, wat na een paar jaar van relatieve schilderinactiviteit een mooie aanleiding was om weer op scherpte te komen. De winterserie van de Kaag (zie elders) was daar weer een goed project voor om in te slingeren, en zo rijg ik de intrinsieke motivaties weer aaneen.
+Einde TEXT
+ 
 
 Ctx_SCIL Isles of Scilly.txt
 Ver weg
