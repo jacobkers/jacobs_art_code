@@ -91,8 +91,8 @@ function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props
     %remove labeltext if type 'D'   
     if (strcmp(char(extrainfo.type),'D')) 
         labelim=0*labelim+maxLab;  %remove text, don't add color
-    else  %add story color for all but 'D'
-        labelim=add_story_color(labelim,IM_field_thisim,extrainfo, pixperlane); %add color codes
+    else  %add story color for all but 'D'      
+            labelim=add_story_color(labelim,IM_field_thisim,extrainfo, pixperlane, initval); %add color codes
     end
 
     %% combine the label image, the art image and the scalebar
@@ -209,33 +209,45 @@ for ii=1:dd
     artim(:,1:ew,ii)=RGB(ii); %left
 end
 
-function labelim=add_story_color(labelim,IM_field_thisim, extrainfo,pixperlane);
+function labelim=add_story_color(labelim,IM_field_thisim, extrainfo,pixperlane, initval);
     %add story color to a part of the label image
     maxLab=max(labelim(:));  %'white''
     [rr,cc]=size(labelim);
     %colorbarwidth=15;
     colorbarwidth=ceil(cc/15);
+    %context field:
     RGB_section=[IM_field_thisim.context_colors_R; 
             IM_field_thisim.context_colors_G;
             IM_field_thisim.context_colors_B];
-    RGB_sold=[ 255 0 0];
-    RGB_hasboxstory=[ 255 255 0];
-    for li=1:3       
+    %red field:
+    RGB_sold=[ 255 0 0];    
+    %yellow field:
+    RGB_hasboxstory=[ 255 255 0];  
+    for li=1:3 
+        %last vertical strip of labelim:
         labelpartialplane=labelim(:,end-colorbarwidth:end,li);
         [rL,cL]=size(labelpartialplane);
          %extrainfo.wasitsold=1;
          if extrainfo.wasitsold     %add red dot to top right
              labelpartialplane(1: colorbarwidth,:)=RGB_sold(li);          
          end
-         %extrainfo.hasboxstory=1;
-         if  extrainfo.hasboxstory  %yellow field
-            %labelpartialplane(colorbarwidth+1:end-pixperlane,:)=RGB_hasboxstory(li); 
-            labelpartialplane(colorbarwidth+1:ceil(rr/2),:)=RGB_hasboxstory(li);
-        end 
-         %fill the remainder and place back
-         sel=find(labelpartialplane ==maxLab);
-         labelpartialplane(sel)=RGB_section(li);  %story color
-         labelpartialplane(1:end,1)=0;  %thin black line
+         %add has-story color:
+         if  extrainfo.hasboxstory  
+            if initval.artdesign.add_colorcoding %add yellow half-field
+                labelpartialplane(colorbarwidth+1:ceil(rr/2),:)=RGB_hasboxstory(li);
+            else  %add yellow full field
+                labelpartialplane(colorbarwidth+1:end,:)=RGB_hasboxstory(li);
+            end
+            
+         end 
+         %add context color coding
+        if initval.artdesign.add_colorcoding 
+            %fill the remaining white with context color 
+            sel=find(labelpartialplane ==maxLab);  
+            labelpartialplane(sel)=RGB_section(li);  %story color
+            labelpartialplane(1:end,1)=0;  %thin black line
+        end         
+         %place back:
          labelim(:,end-colorbarwidth:end,li)=labelpartialplane;   
     end
     dum=1;

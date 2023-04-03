@@ -19,12 +19,12 @@ if nargin<2
 switch 1
     case 1
         catname='Book_All';  %first book!
-        versionname='Catalogus 0.0.6';
+        versionname='Catalogus 0.0.7';
         themename='catalogue'; 
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeJanuary_25_2023_13_35\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeApril_03_2023_16_47\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_kLAD';  %first book!
@@ -55,15 +55,15 @@ max_page=10E6;  %to cut
 %close all;
 curpth=pwd; cd ..; cd 'tools\'; addpath(pwd); cd(curpth);
 story_indir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
-DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
-DB_xls='Jacob KerssemakersArtDatabase.xlsx';  %source database
+DB_pth=initval.myArtspace.DB_pth;
+DB_xls=initval.myArtspace.DB_xls;  %source database
 Illu_pth=[curpth, '\Book_texts\illustraties\'];
 Illu_xls='illustraties.xlsx'; 
-if 0  %not used?
+
+if 0  %not in use now
     Txt_pth=swap_path('JK_Art_recent\Continuous\matlab_art\2021_PageBuilder\Book_texts\');
     DB_art_pth=[DB_pth 'DataBase_Works\'];
-    DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];
-    
+    DB_art_pth_enh=[DB_pth 'DataBase_Works_Enh\'];    
     Ez_xls='Jacob Kerssemakers Ezels overzicht.xlsx';
     Sty_xls='Jacob Kerssemakers Verhalen overzicht.xlsx';
     Loc_pth=swap_path('Dropbox\JK_Art_archive\Art_Projects 2020 and before\Ezeltje\');    
@@ -148,11 +148,15 @@ for ch_i=1:L_Chapt
                 box_text_title=char(Chapters(ch_i).Sections(sc_i).boxtext_titles{jj});                
                 boxstorysource=swap_path([box_text_dir, '\',box_text_name]);                          
                 if run_diary
+                    disp('\begin{mdframed}[style=MyFrame]');
                     disp('\begin{small}');
-                    disp(['\textbf{' box_text_title '}']);  
-                    LBX=length(box_text_title);
-                    rule_cm=calc_title_line(LBX); 
-                    disp(['\noindent\rule{' rule_cm 'cm}{0.4pt}']);
+                    disp(['\textbf{' box_text_title '}']);
+                    add_line=0;
+                    if add_line
+                        LBX=length(box_text_title);
+                        rule_cm=calc_title_line(LBX); 
+                        disp(['\noindent\rule{' rule_cm 'cm}{0.4pt}']);
+                    end
                     disp('\\');
                     
                     display_filetext_lines(boxstorysource);
@@ -160,10 +164,10 @@ for ch_i=1:L_Chapt
                     workname=Replace_underscores(box_artline);                   
                     disp(['\textit{' workname '}']);
                     disp('\\');
-                    disp('\\');
-                    check_and_insert_graphics(box_text_name,Illu_list,Illu_num);
+                    %disp('\\');                   
                     disp('\end{small}');
-                    
+                    disp('\end{mdframed}');
+                    check_and_insert_graphics(box_text_name,Illu_list,Illu_num);
                 end
              end
         end 

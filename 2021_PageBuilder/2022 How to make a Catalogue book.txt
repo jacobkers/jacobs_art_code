@@ -17,13 +17,14 @@ How to make catalogue update
 
  Database excels
 -----------------------------------------
-3)update TOC
+3)update TOC [??]
 * update Jacob Kerssemakers Verhalen overzicht (if necessary)
 	- copy an Excel sheet from 'Book_all'
 	- add an 'x' for chapters not in use
 4) update database artwork
 * update Jacob KerssemakersArtDatabase.xlsx or Jacob KerssemakersExtrasDataBase.xlsx (if necessary)
 * you may use the page-clicker to mass-adjust properties [DB031_click_an_art_page] 
+* DB012_Check_DataBase_Consistency.m to make sure DB is matching with Works
 
 
 Main run

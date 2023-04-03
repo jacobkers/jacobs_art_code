@@ -148,7 +148,7 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,artdesign,hh_canv
                 paste_im=double(paste_im)+1; 
                 [~,~,dd]=size(paste_im);   
                 if dd==1
-                    outim=repmat(paste_im,[1,1,3]);
+                    outim=repmat(paste_im,[1,1,3]);  %stack it??
                 else
                     outim=paste_im;
                 end      
@@ -188,40 +188,46 @@ function cat_outname_path=B010_Build_picture_from_blocks(dt,pg,artdesign,hh_canv
 
             %% finalize the page with annotations etc---------------------------------------------
             [rr,cc,~]=size(totalim);   
-            close all;
-
-            stories_text_and_color_label=Build_storycolors(IM_field,DB_props,IM_props, placed,ceil(artdesign.pixperlane/7),initval);    
-            [rs,cs,~]=size(stories_text_and_color_label);   
-
-            switch 3
-                case 1 %add color chapters bottom right
-                    labelx= ceil(cc-cs-0.5*artdesign.pixperlane);    
-                    labely=ceil(rr-rs-0.75*artdesign.pixperlane/2);
-                case 2
-                    labelx=round(0.5*artdesign.pixperlane)  
-                    labely=ceil(0.75*artdesign.pixperlane);
-                case 3
-                    labelx=ceil(0.1*artdesign.pixperlane);  
-                    labely=ceil(rr-rs-0.5*artdesign.pixperlane);       
-            end
-            for pl=1:3
-                canvas(labely:labely+rs-1, labelx:labelx+cs-1,pl)=stories_text_and_color_label(:,:,pl);
-            end
-
-            %write pagelabel & places bottom left
+            close all;           
+             stories_text_and_color_label=Build_storycolors(IM_field,DB_props,IM_props, placed,ceil(artdesign.pixperlane/7),initval);    
+             [rs,cs,~]=size(stories_text_and_color_label);   
+                switch 3
+                    case 1 %add color chapters bottom right
+                        labelx= ceil(cc-cs-0.5*artdesign.pixperlane);    
+                        labely=ceil(rr-rs-0.75*artdesign.pixperlane/2);
+                    case 2
+                        labelx=round(0.5*artdesign.pixperlane)  
+                        labely=ceil(0.75*artdesign.pixperlane);
+                    case 3
+                        labelx=ceil(0.1*artdesign.pixperlane);  
+                        labely=ceil(rr-rs-0.5*artdesign.pixperlane);       
+                end
+               
+            
+            %write pagelabel, colorbar & places bottom left
             L_fnt=ceil(artdesign.pixperlane/10);
             Places_text=Build_places_text(DB_props,placed);
             pagelabel=['Jacob Kerssemakers ',initval.versionname,' - Blad ',num2str(pgi)];   
-            fulltextlabel=[pagelabel , ' ', Places_text];    
+              
             labelposx=round(0.1*artdesign.pixperlane);
             labelposy=rr-3.5*artdesign.pixperlane/4;
-            canvas = insertText(canvas,[labelposx, labelposy],...
-                                   pagelabel,...
-               'FontSize',L_fnt, 'BoxOpacity',0.0);
-            canvas = insertText(canvas,[labelposx+cs+0.1*L_fnt, labelposy+2.1*L_fnt],...
-                                   [ '--  ', Places_text],...
-               'FontSize',L_fnt, 'BoxOpacity',0.0);
-
+            
+            if artdesign.add_colorcoding               
+                %catalogus page label:
+                canvas = insertText(canvas,[labelposx, labelposy],...
+                                   pagelabel, 'FontSize',L_fnt, 'BoxOpacity',0.0);
+                % color bar:
+                for pl=1:3
+                    canvas(labely:labely+rs-1, labelx:labelx+cs-1,pl)=stories_text_and_color_label(:,:,pl);
+                end  
+                %places:
+                canvas = insertText(canvas,[labelposx+cs+0.1*L_fnt, labelposy+2.1*L_fnt],...
+                                   [ '--  ', Places_text], 'FontSize',L_fnt, 'BoxOpacity',0.0);
+            else %no context, just places:
+                fulltextlabel=[pagelabel , ': ', Places_text]; 
+                canvas = insertText(canvas,[labelposx, labelposy],...
+                                   fulltextlabel, 'FontSize',L_fnt, 'BoxOpacity',0.0);
+            end
            %RIGHT side
             %write scalebar&legenda
             if initval.artdesign.add_scalebar

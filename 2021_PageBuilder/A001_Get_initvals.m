@@ -20,7 +20,7 @@ initval.artdesign=set_art_design(initval);
 cur_code_pth=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools']);
 cd(cur_code_pth); addpath(genpath(pwd));
 %Excel DB for general Art ('A') image information: 
-initval.DB_inpath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
+initval.DB_inpath=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\');
 initval.inpath=[initval.DB_inpath 'DataBase_Works\']; 
 initval.inpath_enh=[initval.DB_inpath 'DataBase_Works_Enh\']; 
 initval.outpath_main=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\');
@@ -31,7 +31,7 @@ if ~isfolder(initval.outpath), mkdir(initval.outpath); end
 
 function myArtspace=set_my_ArtSpace
     %collect paths to get files from
-    myArtspace.DB_pth=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
+    myArtspace.DB_pth=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\');
     myArtspace.DB_art_pth=[myArtspace.DB_pth 'DataBase_Works\'];  
     myArtspace.DB_extras_pth=[myArtspace.DB_pth 'DataBase_Extras\'];
     myArtspace.DB_stories_txt_pth=[pwd,  '\Book_texts\text_ctx_all\'];
@@ -97,7 +97,7 @@ switch initval.style
     case 'catalogue'   
         %% global page layout
         artdesign.canvas='none';  %no canvas image
-        artdesign.AspectRatioImage=1.4142 %1.66;   %A4/A3: 1.4142, 'catalogue=1.66', foliant=2.1875; 
+        artdesign.AspectRatioImage=1.66 %1.66;   %A4/A3: 1.4142, 'catalogue=1.66', foliant=2.1875; 
         artdesign.lanes_per_page=7+2; % 'catalogue 5 :7+2, foliant:6+2'
         artdesign.BackGroundColor=[255 255 255];  %white
         artdesign.startpos='BM';  %bottom middle
@@ -113,6 +113,7 @@ switch initval.style
         %% parameters per image:       
         artdesign.annotate=1;
         artdesign.add_scalebar=0;
+        artdesign.add_colorcoding=0;
         artdesign.numbersize=[40 120];        
         artdesign.lanelimit=42;  %in cm; everything larger will be allocated more lanes   
         artdesign.numberfraction=7;
