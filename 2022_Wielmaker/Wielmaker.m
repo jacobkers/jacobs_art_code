@@ -18,7 +18,7 @@ format short g
 %wiel:
 wiel.rim=10; %mm
 wiel.N_stok=8;
-wiel.L_stok=560;  %mm
+wiel.L_stok=562.5;  %mm
 wiel.omtrek=wiel.N_stok*wiel.L_stok;
 wiel.R0=wiel.omtrek/2/pi;
 wiel.diameter=2*wiel.R0;
