@@ -61,14 +61,8 @@ function collect=set_collecting_theme(initval)
     case 'All'
         collect.collector='type_All';  
         collect.specify_context_per_work='columns_All';
-    case 'All_34'
-        collect.collector='type_All'; %%DB fields based 
-        collect.specify_context_per_work='columns_All';
-    case 'All_4SQ'
-        collect.collector='type_All'; %%DB fields based
-        collect.specify_context_per_work='columns_All';
-    case 'Zutphen'  
-        collect.collector='type_General'; %DB fields based 
+    case 'Expositie'  
+        collect.collector='type_Book'; %DB fields based 
         collect.specify_context_per_work='columns_All';
 end
 

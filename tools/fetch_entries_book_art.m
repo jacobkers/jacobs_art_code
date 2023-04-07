@@ -23,6 +23,7 @@ Headers=catstrings(1,:);
  colno.length=find(strcmp(Headers,'length')); %identify type column
  colno.height=find(strcmp(Headers,'height')); %identify type column
  colno.easel=find(strcmp(Headers,'made with')); %identify type column
+ colno.expo=find(strcmp(Headers,'use_it_expositie')); %identify type column
  
 %% Specific per work: 
 %specific overrides: depending on the book, works can be linked to different contexts.
@@ -60,6 +61,7 @@ colno.context_use=find(strcmp(Headers,context_use_it_colname)); %identify type c
  entries.Context=catstrings(2:end,colno.context);
  entries.Context_UseIt=catnumbers(1:end,colno.context_use);
  entries.Easel=catstrings(2:end,colno.easel);
+ entries.Expo=catnumbers(1:end,colno.expo);
  
 
  entries.TypesAvailable=unique(entries.Type);

@@ -77,7 +77,7 @@ dum=1;
  function [NameList,DirList,TypeList]=get_General(catname,entries,initval)
         %use DB properties   
              switch catname
-                 case 'Zutphen',   row_candidates=find(strcmp(entries.Place,'Zutphen'));
+                 case 'Expositie', row_candidates=find(entries.Expo==1);
                  case 'Ierland',   row_candidates=find(strcmp(entries.Place,'Ireland')); 
                  case 'Kenia',     row_candidates=find(strcmp(entries.Place,'Kenia'));
                  case 'Quicknotes',row_candidates=find(strcmp(entries.Type,'quicknotes'));                 

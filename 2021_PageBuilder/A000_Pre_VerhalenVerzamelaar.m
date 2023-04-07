@@ -541,6 +541,7 @@ for ii=1:LE
     rnki=entries.Ranking(ii);    
     this_section=contains(ctxi,ctx);
     no_veto=entries.Context_UseIt(ii);
+    use_expo=entries.Expo(ii);
     sold=strcmp(entries.Sold(ii),'y');
     mainother=char(entries.Type{ii});
     isbook=contains(BookName,'Book');
@@ -548,13 +549,14 @@ for ii=1:LE
             ranklimit=3;  %quality limit, note that use-it overrules that          
             good_Q_or_sold=(rnki>=ranklimit)| sold;
             matches(ii)=((this_section && good_Q_or_sold) && no_veto==1);
-    else
-            ranklimit=3;  %quality limit, note that use-it overrules that  
-            matches(ii)=(contains(ctxi,ctx)&&(rnki>=ranklimit)&&strcmp(mainother,'quicknotes'));
     end
-    
+    isexpo=contains(BookName,'Expositie');
+    if isexpo
+        matches(ii)=(this_section && use_expo);
+    end
 end
 story_artidx=find(matches==1);
+dum=1;
 
 
 function [Chapters, init_chapter]=build_book_from_excel(all_entries_num,all_entries_txt);

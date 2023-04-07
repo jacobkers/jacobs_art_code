@@ -6,6 +6,7 @@ function A003_Get_IM_Props(initval)
 %Jacob 20-1-2007/21 ----------------------------------
 
 load([initval.outpath, 'ImageProps.mat']);
+
 alldata=load([initval.outpath, 'ImageProps_all.mat']);
 all_im_props=alldata.im_props;
 %'names' is the list as it came from the catalogue

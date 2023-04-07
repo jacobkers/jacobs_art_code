@@ -3,7 +3,7 @@ function A000_RunShell_photoprints
 %this shell runs all main programs in specified order. check below for
 %manual.
 %:JWJK_A:--------------------------------------------------
-switch 2
+switch 3
     case 1
         catname='Book_Klad';  %quick check
         versionname='Catalogus Klad';
@@ -13,13 +13,13 @@ switch 2
         versionname='Catalogus 0.0.7';
         themename='catalogue';
     case 3
+        catname='Expositie'; %
+        versionname='Expositie';
+        themename='catalogue';  
+    case 4
         catname='Book_Card';  %quick check
         versionname='Catalogus Card 0.1.0';
-        themename='card';
-    case 4
-        catname='Zutphen'; %
-        versionname='Zutphen';
-        themename='catalogue';   
+        themename='card'; 
 end
 initval=A001_Get_initvals(catname,versionname,themename);
 
@@ -30,7 +30,7 @@ if 0, Context_texten_split_and_save; end
  
 overwrite_improps=1; %skip if using identical imagelist
 %% story and graphics
-if 0, A000_Pre_VerhalenVerzamelaar(initval); end
+if 1, A000_Pre_VerhalenVerzamelaar(initval); end
 if 1, A002_getCatalogue(initval,overwrite_improps);end
 if 1, A003_Get_IM_Props(initval); end  %slow
 if 1, A004_Get_DB_Props_tune_IM_Props(initval); end

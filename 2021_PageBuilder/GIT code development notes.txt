@@ -1,4 +1,4 @@
-ideeen
+# ideeen
 ------------------------
 "Card"-project
 	-order 50-100 unieke kaarten, A4 in box
@@ -6,27 +6,35 @@ ideeen
 		-use same thematic structure (and catalogue pages)
 		-debug the pre-masking
 	text:
-		-skip intros, only stories
 		-list stories in order of appearance until page is full (count words) 
 		~10 per two-column page --> 500 stories is mogelijk
 		-reserve a fixed mini-colofon end-of-page (plus QR?)
-		-end with all intros? (so, only re-shuffling)
--"Foliant": 
+		
+## "Foliant": 
 	-25 pages, 
 	-solos?
 
--Catalogue mass print 
+## Catalogue mass print 
 	- serie versie
 	- think of portable version	
--Catalogue unica 
-	-plan modifications v0.0.nxt
+## Catalogue unica 
+	-plan modifications v0.0.7-nxt
 	-layout
-	-story	
-	-text leuker
-	-tekst per hoofdstuk
-	-kaders terug? (TRvE)
-	-details weer naar tekst? (TRvE)
-	-kleurenbalkje weer weg? (TRvE)
+		-text IN werken
+		-gele veld alleen om fig (als in V2?)
+		-kleurenbalkje weer weg 
+		-7.0 klassiek grote catalogus, 7.1 'compact'
+		-make two modii per versie: colom 'repre' (voorheen use-it, selecteer per thema -click it)
+
+	-text & illu	
+		- text leuker: intro's exto-style-compact (<500 words)
+		- tekst per hoofdstuk
+		- kaders terug 
+		- details werkenlijst weer naar tekst?
+		- illu's curacao etc, buiten kaders
+		- kaft-getallen intro?
+		- stellingen
+	
 
 
 checklist voor V0.0.nxt:
