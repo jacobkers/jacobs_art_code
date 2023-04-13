@@ -16,7 +16,7 @@ function A100_Post_VerhalenVerzamelaar_Latex(last_saved_path,initval)
 
 
 if nargin<2
-switch 1
+switch 2
     case 1
         catname='Book_All';  %first book!
         versionname='Catalogus 0.0.7';
@@ -27,14 +27,14 @@ switch 1
         bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeApril_03_2023_16_47\'];
         last_saved_path=bookdir;
     case 2
-        catname='Book_kLAD';  %first book!
+        catname='Book_Klad';  %first book!
         versionname='Catalogus XXX';
         themename='catalogue'; 
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.cataloguename='Book_Klad';
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_All_madeAugust_05_2022_13_26\'];
+        bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_Klad_madeApril_13_2023_15_48\'];
         last_saved_path=bookdir;
 end
 else
@@ -116,8 +116,9 @@ for ch_i=1:L_Chapt
             disp(this_section);  disp(' '); 
             ctx_name=char(Chapters(ch_i).Sections(sc_i).story_filename);           
             display_filetext_lines(ctxstorysource);           
-            
-            check_and_insert_graphics(ctx_name,Illu_list,Illu_num);           
+            if initval.artdesign.text_include_illustrations
+                check_and_insert_graphics(ctx_name,Illu_list,Illu_num);
+            end
             %%add statistics to this specific section
             if strcmp(this_section, '\section{Getallen}' )
                 disp('\\');
@@ -167,7 +168,9 @@ for ch_i=1:L_Chapt
                     %disp('\\');                   
                     disp('\end{small}');
                     disp('\end{mdframed}');
-                    check_and_insert_graphics(box_text_name,Illu_list,Illu_num);
+                    if initval.artdesign.text_include_illustrations
+                        check_and_insert_graphics(box_text_name,Illu_list,Illu_num);
+                    end
                 end
              end
         end 
@@ -263,9 +266,16 @@ end
         disp(thischapter); 
         disp('\pagebreak');
         %for all pages:
-        N_pages=max(PlacedPerPage.PageNos_num);
+        
+        cur_path=pwd;
+        cd(bookdir);
+        
+        pages=dir('*.jpg');
+        N_pages=length(pages);
+        cd (cur_path);      
         for pgi=1:N_pages
-            pagename=['Jacob_Kers_Cat_Book_All_page' num2str(pgi, '%03.0f') '.jpg'];
+            pagename=pages(pgi).name;
+            %pagename=['Jacob_Kers_Cat_Book_All_page' num2str(pgi, '%03.0f') '.jpg'];
             disp(['\includegraphics[width=37cm]{' pagename '}']);
         end
         
