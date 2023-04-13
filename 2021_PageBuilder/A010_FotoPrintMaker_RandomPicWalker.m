@@ -14,6 +14,7 @@ for vv=1:reps  %repeats to select the nicest one
     close all 
     %collect the initial stock
     runsettings=[];
+    PagesPerChapter=[];
     PlacedPerPage=struct(   'PageIndices',{[]},...
                             'PageNos_num',{[]},...
                             'FigNos_num',{[]},...
@@ -35,7 +36,7 @@ for vv=1:reps  %repeats to select the nicest one
     %to do: pick all to do from one chapter
     
     fullset=worksetSetup(initval);
-
+    
     for chi=1:length(chaps)
         chap=chaps(chi); 
         workset=fullset;
@@ -104,7 +105,9 @@ for vv=1:reps  %repeats to select the nicest one
             cat_outname_path=B010_Build_picture_from_blocks(dt,pg,...
                 ArtDesign,hh_canv_lns,ww_canv_lns,placelist,DB_props, IM_field, IM_props,enh,initval);
             end 
+        PagesPerChapter=[PagesPerChapter; [chap pg]];
         end
+        
     end
     
     diary off;
@@ -112,7 +115,7 @@ for vv=1:reps  %repeats to select the nicest one
     %save the placelist for book use
     savepath=strcat(initval.outpath, 'Catalogue_',initval.cataloguename,'_made',dt,'\cat_mats\');
     if ~isfolder(savepath),mkdir(savepath); end    
-    save([savepath 'PlacedPerPage.mat'],'PlacedPerPage');   
+    save([savepath 'PlacedPerPage.mat'],'PlacedPerPage', 'PagesPerChapter');   
 end 
 
 

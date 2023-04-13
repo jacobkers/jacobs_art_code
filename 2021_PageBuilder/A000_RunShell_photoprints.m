@@ -3,7 +3,7 @@ function A000_RunShell_photoprints
 %this shell runs all main programs in specified order. check below for
 %manual.
 %:JWJK_A:--------------------------------------------------
-switch 3
+switch 1
     case 1
         catname='Book_Klad';  %quick check
         versionname='Catalogus Klad';

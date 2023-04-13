@@ -145,7 +145,7 @@ if strcmp(initval.collect.collector, 'type_Book')
         %% 3b extras: look for related decorations ('D'). 
         for ix=1:N_extras
             nme=infoX.extras_filenames{ix};
-            % collect decoration pics
+            % collect decoration pics"first specific, then general fillers
             thisXD_pth=swap_path(['Dropbox\', infoX.sourcepathnames{ix}, '\',infoX.sourceprojectnames{ix}, '\']);  %correct path    
             switch 2
                case 1
