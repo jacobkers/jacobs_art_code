@@ -51,7 +51,8 @@ if strcmp(initval.collect.collector, 'type_Book')
     for ch_i=1:L_chapter
         disp(ch_i); pause(0.01);
         L_sections=length(init_chapter(ch_i).sectionlist);
-    for sc_i=1:L_sections
+        N_chap_art=0;
+        for sc_i=1:L_sections
         %disp(L_sections-sc_i); pause(0.3);
         context_code=char(init_chapter(ch_i).sectionlist{sc_i}); 
         %% 1) get contextcode - related story
@@ -75,8 +76,8 @@ if strcmp(initval.collect.collector, 'type_Book')
         cnt_art_pic=0;  %count art pictues
         cnt_loc_pic=0;  %count location pictures
         cnt_deco_pic=0;  %count location pictures 
-
-         cnt_txt=0; 
+        cnt_txt=0;    
+        
         if ~isempty(story_artidx)
             story_artworks=art_entries.FileNames(story_artidx);
             N_art=length(story_artworks);
@@ -84,6 +85,7 @@ if strcmp(initval.collect.collector, 'type_Book')
             Chapters(ch_i).Sections(sc_i).artworks_names=story_artworks;       
             Chapters(ch_i).Sections(sc_i).artworks_hasbox=repmat({0},N_art,1);        
             for ia=1:N_art
+                N_chap_art=N_chap_art+1;
                 Chapters(ch_i).Sections(sc_i).artworks_types{ia,1}='A';
                 Chapters(ch_i).Sections(sc_i).artworks_paths{ia,1}=myArtspace.DB_art_pth;
             end
@@ -165,8 +167,13 @@ if strcmp(initval.collect.collector, 'type_Book')
                 Chapters(ch_i).Sections(sc_i).Xdecorations_lanes(ix,1)=1;
             end
         end
-        %% 4 get general decorations
-        Chapters=storybuild_add_Decorations_general(Chapters,myArtspace,context_code,ch_i,sc_i);
+        %% 4 get general decorations at end of chapter(only when art pics were present)
+        if sc_i == L_sections && N_chap_art>1
+            endofchapter=1; 
+        else
+            endofchapter=0;
+        end
+        Chapters=storybuild_add_Decorations_general(Chapters,myArtspace,context_code,ch_i,sc_i, endofchapter);
 
         %% per story: get used easel 
         story_easels=sort(unique(art_entries.Easel(story_artidx)));
@@ -340,14 +347,17 @@ if strcmp(initval.collect.collector, 'type_Book')
         end
     end
     %remove multiple use; first placement counts, for now
-    [NameList,uidx]=unique(NameList,'stable'); 
-    DirList=DirList(uidx);
-    TypeList=TypeList(uidx);
-    HasBoxList=HasBoxList(uidx);
-    RGB_List=RGB_List(uidx,:);
-    ChapterList=ChapterList(uidx);
-    ParagraphList=ParagraphList(uidx);
-    ParagraphTitleList=ParagraphTitleList(uidx);
+    if 0
+        [NameList,uidx]=unique(NameList,'stable'); 
+        DirList=DirList(uidx);
+        TypeList=TypeList(uidx);
+        HasBoxList=HasBoxList(uidx);
+        RGB_List=RGB_List(uidx,:);
+        ChapterList=ChapterList(uidx);
+        ParagraphList=ParagraphList(uidx);
+        ParagraphTitleList=ParagraphTitleList(uidx);
+    end
+    
     OtherLists.hasboxstory=HasBoxList;
     OtherLists.colors_R=RGB_List(:,1);
     OtherLists.colors_G=RGB_List(:,2);
