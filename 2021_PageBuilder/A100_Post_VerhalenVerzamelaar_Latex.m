@@ -71,8 +71,16 @@ end
 
 
 bookmatdir=[bookdir '\cat_mats\'];
-load([bookmatdir,'PlacedPerPage.mat'],'PlacedPerPage');
+load([bookmatdir,'PlacedPerPage.mat'],'PlacedPerPage' ,'PagesPerChapter');
 load([story_indir ,initval.cataloguename,'.mat'], 'Chapters','NameList', 'DirList', 'TypeList','OtherLists');
+
+%% namesof stored pages:
+cur_path=pwd;
+cd(bookdir);
+page_names=dir('*.jpg');
+N_pages=length(page_names);
+cd (cur_path);      
+
 
 %% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
@@ -256,31 +264,44 @@ for ch_i=1:L_Chapt
             end
         end
     end
+    if ~initval.artdesign.text_art_end_of_book
+        sel=find(PagesPerChapter(:,1)==ch_i);
+        if ~isempty(sel) && run_diary
+            thesepages=PagesPerChapter(sel,2);
+            %local placement:           
+            if ~initval.artdesign.text_art_end_of_book 
+                disp('\end{multicols}{4}');                  
+                disp('\pagebreak');
+                disp('\begin{center}');  
+                for ix=1:length(thesepages)
+                    thispage=thesepages(ix);
+                    pagename=page_names(thispage).name;
+                    disp(['\includegraphics[width=37cm]{' pagename '}']);
+                    
+                end
+                disp('\end{center}');
+                disp('\pagebreak');
+                disp('\begin{multicols}{4}');
+            end
+        end
+    end
 end
     
 %% add graphics
     if run_diary
-        disp('\end{multicols}{4}');
-        disp('\begin{center}');
-        thischapter=['\chapter{', 'Afbeeldingen', '}'];
-        disp(thischapter); 
-        disp('\pagebreak');
-        %for all pages:
-        
-        cur_path=pwd;
-        cd(bookdir);
-        
-        pages=dir('*.jpg');
-        N_pages=length(pages);
-        cd (cur_path);      
-        for pgi=1:N_pages
-            pagename=pages(pgi).name;
-            %pagename=['Jacob_Kers_Cat_Book_All_page' num2str(pgi, '%03.0f') '.jpg'];
-            disp(['\includegraphics[width=37cm]{' pagename '}']);
+        disp('\end{multicols}{4}');       
+        if initval.artdesign.text_art_end_of_book
+            disp('\begin{center}');       
+            thischapter=['\chapter{', 'Afbeeldingen', '}'];
+            disp(thischapter); 
+            disp('\pagebreak');
+            for pgi=1:N_pages
+                pagename=page_names(pgi).name;
+                %pagename=['Jacob_Kers_Cat_Book_All_page' num2str(pgi, '%03.0f') '.jpg'];
+                disp(['\includegraphics[width=37cm]{' pagename '}']);
+            end
+            disp('\end{center}');
         end
-        
-        disp('\end{center}');
-
         
         
  %% close the text document       

@@ -117,6 +117,7 @@ switch initval.style
         
         %% what to do with the text
         artdesign.text_include_illustrations=0;
+        artdesign.text_art_end_of_book=0;
         
     case 'card'  
         artdesign.canvas='none' %'canvas_Card_V0.1.2.tif';  %A4 simple canvas tiff image
@@ -145,6 +146,7 @@ switch initval.style
         
         %% what to do with the text
         artdesign.text_include_illustrations=0;
+        artdesign.text_art_end_of_book=0;
 end
 
     
