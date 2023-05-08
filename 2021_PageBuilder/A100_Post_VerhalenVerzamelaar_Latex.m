@@ -34,7 +34,7 @@ switch 2
         initval.cataloguename='Book_Klad';
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_Klad_madeApril_13_2023_15_48\'];
+        bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_Klad_madeApril_13_2023_17_13\'];
         last_saved_path=bookdir;
 end
 else
@@ -280,7 +280,7 @@ for ch_i=1:L_Chapt
                     
                 end
                 disp('\end{center}');
-                disp('\pagebreak');
+                %disp('\pagebreak');
                 disp('\begin{multicols}{4}');
             end
         end

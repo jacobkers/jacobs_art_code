@@ -17,8 +17,9 @@ close all;
 format short g
 %wiel:
 wiel.rim=10; %mm
-wiel.N_stok=8;
-wiel.L_stok=562.5;  %mm
+wiel.N_stok=10;  %8
+wiel.L_stok=562.5;  %mm, voor symmetrisch 4x
+wiel.L_stok=430;  %mm, voor symmetrisch 4x, kleine doos
 wiel.omtrek=wiel.N_stok*wiel.L_stok;
 wiel.R0=wiel.omtrek/2/pi;
 wiel.diameter=2*wiel.R0;

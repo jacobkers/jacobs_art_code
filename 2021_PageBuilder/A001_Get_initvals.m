@@ -116,7 +116,7 @@ switch initval.style
         artdesign.handsize=min([initval.shortset-1 artdesign.handsize]);
         
         %% what to do with the text
-        artdesign.text_include_illustrations=0;
+        artdesign.text_include_illustrations=1;
         artdesign.text_art_end_of_book=0;
         
     case 'card'  

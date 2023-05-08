@@ -35,6 +35,10 @@
 		- kaft-getallen intro?
 		- stellingen
 	
+## over Beeld-text balans
+V0.0.6: 
+1700 werken, 98 pagina's --> gem. 170 werken per pagina
+200+ verhalen, 30 pgina's --> gem. 7 verhalen per pagina
 
 
 checklist voor V0.0.nxt:
