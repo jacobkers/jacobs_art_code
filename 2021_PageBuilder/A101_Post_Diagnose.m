@@ -153,15 +153,7 @@ for ch_i=1:L_Chapt
             end
         end
         
-        if L_et>0
-         disp(['   * section: ', ...
-                   char(Chapters(ch_i).Sections(sc_i).story_name), ....
-                   '(', num2str(box_stats.N_box),')']);
-        else
-             disp(['   * section: ', ...
-                   char(Chapters(ch_i).Sections(sc_i).story_name)]);
-        end
-        chapterboxcount=chapterboxcount+L_et;
+        
         
         %% 4) collect and write the artwork
          N_art=0;
@@ -196,6 +188,17 @@ for ch_i=1:L_Chapt
             end
             stats_loc_counter=stats_loc_counter+1;          
         end
+        
+        if L_et>0
+         disp(['   * ', ...
+                   char(Chapters(ch_i).Sections(sc_i).story_name), ....
+                   '(', num2str(box_stats.N_box),'/',num2str(N_art),')']);
+        else
+         disp(['   * ', ...
+                   char(Chapters(ch_i).Sections(sc_i).story_name),...
+                   '(', num2str(0),'/',num2str(N_art),')']);
+        end
+        chapterboxcount=chapterboxcount+L_et;
     end
     disp(' totals: ');
     disp([' - ',num2str(chapterboxcount),' stories']);
@@ -336,10 +339,10 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     disp(['Daarvan zijn er ', num2str(DB_fullstats.N_free) ...
            ' uit vrije wil en ',num2str(DB_fullstats.N_school),' op diverse cursussen en kunstscholen gemaakt. ']);
     disp('Kwaliteit: ') ;
-    disp(['    ontoonbaar(<2): ', num2str(DB_fullstats.N_failures)]) ;
-    disp(['    matig     (<3): ', num2str(DB_fullstats.N_poor)]) ;
-    disp(['    toonbaar  (>=3): ', num2str(DB_fullstats.N_okay)]) ;
-    disp(['    goed      (>=4): ', num2str(DB_fullstats.N_good)]) ;
+    disp(['    ontoonbaar(<4): ', num2str(DB_fullstats.N_failures)]) ;
+    disp(['    matig     (<6): ', num2str(DB_fullstats.N_poor)]) ;
+    disp(['    toonbaar  (>=6): ', num2str(DB_fullstats.N_okay)]) ;
+    disp(['    goed      (>=8): ', num2str(DB_fullstats.N_good)]) ;
  
 
     
@@ -380,11 +383,18 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     places=sort(unique(DB_props.Place));
     schools=find(strcmp(DB_props.Place, 'Les'));
     freeworks=find(~strcmp(DB_props.Place, 'Les'));
-
-    failures=length(find(DB_props.Ranking<2));
-    poor=length(find(DB_props.Ranking>=2 & DB_props.Ranking<3));
-    okay=length(find(DB_props.Ranking>=3 & DB_props.Ranking<4));
-    good=length(find(DB_props.Ranking>=4));
+    
+    Ranking=DB_props.Ranking;
+    failures=length(find(DB_props.Ranking<4));
+    poor=length(find((DB_props.Ranking>=4)&(DB_props.Ranking<6)));
+    okay=length(find((DB_props.Ranking>=6)&(DB_props.Ranking<8)));
+    good=length(find(DB_props.Ranking>=8));
+    
+    binax=[0:0.25:5];
+    rankhist=hist(Ranking, binax);
+    bar(binax, rankhist);
+    
+    
 
     
     DB_fullstats.N_pics=length(DB_props.Technique);

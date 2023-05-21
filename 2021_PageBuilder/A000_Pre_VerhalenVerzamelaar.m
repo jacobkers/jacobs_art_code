@@ -556,7 +556,7 @@ for ii=1:LE
     mainother=char(entries.Type{ii});
     isbook=contains(BookName,'Book');
     if isbook
-            ranklimit=3;  %quality limit, note that use-it overrules that          
+            ranklimit=6;  %quality limit, note that use-it overrules that          
             good_Q_or_sold=(rnki>=ranklimit)| sold;
             matches(ii)=((this_section && good_Q_or_sold) && no_veto==1);
     end

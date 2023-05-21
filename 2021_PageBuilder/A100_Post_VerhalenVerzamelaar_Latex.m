@@ -552,7 +552,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     shelf0perc=round(Le1/Le0*100);    
     %write them
     disp(['Deze catalogus is een selectie, gebaseerd op plaatsen, onderwerpen, ', ...
-        'met een minimum kwaliteit van 3, of verkoop: ',...
+        'met een minimum kwaliteit van 6, of verkoop: ',...
         'een koper is net zo belangrijk voor de loopbaan van een werk als de maker.'])   
     disp(['Afgebeeld zijn ',...
            num2str(N_art_total) ...
@@ -571,9 +571,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     disp('\\');   
     disp('\\'); 
 
-
-   
-       
+  
     function DB_fullstats=analyze_DB(DB_props);
     %get some overview stats
     techniques=sort(unique(DB_props.Technique));
@@ -581,10 +579,10 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     schools=find(strcmp(DB_props.Place, 'Les'));
     freeworks=find(~strcmp(DB_props.Place, 'Les'));
 
-    failures=length(find(DB_props.Ranking<2));
-    poor=length(find(DB_props.Ranking==2));
-    okay=length(find(DB_props.Ranking==3));
-    good=length(find(DB_props.Ranking==4));
+    failures=length(find(DB_props.Ranking<4));
+    poor=length(find((DB_props.Ranking>=4)&(DB_props.Ranking<6)));
+    okay=length(find((DB_props.Ranking>=6)&(DB_props.Ranking<8)));
+    good=length(find(DB_props.Ranking>=8));
 
     
     DB_fullstats.N_pics=length(DB_props.Technique);
