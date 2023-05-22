@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeMay_08_2023_14_29\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeMay_21_2023_21_23'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -390,7 +390,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     okay=length(find((DB_props.Ranking>=6)&(DB_props.Ranking<8)));
     good=length(find(DB_props.Ranking>=8));
     
-    binax=[0:0.25:5];
+    binax=[0:0.33:10];
     rankhist=hist(Ranking, binax);
     bar(binax, rankhist);
     

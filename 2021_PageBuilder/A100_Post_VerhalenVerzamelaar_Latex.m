@@ -16,7 +16,7 @@ function A100_Post_VerhalenVerzamelaar_Latex(last_saved_path,initval)
 
 
 if nargin<2
-switch 2
+switch 1
     case 1
         catname='Book_All';  %first book!
         versionname='Catalogus 0.0.7';
@@ -24,7 +24,7 @@ switch 2
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeApril_03_2023_16_47\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeMay_08_2023_14_29\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!

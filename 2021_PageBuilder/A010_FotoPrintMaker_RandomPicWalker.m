@@ -27,14 +27,8 @@ for vv=1:reps  %repeats to select the nicest one
     load('ImageProps','IM_props');
     chaps=unique(IM_props.chapter_numbers);
     cd(cur_code_pth)
-    Lc=length(chaps);
-    
+    Lc=length(chaps);    
     pg=0;
-    
-    
-    %to do: following should be per chapter:
-    %to do: pick all to do from one chapter
-    
     fullset=worksetSetup(initval);
     
     for chi=1:length(chaps)

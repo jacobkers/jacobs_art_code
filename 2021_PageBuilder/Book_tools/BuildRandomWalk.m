@@ -30,13 +30,19 @@
     dx=2*xstp*rand(randomwalklength,1)-xstp;  %random x steps
     dy=2*ystp*rand(randomwalklength,1)-ystp;  %random y steps
     
+    
     %what to do on edges
+    %note: the rounding sets the ordering in discrete lanes in the Y direction
+    %without ceil, packing is less efficient
+    %introduce fractionate lanefactor (FLF): instead of ceil(Y) use
+    %ceil(Y*FLF)/FLF. FLF=4 allows quarter lanes etc.
+    FLF=1;
     if 1
         XX=(mod(cumsum(dx)+x0,ww));
-        YY=ceil(mod(abs(cumsum(dy)+y0),hh))+offset-0.5;   %'top'
+        YY=ceil(FLF*(mod(abs(cumsum(dy)+y0),hh)))/FLF+offset-0.5;   %'top'
     else
         XX=(mod(cumsum(dx)+x0,ww));
-        YY=ceil(hh)-ceil(mod(abs(cumsum(dy)+y0),hh))+offset-0.5;   %'bottom '
+        YY=ceil(hh)-ceil((FLF*mod(abs(cumsum(dy)+y0),hh)))+offset-0.5;   %'bottom '
     end
     
     if nargin < 3, plot(XX,YY,'o', 'MarkerSize', 2); axis tight; end
