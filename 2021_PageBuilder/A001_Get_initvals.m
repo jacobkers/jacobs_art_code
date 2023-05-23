@@ -79,7 +79,7 @@ switch artdesign.quality
 end 
 
 %% image selection  rules  
-artdesign.ranklimit=8;
+artdesign.ranklimit=0;
 artdesign.Nmulti=1E4;      %multilane, of ~40
 artdesign.Npano=1E4;       %panos, of 302
 artdesign.Nfillers=1E4;    %small ones, of 206

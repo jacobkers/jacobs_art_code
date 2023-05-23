@@ -1,3 +1,16 @@
+Toelichting
+Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
+Format per box (moet precies):
+1.	Regel i: filename met suffix voor herkenning
+2.	Regel i+1: Hoofdstuk/Thema
+3.	Regel i+2: context code
+4.	Regel i+3: titel
+5.	Regel i+4: startcode
+6.	Regel i+….: tekst
+7.	Regel i+….: stopcode
+
+Jacob feb 2022.
+
 Inleiding
 
 Ctx_INTRO Inleiding.txt
@@ -13,7 +26,7 @@ Inleiding
 CIJFERS
 Getallen
 Begin TEXT
-Lijstjes bijhouden is een dierbare gewoonte, mijn opa deed het ook. Ik hou dus een kunstbestand bij dat bijna elke eigenschap per gemaakt werk beschrijft, met maten, techniek, datum, verkoop, type, plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik het nooit meer wil zien, tot vier, waarbij ik het goed vind. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van dit millennium.
+Lijstjes bijhouden is een dierbare gewoonte, mijn opa deed het ook. Ik hou dus een kunstbestand bij dat bijna elke eigenschap per gemaakt werk beschrijft, met maten, techniek, datum, verkoop, type, plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik het nooit meer wil zien, tot tien, waarbij ik het goed vind. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van dit millennium.
 Einde TEXT
 
 Ctx_NERD Boekgeneratie.txt
@@ -601,4 +614,34 @@ Begin TEXT
 Te pruimen werken die nog niet aan een ander verhaal toegevoegd zijn.
 Einde TEXT
  
+Ctx_RIETV Rietveld.txt
+Geen Verhaal
+RIETV
+Rietveld
+Begin TEXT
+Mijn anderhalf jaar Rietveld in de avonden.
+Einde TEXT
 
+Ctx_WACK Wackers.txt
+Geen Verhaal
+WACK
+Wackers
+Begin TEXT
+Mijn anderhalf jaar Rietveld in de avonden.
+Einde TEXT
+
+Ctx_MERV Minerva.txt
+Geen Verhaal
+MERV
+Minerva
+Begin TEXT
+Mijn Kortstondige poging bij Minerva.
+Einde TEXT
+
+Ctx_TERSCH99 Terschelling.txt
+Geen Verhaal
+TERSCH99
+Volkshogeschool
+Begin TEXT
+Mijn allereerste plein air evenement ervaringen.
+Einde TEXT
