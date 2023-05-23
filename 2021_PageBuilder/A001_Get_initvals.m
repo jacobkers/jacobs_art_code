@@ -105,7 +105,7 @@ switch initval.style
         artdesign.place_order='AsIs'; %'AsIs', 'PMF', 'MPF, 'M=multi;P=pano; F=filler 
         %artdesign.handsize=75;    %80  good for ratio 2.4; 60 for 1.6        
         %with fractionate names: 200
-        artdesign.handsize=200;    %80  good for ratio 2.4; 60 for 1.6
+        artdesign.handsize=350;    %80  good for ratio 2.4; 60 for 1.6
         %% parameters per image:       
         artdesign.annotate=1;
         artdesign.add_scalebar=0;

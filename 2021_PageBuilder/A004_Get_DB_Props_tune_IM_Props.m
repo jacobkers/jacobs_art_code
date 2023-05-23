@@ -33,12 +33,10 @@ try_lanes(try_lanes>(initval.artdesign.lanes_per_page-2))=initval.artdesign.lane
 try_lanes=(try_lanes<=3).*try_lanes+...  %regular
     ((try_lanes>3)&(~strcmp(TypeList,'X'))).*(floor(try_lanes/2)+2)+... %multi, non-X
     ((try_lanes>3)&(strcmp(TypeList,'X'))).*try_lanes;  %multi, X
-%4-->3
-%5-->3
-%6-->4
-%7-->4
-%8-->5
+
 %3) adapt size to ranking
+sel=find(try_lanes==1 & DB_props.Ranking>8&(strcmp(TypeList,'A'))==1);
+try_lanes(sel)=2;
 sel=find(DB_props.Ranking<7&(strcmp(TypeList,'A'))==1);
 try_lanes(sel)=0.5;
 sel=find(DB_props.Ranking<5&(strcmp(TypeList,'A'))==1);

@@ -558,7 +558,8 @@ for ii=1:LE
     if isbook
             ranklimit=initval.artdesign.ranklimit;  %quality limit, note that use-it overrules that          
             good_Q_or_sold=(rnki>=ranklimit)| sold;
-            matches(ii)=((this_section && good_Q_or_sold) && no_veto==1);
+            %matches(ii)=((this_section && good_Q_or_sold) && no_veto==1);
+            matches(ii)=((this_section && good_Q_or_sold));
     end
     isexpo=contains(BookName,'Expositie');
     if isexpo
