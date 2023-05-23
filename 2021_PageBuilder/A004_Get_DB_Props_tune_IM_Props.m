@@ -38,8 +38,11 @@ try_lanes=(try_lanes<=3).*try_lanes+...  %regular
 %6-->4
 %7-->4
 %8-->5
-
-
+%3) adapt size to ranking
+sel=find(DB_props.Ranking<7&(strcmp(TypeList,'A'))==1);
+try_lanes(sel)=0.5;
+sel=find(DB_props.Ranking<5&(strcmp(TypeList,'A'))==1);
+try_lanes(sel)=0.25;
 DB_props.Lanes_to_cover=try_lanes; %limit             
 
 %% set up image field size and properties  

@@ -78,7 +78,8 @@ switch artdesign.quality
        case 'photoprint', artdesign.pixperlane=300;
 end 
 
-%% image selection  rules         
+%% image selection  rules  
+artdesign.ranklimit=8;
 artdesign.Nmulti=1E4;      %multilane, of ~40
 artdesign.Npano=1E4;       %panos, of 302
 artdesign.Nfillers=1E4;    %small ones, of 206
@@ -102,8 +103,9 @@ switch initval.style
         artdesign.justification='all_leftshift'; %'all_centershift' % 'sections'
         %% image selection and placement order:
         artdesign.place_order='AsIs'; %'AsIs', 'PMF', 'MPF, 'M=multi;P=pano; F=filler 
-        artdesign.handsize=75;    %80  good for ratio 2.4; 60 for 1.6        
-        
+        %artdesign.handsize=75;    %80  good for ratio 2.4; 60 for 1.6        
+        %with fractionate names: 200
+        artdesign.handsize=200;    %80  good for ratio 2.4; 60 for 1.6
         %% parameters per image:       
         artdesign.annotate=1;
         artdesign.add_scalebar=0;

@@ -37,6 +37,10 @@
     %introduce fractionate lanefactor (FLF): instead of ceil(Y) use
     %ceil(Y*FLF)/FLF. FLF=4 allows quarter lanes etc.
     FLF=1;
+    switch DB_props.Lanes_to_cover(jj)
+        case 0.5, FLF=2;
+        case 0.25, FLF=4; 
+    end
     if 1
         XX=(mod(cumsum(dx)+x0,ww));
         YY=ceil(FLF*(mod(abs(cumsum(dy)+y0),hh)))/FLF+offset-0.5;   %'top'

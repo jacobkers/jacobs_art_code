@@ -72,7 +72,7 @@ if strcmp(initval.collect.collector, 'type_Book')
 
 
         %% 2) find selection of contextcode - related artworks
-        story_artidx=get_artwork(CatName,art_entries,context_code);
+        story_artidx=get_artwork(CatName,art_entries,context_code,initval);
         cnt_art_pic=0;  %count art pictues
         cnt_loc_pic=0;  %count location pictures
         cnt_deco_pic=0;  %count location pictures 
@@ -542,7 +542,7 @@ for ii=1:LN
 end
 end
 
-function story_artidx=get_artwork(BookName,entries,ctx);
+function story_artidx=get_artwork(BookName,entries,ctx,initval);
 %Seelction criteria for finding art!
 LE=length(entries.Context);
 matches=zeros(LE,1);
@@ -556,7 +556,7 @@ for ii=1:LE
     mainother=char(entries.Type{ii});
     isbook=contains(BookName,'Book');
     if isbook
-            ranklimit=6;  %quality limit, note that use-it overrules that          
+            ranklimit=initval.artdesign.ranklimit;  %quality limit, note that use-it overrules that          
             good_Q_or_sold=(rnki>=ranklimit)| sold;
             matches(ii)=((this_section && good_Q_or_sold) && no_veto==1);
     end
