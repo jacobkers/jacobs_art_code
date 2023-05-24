@@ -35,7 +35,7 @@ try_lanes=(try_lanes<=3).*try_lanes+...  %regular
     ((try_lanes>3)&(strcmp(TypeList,'X'))).*try_lanes;  %multi, X
 
 %3) adapt size to ranking
-sel=find(try_lanes==1 & DB_props.Ranking>8&(strcmp(TypeList,'A'))==1);
+sel=find(try_lanes==1 & DB_props.Ranking>8&(strcmp(TypeList,'A'))==1 & DB_props.AspectRatio<5);
 try_lanes(sel)=2;
 sel=find(DB_props.Ranking<7&(strcmp(TypeList,'A'))==1);
 try_lanes(sel)=0.5;

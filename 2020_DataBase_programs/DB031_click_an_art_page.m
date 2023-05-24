@@ -9,6 +9,7 @@ function DB031_click_an_art_page
     %     this_Lanes_to_cover=Lanes_to_cover(this_ix);
     %     xhdist=(this_striplength)/2; 
     %     yhdist=(this_Lanes_to_cover)/2;
+repeat_last_page=1;
 curpth=pwd;
 mainpath=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
 switch 8
@@ -19,7 +20,7 @@ switch 8
     case 5, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_24_2022_20_26\'];
     case 6, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeAugust_05_2022_13_26\'];
     case 7, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_23_2023_21_39\'];
-    case 8, clickpath=[mainpath 'Book_All\Catalogue_Book_All_Print6_V0.0.06\'];
+    case 8, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeMay_23_2023_21_30\'];
 end
  
 cd(clickpath);
@@ -29,6 +30,9 @@ LP=length(pagefiles);
 exist_clicked_data=(exist([clickpath 'clickresults.mat'])==2);
 if exist_clicked_data
    load([clickpath 'clickresults.mat'], 'clicked_names','last_page');
+   if repeat_last_page,
+       last_page=last_page-1
+   end 
 else
     clicked_names=[{}]; 
     last_page=0;
@@ -40,10 +44,12 @@ for pgi=last_page+1:LP
     pageim=imread([clickpath pagename]);
     pagemat=load([clickpath 'cat_mats\' pagename(1:end-4) '.mat']);    
     imshow(pageim);
-    but=1;
+    [rmax,cmax,~]=size(pageim);
+    stay_on_page=1;
     clicked_names(1)={'No Name'};
-    while but==1;
-        [cpix,rpix,but]=ginput(1);
+    up_or_down_list=[0];
+    while stay_on_page==1
+        [cpix,rpix,up_or_down]=ginput(1);
             r0=(rpix/pagemat.artdesign.pixperlane);
             c0=(cpix/pagemat.artdesign.pixperlane);
             ri=pagemat.placelist(:,1);
@@ -51,13 +57,15 @@ for pgi=last_page+1:LP
             radii=((ri-r0).^2+(ci-c0).^2).^0.5;
             [dist,idx]=min(radii);
             imidx=pagemat.placelist(idx,3);
-            if ~(but==3) %if NOT right-click
+            stay_on_page=(cpix<cmax);
+            if stay_on_page 
                 cnt=cnt+1;
                 clicked_names(cnt,:)=(pagemat.IM_props.names(imidx));
+                up_or_down_list(cnt,:)=1*(up_or_down==1)+-1*(up_or_down==3);  %replace by but
                 title(Replace_underscores(char(clicked_names(cnt))));      
             end
             last_page=pgi;
-            save([clickpath 'clickresults.mat'], 'clicked_names', 'last_page');    
+            save([clickpath 'clickresults.mat'], 'clicked_names', 'up_or_down_list','last_page');    
     end
 end
 dum=1;

@@ -22,7 +22,7 @@ switch 8
     case 5, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_24_2022_20_26\'];
     case 6, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeAugust_05_2022_13_26\'];
     case 7, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_23_2023_21_39\'];
-    case 8, clickpath=[mainpath 'Book_All\Catalogue_Book_All_Print6_V0.0.06\'];
+    case 8, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeMay_23_2023_21_30\'];
 end
 %source database
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';
@@ -71,7 +71,7 @@ for Field_colidx=1:LH
     end
     colname=strcat(ColName,'2');
     xlswrite(strcat(InPath,targetfile),artval_col,'Sheet1',colname);  
-     dum=1;
+    dum=1;
 end
 end
 
@@ -93,15 +93,17 @@ LF=length(FileNames);
 click_col=zeros(LF,1);
 exist_clicked_data=(exist([bookpath 'clickresults.mat'])==2);
 if exist_clicked_data
-   load([bookpath 'clickresults.mat'], 'clicked_names','last_page');
+   load([bookpath 'clickresults.mat'], 'clicked_names','up_or_down_list','last_page');
    LC=length(clicked_names);   
    for ii=1:LC
        clickname=clicked_names(ii);
        N_clicked=length(find(strcmp(clickname,clicked_names)));
        idx=find(strcmp(clickname,FileNames));
-       N_clicked=length(find(strcmp(clickname,clicked_names)));
+       sel=find(strcmp(clickname,clicked_names));
+       N_clicked=length(sel);
        if ~isempty(idx)
-            click_col(idx)=N_clicked;
+            clickscore=sum(up_or_down_list(sel));
+            click_col(idx)=clickscore;
        end
    end
 end
