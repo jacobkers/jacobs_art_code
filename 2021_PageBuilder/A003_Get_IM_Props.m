@@ -5,6 +5,8 @@ function A003_Get_IM_Props(initval)
 %output: [idx filcode_a filcode_b #lanes width height Av_red Av_gre Av_blu aspectratios selector ]'
 %Jacob 20-1-2007/21 ----------------------------------
 
+UpdateTime= datetime("2023-05-23 11:37:05")
+
 load([initval.outpath, 'ImageProps.mat']);
 
 alldata=load([initval.outpath, 'ImageProps_all.mat']);
@@ -21,11 +23,20 @@ for imno=1:fils
     %disp(msg); pause(0.2);
     FileName=NameList{imno};         %Get file&dir
     DirName=swap_path(DirList{imno});
+    FileInfo = dir([DirName, '\',FileName]);
+    refresh_it=0;
+    if ~isempty(FileInfo)
+        TimeStamp = FileInfo.date;
+        if TimeStamp>UpdateTime 
+            refresh_it=1; 
+        end
+    end
     DirName1=Check_enhanced_version(DirName,FileName, initval);
     %Now, either re-load existing properties or re-measure them for this
     %catalogue:
     idx=find(strcmp(FileName,all_im_props.names));
-    if isempty(idx) %not yet stored, proceed to loading 
+    
+    if isempty(idx) || refresh_it %not yet stored, proceed to loading 
         msg=strcat('new file ', int2str(imno), ' from ',int2str(fils)); 
         disp(msg); pause(0.2);
         im=double(imread([DirName1, '\',FileName]));
@@ -68,7 +79,7 @@ for imno=1:fils
 
         clear im;
         
-        %add to all for future use (only columns exiting in all-props will
+        %add to all for future use (only columns existing in all-props will
         %be added)
         thisIM_props=structAdapt(IM_props, imno); 
         all_im_props=structConcat(all_im_props,thisIM_props);
