@@ -20,7 +20,7 @@ switch 8
     case 5, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_24_2022_20_26\'];
     case 6, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeAugust_05_2022_13_26\'];
     case 7, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_23_2023_21_39\'];
-    case 8, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeMay_23_2023_21_30\'];
+    case 8, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeMay_25_2023_07_50\'];
 end
  
 cd(clickpath);
@@ -37,17 +37,19 @@ else
     clicked_names=[{}]; 
     last_page=0;
 end
-figure('Units','normalized','Position',[0 0.1 1 1]);
+figure('Units','normalized','Position',[0 0 1 1]);
 cnt=0;
+up_or_down_list=[0];
 for pgi=last_page+1:LP
     pagename=pagefiles(pgi).name;
     pageim=imread([clickpath pagename]);
-    pagemat=load([clickpath 'cat_mats\' pagename(1:end-4) '.mat']);    
+    pagemat=load([clickpath 'cat_mats\' pagename(1:end-4) '.mat']);
+    figure(1);
     imshow(pageim);
+    set(gcf, 'units', 'normalized', 'position', [0 0 1 1]);
     [rmax,cmax,~]=size(pageim);
     stay_on_page=1;
     clicked_names(1)={'No Name'};
-    up_or_down_list=[0];
     while stay_on_page==1
         [cpix,rpix,up_or_down]=ginput(1);
             r0=(rpix/pagemat.artdesign.pixperlane);
