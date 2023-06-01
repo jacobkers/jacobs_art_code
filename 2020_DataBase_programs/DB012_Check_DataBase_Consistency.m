@@ -4,12 +4,11 @@ function DB012_Check_DataBase_Consistency
 %2) the accompanying excel table Jacob KerssemakersArtDatabase.xlsx'
 %Then, it checks for missing entries in each of these  
 %Jacob Kers 2021
-
 %------------------------------------------------------------------------
 clc;
 close all;
-InPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
-InPath='D:\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
+InPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\';
+%InPath='D:\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
 ImageSourcePath=[InPath 'DataBase_Works\'];
 
 %1) list of files

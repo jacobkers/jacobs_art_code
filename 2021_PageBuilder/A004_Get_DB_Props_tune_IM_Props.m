@@ -35,13 +35,25 @@ try_lanes=(try_lanes<=3).*try_lanes+...  %regular
     ((try_lanes>3)&(strcmp(TypeList,'X'))).*try_lanes;  %multi, X
 
 %3) adapt size to ranking
+%good ones, not too long
 sel=find(try_lanes==1 & DB_props.Ranking>8&(strcmp(TypeList,'A'))==1 & DB_props.AspectRatio<5);
 try_lanes(sel)=2;
-sel=find(DB_props.Ranking<7&(strcmp(TypeList,'A'))==1);
-try_lanes(sel)=0.5;
-sel=find(DB_props.Ranking<5&(strcmp(TypeList,'A'))==1);
-try_lanes(sel)=0.25;
+%keep range 6-8 as is (=former 3)
+
+%mediocre
+sel=find(DB_props.Ranking >= 4 & DB_props.Ranking<6&(strcmp(TypeList,'A'))==1);
+try_lanes(sel)=0.5*try_lanes(sel);
+%poor
+sel=find(DB_props.Ranking<4&(strcmp(TypeList,'A'))==1);
+try_lanes(sel)=0.25*try_lanes(sel);
+%cleaning multi_lanes 
+sel=find(try_lanes>1);
+try_lanes(sel)=round(try_lanes(sel));
+
 DB_props.Lanes_to_cover=try_lanes; %limit             
+
+
+
 
 %% set up image field size and properties  
 IM_field=Get_Image_Field_Props(IM_props,DB_props,initval,OtherLists);

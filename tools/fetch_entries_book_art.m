@@ -31,11 +31,9 @@ Headers=catstrings(1,:);
 switch initval.collect.specify_context_per_work
     case 'columns_All'
         context_colname='context_code_all';
-        context_use_it_colname='context_use_all';
 end
 colno.context=find(strcmp(Headers,context_colname)); %identify type column
-colno.context_use=find(strcmp(Headers,context_use_it_colname)); %identify type column
- 
+
  
 %Define some columns for selection
  entries.FileIndex=catnumbers(1:end,colno.index);
@@ -59,7 +57,6 @@ colno.context_use=find(strcmp(Headers,context_use_it_colname)); %identify type c
  entries.Length=catnumbers(1:end,colno.length);
  entries.Height=catnumbers(1:end,colno.height);
  entries.Context=catstrings(2:end,colno.context);
- entries.Context_UseIt=catnumbers(1:end,colno.context_use);
  entries.Easel=catstrings(2:end,colno.easel);
  entries.Expo=catnumbers(1:end,colno.expo);
  

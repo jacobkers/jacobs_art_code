@@ -7,7 +7,7 @@ function BatchPadderAndSaver
 
 ActionName='Padded';
 %inp=uigetdir('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\'); inp=[inp '\']; 
-inp='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_New2Upload\to_pad\';
+inp=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\DataBase_New2Upload\to_pad\');
 
 otp=strcat(inp,ActionName,'\');
 codepth=pwd;

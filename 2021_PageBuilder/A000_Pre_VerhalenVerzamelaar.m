@@ -550,7 +550,6 @@ for ii=1:LE
     ctxi=char(entries.Context{ii});
     rnki=entries.Ranking(ii);    
     this_section=contains(ctxi,ctx);
-    no_veto=entries.Context_UseIt(ii);
     use_expo=entries.Expo(ii);
     sold=strcmp(entries.Sold(ii),'y');
     mainother=char(entries.Type{ii});
