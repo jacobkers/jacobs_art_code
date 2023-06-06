@@ -1,13 +1,24 @@
 function BatchPadderAndSaver
 % 'Use this section for a Quicksheet'
 %------------------------------------------------------------------
-    %This functionperforms an user-chosen action on a directory of files
-    %and saves the result in a nested directory
+%This function performs an user-chosen action on a directory of files
+%and saves the result in a nested directory
 % 'End of Quicksheet section'
 
-ActionName='Padded';
-%inp=uigetdir('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\'); inp=[inp '\']; 
-inp=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\DataBase_New2Upload\to_pad\');
+%% setting up....
+cur_code_pth=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools']);
+cd(cur_code_pth); addpath(genpath(pwd));
+
+%%choose main standard batch
+whatprocess='PaddingQuickNotes'
+
+
+switch whatprocess
+    case 'PaddingQuickNotes'
+        ActionName='Padded';
+        inp=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\DataBase_New2Upload\to_pad\');
+end
+
 
 otp=strcat(inp,ActionName,'\');
 codepth=pwd;

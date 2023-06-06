@@ -22,8 +22,6 @@ ForceEqualSize=0;
 ForceW=2500; 
 ForceH=ceil(ForceW/EndRatio);
 
-
-
 if 0  %just to gain debug time
     ww=500;
     hh=500;
@@ -43,46 +41,47 @@ padwidth=ceil(PadRelWidth*hh);
 for ii=1:dd  %for all colors; build pad edges 
     %(naming based on plot visibility) 
     Chanim=flipud(im(:,:,ii));
-    PadChanim=Flatten_It(Chanim);
     [rr,cc]=size(Chanim);
-    
-
+    [padded_chan_im, backim]=Flatten_It(Chanim);
+    padded_chan_im=Enhance_it(padded_chan_im,rr/2,cc/2,rr,cc,'WhiteEdges');
+    padded_chan_im=Enhance_it(padded_chan_im,rr/2,cc/2,rr,cc,'MaxContrast');
+    padded_chan_im=Enhance_it(padded_chan_im,rr/2,cc/2,rr,cc,'BrightEdges');
+    padded_chan_im(padded_chan_im>255)=255;
+ 
     odr=8;
-    LeftPrf=GetProfile(PadChanim(:,1:edg),2,odr);           %pad left
+    LeftPrf=GetProfile(padded_chan_im(:,1:edg),2,odr);           %pad left
     LeftPad=repmat(LeftPrf,1,padwidth);
-    PadChanim=[LeftPad PadChanim];
+    padded_chan_im=[LeftPad padded_chan_im];
     
-
-    BotPrf=GetProfile(PadChanim(1:edg,:),1,odr);            %pad bottom
+    BotPrf=GetProfile(padded_chan_im(1:edg,:),1,odr);            %pad bottom
     BotPad=repmat(BotPrf',padwidth,1);
-    PadChanim=[BotPad ; PadChanim];
-    
-    
-    RightPrf=GetProfile(PadChanim(:,end-edg:end),2,odr);   %pad right
+    padded_chan_im=[BotPad ; padded_chan_im];
+       
+    RightPrf=GetProfile(padded_chan_im(:,end-edg:end),2,odr);   %pad right
     RightPad=repmat(RightPrf,1,padwidth);
-    PadChanim=[PadChanim RightPad];
+    padded_chan_im=[padded_chan_im RightPad];
     
-    TopPrf=GetProfile(PadChanim(end-edg:end,:),1,odr);   %pad top
+    TopPrf=GetProfile(padded_chan_im(end-edg:end,:),1,odr);   %pad top
     TopPad=repmat(TopPrf',padwidth,1);
-    PadChanim=[PadChanim; TopPad];
+    padded_chan_im=[padded_chan_im; TopPad];
     
 if EndRatio ~=1;  %crop to meet (nearby) aspect ratio
-    [rr,cc]=size(PadChanim);
+    [rr,cc]=size(padded_chan_im);
     rr_target=round(cc/EndRatio);
     halfdif=ceil(rr_target-rr);
     if halfdif>1  %pad with outer rows
-        PadChanim=[repmat(PadChanim(1,:),halfdif,1);...
-               PadChanim;...
-               repmat(PadChanim(end,:),halfdif,1)];
+        padded_chan_im=[repmat(padded_chan_im(1,:),halfdif,1);...
+               padded_chan_im;...
+               repmat(padded_chan_im(end,:),halfdif,1)];
     end
     if halfdif<-1  %crop outer rows
-        PadChanim=PadChanim(abs(halfdif)+1:end-abs(halfdif),:);        
+        padded_chan_im=padded_chan_im(abs(halfdif)+1:end-abs(halfdif),:);        
     end  
 end    
 if ii==1 
-        padim=repmat(PadChanim,1,1,dd);; 
+        padim=repmat(padded_chan_im,1,1,dd);; 
     else
-        padim(:,:,ii)=PadChanim;
+        padim(:,:,ii)=padded_chan_im;
     end
 end   
 

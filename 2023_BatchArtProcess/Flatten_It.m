@@ -1,4 +1,4 @@
-function flatim0=Flatten_It(im00)
+function [flatim0, backim0]=Flatten_It(im00)
  %flatten 1D image (array) by its four corners
  
  save_it=0;
@@ -28,35 +28,27 @@ function flatim0=Flatten_It(im00)
  for di=1:dd
      im=im00(:,:,di);
      flatim=0*im;
- squ=4;
- 
- %%make a four-corner based plane
- [XX,YY]=meshgrid(1:cc,1:rr);
- LT=mean(mean(im(end-squ:end,1:squ)));
- RT=mean(mean(im(end-squ:end,end-squ:end)));
- LB=mean(mean(im(1:squ,1:squ)));
- RB=mean(mean(im(1:squ,end-squ:end)));
- SquXX=repmat([1 cc],2,1);
- SquYY=repmat([1 rr]',1,2);
- SquZZ=[[LB RB];[LT RT]];
- 
- backim=interp2(SquXX,SquYY,SquZZ,XX,YY);
- flatim=im-backim+median(SquZZ(:));
- flatim0(:,:,di)=flatim;
- backim0(:,:,di)=backim;
+     squ=4;
 
+     %%make a four-corner based plane
+     [XX,YY]=meshgrid(1:cc,1:rr);
+     LT=mean(mean(im(end-squ:end,1:squ)));
+     RT=mean(mean(im(end-squ:end,end-squ:end)));
+     LB=mean(mean(im(1:squ,1:squ)));
+     RB=mean(mean(im(1:squ,end-squ:end)));
+     SquXX=repmat([1 cc],2,1);
+     SquYY=repmat([1 rr]',1,2);
+     SquZZ=[[LB RB];[LT RT]];
+
+     backim=interp2(SquXX,SquYY,SquZZ,XX,YY);
+     flatim=im-backim+median(SquZZ(:));
+     flatim0(:,:,di)=flatim;
+     backim0(:,:,di)=backim;
  end
  
- 
- %flatim0=Enhance_it(flatim0,rr/2,cc/2,rr,cc,'MaxContrast');
- flatim0=Enhance_it(flatim0,rr/2,cc/2,rr,cc,'WhiteEdges');
- flatim0=Enhance_it(flatim0,rr/2,cc/2,rr,cc,'MaxContrast');
- flatim0=Enhance_it(flatim0,rr/2,cc/2,rr,cc,'BrightEdges');
- flatim0(flatim0>255)=255;
- 
-  im0= uint8(round(im00 - 1)); 
-  flatim0 = uint8(round( flatim0 - 1)); 
-  backim0 = uint8(round( backim0 - 1)); 
+ im0= uint8(round(im00 - 1)); 
+ flatim0 = uint8(round( flatim0 - 1)); 
+ backim0 = uint8(round( backim0 - 1)); 
   if nargin<1
       subplot(2,2,1); imshow(im0); shading flat; colormap hot; axis equal
       subplot(2,2,2); imshow(backim0); shading flat; colormap hot; axis equal
