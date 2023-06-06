@@ -4,23 +4,8 @@ function enhanceim=Enhance_it(outim,yc,xc,hh,ww,enhanceoption);
     %This function enhances an image with a few simple options
 % 'End of Quicksheet section'
 
-if nargin <6
-    close all;
-    pth='D:\jkerssemakers\My Documents\JK Art Recent\2016_99 Art_Beelden\';
-    nme='2017_04_28 09 Scilly Ladies Vet Race Approaching.jpg';
-    ww=1000;
-    hh=500;
-    loadim=imread(strcat(pth,nme))+1;
-    %outim=double(Scale_it(loadim,100,100));
-    outim=double(loadim);
-    xc=500  ;
-    yc=250;
-    enhanceoption='MaxContrast';
-end
-
 hh=round(hh);
 ww=round(ww);
-
 
 %build weight factor
 mw=round(ww/2); mh=round(hh/2);
@@ -28,11 +13,8 @@ mw=round(ww/2); mh=round(hh/2);
 flatwgt=ones(hh,ww);
 RaRa=(XX.^2+YY.^2).^0.5;
 wgt=exp(-(RaRa/(0.5*mw)).^2);
-
 localwgt=wgt(round(yc),round(xc));
-
 ColorRanges=Get_ranges(outim);
-
 colormin=min(ColorRanges(:,1)); %min of red/green/blue
 colormax=max(ColorRanges(:,3)); %max of red/green/blue
 
@@ -42,14 +24,13 @@ enhanceim=0*outim;
 switch enhanceoption
     case 'AsIs'
         enhanceim=outim;
-    case 'BrightEdges'; 
+    case 'BrightEdges'; %lift each channel until edge is bright
         for jj=1:dd , 
             enhanceim(:,:,jj)=255*(1-localwgt)+255*localwgt*(outim(:,:,jj)-colormin)/(colormax-colormin); 
         end  
-    case 'WhiteEdges';
-        for jj=1:dd  
-            %1 lift image until edge is bright
-            whitelimit=0.995;
+    case 'WhiteEdges'; %lift each channel until edge is white
+        for jj=1:dd              
+            whitelimit=1.0;
             plane=255*(outim(:,:,jj)-colormin)/(colormax-colormin);  
             edge_value=Get_edge_color(plane,whitelimit);
             enhanceim(:,:,jj)=plane-edge_value+255;
