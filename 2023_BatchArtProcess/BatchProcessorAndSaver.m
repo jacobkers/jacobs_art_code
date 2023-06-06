@@ -13,6 +13,7 @@ inp=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\DataBase
 
 %whatprocess='empty_test';
 %whatprocess='padded';
+whatprocess='cut_edges';
 whatprocess='gray_values';
 
 
@@ -35,6 +36,9 @@ for ii=1:length(names)
             outim=Pad_Edges(in_im);
         case 'gray_values'
             outim=Make_Gray(in_im);
+        case 'cut_edges'
+            edg=100;
+            outim=Cut_Edges(in_im,edg);
     end
     otn=strcat(otp,FileName);
     imwrite(outim,otn, 'jpg');    

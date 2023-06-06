@@ -14,7 +14,8 @@ flatwgt=ones(hh,ww);
 RaRa=(XX.^2+YY.^2).^0.5;
 wgt=exp(-(RaRa/(0.5*mw)).^2);
 localwgt=wgt(round(yc),round(xc));
-ColorRanges=Get_ranges(outim);
+outim_smz=matrix_blur_jk(outim,5);
+ColorRanges=Get_ranges(outim_smz);
 colormin=min(ColorRanges(:,1)); %min of red/green/blue
 colormax=max(ColorRanges(:,3)); %max of red/green/blue
 
@@ -37,9 +38,9 @@ switch enhanceoption
         end  
     case 'MaxContrast'; 
         for jj=1:dd 
-            pushdarklow=1.0;;
+            pushdarklow=1.0;  %>1 is pushing more
             colormin_adapt=round(pushdarklow*colormin);
-            enhanceim(:,:,jj)=0+255*(outim(:,:,jj)-colormin_adapt)/(colormax-pushdarklow*colormin_adapt); 
+            enhanceim(:,:,jj)=0+255*(outim(:,:,jj)-colormin_adapt)/(colormax-colormin_adapt); 
         end    
     case 'DarkEdges'; 
         for jj=1:dd , 
@@ -60,8 +61,9 @@ if 0 %strcmp(enhanceoption, 'WhiteEdges') %nargin < 5
 end;
 
 function ColorRanges=Get_ranges(outim);
-ColorRanges=zeros(3,4);
 [rr,cc,dd]=size(outim);
+ColorRanges=zeros(dd,4);
+
 for jj=1:dd
     CC=outim(:,:,jj);
     ColorRanges(jj,:)=[min(CC(:)) median(CC(:)) max(CC(:)) 4*std(CC(:))];

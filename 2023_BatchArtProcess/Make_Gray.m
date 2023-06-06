@@ -12,13 +12,14 @@ outim=double(0*im(:,:,1));
 for ii=1:dd  %for all colors; 
     chan_im=(flipud(im(:,:,ii)));
     [rr,cc]=size(chan_im);
-    flattening_order=1;
+    flattening_order=10;
     [chan_im, ~]=Flatten_It(chan_im, flattening_order); 
     outim=outim+double(chan_im)/dd;
 end
 %% finally, do some enhancing
 
 outim=double(outim);
+outim=Enhance_it(outim,rr/2,cc/2,rr,cc,'WhiteEdges');
 outim=Enhance_it(outim,rr/2,cc/2,rr,cc,'MaxContrast');
 outim(outim>255)=255;
 

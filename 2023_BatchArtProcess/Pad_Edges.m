@@ -26,19 +26,19 @@ for ii=1:dd  %for all colors; build pad edges
     [padded_chan_im, backim]=Flatten_It(chan_im, flattening_order);     
  
     odr=8;
-    LeftPrf=GetProfile(padded_chan_im(:,1:edg),2,odr);           %pad left
+    LeftPrf=get_edge_profile(padded_chan_im(:,1:edg),2,odr);           %pad left
     LeftPad=repmat(LeftPrf,1,padwidth);
     padded_chan_im=[LeftPad padded_chan_im];
     
-    BotPrf=GetProfile(padded_chan_im(1:edg,:),1,odr);            %pad bottom
+    BotPrf=get_edge_profile(padded_chan_im(1:edg,:),1,odr);            %pad bottom
     BotPad=repmat(BotPrf',padwidth,1);
     padded_chan_im=[BotPad ; padded_chan_im];
        
-    RightPrf=GetProfile(padded_chan_im(:,end-edg:end),2,odr);   %pad right
+    RightPrf=get_edge_profile(padded_chan_im(:,end-edg:end),2,odr);   %pad right
     RightPad=repmat(RightPrf,1,padwidth);
     padded_chan_im=[padded_chan_im RightPad];
     
-    TopPrf=GetProfile(padded_chan_im(end-edg:end,:),1,odr);   %pad top
+    TopPrf=get_edge_profile(padded_chan_im(end-edg:end,:),1,odr);   %pad top
     TopPad=repmat(TopPrf',padwidth,1);
     padded_chan_im=[padded_chan_im; TopPad];
     
@@ -84,11 +84,7 @@ if 0 %nargin < 1
     [~]=ginput(1);
 end;
 
-function OutPrf=GetProfile(InArea,dims,odr);
-Prfsmz=smooth(mean(InArea,dims),15);  %pad left
-axz=(1:length(Prfsmz))';
-OutPrf=polyval(polyfit(axz,Prfsmz,odr),axz);
-dum=1;
+
 
  
 
