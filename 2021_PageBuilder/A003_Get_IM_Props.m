@@ -5,7 +5,7 @@ function A003_Get_IM_Props(initval)
 %output: [idx filcode_a filcode_b #lanes width height Av_red Av_gre Av_blu aspectratios selector ]'
 %Jacob 20-1-2007/21 ----------------------------------
 
-UpdateTime= datetime("2023-05-23 11:37:05")
+UpdateTime= datenum(("2023-05-23 11:37:05"));
 
 load([initval.outpath, 'ImageProps.mat']);
 
@@ -19,14 +19,14 @@ DirList=DirList(1:fils);
 TypeList=TypeList(1:fils);
   
 %% get non-DB 'IM' properties
-for imno=1:fils   
+for imno=1:fils  
     %disp(msg); pause(0.2);
     FileName=NameList{imno};         %Get file&dir
     DirName=swap_path(DirList{imno});
     FileInfo = dir([DirName, '\',FileName]);
     refresh_it=0;
     if ~isempty(FileInfo)
-        TimeStamp = FileInfo.date;
+        TimeStamp = FileInfo.datenum;
         if TimeStamp>UpdateTime 
             refresh_it=1; 
         end
