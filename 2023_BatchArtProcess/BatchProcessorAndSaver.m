@@ -9,48 +9,36 @@ function BatchProcessorAndSaver
 cur_code_pth=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools']);
 cd(cur_code_pth); addpath(genpath(pwd));
 inp=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\DataBase_New2Upload\to_change\');
-
-whatprocess='padding_quicknotes';
-%whatprocess='empty_test';
-
 %%choose main standard batch
-switch whatprocess
-    case 'empty_test'
-        ActionLabel='no_change';
-    case 'padding_quicknotes'
-        ActionLabel='padded';
- end
+
+%whatprocess='empty_test';
+%whatprocess='padded';
+whatprocess='gray_values';
 
 
-otp=strcat(inp,ActionLabel,'\');
+
+otp=strcat(inp,whatprocess,'\');
 codepth=pwd;
 cd(inp);
-names=dir('*.jpg')
-if isdir(ActionLabel), rmdir(ActionLabel,'s'); end
-mkdir(ActionLabel);
+names=dir('*.jpg');
+if isdir(whatprocess), rmdir(whatprocess,'s'); end
+mkdir(whatprocess);
 cd(codepth);
 
-
 for ii=1:length(names)
-%main --------------------------
     FileName=names(ii).name;
     in_im=imread(strcat(inp,FileName));
-    switch ActionLabel
+    switch whatprocess
         case 'no_change'
             outim=in_im;
         case 'padded'
             outim=Pad_Edges(in_im);
+        case 'gray_values'
+            outim=Make_Gray(in_im);
     end
-    otn=strcat(otp,FileName(1:end-4),'_',ActionLabel,'.jpg');
     otn=strcat(otp,FileName);
     imwrite(outim,otn, 'jpg');    
     ii,  length(names);
 end
 
-% 
-% for i=1:rgb
-% 	outbuf=double(im(top:bottom,left:right,i))+1;  %R/G or B image
-% 	outim(:,:,i)=outbuf;
-% end
-% outim = uint8(round(outim - 1));
 

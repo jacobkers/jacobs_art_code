@@ -37,7 +37,7 @@ switch enhanceoption
         end  
     case 'MaxContrast'; 
         for jj=1:dd 
-            pushdarklow=1.1;;
+            pushdarklow=1.0;;
             colormin_adapt=round(pushdarklow*colormin);
             enhanceim(:,:,jj)=0+255*(outim(:,:,jj)-colormin_adapt)/(colormax-pushdarklow*colormin_adapt); 
         end    

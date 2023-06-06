@@ -26,9 +26,7 @@ function [flatim0, backim0]=Flatten_It(im00, flattening_order)
  for di=1:dd
      chan_im=im00(:,:,di);     
      flatim=0*chan_im;
-
-     back_im=get_backim(chan_im,flattening_order);
-     
+     back_im=get_edge_correction(chan_im,flattening_order);     
      flatim=chan_im-back_im;
      %limits
      flatim(flatim>255)=255;
@@ -40,7 +38,7 @@ function [flatim0, backim0]=Flatten_It(im00, flattening_order)
  im0= uint8(round(im00)); 
  flatim0 = uint8(round( flatim0 - 1)); 
  backim0 = uint8(round( backim0 - 1)); 
-  if 1
+  if 0
       subplot(2,2,1); imshow(im0); shading flat; 
       subplot(2,2,2); imshow(backim0); shading flat; 
       subplot(2,2,3); imshow(flatim0); shading flat;
