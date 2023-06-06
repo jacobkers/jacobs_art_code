@@ -37,7 +37,7 @@ for ii=1:length(names)
         case 'gray_values'
             outim=Make_Gray(in_im);
         case 'cut_edges'
-            edg=100;
+            edg=130;
             outim=Cut_Edges(in_im,edg);
     end
     otn=strcat(otp,FileName);

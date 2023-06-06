@@ -7,7 +7,7 @@ function DB012_Check_DataBase_Consistency
 %------------------------------------------------------------------------
 clc;
 close all;
-InPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\';
+InPath=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\');
 %InPath='D:\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\';
 ImageSourcePath=[InPath 'DataBase_Works\'];
 

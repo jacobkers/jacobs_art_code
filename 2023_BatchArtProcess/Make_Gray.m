@@ -12,7 +12,7 @@ outim=double(0*im(:,:,1));
 for ii=1:dd  %for all colors; 
     chan_im=(flipud(im(:,:,ii)));
     [rr,cc]=size(chan_im);
-    flattening_order=10;
+    flattening_order=3;
     [chan_im, ~]=Flatten_It(chan_im, flattening_order); 
     outim=outim+double(chan_im)/dd;
 end
