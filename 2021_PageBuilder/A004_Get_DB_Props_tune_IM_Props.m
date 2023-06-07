@@ -72,7 +72,10 @@ function DB_props=Collect_DB_props(names,types,all_entries,all_entries_X);
         type=types{ii};       
         switch type
             case 'A' %art image; fetch all fields
-                idx=find(strcmp(all_entries.FileNames,nme));               
+                idx=find(strcmp(all_entries.FileNames,nme));  
+                if length(idx)>1
+                    dum=1;
+                end
                 for fi=1:LE
                     DB_props.(entryfields{fi})(ii,1)=all_entries.(entryfields{fi})(idx);
                 end

@@ -5,7 +5,7 @@ function A003_Get_IM_Props(initval)
 %output: [idx filcode_a filcode_b #lanes width height Av_red Av_gre Av_blu aspectratios selector ]'
 %Jacob 20-1-2007/21 ----------------------------------
 
-UpdateTime= datenum(("2023-05-23 11:37:05"));
+UpdateTime= datenum(("2023-06-23 11:37:05"));
 
 load([initval.outpath, 'ImageProps.mat']);
 
