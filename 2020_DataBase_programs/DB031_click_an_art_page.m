@@ -10,7 +10,7 @@ function DB031_click_an_art_page
     %     xhdist=(this_striplength)/2; 
     %     yhdist=(this_Lanes_to_cover)/2;
 quarterzoom=4;  %1: whole image; 4: use overlapping quarters per page
-repeat_last_page=1;
+repeat_last_page=0; %if 0, goes to next page after last page
 curpth=pwd;
 mainpath=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
 switch 8
@@ -79,7 +79,7 @@ end
 
 function [q_pageim,QXX,QYY]=build_quarter_im(pageim,quarterzoom, qt)
 if quarterzoom>1
-    overlap=0.2;
+    overlap=0.1;
     [rr,cc,~]=size(pageim);
     [XX,YY]=meshgrid(1:cc,1:rr);
     switch qt
