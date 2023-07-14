@@ -17,10 +17,19 @@ R=((X-c/2).^2+(Y-r/2).^2).^0.5;
 blur_kernel=(2^32-1)*exp(-(R.^2/w^2))./sum(sum(exp(-(R.^2/w^2)))); % make a gaussian blob kernel
 blur_kernel=blur_kernel/sum(blur_kernel(:));
 scale=100;
-m1=round(matrixdata*scale);
-im = uint32(round(m1' - 1));
+[rr,cc,dd]=size(matrixdata);
+if dd==1
+    m1=(round(matrixdata*scale))';
+else
+    m1=permute(round(matrixdata*scale),[2,1,3]);
+end
+im = uint32(round(m1 - 1));
 blur_im=imfilter(im, blur_kernel,'replicate');
-blur_matrix=(double(blur_im)+1)';
+if dd==1
+    blur_matrix=(double(blur_im)+1)';
+else
+     blur_matrix=permute((double(blur_im)+1),[2,1,3]);
+end
 
 sumblurI=nansum(blur_matrix(:));
 blur_matrix=blur_matrix/sumblurI*sumI;

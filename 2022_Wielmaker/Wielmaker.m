@@ -17,9 +17,9 @@ close all;
 format short g
 %wiel:
 wiel.rim=10; %mm
-wiel.N_stok=10;  %8
+wiel.N_stok=8;  %8
 wiel.L_stok=562.5;  %mm, voor symmetrisch 4x
-wiel.L_stok=430;  %mm, voor symmetrisch 4x, kleine doos
+%wiel.L_stok=430;  %mm, voor symmetrisch 4x, kleine doos
 wiel.omtrek=wiel.N_stok*wiel.L_stok;
 wiel.R0=wiel.omtrek/2/pi;
 wiel.diameter=2*wiel.R0;
@@ -49,8 +49,8 @@ koord2mm.centrummarge=150;  %diameter van 'velg'
 spanners.backmount_L0=400;  %als geen spin
 spanners.material='dubbelbungee4mm' ; %'spin';
 
-spanners.modus='bungee4mm-direct-loop';
-%spanners.modus='bungee4mm-stopknoop';
+%spanners.modus='bungee4mm-direct-loop';
+spanners.modus='bungee4mm-stopknoop';
 
 spanners.spinhaak=50;
 spanners.spin_L0=680-2*spanners.spinhaak;  %vaste lengte onbelast voor een standaard spin

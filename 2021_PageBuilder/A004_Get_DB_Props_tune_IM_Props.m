@@ -35,16 +35,18 @@ try_lanes=(try_lanes<=3).*try_lanes+...  %regular
     ((try_lanes>3)&(strcmp(TypeList,'X'))).*try_lanes;  %multi, X
 
 %% 3) adapt size to ranking
+%Standard with is range 6.0 to 7.999
 %good ones, not too long: 2 lanes
-sel=find(try_lanes==1 & DB_props.Ranking>8&(strcmp(TypeList,'A'))==1 & DB_props.AspectRatio<5);
+sel=find(try_lanes==1 & DB_props.Ranking>=8.0&(strcmp(TypeList,'A'))==1 & DB_props.AspectRatio<5);
 try_lanes(sel)=2;
-%keep range 6-8 as is (=former 3)
+%keep range 6.0-7.9999 as is (=former 3)
+%DB_props.Ranking >= 6.0 & DB_props.Ranking<7.99
 
 %mediocre: half-lane
-sel=find(DB_props.Ranking >= 4 & DB_props.Ranking<6&(strcmp(TypeList,'A'))==1);
+sel=find(DB_props.Ranking >= 4.0 & DB_props.Ranking<6 &(strcmp(TypeList,'A'))==1);
 try_lanes(sel)=0.5*try_lanes(sel);
 %poor: quarter-lane
-sel=find(DB_props.Ranking<4&(strcmp(TypeList,'A'))==1);
+sel=find(DB_props.Ranking<4.0&(strcmp(TypeList,'A'))==1);
 try_lanes(sel)=0.25*try_lanes(sel);
 
 %% finalizing

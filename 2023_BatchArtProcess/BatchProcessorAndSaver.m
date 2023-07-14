@@ -12,9 +12,9 @@ inp=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\DataBase
 %%choose main standard batch
 
 %whatprocess='empty_test';
-%whatprocess='padded';
-whatprocess='cut_edges';
-whatprocess='gray_values';
+whatprocess='padded';
+%whatprocess='cut_edges';
+%whatprocess='gray_values';
 
 
 
