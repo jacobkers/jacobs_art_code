@@ -1,3 +1,16 @@
+Toelichting
+Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
+Format per box (moet precies):
+1.	Regel i: filename met suffix voor herkenning
+2.	Regel i+1: Hoofdstuk/Thema
+3.	Regel i+2: context code
+4.	Regel i+3: titel
+5.	Regel i+4: startcode
+6.	Regel i+….: tekst
+7.	Regel i+….: stopcode
+
+Jacob feb 2022.
+
 Inleiding
 
 Ctx_INTRO Inleiding.txt
@@ -255,10 +268,10 @@ Einde TEXT
  
 Ver weg
 
-Ctx_CARIB Aruba en Curaçao.txt
+Ctx_CARIB Aruba en Curacao.txt
 Ver weg
 CARIB
-Aruba en Curaçao
+Aruba en Curacao
 Begin TEXT
 Begin  2023 bezochten we Aruba voor vakantie en aansluitend Curaçao, bij elkaar een maand. Op Curaçao deed ik mee aan een mooi schilderfestival. Dat was naast prachtig ook, na  een paar jaar van relatieve schilderinactiviteit, een mooie aanleiding was om weer eens  goed op scherpte te komen. De winterserie van de Kaag (zie elders) was daar weer een goed project voor om in te slingeren, en zo rijgt men de intrinsieke motivaties weer aaneen. Aruba was naast vakantie een terugkeer, ik heb er van mijn 10e tot mijn 18e gewoond. Dat was voor mijn schilderend leven, dus het plan was om toch eens ook op het eiland van mijn jeugd geschilderd te hebben.
 Einde TEXT

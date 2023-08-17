@@ -200,8 +200,8 @@ if strcmp(initval.collect.collector, 'type_Book')
         L_sections=length(Chapters(ch_i).Sections);
         for sc_i=1:L_sections
             %(handy to display when setting up new story:
-                disp(Chapters(ch_i).Sections(sc_i)) 
-                disp(Chapters(ch_i).Sections(sc_i).story_path)
+                %disp(Chapters(ch_i).Sections(sc_i)) 
+                %disp(Chapters(ch_i).Sections(sc_i).story_path)
             storyfilesource=Chapters(ch_i).Sections(sc_i).story_path;
             disp(' ');        
             disp(char(Chapters(ch_i).Sections(sc_i).story_name));  disp(' ');              
