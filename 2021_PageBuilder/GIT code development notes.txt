@@ -36,7 +36,9 @@
 		- stellingen
 
 ## V0.0.7
--contextual prominence: een zwevend getal. Als bv. 'AMS' 100 goede werken heeft, is er een: toptien, topthird, upperhalf en lower half
+-contextual 'prominence': een zwevend getal om los van 'ranking' werk groter of kleiner te maken. 
+Als bv. 'AMS' 100 goede werken heeft, is er een: toptien, topthird, upperhalf en lower half. 
+als prominence anders is dan ranking, even goed de assemblies checken (die blijven te groot) --> als het een assembly is, moet die als 'mediocre' max twee banen
 	
 ## over Beeld-text balans
 V0.0.6: 

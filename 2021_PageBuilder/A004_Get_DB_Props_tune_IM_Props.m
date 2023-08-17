@@ -24,30 +24,40 @@ load([initval.outpath, 'ImageProps.mat']);
 DB_props=Collect_DB_props(NameList,TypeList, all_entries,all_entries_X);
 
 %% set the lanes to intrinsic size
-%1) limit #of lanes so that it fits the page
+%% 1) limit #of lanes so that it fits the page
 try_lanes=(DB_props.Lanes>1).*DB_props.Lanes+...        %multi-lane    
           (DB_props.Lanes==1).*(1+floor(DB_props.Height/initval.artdesign.lanelimit));%large ones 
 try_lanes(try_lanes>(initval.artdesign.lanes_per_page-2))=initval.artdesign.lanes_per_page-2;
 
-%2) curb the number of lanes
+%% 2) curb the number of lanes
 try_lanes=(try_lanes<=3).*try_lanes+...  %regular
     ((try_lanes>3)&(~strcmp(TypeList,'X'))).*(floor(try_lanes/2)+2)+... %multi, non-X
     ((try_lanes>3)&(strcmp(TypeList,'X'))).*try_lanes;  %multi, X
 
 %% 3) adapt size to ranking
 %Standard with is range 6.0 to 7.999
-%good ones, not too long: 2 lanes
-sel=find(try_lanes==1 & DB_props.Ranking>=8.0&(strcmp(TypeList,'A'))==1 & DB_props.AspectRatio<5);
+%good ones, not too long: expand single lan to 2 lanes
+sel=find(try_lanes==1 & DB_props.Prominence>=8.0&(strcmp(TypeList,'A'))==1 & DB_props.AspectRatio<5);
 try_lanes(sel)=2;
 %keep range 6.0-7.9999 as is (=former 3)
-%DB_props.Ranking >= 6.0 & DB_props.Ranking<7.99
+%DB_props.Prominence >= 6.0 & DB_props.Prominence<7.99
 
-%mediocre: half-lane
-sel=find(DB_props.Ranking >= 4.0 & DB_props.Ranking<6 &(strcmp(TypeList,'A'))==1);
+%mediocre: max-2-lane : half-lane
+sel=find(try_lanes<=2 & DB_props.Prominence >= 4.0 & DB_props.Prominence<6 &(strcmp(TypeList,'A'))==1);
 try_lanes(sel)=0.5*try_lanes(sel);
-%poor: quarter-lane
-sel=find(DB_props.Ranking<4.0&(strcmp(TypeList,'A'))==1);
+%poor: quarter-lane max-2-lane : half-lane
+sel=find(try_lanes<=2 &  DB_props.Prominence<4.0&(strcmp(TypeList,'A'))==1);
 try_lanes(sel)=0.25*try_lanes(sel);
+
+% multi-lanes (>2)
+%mediocre: 2 lanes
+sel=find(try_lanes> 2 & DB_props.Prominence >= 4.0 & DB_props.Prominence< 6 &(strcmp(TypeList,'A'))==1);
+try_lanes(sel)=2;
+%poor: quarter-lane max-2-lane : half-lane
+sel=find(try_lanes> 2 & DB_props.Prominence <  4.0 & (strcmp(TypeList,'A'))==1);
+try_lanes(sel)=1;
+
+
 
 %% finalizing
 %rounding off multi_lanes 
