@@ -2,7 +2,7 @@ function DB_Art_statistics
 %Stub to do some art statistics
 
 close all; clc; clear all
-project_path=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
+project_path=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\\');
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';
 
 actions.get_production=1;
@@ -16,7 +16,7 @@ actions.stockvalue =1;
 
  %% production
  if actions.get_production;
-     hx=1980:2022;
+     hx=1980:2023;
      labels=unique(entries.Type);
      excludelabels=[{'Theme'}, {'representation'}, {'photo'}];
      legenda=[]; counter=0;

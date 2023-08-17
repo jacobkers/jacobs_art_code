@@ -2,7 +2,7 @@ function display_filetext_lines(storysource)
 %this function reads in lines of a text file and displays them on the
 %command line
 if nargin<1, storysource=['ctx_test.txt']; end
-clc
+%clc
 switch 3
     case 1
         ctxfile = fopen(storysource,'r','n','UTF-8');
