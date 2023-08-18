@@ -13,12 +13,13 @@ quarterzoom=4;  %1: whole image; 4: use overlapping quarters per page
 repeat_last_page=0; %if 0, goes to next page after last page
 curpth=pwd;
 mainpath=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-switch 8
+switch 9
     case 1, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_all_aboverank_3\'];
     case 2, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_nostory_and_cursus\'];
     case 3, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_ding_dier_curi_sci\'];
     case 4, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_madeJanuary_goodones_left\'];
     case 8, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJune_06_2023_18_30\'];
+    case 9, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeAugust_17_2023_18_36\'];
 end
  
 cd(clickpath);
