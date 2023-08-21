@@ -9,8 +9,8 @@ function DB031_click_an_art_page
     %     this_Lanes_to_cover=Lanes_to_cover(this_ix);
     %     xhdist=(this_striplength)/2; 
     %     yhdist=(this_Lanes_to_cover)/2;
-quarterzoom=4;  %1: whole image; 4: use overlapping quarters per page
-repeat_last_page=0; %if 0, goes to next page after last page
+quarterzoom=1;  %1: whole image; 4: use overlapping quarters per page
+repeat_last_page=1; %if 0, goes to next page after last page
 curpth=pwd;
 mainpath=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
 switch 9
@@ -28,17 +28,18 @@ cd(curpth);
 LP=length(pagefiles);
 exist_clicked_data=(exist([clickpath 'clickresults.mat'])==2);
 if exist_clicked_data
-   load([clickpath 'clickresults.mat'], 'clicked_names','last_page');
+   load([clickpath 'clickresults.mat'], 'clicked_names', 'up_or_down_list','last_page');
    if repeat_last_page,
        last_page=last_page-1
    end 
 else
+    %null it
     clicked_names=[{}]; 
+    up_or_down_list=[0];
     last_page=0;
 end
 figure('Units','normalized','Position',[0 0 1 1]);
 cnt=0;
-up_or_down_list=[0];
 for pgi=last_page+1:LP    
         pagename=pagefiles(pgi).name;
         pageim=imread([clickpath pagename]);
@@ -79,6 +80,8 @@ for pgi=last_page+1:LP
 end
 
 function [q_pageim,QXX,QYY]=build_quarter_im(pageim,quarterzoom, qt)
+     [rr,cc,~]=size(pageim);
+    [XX,YY]=meshgrid(1:cc,1:rr);
 if quarterzoom>1
     overlap=0.1;
     [rr,cc,~]=size(pageim);

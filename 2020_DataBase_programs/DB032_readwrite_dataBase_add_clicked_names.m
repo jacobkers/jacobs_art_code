@@ -59,7 +59,6 @@ ColLetters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 %% write the existing data to the target
 if ~targetalreadywritten
 for Field_colidx=1:LH
-    Field_colidx
     if IsItText(Field_colidx)
         artval_col=(ValuesIN_text(:,Field_colidx));
      else
@@ -70,6 +69,7 @@ for Field_colidx=1:LH
     else
         ColName=strcat('A',ColLetters(Field_colidx-26)); %next 26....
     end
+    Field_colidx
     colname=strcat(ColName,'2');
     xlswrite(strcat(InPath,targetfile),artval_col,'Sheet1',colname);  
     dum=1;
