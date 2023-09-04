@@ -93,6 +93,7 @@ switch initval.style
         %% global page layout
         artdesign.canvas='none';  %no canvas image
         artdesign.AspectRatioImage=1.66; 1.4142; %1.66;   %A4/A3: 1.4142, 'catalogue=1.66', foliant=2.1875; 
+        
         artdesign.lanes_per_page=7+2; % 'catalogue v5 :7+2, foliant:6+2'
         artdesign.BackGroundColor=[255 255 255];  %white
         artdesign.startpos='BM';  %bottom middle
@@ -118,8 +119,23 @@ switch initval.style
         artdesign.handsize=min([initval.shortset-1 artdesign.handsize]);
         
         %% what to do with the text
-        artdesign.text_include_illustrations=1;
-        artdesign.text_art_end_of_book=0;
+        artdesign.text_include_illustrations=0; 
+        
+        artdesign.content_N_columns=1;
+        artdesign.text_N_columns=1;
+        artdesign.use_story_frames=1; %if 0, only a thin line
+        
+        %broad layout
+        artdesign.merge_art_and_text=0;        
+            %if 0, text is letters_only
+            %if 1, a single pdf can be made (as in V0.0.6), 
+            %....needs new pages uploading
+        %if single pdf:
+            artdesign.text_art_end_of_book=0;
+        
+        
+        
+       
         
     case 'card'  
         artdesign.canvas='none' %'canvas_Card_V0.1.2.tif';  %A4 simple canvas tiff image

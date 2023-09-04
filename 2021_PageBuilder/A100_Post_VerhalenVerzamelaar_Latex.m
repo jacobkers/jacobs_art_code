@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeMay_08_2023_14_29\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeAugust_22_2023_15_24\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -157,11 +157,13 @@ for ch_i=1:L_Chapt
                 box_text_title=char(Chapters(ch_i).Sections(sc_i).boxtext_titles{jj});                
                 boxstorysource=swap_path([box_text_dir, '\',box_text_name]);                          
                 if run_diary
-                    disp('\begin{mdframed}[style=MyFrame]');
+                    if initval.artdesign.use_story_frames
+                        disp('\begin{mdframed}[style=MyFrame]');
+                    end
                     disp('\begin{small}');
                     disp(['\textbf{' box_text_title '}']);
-                    add_line=0;
-                    if add_line
+
+                    if ~initval.artdesign.use_story_frames
                         LBX=length(box_text_title);
                         rule_cm=calc_title_line(LBX); 
                         disp(['\noindent\rule{' rule_cm 'cm}{0.4pt}']);
@@ -175,7 +177,9 @@ for ch_i=1:L_Chapt
                     disp('\\');
                     %disp('\\');                   
                     disp('\end{small}');
-                    disp('\end{mdframed}');
+                    if initval.artdesign.use_story_frames
+                        disp('\end{mdframed}');
+                    end
                     if initval.artdesign.text_include_illustrations
                         check_and_insert_graphics(box_text_name,Illu_list,Illu_num);
                     end
@@ -268,20 +272,25 @@ for ch_i=1:L_Chapt
         sel=find(PagesPerChapter(:,1)==ch_i);
         if ~isempty(sel) && run_diary
             thesepages=PagesPerChapter(sel,2);
-            %local placement:           
-            if ~initval.artdesign.text_art_end_of_book 
-                disp('\end{multicols}{4}');                  
+            %graphics, local placement:           
+            if initval.artdesign.merge_art_and_text && ~initval.artdesign.text_art_end_of_book 
+                if initval.artdesign.text_N_columns>1
+                    colstr2=numstr(initval.artdesign.text_N_columns);
+                disp(['\end{multicols}{', colstr2, '}']);  
+                end
                 disp('\pagebreak');
                 disp('\begin{center}');  
                 for ix=1:length(thesepages)
                     thispage=thesepages(ix);
                     pagename=page_names(thispage).name;
-                    disp(['\includegraphics[width=37cm]{' pagename '}']);
+                    disp(['\includegraphics[width=44cm]{' pagename '}']);
                     
                 end
                 disp('\end{center}');
                 %disp('\pagebreak');
-                disp('\begin{multicols}{4}');
+                if initval.artdesign.text_N_columns>1
+                    disp(['\begin{multicols}{', colstr2, '}']); 
+                end
             end
         end
     end
@@ -289,8 +298,9 @@ end
     
 %% add graphics
     if run_diary
-        disp('\end{multicols}{4}');       
-        if initval.artdesign.text_art_end_of_book
+        colstr2=num2str(initval.artdesign.text_N_columns);
+        disp(['\end{multicols}{', colstr2, '}']);     
+        if initval.artdesign.text_art_end_of_book && initval.artdesign.merge_art_and_text
             disp('\begin{center}');       
             thischapter=['\chapter{', 'Afbeeldingen', '}'];
             disp(thischapter); 
@@ -551,9 +561,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     Le1=length(find(shelftime<1));
     shelf0perc=round(Le1/Le0*100);    
     %write them
-    disp(['Deze catalogus is een selectie, gebaseerd op plaatsen, onderwerpen, ', ...
-        'met een minimum kwaliteit van 6, of verkoop: ',...
-        'een koper is net zo belangrijk voor de loopbaan van een werk als de maker.'])   
+    disp(['In deze catalogus staat al het werk waar ik een afbeelding van heb; dat is bijna alles'])   
     disp(['Afgebeeld zijn ',...
            num2str(N_art_total) ...
            ' kunstwerken met een gezamenlijke lengte van '...
@@ -604,7 +612,17 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     switch initval.style
         case 'catalogue' 
             diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
-            disp('\documentclass[twoside,openright]{report}');           
+            if initval.artdesign.merge_art_and_text
+                disp('\documentclass[twoside,openright]{report}');  
+                if initval.artdesign.AspectRatioImage==1.66
+                    disp('\geometry{papersize={460mm,260mm}, left=10mm,top=10mm, right=10mm}');
+                end
+                 if initval.artdesign.AspectRatioImage==1.4142
+                    disp('\geometry{a3paper, landscape, margin=1in}');
+                end
+            else
+                disp('\documentclass[oneside]{book}')
+            end
             disp('\usepackage{layout}');
             disp('\usepackage[utf8]{inputenc}');  
             disp('\usepackage[framemethod=TikZ]{mdframed}');            
@@ -612,8 +630,6 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             disp('\usepackage{multicol}');
             disp('\usepackage{graphicx}');
             disp('\graphicspath{ {./B_beeldbladen/} {./A_text_illustraties/}}');
-            %\usepackage{wrapfig}
-            disp('\geometry{a3paper, landscape, margin=1in}');
             disp('\setlength{\columnsep}{1cm}');
             disp(['\title{\Huge ',catalogus_name,'}']);
             disp('\author{\Large Jacob Kerssemakers }');
@@ -627,11 +643,19 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             disp('\begin{document}');
             %disp('\begin{landscape}');
             disp('\maketitle');
-            disp('\begin{multicols}{2}');
+            if initval.artdesign.content_N_columns>1
+                colstr1=num2str(initval.artdesign.content_N_columns);
+                disp(['\begin{multicols}{', colstr1, '}']);
+            end
             disp('\tableofcontents');
-            disp('\end{multicols}');
-            disp('\pagebreak');           
-            disp('\begin{multicols}{4}');
+            if initval.artdesign.content_N_columns>1 
+                disp('\end{multicols}'); 
+            end
+            disp('\pagebreak');
+            if initval.artdesign.text_N_columns>1
+                colstr2=num2str(initval.artdesign.text_N_columns);
+                disp(['\begin{multicols}{', colstr2, '}']);
+            end
             disp('\renewcommand*\chaptername{Hoofdstuk}');
             disp('');
             disp('\mdfdefinestyle{MyFrame}{%');
@@ -648,7 +672,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             
         
         case 'card'
-                        diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
+            diary([bookdir,'A100_Latex_',initval.cataloguename , '_',datestr(now,formatOut),'.txt']);
             disp('\documentclass[oneside]{book}');
             disp('\usepackage[utf8]{inputenc}');
             disp('\usepackage[framemethod=TikZ]{mdframed}');
