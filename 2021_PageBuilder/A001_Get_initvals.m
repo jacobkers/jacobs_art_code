@@ -124,7 +124,7 @@ switch initval.style
         artdesign.content_N_columns=1;
         artdesign.text_N_columns=1;
         artdesign.use_story_frames=1; %if 0, only a thin line
-        
+        artdesign.use_full_filenames_in_text=1;
         %broad layout
         artdesign.merge_art_and_text=0;        
             %if 0, text is letters_only

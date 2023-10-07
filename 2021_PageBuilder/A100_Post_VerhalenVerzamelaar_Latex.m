@@ -44,7 +44,7 @@ end
 
 % paths to photoprint output to use
 catalogus_name=initval.versionname;
-drukdatum='\date{September 2022}';
+drukdatum='\date{September 2023}';
 showit=1;
 max_page=10E6;  %to cut
 
@@ -206,7 +206,7 @@ for ch_i=1:L_Chapt
   
         %% 4) collect and write the artwork
          if isfield(Chapters(ch_i).Sections(sc_i),'artworks_names')
-            [timeslot,artwork_lines_primary,artwork_lines_secondary,story_stats]=get_extended_art_info(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props, max_page);                                                
+            [timeslot,artwork_lines_primary,artwork_lines_secondary,story_stats]=get_extended_art_info(Chapters(ch_i).Sections(sc_i),PlacedPerPage,DB_props, max_page,initval);                                                
             %collect statistics
             if stats_story_counter == 0
                 all_story_stats=story_stats;
@@ -416,7 +416,7 @@ tech,blanks(1), width, 'x',height,'cm', blanks(1),...
 '(',artname_date,')']);
 
 
-function [timeslot,artwork_lines_primary,artwork_lines_secondary,story_stats]=get_extended_art_info(thistheme,PlacedPerPage,DB_props, max_page);
+function [timeslot,artwork_lines_primary,artwork_lines_secondary,story_stats]=get_extended_art_info(thistheme,PlacedPerPage,DB_props, max_page, initval);
 %this function builds a compact list of paintings descriptions for a given
 %story. namelist=thistheme.artworks_names;
 namelist=thistheme.artworks_names;
@@ -508,7 +508,7 @@ if LN>0
             
             switch type_of_art
                 case 'primary' 
-                    if 0
+                    if initval.artdesign.use_full_filenames_in_text
                     catline_1=Replace_underscores(['Cat.Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
                      tech,blanks(1), width, 'x',height,'cm', blanks(1),...
                      '(',artname_date,');',blanks(1)]);
@@ -517,7 +517,7 @@ if LN>0
                     end
                     artwork_lines_primary=[artwork_lines_primary ,catline_1];
                 case 'secondary'
-                    if 0
+                    if initval.artdesign.use_full_filenames_in_text
                     catline_2=Replace_underscores(['Cat.Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
                         ';',blanks(1)]);
                     else
