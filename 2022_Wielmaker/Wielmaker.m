@@ -15,11 +15,12 @@ function Wielmaker
 clc;
 close all;
 format short g
-
-design='Arikok';
-
-
-
+switch 2
+    case 1, design='Arikok';
+    case 2, design='Skuytevaert';
+    case 3, design='Jupiter';
+end
+[wiel, doek, koord, elastix]=Ontwerpen(design);
 
 
 %% afgeleiden: haakpunten, blokjes
@@ -58,7 +59,7 @@ template_im((RR<wiel.R0+wiel.rim/2) & (RR>wiel.R0-wiel.rim/2))=0;
 figure;
 pcolor(template_im); colormap bone; shading flat; axis equal; axis tight
 hold on;
-title([elastix.stijl, '; ' num2str(wiel.N_stok), ' stokken']);
+title([design, ';', elastix.stijl, '; ' num2str(wiel.N_stok), ' stokken']);
 
 %% buisjes
 a0=0;
@@ -99,7 +100,7 @@ switch koord.voorspanners.stijl
             ai_mid_i=busje.ai(ceil(ix/2))+radsperstrook;
             x1=image_size/2+(wiel.R0-koord.zwart2mm.werkstraal)*cos(ai_mid_i);
             y1=image_size/2+(wiel.R0-koord.zwart2mm.werkstraal)*sin(ai_mid_i);    
-            koord.zwart2mm.werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
+            koord.voorspanners.werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
             plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
         end
     case 'verticaal'
@@ -109,13 +110,13 @@ switch koord.voorspanners.stijl
             y0=image_size/2+haakpunten.y(ix);
             x1=image_size/2+haakpunten.x(LB-ix+1);
             y1=image_size/2+haakpunten.y(LB-ix+1);    
-            koord.zwart2mm.werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
+            koord.voorspanners.werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
             plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
         end
 end
 %knoopextra=koord.zwart2mm.lus_tweevingers+koord.zwart2mm.stopknoop;
 knoopextra=koord.zwart2mm.paalsteek;
-koord.zwart2mm.kniplengte=koord.zwart2mm.werklengte+2*(knoopextra);
+koord.voorspanners.kniplengte=koord.voorspanners.werklengte+2*(knoopextra);
 
 %midstrook:
 strook_i=1;
@@ -133,7 +134,7 @@ spankracht=zeros(doek.N_stroken,1);
 mid_i=round((doek.N_stroken-1)/2)+1;
 
 plot_koord=1;
-[L_koord, rek, kg_nodig, L_bungee]=calc_and_plot_koordlengte(strook_i,LTRB, doek, blokjes, haakpunten, koord, elastix, image_size);
+[L_koord, rek, kg_nodig, L_bungee]=calc_and_plot_koordlengte(strook_i,LTRB, wiel, doek, koord, elastix, blokjes, haakpunten,  image_size);
 
 bungeelengtes(mid_i)=L_bungee;
 koordlengtes(mid_i)=L_koord;
@@ -161,20 +162,20 @@ for strook_i=2:N_full_blokslots+1-doek.skips
     LTRB1=[x_L y_T1 x_R y_B1]-image_size/2;
     LTRB2=[x_L y_T2 x_R y_B2]-image_size/2;
     %onder:
-    [L_koord, rek,kg_nodig,L_bungee]=calc_and_plot_koordlengte(strook_i,LTRB1, doek, blokjes, haakpunten, koord, elastix,image_size);        
+    [L_koord, rek,kg_nodig,L_bungee]=calc_and_plot_koordlengte(strook_i,LTRB1, wiel, doek, koord, elastix, blokjes, haakpunten, image_size);        
     bungeelengtes(mid_i+strook_i-1)=L_bungee;
     koordlengtes(mid_i+strook_i-1)=L_koord;
     rekking(mid_i+strook_i-1)=rek;
     spankracht(mid_i+strook_i-1)=kg_nodig;
     %boven:
-    [L_koord, rek,kg_nodig]=calc_and_plot_koordlengte(strook_i,LTRB2, doek, blokjes, haakpunten, koord, elastix,image_size);
+    [L_koord, rek,kg_nodig]=calc_and_plot_koordlengte(strook_i,LTRB2, wiel, doek, koord, elastix, blokjes, haakpunten, image_size);
     bungeelengtes(mid_i-strook_i+1)=L_bungee;
     koordlengtes(mid_i-strook_i+1)=L_koord;
     rekking(mid_i-strook_i+1)=rek;
     spankracht(mid_i-strook_i+1)=kg_nodig;
 end
 
-alle_voorspanners=round(koord.zwart2mm.kniplengte(1:length(stroken_te_snijden_L)))/10;
+alle_voorspanners=round(koord.voorspanners.kniplengte(1:length(stroken_te_snijden_L)))/10;
 
 if floor(wiel.N_stok/2)~=wiel.N_stok/2  %oneven
     Lcor=2;
@@ -218,7 +219,7 @@ plot([x_L x_R],[y_T y_T], 'k-','LineWidth', Lw);
 plot([x_R x_R],[y_B y_T], 'k-', 'LineWidth', Lw);
 plot([x_R x_L],[y_B y_B], 'k-', 'LineWidth', Lw);
 
-function [L_koord, rek, kg_nodig, L_bungee_knip]=calc_and_plot_koordlengte(ID_plus,LTRB, doek, blokjes, haakpunten, koord, elastix, image_size)
+function [L_koord, rek, kg_nodig, L_bungee_knip]=calc_and_plot_koordlengte(ID_plus,LTRB, wiel, doek, koord, elastix, blokjes, haakpunten,  image_size)
 %nodig: 
 %wiel, blokje, hoekpunten, koord_doek, spanners
 % blokje.ai(ix)  %hoek blokje 1 en 2 en halfway
@@ -260,8 +261,7 @@ kg_nodig=doek.kg_per_meter*langste_overbrugging/1000;  %in m
 
 %bereken lengte koorden en elastiek:
 switch elastix.stijl %specifieke gedeelte:
-    case 'backmount klassiek'
-        
+    case 'backmount klassiek'       
         switch elastix.material
             case 'spin' %spinnen achteraan op koord.metsel-lussen
             %vast 2kgcanvas_lengte_hoogte_koord_mm rek% kg voorspanners           
