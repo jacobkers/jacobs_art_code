@@ -20,6 +20,14 @@ switch design
         wiel.zijruimte=100;    %kleinste afstand doek tot lijst       
 end
 
+%% afgeleiden: haakpunten, blokjes
+wiel.omtrek=wiel.N_stok*wiel.L_stok;
+wiel.R0=wiel.omtrek/2/pi;
+wiel.R0_aanhaak=wiel.R0-wiel.binnenmarge;  %correctie naar binnenste ring
+wiel.diameter=2*wiel.R0;
+N_full_blokslots=((wiel.N_stok/4)*2)-1;  %N=mid+top
+doek.N_stroken=(N_full_blokslots)*2+1;
+
 
 function [wiel, doek, koord, elastix]=get_defaults
     %% wiel: hoofdas
