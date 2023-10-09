@@ -36,7 +36,8 @@ else
 end
 %% reken hier de benodigde spanning uit (per doek)
 langste_overbrugging=koord_x4*2;
-kg_nodig=doek.kg_per_meter*langste_overbrugging/1000;  %in m
+doek_hoogte_correctie=abs(koord_y5-koord_y1)/300;  %smaller doek is minder spankracht
+kg_nodig=doek.kg_per_meter*langste_overbrugging*doek_hoogte_correctie/1000;  %in m
 
 %bereken lengte koorden en elastiek:
 switch koord.doekspanners.stijl %specifieke gedeelte:
