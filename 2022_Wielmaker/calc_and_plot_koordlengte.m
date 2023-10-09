@@ -1,4 +1,4 @@
-function [L_koord, rek, kg_nodig, L_bungee_knip]=calc_and_plot_koordlengte(ID_plus,LTRB, wiel, doek, koord, elastix, blokjes, haakpunten,  image_size)
+function [L_koord, rek, kg_nodig, L_bungee_knip]=calc_and_plot_koordlengte(ID_plus,LTRB, wiel, doek, koord, blokjes, haakpunten,  image_size)
 %nodig: 
 %wiel, blokje, hoekpunten, koord_doek, spanners
 % blokje.ai(ix)  %hoek blokje 1 en 2 en halfway
@@ -39,21 +39,20 @@ langste_overbrugging=koord_x4*2;
 kg_nodig=doek.kg_per_meter*langste_overbrugging/1000;  %in m
 
 %bereken lengte koorden en elastiek:
-switch elastix.stijl %specifieke gedeelte:
+switch koord.doekspanners.stijl %specifieke gedeelte:
     case 'backmount klassiek'       
-        switch elastix.material
+        switch koord.doekspanners.material
             case 'spin' %spinnen achteraan op koord.metsel-lussen
             %vast 2kgcanvas_lengte_hoogte_koord_mm rek% kg voorspanners           
-            rek=(kg_nodig/elastix.spin_Ksq).^2; %in rek percentage
-            L_bungee_knip=elastix.spin_L0; %elastisch gedeelte vaste lengte...
+            rek=(kg_nodig/koord.doekspanners.Ksq).^2; %in rek percentage
+            L_bungee_knip=koord.doekspanners.L0; %elastisch gedeelte vaste lengte...
             L_bungee_extra=2*elastix.spin_haak;  %niet-rekkend gedeelte
             oprek=(1/(1+rek/100));
-            L_eff=oprek*L_bungee_knip+L_bungee_extra;
-                       
-            case 'dubbelbungee4mm'
-            rek=(kg_nodig/elastix.bungee4mm_Ksq).^2; %in rek percentage
-            L_bungee_knip=elastix.backmount_L0; %vaste kniplengte...
-            L_bungee_extra=-2*elastix.bungee_direkt_stopknoop;
+            L_eff=oprek*L_bungee_knip+L_bungee_extra;                       
+            case 'bungee4mm'   
+            rek=(kg_nodig/koord.doekspanners.Ksq).^2; %in rek percentage
+            L_bungee_knip=koord.doekspanners.backmount_L0; %vaste kniplengte...
+            L_bungee_extra=-2*koord.doekspanners.bungee_direkt_stopknoop;
             oprek=(1/(1+rek/100));
             L_eff=oprek*L_bungee_knip;  %don't count the knots
         end
@@ -77,7 +76,7 @@ switch elastix.stijl %specifieke gedeelte:
                 koord.metsel.omslagverlies_klassiek+ ...
                 koord.metsel.stopknoop;
         
-     case 'bungee4mm-direct-loop'
+     case 'direct_loop'
         %bungee koord loopt als doorlopende lus voor de lijst door haakpunten.
         %met twee stopknoopjes vast.
         %haakpunten:
@@ -109,13 +108,13 @@ switch elastix.stijl %specifieke gedeelte:
      
         %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
         %--> rek = [kg/Ksq]^2; 
-        rek=(kg_nodig/elastix.bungee4mm_Ksq).^2; %in rek percentage
+        rek=(kg_nodig/koord.doekspanners.Ksq).^2; %in rek percentage
         oprek=(1/(1+rek/100));
         L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
-                  2*elastix.bungee_direkt_stopknoop;  % mm naar binnen
+                  2*koord.doekspanners.stopknoop;  % mm naar binnen
         L_bungee_knip=L_koord;
         
-    case 'bungee4mm-stopknoop'
+    case 'stopknoop'
         %bungee koord loopt door de dubbele lijst heen en eindigt op
         %stopknoop
         %haakpunten
@@ -148,9 +147,9 @@ switch elastix.stijl %specifieke gedeelte:
         kg_nodig=doek.kg_per_meter*langste_overbrugging/1000;  %in m
         %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
         %--> rek = [kg/Ksq]^2; 
-        rek=(kg_nodig/elastix.bungee4mm_Ksq).^2; %in rek percentage
+        rek=(kg_nodig/koord.doekspanners.Ksq).^2; %in rek percentage
         oprek=(1/(1+rek/100));
          L_koord=oprek*(dist01+ dist12h+dist4h5)+...
-                  2*elastix.bungee_direkt_stopknoop;  
+                  2*koord.doekspanners.stopknoop;  
         L_bungee_knip=L_koord;
 end

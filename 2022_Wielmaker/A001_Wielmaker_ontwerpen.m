@@ -1,8 +1,11 @@
-function [wiel, doek, koord, elastix]=Ontwerpen(design);
+function [wiel, doek, koord, materialen]=Ontwerpen(design);
 
 %defaults (als basis Arikok/Curacao) 
 %defaults 
-[wiel, doek, koord, elastix]=get_defaults;
+cur_code_pth=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools']);
+cd(cur_code_pth); addpath(genpath(pwd));
+
+[wiel, doek, koord, materialen]=get_defaults;
 
 %overrides per ontwerp:
 switch design
@@ -28,8 +31,17 @@ wiel.diameter=2*wiel.R0;
 N_full_blokslots=((wiel.N_stok/4)*2)-1;  %N=mid+top
 doek.N_stroken=(N_full_blokslots)*2+1;
 
+switch koord.voorspanners.materiaal
+    case 'metselkoord', koord.voorspanners=add_fields(koord.voorspanners, materialen.metselkoord);
+    case 'zwart2mm', koord.voorspanners=add_fields(koord.voorspanners, materialen.zwart2mm);    
+end
 
-function [wiel, doek, koord, elastix]=get_defaults
+switch koord.doekspanners.stijl
+    case 'direct_loop', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm);
+    case 'spin', koord.doekspanners=add_fields(koord.doekspanners, materialen.spin);    
+end
+
+function [wiel, doek, koord, materialen]=get_defaults
     %% wiel: hoofdas
     wiel.rim=10; %mm, tenstokdikte, alleen gebruikt voor plotten
     wiel.N_stok=9;  
@@ -44,38 +56,46 @@ function [wiel, doek, koord, elastix]=get_defaults
     doek.zoom_bovenonder=15;
     doek.kg_per_meter=1.7;  %om het mooi strak te trekken (ca. 500 g doek)
 
-    %% tuigage: doek en want
-    % metselkoord:
-    koord.metsel.lus_eenvinger=70;
-    koord.metsel.lus_tweevingers=110;
-    koord.metsel.stopknoop=20;  %plus vrij eindje
-
-    %%2 mm zwart spankoord:
-    koord.zwart2mm.lus_eenvinger=70;
-    koord.zwart2mm.lus_tweevingers=140;
-    koord.zwart2mm.paalsteek=140;
-    koord.zwart2mm.stopknoop=20;
-    %voorspanners:
+    
+    %% lijnen, geometrie
+    %voorspanners voor het wiel:
+    koord.voorspanners.materiaal='metselkoord';
     koord.voorspanners.skips=2; %centraal(als fietswiel)
     koord.voorspanners.stijl='verticaal'; %centraal(als fietswiel)
-    koord.voorspanners.centrummarge=150; % diameter van 'velg' (als centraal)
-
-    %% spanners:  hoe en waarmee het doek wordt aangespannnen:
-    %kan een combinatie zijn van koord.metsel en spin of bungee
-    %elastix.stijl=
-    elastix.backmount_L0=400;  %als geen spin, vaste afstand voor bungee
-    elastix.material='dubbelbungee4mm' ; %'spin';
-    elastix.stijl= 'bungee4mm-direct-loop'; 
+    if strcmp(koord.voorspanners.stijl, 'centraal')
+        koord.voorspanners.centrummarge=150; % diameter van 'velg' (als centraal)
+    end
+    %hoe en waarmee het doek wordt aangespannnen:
+    koord.doekspanners.backmount_L0=400;  %als geen spin, vaste afstand voor bungee
+    koord.doekspanners.materiaal='bungee4mm' ; %'spin';
+    koord.doekspanners.stijl= 'direct_loop'; 
                     %'bungee4mm-stopknoop'; 
                     %'bungee4mm-direct-loop'; '
                     % backmount klassiek';
-    % voor als de spanner achteraan zit:
-    elastix.spin_haak=50;
-    elastix.spin_L0=680-2*elastix.spin_haak;  %vaste lengte onbelast voor een standaard spin
-    elastix.spin_Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
-    elastix.backbungee_L0=680;  %lengte onbelast
-    elastix.spin_Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
-    elastix.bungee_direkt_tiewrap_connect=20;  % verbinding verlies (tiewrap overlap)
-    elastix.bungee_direkt_stopknoop=20;  %  stopknoop verlies (1 knoop)
-    elastix.bungee4mm_Ksq=0.45;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
-    elastix.bungee6mm_Ksq=0.50;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
+    
+    %% materialen
+    % metselkoord:
+    materialen.metselkoord.lus_eenvinger=70;
+    materialen.metselkoord.lus_tweevingers=110;
+    materialen.metselkoord.paalsteek=110;
+    materialen.metselkoord.stopknoop=20;  %plus vrij eindje
+    %%2 mm zwart spankoord:
+    materialen.zwart2mm.lus_eenvinger=70;
+    materialen.zwart2mm.lus_tweevingers=140;
+    materialen.zwart2mm.paalsteek=140;
+    materialen.zwart2mm.stopknoop=20;    
+    %%bungee 4 mm
+    materialen.bungee4mm.Ksq=0.45;
+    materialen.bungee4mm.tiewrap_connect=20;  % verbinding verlies (tiewrap overlap)
+    materialen.bungee4mm.stopknoop=20;  %  stopknoop verlies (1 knoop)
+    %%bungee 6 mm:
+    materialen.bungee6.bungee6mm.Ksq=0.50;
+    materialen.bungee6mm.tiewrap_connect=20;  % verbinding verlies (tiewrap overlap)
+    materialen.bungee6mm.stopknoop=25;  %  stopknoop verlies (1 knoop)
+    % spin
+    materialen.spin.haak=50;
+    materialen.spin.L0=680-2*materialen.spin.haak;  %vaste lengte onbelast voor een standaard spin
+    materialen.spin.Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
+    materialen.spin.backbungee_L0=680;  %als dubbel bungee, lengte onbelast
+ 
+    
