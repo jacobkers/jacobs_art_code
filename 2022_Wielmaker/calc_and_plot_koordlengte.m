@@ -36,8 +36,14 @@ else
 end
 %% reken hier de benodigde spanning uit (per doek)
 langste_overbrugging=koord_x4*2;
-doek_hoogte_correctie=abs(koord_y5-koord_y1)/300;  %smaller doek is minder spankracht
-kg_nodig=doek.kg_per_meter*langste_overbrugging*doek_hoogte_correctie/1000;  %in m
+doekhoogte_correctie=abs(koord_y5-koord_y1)/300;  %smaller doek is minder spankracht
+dubbeldoek_correctie=1.0*strcmp(doek.zijzoomstijl, 'omzoom') + ...
+                     2.0*strcmp(doek.zijzoomstijl, 'doorloop');
+kg_nodig=doek.kg_per_meter * ...
+          langste_overbrugging * ...
+          doekhoogte_correctie/1000 * ... %in m
+          dubbeldoek_correctie;
+         
 
 %bereken lengte koorden en elastiek:
 switch koord.doekspanners.stijl %specifieke gedeelte:
@@ -56,8 +62,7 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
             L_bungee_extra=-2*koord.doekspanners.bungee_direkt_stopknoop;
             oprek=(1/(1+rek/100));
             L_eff=oprek*L_bungee_knip;  %don't count the knots
-        end
-        
+        end       
         %xy-3 is positie achter-spinhaken:
         koord_x3=((L_eff/2))*cos(alpha_mid);
         koord_y3=(koord_y5+koord_y1)/2;
@@ -75,8 +80,7 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         end
         L_koord=dist01+ dist12+dist23+dist34+dist45+...
                 koord.metsel.omslagverlies_klassiek+ ...
-                koord.metsel.stopknoop;
-        
+                koord.metsel.stopknoop;       
      case 'direct_loop'
         %bungee koord loopt als doorlopende lus voor de lijst door haakpunten.
         %met twee stopknoopjes vast.
@@ -92,29 +96,23 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         koord_y2h=koord_y2-to_equator*abs(wiel.binnenmarge*sin(alphaT));
         koord_x4h=koord_x4-abs(wiel.binnenmarge*cos(alphaB));
         koord_y4h=koord_y4-to_equator*abs(wiel.binnenmarge*sin(alphaB));
-        
-        
-         dist01=abs(koord_y5-koord_y1);
-         dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5;
-         dist2h4h=((koord_x4h-koord_x2h)^2+(koord_y4h-koord_y2h)^2)^0.5;
-         dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5;
-%         
-        
+        dist01=abs(koord_y5-koord_y1);
+        dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5;
+        dist2h4h=((koord_x4h-koord_x2h)^2+(koord_y4h-koord_y2h)^2)^0.5;
+        dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5;
         LR=[-1 1];  %boven en onder
         for lri=1:2
                 plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-');
                 plot(image_size/2+LR(lri)*[koord_x2h koord_x4h], image_size/2+[koord_y2h koord_y4h],'b-');
                 plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b-');
-        end
-     
+        end     
         %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
         %--> rek = [kg/Ksq]^2; 
         rek=(kg_nodig/koord.doekspanners.Ksq).^2; %in rek percentage
         oprek=(1/(1+rek/100));
         L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
                   2*koord.doekspanners.stopknoop;  % mm naar binnen
-        L_bungee_knip=L_koord;
-        
+        L_bungee_knip=L_koord;        
     case 'stopknoop'
         %bungee koord loopt door de dubbele lijst heen en eindigt op
         %stopknoop
@@ -131,13 +129,9 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         koord_y2h=koord_y2;
         koord_x4h=koord_x4;
         koord_y4h=koord_y4;
-        
-         
-         dist01=abs(koord_y5-koord_y1);  %in buisje
-         dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5;  %top buisje naar lijst
-         dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5; % bot buisje naar lijst
-%         
-        
+        dist01=abs(koord_y5-koord_y1);  %in buisje
+        dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5;  %top buisje naar lijst
+        dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5; % bot buisje naar lijst
         LR=[-1 1];  %boven en onder
         for lri=1:2
                 plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-');

@@ -11,6 +11,10 @@ cd(cur_code_pth); addpath(genpath(pwd));
 switch design
     case 'Arikok'
         %alles als boven 
+     case 'Dag en nacht'
+        %alles als boven maar doek loopt door
+        doek.zijzoomstijl='doorloop';  %'doorloop';
+        doek.zoom_buisjes=20;
     case 'Skuytevaert'        
         wiel.N_stok=8;  %8
         wiel.L_stok=565;  %mm, voor symmetrisch 4x
@@ -53,6 +57,7 @@ function [wiel, doek, koord, materialen]=get_defaults
     doek.skips=1;  % skip top en bottom N stroken
     doek.tussenruimte=30; %doek-doek verticaal
     doek.zoom_buisjes=50;
+    doek.zijzoomstijl='omzoom';  %'doorloop';
     doek.zoom_bovenonder=15;
     doek.kg_per_meter=1.7;  %om het mooi strak te trekken (ca. 500 g doek)
 

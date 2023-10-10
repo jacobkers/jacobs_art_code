@@ -1,4 +1,4 @@
-function A010_Wielmaker_bereken_maten(ontwerp_index);
+function A010_Wielmaker_bereken_maten(ontwerp);
 %JWJK_A:---------------------------------------------------
 % ### Wielmaker
 % description: functie om cirkel-lijst uit te rekenen
@@ -16,12 +16,6 @@ clc;
 
 format short g
     close all;
-    switch ontwerp_index
-        case 1, ontwerp='Arikok';
-        case 2, ontwerp='Skuytevaert';
-        case 3, ontwerp='Jupiter';
-    end
-
     [wiel, doek, koord, materialen]=A001_Wielmaker_ontwerpen(ontwerp);
 
     N_full_blokslots=((wiel.N_stok/4)*2)-1;  %N=mid+top
@@ -40,8 +34,10 @@ format short g
     stroken_te_snijden_H=round(stroken_gestikt_H+2*doek.zoom_bovenonder);
     stroken_ruimte_L=([fliplr((lengte))  lengte(2:end)]');
     stroken_gestikt_L=stroken_ruimte_L-2*wiel.zijruimte;  %vanaf bovenblok
-    stroken_te_snijden_L=round(stroken_gestikt_L+2*doek.zoom_buisjes);
-
+    switch doek.zijzoomstijl
+        case 'omzoom';   stroken_te_snijden_L=round(stroken_gestikt_L+2*doek.zoom_buisjes);
+        case 'doorloop'; stroken_te_snijden_L=2*round(stroken_gestikt_L+2*doek.zoom_buisjes);
+    end
     %ring
     image_size=round(2*wiel.R0*1.2);  %image maat
     template_im=zeros(image_size,image_size)+1;
@@ -51,7 +47,7 @@ format short g
     figure;
     pcolor(template_im); colormap bone; shading flat; axis equal; axis tight
     hold on;
-    title(Replace_underscores([ontwerp, ';', koord.doekspanners.stijl, '; ' num2str(wiel.N_stok), ' stokken']));
+    title(Replace_underscores([ontwerp, ' : ', koord.doekspanners.stijl, '; ' num2str(wiel.N_stok), ' stokken']));
 
     %% buisjes
     a0=0;
@@ -82,8 +78,7 @@ format short g
     end
 
     %% voorspanners
-
-    koord.voorspanners.werklengte=[];
+    voorspanners_werklengte=[];
     switch koord.voorspanners.stijl
         case 'centraal'
             koord.voorspanners.werkstraal=wiel.R0-voorspanners.centrummarge/2;
@@ -93,7 +88,7 @@ format short g
                 ai_mid_i=busje.ai(ceil(ix/2))+radsperstrook;
                 x1=image_size/2+(wiel.R0-koord.voorspanners.werkstraal)*cos(ai_mid_i);
                 y1=image_size/2+(wiel.R0-koord.voorspanners.werkstraal)*sin(ai_mid_i);    
-                koord.voorspanners.werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
+                voorspanners_werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
                 plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
             end
         case 'verticaal'
@@ -103,12 +98,12 @@ format short g
                 y0=image_size/2+haakpunten.y(ix);
                 x1=image_size/2+haakpunten.x(LB-ix+1);
                 y1=image_size/2+haakpunten.y(LB-ix+1);    
-                koord.voorspanners.werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
+                voorspanners_werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
                 plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
             end
     end
     knoopextra=koord.voorspanners.paalsteek;
-    koord.voorspanners.kniplengte=koord.voorspanners.werklengte+2*(knoopextra);
+    voorspanners_kniplengte=voorspanners_werklengte+2*(knoopextra);
 
     %% midstrook:
     strook_i=1;
@@ -167,7 +162,7 @@ format short g
         spankracht(mid_i-strook_i+1)=kg_nodig;
     end
 
-    alle_voorspanners=round(koord.voorspanners.kniplengte(1:length(stroken_te_snijden_L)))/10;
+    alle_voorspanners=round(voorspanners_kniplengte(1:length(stroken_te_snijden_L)))/10;
 
     if floor(wiel.N_stok/2)~=wiel.N_stok/2  %oneven
         Lcor=2;
