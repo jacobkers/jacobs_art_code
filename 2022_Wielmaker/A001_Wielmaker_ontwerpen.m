@@ -20,12 +20,24 @@ switch design
         wiel.N_stok=8;  %8
         wiel.L_stok=565;  %mm, voor symmetrisch 4x
         wiel.binnenmarge=15;  % mm naar binnen vanaf hoofdas, bv. wegens haakje of andersoortig
-        wiel.zijruimte=150;    %kleinste afstand doek tot lijst      
-    case 'Jupiter'        
-        wiel.N_stok=13;  %8
-        wiel.L_stok=400;  %mm, voor symmetrisch 4x
+        wiel.zijruimte=150;    %kleinste afstand doek tot lijst   
+    case 'Cyclomania'        
+        wiel.N_stok=8;  %8
+        wiel.L_stok=600;  %mm, 
         wiel.binnenmarge=15;  % mm naar binnen vanaf hoofdas, bv. wegens haakje of andersoortig
-        wiel.zijruimte=100;    %kleinste afstand doek tot lijst       
+        wiel.zijruimte=50;    %kleinste afstand doek tot lijst 
+    case 'Alu2M'        
+        wiel.N_stok=8;  
+        wiel.L_stok=500;  
+        wiel.binnenmarge=15;  
+        wiel.zijruimte=75;    
+        doek.tussenruimte=40;
+        doek.zijzoomstijl='doorloop';
+    case 'Jupiter'        
+        wiel.N_stok=13;  
+        wiel.L_stok=400; 
+        wiel.binnenmarge=15;
+        wiel.zijruimte=100;       
 end
 
 %% afgeleiden: haakpunten, blokjes
@@ -48,19 +60,20 @@ end
 
 function [wiel, doek, koord, materialen]=get_defaults
     %% wiel: hoofdas
-    wiel.rim=10; %mm, tenstokdikte, alleen gebruikt voor plotten
-    wiel.N_stok=9;  
-    wiel.L_stok=500;  %mm, voor symmetrisch 4x
-    wiel.binnenmarge=15;  % mm naar binnen vanaf hoofdas, bv. wegens haakje of andersoortig
-    wiel.zijruimte=135;    %kleinste afstand doek tot lijst
+    wiel.rim=10; %tenstokdikte, alleen gebruikt voor plotten (mm)
+    wiel.N_stok=9;  %aantal basis-eenheden
+    wiel.L_stok=500;  %voor symmetrisch 4x (mm)
+    wiel.binnenmarge=15;  %naar binnen vanaf hoofdas, bv. wegens haakje of andersoortig (mm)
+    wiel.zijruimte=135;    %kleinste afstand doek tot lijst (mm)
+    wiel.dikte=50;          %voor later, lijstdikte of blokjeshoogte (mm)
 
     %% doek: maten en eigenschappen
     doek.skips=1;  % skip top en bottom N stroken
-    doek.tussenruimte=30; %doek-doek verticaal
-    doek.zoom_buisjes=50;
+    doek.tussenruimte=30; %doek-doek verticaal (mm)
+    doek.zoom_buisjes=50; %omzoom voor buisopeningen (mm)
     doek.zijzoomstijl='omzoom';  %'doorloop';
-    doek.zoom_bovenonder=15;
-    doek.kg_per_meter=1.7;  %om het mooi strak te trekken (ca. 500 g doek)
+    doek.zoom_bovenonder=15; %omzoom boven en onder (mm)
+    doek.kg_per_meter=1.7;  % om 100x30cm (ca.500gram doek) mooi strak te trekken  (kg)
 
     
     %% lijnen, geometrie

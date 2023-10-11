@@ -1,8 +1,8 @@
 
 
-ontwerpen=[{'Arikok'},{'Skuytevaert'},{'Jupiter'}, {'Dag en nacht'}];
+ontwerpen=[{'Arikok'},{'Skuytevaert'},{'Jupiter'}, {'Dag en nacht'}, {'Cyclomania'} , {'Alu2M'}];
 
-ontwerpen=[{'Dag en nacht'}];
+ontwerpen=[{'Alu2M'}];
 
 for oidx=1:length(ontwerpen)
     ontwerp=ontwerpen{oidx};

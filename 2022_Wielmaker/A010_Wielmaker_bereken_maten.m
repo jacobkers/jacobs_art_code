@@ -233,7 +233,7 @@ for ii=1: length(wiel_namen)
     fieldname=wiel_namen{ii};
     
     val=(getfield(wiel,fieldname));    
-    if isnumeric(val), val=round(10*val)/10; end
+    if isnumeric(val), val=round(100*val)/100; end  %2 decimalen
     wiel_col{ii,1}=val;   
     wiel_cat{ii,1}=naam;
 end
