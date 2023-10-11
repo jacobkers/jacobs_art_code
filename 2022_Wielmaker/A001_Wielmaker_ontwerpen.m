@@ -15,13 +15,14 @@ switch design
         %alles als boven maar doek loopt door
         doek.zijzoomstijl='doorloop';  %'doorloop';
         doek.zoom_buisjes=20;
+        %wiel.L_stok=500*(400/450);  %voor alu buis 2m
     case 'Skuytevaert'        
         wiel.N_stok=8;  %8
         wiel.L_stok=565;  %mm, voor symmetrisch 4x
         wiel.binnenmarge=15;  % mm naar binnen vanaf hoofdas, bv. wegens haakje of andersoortig
         wiel.zijruimte=150;    %kleinste afstand doek tot lijst      
     case 'Jupiter'        
-        wiel.N_stok=12;  %8
+        wiel.N_stok=13;  %8
         wiel.L_stok=400;  %mm, voor symmetrisch 4x
         wiel.binnenmarge=15;  % mm naar binnen vanaf hoofdas, bv. wegens haakje of andersoortig
         wiel.zijruimte=100;    %kleinste afstand doek tot lijst       

@@ -36,7 +36,7 @@ format short g
     stroken_gestikt_L=stroken_ruimte_L-2*wiel.zijruimte;  %vanaf bovenblok
     switch doek.zijzoomstijl
         case 'omzoom';   stroken_te_snijden_L=round(stroken_gestikt_L+2*doek.zoom_buisjes);
-        case 'doorloop'; stroken_te_snijden_L=2*round(stroken_gestikt_L+2*doek.zoom_buisjes);
+        case 'doorloop'; stroken_te_snijden_L=round(2*stroken_gestikt_L+2*doek.zoom_buisjes);
     end
     %ring
     image_size=round(2*wiel.R0*1.2);  %image maat
@@ -46,6 +46,7 @@ format short g
     template_im((RR<wiel.R0+wiel.rim/2) & (RR>wiel.R0-wiel.rim/2))=0;
     figure;
     pcolor(template_im); colormap bone; shading flat; axis equal; axis tight
+    axis off
     hold on;
     title(Replace_underscores([ontwerp, ' : ', koord.doekspanners.stijl, '; ' num2str(wiel.N_stok), ' stokken']));
 
