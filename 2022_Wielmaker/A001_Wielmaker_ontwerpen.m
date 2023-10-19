@@ -32,6 +32,7 @@ switch design
         wiel.binnenmarge=15;  
         wiel.zijruimte=75;    
         doek.tussenruimte=40;
+        doek.zoom_buisjes=20; 
         doek.zijzoomstijl='doorloop';
     case 'Jupiter'        
         wiel.N_stok=13;  

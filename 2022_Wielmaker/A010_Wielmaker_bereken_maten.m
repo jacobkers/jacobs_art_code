@@ -178,7 +178,8 @@ format short g
          round(bungeelengtes(Lcor:end))/10 ...
          round(rekking(Lcor:end)) ...
          round(10*spankracht(Lcor:end))/10 ...
-         alle_voorspanners];
+         alle_voorspanners ... 
+         round(stroken_gestikt_H)/10];
 
     %% snijplan
     snijplan=snijplan(1+doek.skips:end-doek.skips, :);
@@ -191,7 +192,7 @@ format short g
     disp(doek);
     disp('koord');
     disp(koord);
-    disp('canv_knipL_canv_knipH_knipkoord_knipbungee_rek%_kg_knipvoorspanners');
+    disp('canv_knipL_canv_knipH_knipkoord_knipbungee_rek%_kg_knipvoorspanners_buisjesparen');
     disp(snijplan);
     disp('totalen')
     disp(totalen)
@@ -199,7 +200,7 @@ format short g
     %% save: plot en tabel
     saveas(gcf,['Wielontwerpen\', ontwerp, '.jpg']);
     ColNames=[{'canv_knipL'} , {'canv_knipH'}, {'knipkoord'} ,{'knipbungee'},...
-              {'rek%'}, {'kg'}, {'knipvoorspanners'}];
+              {'rek%'}, {'kg'}, {'knipvoorspanners'}, {'buisjes_paar'}];
     xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], ColNames,'snijplan per strook','A1');
     xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], snijplan, 'snijplan per strook','A2');
     xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], ColNames,'snijplan totalen','A1');

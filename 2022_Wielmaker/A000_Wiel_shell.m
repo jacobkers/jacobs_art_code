@@ -2,7 +2,7 @@
 
 ontwerpen=[{'Arikok'},{'Skuytevaert'},{'Jupiter'}, {'Dag en nacht'}, {'Cyclomania'} , {'Alu2M'}];
 
-ontwerpen=[{'Alu2M'}];
+%ontwerpen=[{'Alu2M'}];
 
 for oidx=1:length(ontwerpen)
     ontwerp=ontwerpen{oidx};
