@@ -21,8 +21,8 @@ format short g
     N_full_blokslots=((wiel.N_stok/4)*2)-1;  %N=mid+top
     anglepersstrook=360/wiel.N_stok/2;
     radsperstrook=anglepersstrook*pi/180;
-    hoogte(1)=wiel.R0*sin(radsperstrook/2);
-    lengte(1)=2*wiel.R0*cos(radsperstrook/2);
+    hoogte(1)=wiel.R0_aanhaak*sin(radsperstrook/2);
+    lengte(1)=2*wiel.R0_aanhaak*cos(radsperstrook/2);
     for ii=1:N_full_blokslots
         hoogte(ii+1)=wiel.R0_aanhaak*sin(radsperstrook/2+ii*radsperstrook);
         lengte(ii+1)=2*wiel.R0_aanhaak*cos(radsperstrook/2+ii*radsperstrook);

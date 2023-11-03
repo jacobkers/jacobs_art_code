@@ -9,24 +9,32 @@ cd(cur_code_pth); addpath(genpath(pwd));
 
 %overrides per ontwerp:
 switch design
-    case 'Arikok'
-        %alles als boven 
-     case 'Dag en nacht'
-        %alles als boven maar doek loopt door
-        doek.zijzoomstijl='doorloop';  %'doorloop';
-        doek.zoom_buisjes=20;
-        %wiel.L_stok=500*(400/450);  %voor alu buis 2m
-    case 'Skuytevaert'        
-        wiel.N_stok=8;  %8
-        wiel.L_stok=565;  %mm, voor symmetrisch 4x
-        wiel.binnenmarge=15;  % mm naar binnen vanaf hoofdas, bv. wegens haakje of andersoortig
-        wiel.zijruimte=150;    %kleinste afstand doek tot lijst   
-    case 'Cyclomania'        
+     case 'Arikok'
+        %alles als default, gebaseerd op 9 paar 50cm tenstokken decathlon, 
+        % houtblokjes en tiewraps, 'Arikok' en 'Curacao' identiek. 
+        %Maten werken ook met 6-segmenten lijst, dan 3 blokjes per eenheid 
+        % gemaakt: 
+        % 2023_02_24 CUR Rondje Pontje
+        % 2023_02_16 Rondje Arikok
+    case 'Cyclomania' 
+        %gebruikte inferieure 60 cm tentstokken...       
         wiel.N_stok=8;  %8
         wiel.L_stok=600;  %mm, 
         wiel.binnenmarge=15;  % mm naar binnen vanaf hoofdas, bv. wegens haakje of andersoortig
         wiel.zijruimte=50;    %kleinste afstand doek tot lijst 
-    case 'Alu2M'        
+        %2022_08_11 Cyclomania 2
+    case 'Skuytevaert' 
+        %gebruikt met vier-segments houtlijst; volgende keer binenmarge
+        %kleiner voor weidsheid. Zoom wat klein, past (en beter) in de 9-stoks lijst
+        wiel.N_stok=8;  %8
+        wiel.L_stok=565;  %mm, voor symmetrisch 4x
+        wiel.binnenmarge=15;  % mm naar binnen vanaf hoofdas, bv. wegens haakje of andersoortig
+        wiel.zijruimte=150;    %kleinste afstand doek tot lijst
+        %gemaakt:
+        % 2023_07_04 Rond Skuytevaert
+        % 2023_04_30 Racing Days
+    case 'Alu2M'  %
+        %gebaseerd op standaard 1m/2m aluminium buis, buiten 10mm, binnen 8      
         wiel.N_stok=8;  
         wiel.L_stok=500;  
         wiel.binnenmarge=15;  
@@ -34,11 +42,29 @@ switch design
         doek.tussenruimte=40;
         doek.zoom_buisjes=20; 
         doek.zijzoomstijl='doorloop';
+    case 'CarlDenig_pilot'  %
+        %Gebruikt de witte driehoeksprofiel-lijst (6 segmenten) 
+        %buitenrand is 75 cm per segment, de 'haakjes' zijn hier houten bolletjes
+        %en steken 60 mm naar binnen. Gebruikt geen bungeekoord maar
+        %scheerlijnen
+        wiel.N_stok=9;  
+        wiel.L_stok=500;  
+        wiel.binnenmarge=60;  
+        wiel.zijruimte=105;    
+        doek.tussenruimte=30;
+        koord.doekspanners.stijl='metselkoord_dubbellus';
     case 'Jupiter'        
-        wiel.N_stok=13;  
-        wiel.L_stok=400; 
+        wiel.N_stok=10;  
+        wiel.L_stok=500; 
         wiel.binnenmarge=15;
-        wiel.zijruimte=100;       
+        wiel.zijruimte=100;
+    case 'Dag en nacht'
+        %alles als boven maar doek loopt door, omslag buisjes fungeert als
+        %stikzoom achterop (of ergens anders)
+        doek.zijzoomstijl='doorloop';  %'doorloop';
+        doek.zoom_buisjes=20;
+        %wiel.L_stok=500*(400/450);  %voor alu buis 2m
+    
 end
 
 %% afgeleiden: haakpunten, blokjes
@@ -49,13 +75,16 @@ wiel.diameter=2*wiel.R0;
 N_full_blokslots=((wiel.N_stok/4)*2)-1;  %N=mid+top
 doek.N_stroken=(N_full_blokslots)*2+1;
 
+%% voeg specifieke materiaal- en type eigenschappen toe
 switch koord.voorspanners.materiaal
     case 'metselkoord', koord.voorspanners=add_fields(koord.voorspanners, materialen.metselkoord);
     case 'zwart2mm', koord.voorspanners=add_fields(koord.voorspanners, materialen.zwart2mm);    
 end
 
 switch koord.doekspanners.stijl
-    case 'direct_loop', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm);
+    case 'bungee_loop', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm); 
+    case 'bungee_stopknoop', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm);
+    case 'metselkoord_dubbellus', koord.doekspanners=add_fields(koord.doekspanners, materialen.metselkoord);
     case 'spin', koord.doekspanners=add_fields(koord.doekspanners, materialen.spin);    
 end
 
@@ -96,9 +125,12 @@ function [wiel, doek, koord, materialen]=get_defaults
     %% materialen
     % metselkoord:
     materialen.metselkoord.lus_eenvinger=70;
-    materialen.metselkoord.lus_tweevingers=110;
+    materialen.metselkoord.lus_tweevingers=110; 
+        %voor bv. 13 mm houtbolletje!
     materialen.metselkoord.paalsteek=110;
     materialen.metselkoord.stopknoop=20;  %plus vrij eindje
+    materialen.metselkoord.scheerlijn=100;  %voor lus van zelfde lengte
+    materialen.metselkoord.sliplusextra=200;
     %%2 mm zwart spankoord:
     materialen.zwart2mm.lus_eenvinger=70;
     materialen.zwart2mm.lus_tweevingers=140;
