@@ -198,13 +198,14 @@ format short g
     disp(totalen)
 
     %% save: plot en tabel
-    saveas(gcf,['Wielontwerpen\', ontwerp, '.jpg']);
+    outpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2023_Wielmaker\');
+    saveas(gcf,[outpath,'Wielontwerpen\', ontwerp, '.jpg']);
     ColNames=[{'canv_knipL'} , {'canv_knipH'}, {'knipkoord'} ,{'knipbungee'},...
               {'rek%'}, {'kg'}, {'knipvoorspanners'}, {'buisjes_paar'}];
-    xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], ColNames,'snijplan per strook','A1');
-    xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], snijplan, 'snijplan per strook','A2');
-    xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], ColNames,'snijplan totalen','A1');
-    xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], totalen, 'snijplan totalen','A2');
+    xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], ColNames,'snijplan per strook','A1');
+    xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], snijplan, 'snijplan per strook','A2');
+    xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], ColNames,'snijplan totalen','A1');
+    xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], totalen, 'snijplan totalen','A2');
 
     %wrap up all properties
 
@@ -220,10 +221,10 @@ format short g
     props=[wiel_namen ; doek_namen; koord_wiel_namen; koord_doek_namen ];
     vals=[wiel_col ; doek_col ;koord_wiel_col ;koord_doek_col];
 
-    xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], hrdrs,'eigenschappen','A1');
-    xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], cats,'eigenschappen','A2');
-    xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], props,'eigenschappen','B2');
-    xlswrite(['Wielontwerpen\', ontwerp, '_maten.xlsx'], vals,'eigenschappen','C2');
+    xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], hrdrs,'eigenschappen','A1');
+    xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], cats,'eigenschappen','A2');
+    xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], props,'eigenschappen','B2');
+    xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], vals,'eigenschappen','C2');
 
 
 function [wiel_cat, wiel_namen,wiel_col]=get_fields(wiel,naam);

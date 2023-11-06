@@ -1,6 +1,6 @@
 
 
-ontwerpen=[{'Arikok'},{'Skuytevaert'},{'Jupiter'}, {'Dag en nacht'}, {'Cyclomania'} , {'Alu2M'}];
+ontwerpen=[{'Arikok'},{'Skuytevaert'},{'Jupiter'}, {'Dag en nacht'}, {'Cyclomania'} , {'Alu4M'}];
 
 ontwerpen=[{'CarlDenig_pilot'}];
 

@@ -33,7 +33,7 @@ switch design
         %gemaakt:
         % 2023_07_04 Rond Skuytevaert
         % 2023_04_30 Racing Days
-    case 'Alu2M'  %
+    case 'Alu4M'  %
         %gebaseerd op standaard 1m/2m aluminium buis, buiten 10mm, binnen 8      
         wiel.N_stok=8;  
         wiel.L_stok=500;  
@@ -50,7 +50,7 @@ switch design
         wiel.N_stok=9;  
         wiel.L_stok=500;  
         wiel.binnenmarge=60;  
-        wiel.zijruimte=105;    
+        wiel.zijruimte=85;    
         doek.tussenruimte=30;
         koord.doekspanners.stijl='metselkoord_dubbellus';
     case 'Jupiter'        
