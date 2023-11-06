@@ -35,21 +35,27 @@ try_lanes=(try_lanes<=3).*try_lanes+...  %regular
     ((try_lanes>3)&(strcmp(TypeList,'X'))).*try_lanes;  %multi, X
 
 %% 3) adapt size to ranking
+    enlarge= 8.5;  %and above, enlarge
+    half_shrink= [4.0 6.5]; %this range, mediocre, bring to half-size
+    quartershrink=half_shrink(1); % poor, below this, quartersize (de facto invisible)
+    regular=[half_shrink(1) enlarge];  %just for completeness, not used
+    
+   
     %a) non-assemblies (size-based lanes up to 2)
         %Standard with is range 6.0 to 7.999
-        %good ones, not too long: expand single lan to 2 lanes
-        sel=find(try_lanes==1 & DB_props.Prominence>=8.0&(strcmp(TypeList,'A'))==1 & DB_props.AspectRatio<5);
+        %good ones, not too long: expand single lane to 2 lanes
+        sel=find(try_lanes==1 & DB_props.Prominence>=enlarge&(strcmp(TypeList,'A'))==1 & DB_props.AspectRatio<5);
         try_lanes(sel)=2;
         %keep range 6.0-7.9999 as is (=former 3)
         %DB_props.Prominence >= 6.0 & DB_props.Prominence<7.99
         %mediocre: max-2-lane : half-lane
-        sel=find(try_lanes<=2 & DB_props.Prominence >= 4.0 & DB_props.Prominence<6 &(strcmp(TypeList,'A'))==1);
+        sel=find(try_lanes<=2 & DB_props.Prominence >= half_shrink(1) & DB_props.Prominence<half_shrink(2) &(strcmp(TypeList,'A'))==1);
         try_lanes(sel)=0.5*try_lanes(sel);
         %poor: quarter-lane max-2-lane : half-lane
-        sel=find(try_lanes<=2 &  DB_props.Prominence<4.0&(strcmp(TypeList,'A'))==1);
+        sel=find(try_lanes<=2 &  DB_props.Prominence<quartershrink&(strcmp(TypeList,'A'))==1);
         try_lanes(sel)=0.25*try_lanes(sel);
         
-    %b) % multi-lanes (>2) get their own shrinkage treatmeny
+    %b) % multi-lanes (>2) get their own shrinkage treatment
         %mediocre: 2 lanes
         sel=find(try_lanes> 2 & DB_props.Prominence >= 4.0 & DB_props.Prominence< 6 &(strcmp(TypeList,'A'))==1);
         try_lanes(sel)=2;
