@@ -1,29 +1,34 @@
-function RankingHistogram
+function DB_1000_RankingHistogram
+%reads the ranking column
+InPath='D:\jkerssemakers\Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\';
+OutPath=swap_path('\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Ranking\');
+sourcefile='Jacob KerssemakersArtDatabase.xlsx';  %source database
+[numdat,txtdat]=xlsread(strcat(InPath,sourcefile));
+%the 'numdat' rows are shifted one, column indexes are identical
+%for re-writing, use first numdat row to detrmine text or numeric input
+%(for text, numeric is empty)
+Headers=txtdat(1,:); 
+rank_col=find(strcmp(Headers,'ranking')); %identify type column
+Rankings=numdat(1:end,rank_col);
 
-inpth='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\';
-infile='YearRank.txt';
-Rankings=dlmread(strcat(inpth,infile));
-ranked=find((Rankings(:,2)>0)&(Rankings(:,1)>0));
-Rankings=Rankings(ranked,:);
-N=length(Rankings);
-Yrs=(Rankings(:,1));
-Rnks=(Rankings(:,2));
-GradeAx=0:1:10;
-HistRankings=hist(Rnks,GradeAx);
-HistRankingsPerc=HistRankings/length(Rnks)*100;
+sel=find(Rankings>0);
+N=length(sel);
+grade_spreader=0.05*randn(N,1);  %spread it
+
+AdaptedRankings=Rankings;
+AdaptedRankings(sel)=AdaptedRankings(sel)+grade_spreader;
+
+GradeAx=0:0.1:10;
+HistRankings1=hist(Rankings,GradeAx);
+HistRankings2=hist(AdaptedRankings,GradeAx);
 close all;
-subplot(2,2,1);
-bar(GradeAx,HistRankingsPerc)
+bar(GradeAx,HistRankings2, 'b'); hold on;
+bar(GradeAx,HistRankings1, 'r'); hold on;
 ylabel('% of Rankings');
 xlabel('Ranking');
-subplot(2,2,3);
-bar(GradeAx,N-cumsum((HistRankings)))
-ylabel('left out');
-xlabel('Ranking');
-subplot(2,2,2);
-Scatax=randn(length(Yrs),1);
-plot(Yrs+Scatax,Rnks,'o');
-ylabel('Ranking');
-xlabel('Year Made');
+
+xlswrite([OutPath, 'DB1000_RankingHistogram_output.xlsx'], AdaptedRankings, 'Sheet1', 'A1');
+
+
 
 

@@ -46,7 +46,7 @@ fullartfilenamelist=struct2cell(fullartlist);
 artnamelist=(fullartfilenamelist(2,:))';
 
 %identify headers
-%% get deailed info for experiment
+%% get detailed info for experiment
  switch 2
         case 1  %first tim: load from DB ; (erases earlier results!)
 %         [catnumbers,catstrings]=xlsread(strcat(InPath,sourcefile));
