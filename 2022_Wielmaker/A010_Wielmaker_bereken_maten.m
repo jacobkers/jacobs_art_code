@@ -214,8 +214,6 @@ format short g
     [koord_wiel_cat,koord_wiel_namen,koord_wiel_col]=get_fields(koord.voorspanners, 'voorspanners');
     [koord_doek_cat,koord_doek_namen,koord_doek_col]=get_fields(koord.doekspanners, 'doekspanners');
 
-
-
     hrdrs=[{'categorie'},{'eigenschap'}, {'value'}];
     cats=[wiel_cat; doek_cat; koord_wiel_cat; koord_doek_cat];
     props=[wiel_namen ; doek_namen; koord_wiel_namen; koord_doek_namen ];

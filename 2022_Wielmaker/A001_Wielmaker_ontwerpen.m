@@ -42,6 +42,14 @@ switch design
         doek.tussenruimte=40;
         doek.zoom_buisjes=20; 
         doek.zijzoomstijl='doorloop';
+      case 'Alu6M'  %
+        %gebaseerd op standaard 1m/2m aluminium buis, buiten 10mm, binnen 8      
+        wiel.N_stok=12;
+        wiel.L_stok=500;
+        wiel.binnenmarge=15;
+        wiel.zijruimte=75;
+        doek.tussenruimte=40;
+        doek.zoom_buisjes=20;
     case 'CarlDenig_pilot'  %
         %Gebruikt de witte driehoeksprofiel-lijst (6 segmenten) 
         %buitenrand is 75 cm per segment, de 'haakjes' zijn hier houten bolletjes
@@ -117,7 +125,7 @@ function [wiel, doek, koord, materialen]=get_defaults
     %hoe en waarmee het doek wordt aangespannnen:
     koord.doekspanners.backmount_L0=400;  %als geen spin, vaste afstand voor bungee
     koord.doekspanners.materiaal='bungee4mm' ; %'spin';
-    koord.doekspanners.stijl= 'direct_loop'; 
+    koord.doekspanners.stijl= 'bungee_loop'; 
                     %'bungee4mm-stopknoop'; 
                     %'bungee4mm-direct-loop'; '
                     % backmount klassiek';
