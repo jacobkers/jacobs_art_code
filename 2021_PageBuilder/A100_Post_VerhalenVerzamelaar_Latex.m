@@ -467,7 +467,8 @@ if LN>0
         ii=listorder(ii_nonsort);
         artname=char(namelist{ii}); 
         artname_short=artname(12:end-4);
-        artname_short=clean_artname(artname_short, thistheme);
+        %artname_short=clean_artname(artname_short);  %general
+        artname_short=clean_artname(artname_short, thistheme);  %in context
         artname_date=Replace_underscores(artname(1:7));
         
         %get figure number (it can be empty)
@@ -487,7 +488,7 @@ if LN>0
             else
                 type_of_art='secondary';
             end
-            if DB_props_thisart.Lanes_to_cover<1  %ghost filler (too small to mention)
+            if DB_props_thisart.Lanes_to_cover<0.5  %ghost filler (too small to mention)
                 type_of_art='ghost';
             end
             width=num2str(DB_props_thisart.Length);
