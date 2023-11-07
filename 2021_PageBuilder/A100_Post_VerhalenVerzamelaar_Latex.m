@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeAugust_22_2023_15_24\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_06_2023_18_43\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -34,7 +34,7 @@ switch 1
         initval.cataloguename='Book_Klad';
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_Klad_madeApril_13_2023_17_13\'];
+        bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_All_madeNovember_06_2023_18_43\'];
         last_saved_path=bookdir;
 end
 else
@@ -84,8 +84,10 @@ cd (cur_path);
 
 %% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
-[~, ~,DB_props]=fetch_entries_book_art(catnumbers,catstrings, initval);
-DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});  %just a hack
+%[~, ~,DB_props]=fetch_entries_book_art(catnumbers,catstrings, initval);
+load([initval.outpath 'ImageProps.mat'],'DB_props');
+
+%DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});  %just a hack
 DB_fullstats = analyze_DB(DB_props);
 
 %% get illustrations
@@ -479,11 +481,14 @@ if LN>0
             %add to text filed or to stats
             idx2=find(strcmp(namelist{ii}, DB_props.FileNames));     
             DB_props_thisart=structAdapt(DB_props,idx2);
-
-            if DB_props_thisart.Length>25
+            %check here the type of artwork: is it long, is it good?
+            if DB_props_thisart.Length>25  %long
                 type_of_art='primary';
             else
                 type_of_art='secondary';
+            end
+            if DB_props_thisart.Lanes_to_cover<1  %ghost filler (too small to mention)
+                type_of_art='ghost';
             end
             width=num2str(DB_props_thisart.Length);
             height=num2str(DB_props_thisart.Height);
@@ -524,8 +529,8 @@ if LN>0
                         catline_2=Replace_underscores([artname_figno,blanks(1)]);
                     end
                     artwork_lines_secondary=[artwork_lines_secondary ,catline_2];
-                    
-                    
+                case 'ghost'
+                    catline_2=[];                       
             end
         end
     end

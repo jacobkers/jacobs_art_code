@@ -55,12 +55,13 @@ try_lanes=(try_lanes<=3).*try_lanes+...  %regular
         sel=find(try_lanes<=2 &  DB_props.Prominence<quartershrink&(strcmp(TypeList,'A'))==1);
         try_lanes(sel)=0.25*try_lanes(sel);
         
-    %b) % multi-lanes (>2) get their own shrinkage treatment
-        %mediocre: 2 lanes
-        sel=find(try_lanes> 2 & DB_props.Prominence >= 4.0 & DB_props.Prominence< 6 &(strcmp(TypeList,'A'))==1);
+    %b) % multi-lanes (>2) get their own shrinkage treatment: only the good
+    %ones are NOT shrunk
+        %mediocre: 
+        sel=find(try_lanes> 2 & DB_props.Prominence >= half_shrink(1) & DB_props.Prominence < enlarge &(strcmp(TypeList,'A'))==1);
         try_lanes(sel)=2;
-        %poor: quarter-lane max-2-lane : half-lane
-        sel=find(try_lanes > 2 & DB_props.Prominence <  4.0 & (strcmp(TypeList,'A'))==1);
+        %poor:
+        sel=find(try_lanes > 2 & DB_props.Prominence <  half_shrink(1) & (strcmp(TypeList,'A'))==1);
         try_lanes(sel)=1;
 
 
