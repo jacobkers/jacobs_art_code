@@ -43,7 +43,8 @@ else
 end
 
 % paths to photoprint output to use
-catalogus_name=initval.versionname;
+%catalogus_name=initval.versionname;
+catalogus_name='Alles';
 drukdatum='\date{September 2023}';
 showit=1;
 max_page=10E6;  %to cut
@@ -568,7 +569,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     shelf0perc=round(Le1/Le0*100);    
     %write them
     disp(['In deze catalogus staat al het werk waar ik een afbeelding van heb; dat is bijna alles.'])   
-    disp(['Afgebeeld zijn ',...
+    disp(['Afgebeeld zijn dus ',...
            num2str(N_art_total) ...
            ' kunstwerken met een gezamenlijke lengte van '...
            , num2str(round(nansum(all_story_stats.total_length))), ' meter ' ...
@@ -639,7 +640,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             disp('\usepackage{graphicx}');
             disp('\graphicspath{ {./B_beeldbladen/} {./A_text_illustraties/}}');
             disp('\setlength{\columnsep}{1cm}');
-            disp(['\title{\Huge ',catalogus_name,'}']);
+            disp(['\title{\Huge ',initval.versionname, ': ', catalogus_name,'}']);           
             disp('\author{\Large Jacob Kerssemakers }');
             disp(drukdatum);
             disp('\renewcommand*\contentsname{Inhoud}');
