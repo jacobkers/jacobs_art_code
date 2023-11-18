@@ -91,6 +91,7 @@ if strcmp(initval.collect.collector, 'type_Book')
             end
             for jj=1:N_art  %for each artwork       
                 %% 2a get art_linked location pics; these pictures have same name included followed by an underscore
+                % this should only be done for 1-laneres and up.
                 nme=story_artworks{jj};  %pick a name from the list
                 % collect location pics
                 art_template=[nme(1:end-4) '_*'];  %pic, note the underscore
