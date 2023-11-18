@@ -24,7 +24,7 @@ A) Text:
 
  B) Database excels
 -----------------------------------------
-3)update TOC [??]
+3) update TOC [??]
 * update Jacob Kerssemakers Verhalen overzicht (if necessary)
 	- copy an Excel sheet from 'Book_all'
 	- add an 'x' for chapters not in use
@@ -69,36 +69,22 @@ V0.0.6 (merged layout)
 # ideeen
 ------------------------
 "Card"-project
-	-order 50-100 unieke kaarten, A4 in box
-	layout:
-		-use same thematic structure (and catalogue pages)
-		-debug the pre-masking
-	text:
-		-list stories in order of appearance until page is full (count words) 
-		~10 per two-column page --> 500 stories is mogelijk
-		-reserve a fixed mini-colofon end-of-page (plus QR?)
+order 50-100 unieke kaarten, A4 in box.
+layout:
+- use same thematic structure (and catalogue pages)
+- debug the pre-masking
+text:
+- list stories in order of appearance until page is full (count words) 
+- ~10 per two-column page --> 500 stories is mogelijk
+- reserve a fixed mini-colofon end-of-page (plus QR?)
 		
 ## "Foliant": 
-	-25 pages, 
-	-solos?
+-25 pages, 
+- solos?
 
-## Catalogue mass print 
-	- serie versie
-	- think of portable version	
+## Catalogue merged print (v0.0.6) 
+- serie versie, one pdf
+- portable version	
 ## Catalogue unica 
-	-plan modifications v0.0.7-nxt
-	-layout
-		-text IN werken
-		-gele veld alleen om fig (als in V2?)
-		-kleurenbalkje weer weg 
-		-7.0 klassiek grote catalogus, 7.1 'compact'
-		-make two modii per versie: colom 'repre' (voorheen use-it, selecteer per thema -click it)
+- plan modifications v0.0.-nxt: see excel
 
-	-text & illu	
-		- text leuker: intro's exto-style-compact (<500 words)
-		- tekst per hoofdstuk
-		- kaders terug 
-		- details werkenlijst weer naar tekst?
-		- illu's curacao etc, buiten kaders
-		- kaft-getallen intro?
-		- stellingen
