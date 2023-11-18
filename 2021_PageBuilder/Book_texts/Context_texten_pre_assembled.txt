@@ -1,16 +1,3 @@
-Toelichting
-Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
-Format per box (moet precies):
-1.	Regel i: filename met suffix voor herkenning
-2.	Regel i+1: Hoofdstuk/Thema
-3.	Regel i+2: context code
-4.	Regel i+3: titel
-5.	Regel i+4: startcode
-6.	Regel i+….: tekst
-7.	Regel i+….: stopcode
-
-Jacob feb 2022.
-
 Inleiding
 
 Ctx_INTRO Inleiding.txt
@@ -26,7 +13,7 @@ Inleiding
 CIJFERS
 Getallen
 Begin TEXT
-Lijstjes bijhouden is een dierbare gewoonte, mijn opa deed het ook. Ik hou dus een kunstbestand bij dat bijna elke eigenschap per gemaakt werk beschrijft, met maten, techniek, datum, verkoop, type, plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik het nooit meer wil zien, tot tien, waarbij ik het goed vind. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van dit millennium.
+Lijstjes bijhouden is een dierbare gewoonte, mijn opa deed het ook. Ik hou dus een kunstbestand bij met vele eigenschappen per gemaakt werk: maten, techniek, datum, verkoop, type, plaats waar het gemaakt is en zo meer. Ook hanteer ik een rapportcijfer op een schaal van 1, waarbij ik werk eigenlijk het nooit meer wil zien, tot tien, waarbij ik zwelg. De invoer loopt zo ongeveer vanaf de tachtiger jaren tot heden, maar het meeste is van dit millennium. Ik denk dat zowel in de wetenschap als in de kunst het nut van het open eind, de mislukking of het doodlopend paadje wat ondergewaardeerd wordt, mijn streven in deze versie is dus om gewoon alles te laten zien. Aan de andere kant ben ik ook niet Gekke Henkie, dus als kwaliteit, herinnering of anders daar reden toe geven, is het werk behoorlijk verkleind. Bijkomend voordeel is dat het aantal pagina’s dan binnen de perken blijft.
 Einde TEXT
 
 Ctx_NERD Boekgeneratie.txt
@@ -68,36 +55,57 @@ Inleiding
 STEL
 En dit vond ik ervan
 Begin TEXT
-•	de ogen kijken, maar de hersenen zien.
+•	ogen kijken, hersenen zien. 
 •	geen beeld staat op zichzelf.  Rollen en series benadrukken dat, een kader snijdt de omgeving weg, 
-•	zoals tellen niet het getal is, is tekenen heel wat anders dan de tekening.
-•	zelfgemaakte uitrusting werkt meestal zowel leuker als klunziger.
-•	de kilometer is een onderschatte  eenheid in de kunst.
-•	in een wereld waar mandala’s bestaan zou je rolkunst niet moeten hoeven uitleggen.
-•	een tekenrol voelt zo prettig als een goed gekaft boek.
-•	een roltekening voelt als zodanig na de eerste draai.
-•	buitenwerk is altijd een oefening in humeurbeheersing
-•	Dat het wiel al bestaat is nooit een reden om het weer uit te vinden
-•	Een roltekening heeft een tijdlijn van ongeveer een meter per uur
-•	De plein air gemeenschap houdt zichzelf in de wandelgangen oliedom.
-•	De  tragiek van veel van mijn schilderezels: 
-o	1) het onbekommerd ontwerp-optimisme, 
-o	2) de vreugde van bouw en voltooiing; 
-o	3) het toenemend onbehagen over het resultaat en uiteindelijk 
-o	4) de moedeloosheid van onbruik
+•	zoals het tellen leuker is dan het getal, is het tekenen leuker dan de tekening.
+•	buitenwerk is een oefening in stress- en verwachtingsmanagement
+•	zelfgemaakte uitrusting werkt zowel leuker als klunziger.
+•	in een wereld waar mandala’s bestaan zou je de charme van roltekenen niet moeten hoeven uitleggen.
+•	een opgerolde tekening voelt zo prettig als een goed gekaft boek.
+•	een roltekening wordt als zodanig na de eerste draai.
+•	de kilometer is een weinig gebruikte maar plezierige eenheid in de kunst.
+•	
+•	Dat het wiel al bestaat is nooit een reden om het maar weer eens uit te vinden
+•	Een roltekening heeft een intrinsieke tijdlijn van ongeveer een uur per getekende meter
 •	Bij buitenwerken hoort een licht euforische, licht paniekerige toestand wegens  weer, mensen en tijdsgebrek.
-•	Als ik in vorm ben, teken of schilder ik langs wat ik zie, zonder speciaal op de details te concentreren. Zo worden dingen vlekken, zoals ze er in het grootste deel van je blikveld eigenlijk uitzien.  Een schilderij mag een een vluchtig beeld in de ooghoek zijn, de hersenen doen de rest -als bij een gefragmenteerde jeugdherinnering. 
-•	De levensverwachting van een willekeurig werk: driekwart ziet na het maken bijna nooit meer het daglicht en wordt na je dood weggemikt. Een klein kwart vindt de uitgang, maar welke weet je nooit.
-•	Tastzin is een onderschatte factor in afbeelden.
-•	De zwartste inkt dwingt vorm in het witste papier.
-•	Op de ezel werkt men vaak theatraal, in het boekje gedeisd. 
-•	Fijn:
-o	patronen:, racedruppels op het treinraam; nat strand; takkenbossen; lover; zwammen; botjes, oude muren, overgeplakte en afgeschraapte affiches; zijderupsbomen; kaarten met hoogtelijnen; inktspetters; vieze wolken;  gemarmerde tegeltjes in jaren-zeventig toiletten en het landschap van Pluto.
-o	zaken: rariteiten, schetsendoosjes, rollen, notitieboekjes, data, tabellen en trivialijstjes; rollen; verzamelingen; recordboeken; doosjes, met  sissend sluitende deksels; klapluiken, tentstokken en verder alles wat bedoeld of onbedoeld mooi in elkaar past.
-o	handelingen: tekenen, knopen, zagen, machinaal en  handmatig stikken
-o	gedachten: hoofdrekenen op straat: hoeveel streken zitten er in een schilderij, hoeveel bomen kun je zien in een bos, boze malende gedachten op de fiets wegtellen met het 1t/m 8-voorwerpen-spotten-spel. . Adem tellen op de vingers om in slaap te komen (modaal anderhalve hand).
+•	Een schilderij mag een vluchtig beeld in de ooghoek zijn, de hersenen doen de rest
+•	De levensverwachting van een werk: driekwart ziet na het maken bijna nooit meer het daglicht. De rest gaat de wereld in, maar welke weet je nooit.
+•	De zwartste inkt maakt vorm in het witste papier.
+•	Buiten werkt je vaak theatraal op de ezel, maar in het schetsboekje gedeisd. 
 Einde TEXT
 
+Ctx_PUB Publiek.txt
+Inleiding
+PUB
+En dit vond men ervan
+Begin TEKST
+gehoorde opmerkingen van omstanders bij het buitenwerk:  
+•	“Ga maar even bij die mijnheer kijken Charlotte. En? Vind je het mooi?”
+•	“Kijk die mijnheer schildert! [vinger bij papier] oh nee het is inkt! 
+•	“Ik ben zo nieuwsgierig; mag ik even kijken?”
+•	“Do you know the way to downtown?; the bus station?; the red light district?; the Polish embassy?”
+•	“You’re an artist! Me too! But I need the freedom!”/ 
+•	“You’re an artist! Well, don’t we all are. But…[ranting on society starts]”
+•	“You’re an artist! Me too! Do you know this book?”
+•	“Vet man dat je overal schijt aan hebt en hier gewoon gaat staan!”
+•	“Je moet eigenlijk vanaf je veertigste weer terugtellen tot je dertig bent”
+•	“Paint me like one of your French girls!” [= quote uit ‘Titanic’]
+•	“Ik dacht dat je aan het BBQ-en was!
+•	“Heee  Bob Ross! /Van Gogh! / Rembrandt! / Mesdag!”
+•	“Staan wij er ook op?”
+•	“Doet u dit nu voor uzelf?; Doet u er verder nog wat mee? ; Is dit uw beroep?;  Exposeert u wel eens?” 
+•	“Ach, wat mooi als je dat kan”
+•	“Zelf fotografeer ik; hier heeft u mijn kaartje”
+•	“Is dat olieverf?/pastel/inkt? “Zelf gebruik ik namelijk pastel”
+•	“Ik /mijn vrouw/mijn zus/ ver familielid teken(t) namelijk ook”
+•	“Prachtige kleuren! / En gaat u het dan nog inkleuren?”
+•	“Oh, u doet het abstract / “Mooie opzet!” [einde dag]
+•	“Nou, daar moet wel meer blauw bij”
+•	“En snijdt u het thuis dan weer in stukken?”
+•	“En werkt u het dan thuis verder uit?”
+•	“Jahaa, het is een prachtig plekkie. Jimmy, nee! [hond besnuffelt ezel] 
+•	“Ja ga dan ook niet op een hondenveldje staan!”
+Einde TEXT
 
 Ctx_Slot als Laatste.txt
 Colofon
@@ -576,24 +584,7 @@ In 2010 maakte ik mijn eerste handmapje en sindsdien heb ik er een aantal gemaak
 Einde TEXT
  
  
-Ctx_ZFS Zeefdruk.txt
-Trucjes
-ZFS
-Zeefdruk
-Begin TEXT
-De zeefdruk begon als verzetje. Ik maak zwart/wit tekeningen op een simpele tablet en exporteer het resultaat via wat zelf gefabriceerde computercode naar kleurgangen, waar ik dan weer zeefdrukfilms van liet maken. Het was een groot plezier het zeefdrukken te leren, het spelen met belichtingstijden en hogedrukspuiten. Ik maakte series van 10-20 stuks, waarbij ik speelde met achtergrondtonen in acryl. Ik tekende allegorische beelden, losjes gerelateerd aan wat ik zoal in het lab tegenkom en zo nu en dan een dier.
-Einde TEXT
- 
- 
-Ctx_Klei.txt
-Trucjes
-Klei
-Kneedbaarheid
-Begin TEXT
-Een tijd na het zeefdrukken ging ik om gelijksoortige redenen op kleiles ('boetseren'). Het ging om de beestjes, ook hier met nu en dan een infantiliserend verband met de dagelijkse gang van zaken in het lab of gewoon banale fantasie. Het kneden van handgrote curiosa sluit op natuurlijke wijze aan op het naderhand weer voelen en tekenen ervan, zo blijven we van de straat.
-Einde TEXT
- 
- 
+
 Ctx_KYM Tempo.txt
 Trucjes 
 KYM
@@ -611,6 +602,67 @@ Begin TEXT
 Vanaf 1998 ben ik min of meer gestructureerd dag- en schetsboekjes gaan bijhouden. Natuurlijk zijn ze genummerd; in juli 2022 ben ik aan nr. 125 begonnen. Ik schrijf er privézaken in, denk er constructies in uit en maak af en toe een schetsje van het een of ander. Vroeger meende ik nog wel eens dat het uitschrijven van geestelijk gedoe helend werkte maar het blijkt vooral vervelend om terug te lezen, ik heb de laatste jaren dus meer een voorkeur voor het anekdotisch detail, die kleine zaken die leuk zijn om later te herontdekken. Een prettige bijkomstigheid van zowel de hoeveelheid als mijn schimmig bestaan is dat ik vrijelijk kan schrijven: het is de vraag of het nou daadwerkelijk allemaal zo interessant is en dan heb ik ook nog eens een nare linkspootkrabbel, dus normaal gesproken zal niemand het ooit nog lezen. In vrijblijvendheid lijkt het wat dat betreft op mijn reisschetsjes. 
 Einde TEXT
  
+
+Les
+
+Ctx_CURSUS Les.txt
+Les
+CURSUS
+Onderricht
+Begin TEKST
+Door de jaren heb ik tientallen cursussen gevolgd en een handvol al dan niet doorgezette kunstopleidingen. Voor de eerste betaal je in de grond om je fijner te voelen, voor de tweede niet noodzakelijk. Dat uit zich onder andere in de complimentinflatie in de cursussen – we vinden het allemaal heel eigen (onherkenbaar), invoelend (lijkt niet) of, de doodklap, heel grafisch opgelost (lelijk). Toch is er geen reden tot zuurheid – een les is vredig, geeft houvast in de agenda en is soms een heerlijke uitvlucht uit de diep uitgesleten holle paden van je eigen schilderstijl. Daarnaast blijk je er soms veel later toch hele specifieke dingen van opgestoken te hebben – en zelf weet je altijd precies welke.
+Einde TEKST
+
+Ctx_TERSCH99 Terschelling.txt
+Les
+TERSCH99
+Stuifzand
+Begin TEXT
+Mijn allereerste cursus, tevens eerste plein air ervaringing was een aquarelcursus in 1999 op Terschelling. Naast mijzelf was er nog één iemand onder de pensioenleeftijd, aquarelleren is nu eenmaal geen extreemsport. Dat nam niet weg dat het prima gezellig was en dat het op jacht gaan naar tekeningen in het veld me prima bleek te bevallen – ook toen vond ik gewoon lekker veel maken met een zeker gebrek aan comfort alleen maar leuk.
+Einde TEXT
+
+
+Ctx_MERV Minerva.txt
+Les
+MERV
+Grunniger Blues
+Begin TEKST
+Al vroeg in mijn wat chaotische academische carrière droomde ik ervan om het eens te proberen bij een echte kunstacademie. Helemaal in stijl besloot ik dan eindelijk een gooi te wagen bij een ballotage bij Minerva in Groningen, op een glorieus slecht getimed moment: de promotie stond voor de deur, ik had rond die tijd mijn eerste vriendinnetje, zat midden in hardroei-land en zou voor een baan naar de Randstad vertrekken. Ofwel, Minerva beklijfde niet (net als het vriendinnetje en het roeien). Wel werd ik zo ontzettend blij van de toelating, dat ik wist dat dit nog maar eens een vervolg moest hebben
+Einde TEXT
+
+
+Ctx_RIETV Rietveld.txt
+Les
+RIETV
+Lekker gek doen
+Begin TEKST
+In de Randstad gesetteld en overdag druk in het onderzoek, dacht ik het nog maar eens te proberen met een academie, dus ik meldde me aan bij de Rietveld in Amsterdam. Nu is de Rietveld nogal een fenomeen. Net zoals op feestjes vrijwel iedereen in zijn jeugd zeilinstructeur is geweest, lijkt achteraf ook elke zichzelf respecterende (ex)-Amsterdammer iets aan de Rietveld gedaan te hebben. Daar is natuurlijk niks mis mee: het spekt de academiekas en geeft zo ruimte voor degene die hun ‘’Rietveld’’ doorzetten en grote namen worden in de moderne kunst. Ik hoorde natuurlijk bij de eerste categorie, maar dat wist ik toen gelukkig nog niet. Dat was maar goed ook, want de anderhalf jaar in de avonden waren fantastisch: de combinatie van vrij zoeken naar een goed idee en gericht naar de goede technieken om het uit te voeren was fantastisch, en soms denk ik dat elk goed idee van later eigenlijk uit die korte tijd stamde. Ik maakte veel, probeerde van alles en heel, heel soms kreeg ik een compliment van de verder vrij zuinig daarmee zijne leraren –en dan leer je het koesteren. Ook hier durfde ik niet door te zetten en liet de voorrang aan de dag-carrière ofwel de natuurkunde.
+Einde TEXT
+
+Ctx_WACK Wackers.txt
+Les
+WACK
+De klassieken
+Begin TEKST
+In 2007 probeerde ik het weer met een kunstacademie, maar deze keer, heel belangrijk, zette ik er een substantieel deel van de week voor opzij, ofwel de natuurkunde werd parttime. Er volgden jaren van arceren, modelstanden en nogal lange levensverhalen, al doende langzaam het klassieke vak aanlerend. En eindelijk lukte het dan toch: in 2012 studeerde ik zowaar af aan een kunstacademie. Zoals bijna iedere afstudeerder vond ik dat een goede reden om mezelf serieus te nemen, KVK registratie, exposities, circuit en ga zo maar door. Ook daar komen weer cycli in van ego, teleurstelling, slijtage en herpakking, dat lijkt zo’n beetje het traject te zijn. Een waardevol inzicht bleek in de jaren tot nu te zijn, af en toe eens heel wat anders te doen, ofwel gewoon weer op cursus.
+Einde TEXT
+
+Ctx_ZFS Zeefdruk.txt
+Trucjes
+ZFS
+Zeefdruk
+Begin TEXT
+De zeefdruk begon als verzetje. Ik maak zwart/wit tekeningen op een simpele tablet en exporteer het resultaat via wat zelf gefabriceerde computercode naar kleurgangen, waar ik dan weer zeefdrukfilms van liet maken. Het was een groot plezier het zeefdrukken te leren, het spelen met belichtingstijden en hogedrukspuiten. Ik maakte series van 10-20 stuks, waarbij ik speelde met achtergrondtonen in acryl. Ik tekende allegorische beelden, losjes gerelateerd aan wat ik zoal in het lab tegenkom en zo nu en dan een dier.
+Einde TEXT
+ 
+
+Ctx_Klei.txt
+Les
+Klei
+Kneedbaarheid
+Begin TEXT
+Een tijd na het zeefdrukken ging ik om gelijksoortige redenen op kleiles ('boetseren'). Het ging om de beestjes, ook hier met nu en dan een infantiliserend verband met de dagelijkse gang van zaken in het lab of gewoon banale fantasie. Het kneden van handgrote curiosa sluit op natuurlijke wijze aan op het naderhand weer voelen en tekenen ervan, zo blijven we van de straat.
+Einde TEXT
 Varia
 
 Ctx_Aru85 Aruba Projecten.txt
@@ -627,59 +679,15 @@ Varia
 TIJG
 Tijgerstrepen
 Begin TEXT
-Om mij onbekende redenen vind ik bewegende patronen fascinerend en nog meer als ze om een dier heen zitten. Daarnaast zijn ze met even goed kijken, prima te kopiëren, zodra je de clou doorhebt. Zo lopen die van een tijger van een witte buik via geel naar een vrij roodachtige rug. Ik heb twee vouwfietsen beschilderd, waaronder de heel oude van mijn oma zaliger, een chique Brompton die ik helaas ooit in de trein vergat, de toenmalige kinderfiets van mijn nichtje, een tijgerkano en recent, een boks zak.
-Einde TEXT
- 
- Geen Verhaal
+Om mij onbekende redenen vind ik bewegende patronen fascinerend en nog meer als ze om een dier heen zitten. Daarnaast zijn ze met even goed kijken, prima te kopiëren, zodra je de clou doorhebt. Zo lopen die van een tijger van een witte buik via geel naar een vrij roodachtige rug. Ik heb twee vouwfietsen beschilderd, waaronder de heel oude van mijn oma zaliger, een chique Brompton die ik helaas ooit in de trein vergat, de toenmalige kinderfiets van mijn nichtje, een tijgerkano en recent, een boks-zak.
+Einde TEKST
 
-Ctx_CURSUS Les.txt
-Geen Verhaal
-CURSUS
-School
-Begin TEXT
-Te pruimen werken van lessen, cursussen en opleidingen
-Einde TEXT
- 
- 
 Ctx_NN00 Geen Verhaal.txt
-Geen Verhaal
+Varia
 NN00
-Geen Verhaal Wel OK
+Gewoon Zin
 Begin TEXT
-Te pruimen werken die nog niet aan een ander verhaal toegevoegd zijn.
-Einde TEXT
- 
-Ctx_RIETV Rietveld.txt
-Geen Verhaal
-RIETV
-Rietveld
-Begin TEXT
-Mijn anderhalf jaar Rietveld in de avonden.
-Einde TEXT
-
-Ctx_WACK Wackers.txt
-Geen Verhaal
-WACK
-Wackers
-Begin TEXT
-Mijn anderhalf jaar Rietveld in de avonden.
-Einde TEXT
-
-Ctx_MERV Minerva.txt
-Geen Verhaal
-MERV
-Minerva
-Begin TEXT
-Mijn Kortstondige poging bij Minerva.
-Einde TEXT
-
-Ctx_TERSCH99 Terschelling.txt
-Geen Verhaal
-TERSCH99
-Volkshogeschool
-Begin TEXT
-Mijn allereerste plein air evenement ervaringen.
-Einde TEXT
-
+Natuurlijk is het leuk om bij elke grafische scheet te zoeken naar de context of de aanleiding maar het houdt zelfs voor een lijstjesfetisjist een keer op: heel veel dingen maak je gewoon omdat je zin hebt, het regent, de fantasie oog zat of wat dan ook.
+Einde TEKST
 
 
