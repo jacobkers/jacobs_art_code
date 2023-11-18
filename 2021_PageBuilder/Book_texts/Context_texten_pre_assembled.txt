@@ -78,7 +78,7 @@ Ctx_PUB Publiek.txt
 Inleiding
 PUB
 En dit vond men ervan
-Begin TEKST
+Begin TEXT
 gehoorde opmerkingen van omstanders bij het buitenwerk:  
 •	“Ga maar even bij die mijnheer kijken Charlotte. En? Vind je het mooi?”
 •	“Kijk die mijnheer schildert! [vinger bij papier] oh nee het is inkt! 
@@ -688,6 +688,6 @@ NN00
 Gewoon Zin
 Begin TEXT
 Natuurlijk is het leuk om bij elke grafische scheet te zoeken naar de context of de aanleiding maar het houdt zelfs voor een lijstjesfetisjist een keer op: heel veel dingen maak je gewoon omdat je zin hebt, het regent, de fantasie oog zat of wat dan ook.
-Einde TEKST
+Einde TEXT
 
 

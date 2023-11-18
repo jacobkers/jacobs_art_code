@@ -88,7 +88,7 @@ function Context=Evaluate_context_file(content,HeaderLabel)
                 stopline=startline;
                 while ~foundtextstop
                     stopline=stopline+1;
-                    thisline=(char(content(stopline)))
+                    thisline=(char(content(stopline)));
                     foundtextstop=~isempty(strfind(thisline,'Einde TEXT'));
                 end
                 stopline=stopline-1;
