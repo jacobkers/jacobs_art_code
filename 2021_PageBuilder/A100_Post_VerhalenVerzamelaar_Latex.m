@@ -43,7 +43,8 @@ else
 end
 
 % paths to photoprint output to use
-catalogus_name=initval.versionname;
+%catalogus_name=initval.versionname;
+catalogus_name='Alles';
 drukdatum='\date{September 2023}';
 showit=1;
 max_page=10E6;  %to cut
@@ -567,8 +568,8 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     Le1=length(find(shelftime<1));
     shelf0perc=round(Le1/Le0*100);    
     %write them
-    disp(['In deze catalogus staat al het werk waar ik een afbeelding van heb; dat is bijna alles'])   
-    disp(['Afgebeeld zijn ',...
+    disp(['In deze catalogus staat al het werk waar ik een afbeelding van heb; dat is bijna alles.'])   
+    disp(['Afgebeeld zijn dus ',...
            num2str(N_art_total) ...
            ' kunstwerken met een gezamenlijke lengte van '...
            , num2str(round(nansum(all_story_stats.total_length))), ' meter ' ...
@@ -588,18 +589,19 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
   
     function DB_fullstats=analyze_DB(DB_props);
     %get some overview stats
-    techniques=sort(unique(DB_props.Technique));
-    places=sort(unique(DB_props.Place));
-    schools=find(strcmp(DB_props.Place, 'Les'));
-    freeworks=find(~strcmp(DB_props.Place, 'Les'));
+    isart=find(~strcmp(DB_props.Type, 'No_field'));
+    techniques=sort(unique(DB_props.Technique(isart)));
+    places=sort(unique(DB_props.Place(isart)));
+    schools=find(strcmp(DB_props.Place(isart), 'Les'));
+    freeworks=find(~strcmp(DB_props.Place(isart), 'Les'));
 
-    failures=length(find(DB_props.Ranking<4));
-    poor=length(find((DB_props.Ranking>=4)&(DB_props.Ranking<6)));
-    okay=length(find((DB_props.Ranking>=6)&(DB_props.Ranking<8)));
-    good=length(find(DB_props.Ranking>=8));
+    failures=length(find(DB_props.Ranking(isart)<4));
+    poor=length(find((DB_props.Ranking(isart)>=4)&(DB_props.Ranking(isart)<6)));
+    okay=length(find((DB_props.Ranking(isart)>=6)&(DB_props.Ranking(isart)<8)));
+    good=length(find(DB_props.Ranking(isart)>=8));
 
     
-    DB_fullstats.N_pics=length(DB_props.Technique);
+    DB_fullstats.N_pics=length(DB_props.Technique(isart));
     DB_fullstats.N_free=length(freeworks);
     DB_fullstats.N_school=length(schools);   
     DB_fullstats.N_failures=failures;
@@ -608,6 +610,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     DB_fullstats.N_good=good;
     DB_fullstats.N_places=length(places);
     DB_fullstats.N_techs=length(techniques);
+    dum=1;
     
     
     
@@ -637,7 +640,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
             disp('\usepackage{graphicx}');
             disp('\graphicspath{ {./B_beeldbladen/} {./A_text_illustraties/}}');
             disp('\setlength{\columnsep}{1cm}');
-            disp(['\title{\Huge ',catalogus_name,'}']);
+            disp(['\title{\Huge ',initval.versionname, ': ', catalogus_name,'}']);           
             disp('\author{\Large Jacob Kerssemakers }');
             disp(drukdatum);
             disp('\renewcommand*\contentsname{Inhoud}');

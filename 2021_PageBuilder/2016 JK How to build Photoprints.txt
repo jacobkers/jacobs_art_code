@@ -1,3 +1,7 @@
+Old version:
+This code makes image assemblies by random walk placement.
+Output is suitable for photoprints or movies
+
 1) Build a picture list:
 Start with: fill the 'landscapestock' directory and adapt the 'multilanes' info file
 
@@ -40,4 +44,7 @@ a) the dense square
     fillfract=0.8;
 
 
+website voor eigen foto's achter acrylglas:
+ http://www.gallerycolor.nl
+www.whitewall.com. 
 

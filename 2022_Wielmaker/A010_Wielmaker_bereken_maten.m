@@ -48,7 +48,7 @@ format short g
     pcolor(template_im); colormap bone; shading flat; axis equal; axis tight
     axis off
     hold on;
-    title(Replace_underscores([ontwerp, ' : ', koord.doekspanners.stijl, '; ' num2str(wiel.N_stok), ' stokken']));
+    title(Replace_underscores([ontwerp, ' : ', koord.doekspanners.stijl, '; ' num2str(wiel.N_stok), ' blokparen']));
 
     %% buisjes
     a0=0;
@@ -178,7 +178,8 @@ format short g
          round(bungeelengtes(Lcor:end))/10 ...
          round(rekking(Lcor:end)) ...
          round(10*spankracht(Lcor:end))/10 ...
-         alle_voorspanners ... 
+         alle_voorspanners ...
+         round(stroken_gestikt_L)/10 ...
          round(stroken_gestikt_H)/10];
 
     %% snijplan
@@ -192,7 +193,7 @@ format short g
     disp(doek);
     disp('koord');
     disp(koord);
-    disp('canv_knipL_canv_knipH_knipkoord_knipbungee_rek%_kg_knipvoorspanners_buisjesparen');
+    disp('canv_knipL_canv_knipH_knipkoord_knipbungee_rek%_kg_knipvoorspanners_verflengte_buisjeshoogte');
     disp(snijplan);
     disp('totalen')
     disp(totalen)
@@ -201,7 +202,7 @@ format short g
     outpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2023_Wielmaker\');
     saveas(gcf,[outpath,'Wielontwerpen\', ontwerp, '.jpg']);
     ColNames=[{'canv_knipL'} , {'canv_knipH'}, {'knipkoord'} ,{'knipbungee'},...
-              {'rek%'}, {'kg'}, {'knipvoorspanners'}, {'buisjes_paar'}];
+              {'rek%'}, {'kg'}, {'knipvoorspanners'}, {'zichtbare lengte'}, {'buisjes_hoogte'}];
     xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], ColNames,'snijplan per strook','A1');
     xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], snijplan, 'snijplan per strook','A2');
     xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], ColNames,'snijplan totalen','A1');

@@ -38,10 +38,10 @@ switch design
         wiel.N_stok=8;  
         wiel.L_stok=500;  
         wiel.binnenmarge=15;  
-        wiel.zijruimte=75;    
-        doek.tussenruimte=40;
-        doek.zoom_buisjes=20; 
-        doek.zijzoomstijl='doorloop';
+        wiel.zijruimte=50;    
+        doek.tussenruimte=30;
+        %doek.zoom_buisjes=50; 
+       % doek.zijzoomstijl='doorloop';
       case 'Alu6M'  %
         %gebaseerd op standaard 1m/2m aluminium buis, buiten 10mm, binnen 8      
         wiel.N_stok=12;
