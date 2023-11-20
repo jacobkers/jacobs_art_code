@@ -1,3 +1,16 @@
+Toelichting
+Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
+Format per box (moet precies):
+1.	Regel i: filename met suffix voor herkenning
+2.	Regel i+1: Hoofdstuk/Thema
+3.	Regel i+2: context code
+4.	Regel i+3: titel
+5.	Regel i+4: startcode
+6.	Regel i+….: tekst
+7.	Regel i+….: stopcode
+
+Jacob feb 2022.
+
 Inleiding
 
 Ctx_INTRO Inleiding.txt
@@ -609,9 +622,9 @@ Ctx_CURSUS Les.txt
 Les
 CURSUS
 Onderricht
-Begin TEKST
+Begin TEXT
 Door de jaren heb ik tientallen cursussen gevolgd en een handvol al dan niet doorgezette kunstopleidingen. Voor de eerste betaal je in de grond om je fijner te voelen, voor de tweede niet noodzakelijk. Dat uit zich onder andere in de complimentinflatie in de cursussen – we vinden het allemaal heel eigen (onherkenbaar), invoelend (lijkt niet) of, de doodklap, heel grafisch opgelost (lelijk). Toch is er geen reden tot zuurheid – een les is vredig, geeft houvast in de agenda en is soms een heerlijke uitvlucht uit de diep uitgesleten holle paden van je eigen schilderstijl. Daarnaast blijk je er soms veel later toch hele specifieke dingen van opgestoken te hebben – en zelf weet je altijd precies welke.
-Einde TEKST
+Einde TEXT
 
 Ctx_TERSCH99 Terschelling.txt
 Les
@@ -626,7 +639,7 @@ Ctx_MERV Minerva.txt
 Les
 MERV
 Grunniger Blues
-Begin TEKST
+Begin TEXT
 Al vroeg in mijn wat chaotische academische carrière droomde ik ervan om het eens te proberen bij een echte kunstacademie. Helemaal in stijl besloot ik dan eindelijk een gooi te wagen bij een ballotage bij Minerva in Groningen, op een glorieus slecht getimed moment: de promotie stond voor de deur, ik had rond die tijd mijn eerste vriendinnetje, zat midden in hardroei-land en zou voor een baan naar de Randstad vertrekken. Ofwel, Minerva beklijfde niet (net als het vriendinnetje en het roeien). Wel werd ik zo ontzettend blij van de toelating, dat ik wist dat dit nog maar eens een vervolg moest hebben
 Einde TEXT
 
@@ -643,7 +656,7 @@ Ctx_WACK Wackers.txt
 Les
 WACK
 De klassieken
-Begin TEKST
+Begin TEXT
 In 2007 probeerde ik het weer met een kunstacademie, maar deze keer, heel belangrijk, zette ik er een substantieel deel van de week voor opzij, ofwel de natuurkunde werd parttime. Er volgden jaren van arceren, modelstanden en nogal lange levensverhalen, al doende langzaam het klassieke vak aanlerend. En eindelijk lukte het dan toch: in 2012 studeerde ik zowaar af aan een kunstacademie. Zoals bijna iedere afstudeerder vond ik dat een goede reden om mezelf serieus te nemen, KVK registratie, exposities, circuit en ga zo maar door. Ook daar komen weer cycli in van ego, teleurstelling, slijtage en herpakking, dat lijkt zo’n beetje het traject te zijn. Een waardevol inzicht bleek in de jaren tot nu te zijn, af en toe eens heel wat anders te doen, ofwel gewoon weer op cursus.
 Einde TEXT
 
@@ -680,14 +693,12 @@ TIJG
 Tijgerstrepen
 Begin TEXT
 Om mij onbekende redenen vind ik bewegende patronen fascinerend en nog meer als ze om een dier heen zitten. Daarnaast zijn ze met even goed kijken, prima te kopiëren, zodra je de clou doorhebt. Zo lopen die van een tijger van een witte buik via geel naar een vrij roodachtige rug. Ik heb twee vouwfietsen beschilderd, waaronder de heel oude van mijn oma zaliger, een chique Brompton die ik helaas ooit in de trein vergat, de toenmalige kinderfiets van mijn nichtje, een tijgerkano en recent, een boks-zak.
-Einde TEKST
+Einde TEXT
 
 Ctx_NN00 Geen Verhaal.txt
 Varia
 NN00
 Gewoon Zin
 Begin TEXT
-Natuurlijk is het leuk om bij elke grafische scheet te zoeken naar de context of de aanleiding maar het houdt zelfs voor een lijstjesfetisjist een keer op: heel veel dingen maak je gewoon omdat je zin hebt, het regent, de fantasie oog zat of wat dan ook.
+Natuurlijk is het leuk om bij elke grafische scheet te zoeken naar de context of de aanleiding maar het houdt zelfs voor een lijstjesfetisjist een keer op: heel veel dingen maak je gewoon omdat je zin hebt, het regent, de fantasie hoog zat of wat dan ook.
 Einde TEXT
-
-
