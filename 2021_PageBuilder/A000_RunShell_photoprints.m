@@ -26,7 +26,7 @@ initval=A001_Get_initvals(catname,versionname,themename);
 %% refresh source texts
 %requires multiple tries...
 if 0, Box_texten_split_and_save; end
-if 0, Context_texten_split_and_save; end
+if 1, Context_texten_split_and_save; end
  
 overwrite_improps=1; %skip if using identical imagelist
 %% story and graphics
