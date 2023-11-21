@@ -24,18 +24,18 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_06_2023_18_43\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_21_2023_09_37\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
-        versionname='Catalogus XXX';
-        themename='catalogue'; 
-        initval=A001_Get_initvals(catname,versionname,themename);
-        initval.cataloguename='Book_Klad';
-        initval.collect.specify_context_per_work='columns_All';
-        photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_All_madeNovember_06_2023_18_43\'];
-        last_saved_path=bookdir;
+%         versionname='Catalogus XXX';
+%         themename='catalogue'; 
+%         initval=A001_Get_initvals(catname,versionname,themename);
+%         initval.cataloguename='Book_Klad';
+%         initval.collect.specify_context_per_work='columns_All';
+%         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
+%         bookdir=[photoprintdir,  initval.cataloguename '\Catalogue_Book_All_madeNovember_20_2023_23_27\'];
+%         last_saved_path=bookdir;
 end
 else
      bookname=initval.cataloguename;
@@ -45,7 +45,7 @@ end
 % paths to photoprint output to use
 %catalogus_name=initval.versionname;
 catalogus_name='Alles';
-drukdatum='\date{September 2023}';
+drukdatum='\date{November 2023}';
 showit=1;
 max_page=10E6;  %to cut
 
@@ -468,7 +468,7 @@ if LN>0
         ii=listorder(ii_nonsort);
         artname=char(namelist{ii}); 
         artname_short=artname(12:end-4);
-        %artname_short=clean_artname(artname_short);  %general
+        artname_short=clean_artname(artname_short);  %general
         artname_short=clean_artname(artname_short, thistheme);  %in context
         artname_date=Replace_underscores(artname(1:7));
         
@@ -489,7 +489,7 @@ if LN>0
             else
                 type_of_art='secondary';
             end
-            if DB_props_thisart.Lanes_to_cover<0.5  %ghost filler (too small to mention)
+            if DB_props_thisart.Lanes_to_cover<1 %(too small to mention)
                 type_of_art='ghost';
             end
             width=num2str(DB_props_thisart.Length);
@@ -532,7 +532,8 @@ if LN>0
                     end
                     artwork_lines_secondary=[artwork_lines_secondary ,catline_2];
                 case 'ghost'
-                    catline_2=[];                       
+                    dum=1;
+                    %noting is added
             end
         end
     end
@@ -540,7 +541,7 @@ if LN>0
     artwork_lines_secondary=artwork_lines_secondary(1:end-2); 
 end
 
-function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,catalogus_name); 
+function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,versionname); 
      %% (statistics from full database
     disp(['In totaal bevat mijn archief ten tijde van deze druk ', num2str(DB_fullstats.N_pics) ...
            ' beelden, gemaakt in ',num2str(DB_fullstats.N_places),' verschillende oorden, met ',...
@@ -548,7 +549,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     disp(['Daarvan zijn er ', num2str(DB_fullstats.N_free) ...
            ' uit vrije wil en ',num2str(DB_fullstats.N_school),' op diverse cursussen en kunstscholen gemaakt. ']);
     disp(['Van al deze werken vind ik ', num2str(DB_fullstats.N_failures) ...
-           ' ontoonbaar en ',num2str(DB_fullstats.N_poor),' matig. ']);
+           ' slecht en ',num2str(DB_fullstats.N_poor),' matig. ']);
      disp(['Daarnaast vind ik er ', num2str(DB_fullstats.N_okay) ...
            ' toonbaar en ',num2str(DB_fullstats.N_good),' zelfs goed. ']);
        disp('\\');
@@ -568,7 +569,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
     Le1=length(find(shelftime<1));
     shelf0perc=round(Le1/Le0*100);    
     %write them
-    disp(['In deze catalogus staat al het werk waar ik een afbeelding van heb; dat is bijna alles.'])   
+    disp(['In deze catalogus staat dus al het werk waar ik een afbeelding van heb; dat is bijna alles.'])   
     disp(['Afgebeeld zijn dus ',...
            num2str(N_art_total) ...
            ' kunstwerken met een gezamenlijke lengte van '...
@@ -576,7 +577,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,cata
            'en een totale oppervlakte van ' ...
           num2str(round(nansum(all_story_stats.area))), ' m2,'...
           ' gemaakt op ',num2str(N_places),' verschillende lokaties.']);
-    disp(['Daarvan zijn er ten tijde van deze afdruk (', catalogus_name, '), '...
+    disp(['Daarvan zijn er ten tijde van deze afdruk (', versionname, '), '...
          num2str(N_art_sales) ...
          ' verkocht (',num2str(N_art_perc),'\%). ']); 
      disp(['Van deze verkopen vond ',num2str(shelf0perc),'\% binnen een jaar van het maken plaats.']);
