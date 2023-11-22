@@ -702,3 +702,27 @@ Gewoon Zin
 Begin TEXT
 Natuurlijk is het leuk om bij elke grafische scheet te zoeken naar de context of de aanleiding maar het houdt zelfs voor een lijstjesfetisjist een keer op: heel veel dingen maak je gewoon omdat je zin hebt, het regent, de fantasie hoog zat of wat dan ook.
 Einde TEXT
+
+Ctx_MENS De Mensheid.txt
+Varia
+MENS
+En Ja, De Mens
+Begin TEXT
+Ik heb niks tegen mensen hoor, en heb in de opleiding ein-de-loos veel modellen en portretten moeten doen. Maar nee, ik heb er geen Sturm und Drang bij en zoals iemand ooit zeer raak zei, ze ‘’lopen door de sluitertijd heen”. Een mens en diens mimiek veranderen voortdurend, en het voelt geconstrueerd om de statische wereld te volgen, en vervolgens de poppetjes er half in te verzinnen. Dus, in mijn werk lijkt het altijd een hele vroege zondagmorgen. 
+Einde TEXT
+
+
+Nieuwe Context: Fantasie
+FANTASIE
+
+Nieuwe Context: modelklasjes/modelrollen	
+MODL
+Nieuwe Context: spookhoofden	
+HUU
+Nieuwe Context: studententijd	
+NERD
+Nieuwe Context: monsters en draken
+SCHUB
+
+ 
+
