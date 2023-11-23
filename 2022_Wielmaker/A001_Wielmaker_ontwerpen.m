@@ -16,6 +16,8 @@ switch design
         % gemaakt: 
         % 2023_02_24 CUR Rondje Pontje
         % 2023_02_16 Rondje Arikok
+    case 'Arikok_var'  %probeer wat varianten
+        koord.doekspanners.stijl= 'bungee_loop_dubbel';
     case 'Cyclomania' 
         %gebruikte inferieure 60 cm tentstokken...       
         wiel.N_stok=8;  %8
@@ -91,6 +93,7 @@ end
 
 switch koord.doekspanners.stijl
     case 'bungee_loop', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm); 
+    case 'bungee_loop_dubbel', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm);
     case 'bungee_stopknoop', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm);
     case 'metselkoord_dubbellus', koord.doekspanners=add_fields(koord.doekspanners, materialen.metselkoord);
     case 'spin', koord.doekspanners=add_fields(koord.doekspanners, materialen.spin);    
@@ -126,6 +129,7 @@ function [wiel, doek, koord, materialen]=get_defaults
     koord.doekspanners.backmount_L0=400;  %als geen spin, vaste afstand voor bungee
     koord.doekspanners.materiaal='bungee4mm' ; %'spin';
     koord.doekspanners.stijl= 'bungee_loop'; 
+                    %'bungee_loop_dubbel'
                     %'bungee4mm-stopknoop'; 
                     %'bungee4mm-direct-loop'; '
                     % backmount klassiek';

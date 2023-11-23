@@ -38,12 +38,6 @@ if nargin ==1
 ];
 
 
-
-
-
-
-
-
  rmWords=translator(:, 1)';
  rpWords=translator(:, 2)';
 end

@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_21_2023_09_37\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_23_2023_00_04\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -489,8 +489,16 @@ if LN>0
             else
                 type_of_art='secondary';
             end
-            if DB_props_thisart.Lanes_to_cover<1 %(too small to mention)
-                type_of_art='ghost';
+            %smaller ones:
+            if DB_props_thisart.Lanes_to_cover<1
+                if DB_props_thisart.Lanes_to_cover==0.5 && DB_props_thisart.AspectRatio>3 %(0.5&long)
+                    type_of_art='secondary'; 
+                else 
+                    type_of_art='ghost';
+                end
+                if DB_props_thisart.Lanes_to_cover==0.25 %(0.25,too small to mention)
+                    type_of_art='ghost';
+                end
             end
             width=num2str(DB_props_thisart.Length);
             height=num2str(DB_props_thisart.Height);
@@ -533,7 +541,7 @@ if LN>0
                     artwork_lines_secondary=[artwork_lines_secondary ,catline_2];
                 case 'ghost'
                     dum=1;
-                    %noting is added
+                    %nothing is added
             end
         end
     end

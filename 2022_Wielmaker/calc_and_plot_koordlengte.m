@@ -1,7 +1,7 @@
 function [L_koord, rek, kg_nodig, L_bungee_knip]=calc_and_plot_koordlengte(ID_plus,LTRB, wiel, doek, koord, blokjes, haakpunten,  image_size)
 %Reken eerst geometrie uit
 %calc:
-%punten voor 1 koord:
+%punten voor 1 koord: rechterzijde aanzicht, klok mee
 % 1: top buisje
 % 2: top blokje (midpunt)
 % 3: spanner punt (bij spin klassiek)
@@ -54,7 +54,7 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
             L_bungee_extra=2*elastix.spin_haak;  %niet-rekkend gedeelte
             oprek=(1/(1+rek/100));
             L_eff=oprek*L_bungee_knip+L_bungee_extra;                       
-            case 'bungee4mm'   
+            case 'bungee4mm' %duplex, dus twee strengen per buis  
             rek=(kg_nodig/koord.doekspanners.Ksq).^2; %in rek percentage
             L_bungee_knip=koord.doekspanners.backmount_L0; %vaste kniplengte...
             L_bungee_extra=-2*koord.doekspanners.bungee_direkt_stopknoop;
@@ -81,7 +81,7 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
                 koord.metsel.stopknoop;       
      case 'bungee_loop'
         %bungee koord loopt als doorlopende lus voor de lijst door haakpunten.
-        %met twee stopknoopjes vast.
+        %met twee tiewraps vast.
         %haakpunten:
         alphaT=haakpunten.ai(ID);
         if ID==1   
@@ -94,10 +94,10 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         koord_y2h=koord_y2-to_equator*abs(wiel.binnenmarge*sin(alphaT));
         koord_x4h=koord_x4-abs(wiel.binnenmarge*cos(alphaB));
         koord_y4h=koord_y4-to_equator*abs(wiel.binnenmarge*sin(alphaB));
-        dist01=abs(koord_y5-koord_y1);
-        dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5;
-        dist2h4h=((koord_x4h-koord_x2h)^2+(koord_y4h-koord_y2h)^2)^0.5;
-        dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5;
+        dist01=abs(koord_y5-koord_y1);      %buis-buis
+        dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5; %top buis-blok
+        dist2h4h=((koord_x4h-koord_x2h)^2+(koord_y4h-koord_y2h)^2)^0.5; %blok-blok
+        dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5; %bot blok-buis
         LR=[-1 1];  %boven en onder
         for lri=1:2
                 plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-');
@@ -110,6 +110,37 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         oprek=(1/(1+rek/100));
         L_koord=oprek*(dist01+ dist12h+dist2h4h+dist4h5)+...
                   2*koord.doekspanners.stopknoop;  % mm naar binnen
+        L_bungee_knip=L_koord; 
+    case 'bungee_loop_dubbel'
+        %bungee koord loopt als doorlopende lus door de buisjes, dus vier
+        %strengen per buisje trekken--> 2x stijver
+        %met twee tiewraps vast.
+        %haakpunten:
+        alphaT=haakpunten.ai(ID);
+        if ID==1   
+            alphaB=haakpunten.ai(end)-2*pi;           
+        else    
+            alphaB=haakpunten.ai(ID-to_equator);
+        end
+        %haakpunten:
+        koord_x2h=koord_x2-abs(wiel.binnenmarge*cos(alphaT));
+        koord_y2h=koord_y2-to_equator*abs(wiel.binnenmarge*sin(alphaT));
+        koord_x4h=koord_x4-abs(wiel.binnenmarge*cos(alphaB));
+        koord_y4h=koord_y4-to_equator*abs(wiel.binnenmarge*sin(alphaB));
+        dist01=abs(koord_y5-koord_y1);  %buis-buis
+        dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5; %top buis-blok
+        dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5; %bot blok-buis
+        LR=[-1 1];  %boven en onder
+        for lri=1:2
+                plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-', 'LineWidth', 2);
+                plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b-', 'LineWidth', 2);
+        end     
+        %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
+        %--> rek = [kg/Ksq]^2; 
+        rek=(kg_nodig/(2*koord.doekspanners.Ksq)).^2; %in rek percentage, let op: dubbel duplex stijfheid
+        oprek=(1/(1+rek/100));
+        L_koord=2*(oprek*(dist01+ dist12h+dist4h5))+...
+                  2*koord.doekspanners.tiewrap_connect; 
         L_bungee_knip=L_koord;        
     case 'bungee_stopknoop'
         %bungee koord eindigt met stopknoopje op haakjes
