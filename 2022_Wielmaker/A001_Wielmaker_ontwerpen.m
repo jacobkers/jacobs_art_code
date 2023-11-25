@@ -64,7 +64,7 @@ switch design
         doek.tussenruimte=30;
         koord.doekspanners.stijl='metselkoord_dubbellus';
     case 'Jupiter'        
-        wiel.N_stok=10;  
+        wiel.N_stok=12;  
         wiel.L_stok=500; 
         wiel.binnenmarge=15;
         wiel.zijruimte=100;

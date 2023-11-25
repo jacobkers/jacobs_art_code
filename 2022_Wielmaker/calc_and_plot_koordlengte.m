@@ -137,10 +137,10 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         end     
         %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
         %--> rek = [kg/Ksq]^2; 
-        rek=(kg_nodig/(2*koord.doekspanners.Ksq)).^2; %in rek percentage, let op: dubbel duplex stijfheid
+        rek=((kg_nodig)/(2*koord.doekspanners.Ksq)).^2; %in rek percentage, let op: dubbel duplex stijfheid
         oprek=(1/(1+rek/100));
         L_koord=2*(oprek*(dist01+ dist12h+dist4h5))+...
-                  2*koord.doekspanners.tiewrap_connect; 
+                  koord.doekspanners.tiewrap_connect; 
         L_bungee_knip=L_koord;        
     case 'bungee_stopknoop'
         %bungee koord eindigt met stopknoopje op haakjes
