@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_25_2023_13_13\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_28_2023_13_49\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -85,11 +85,11 @@ cd (cur_path);
 
 %% get related artwork
 [catnumbers,catstrings]=xlsread(strcat(DB_pth,DB_xls));
-%[~, ~,DB_props]=fetch_entries_book_art(catnumbers,catstrings, initval);
+[~, ~,DB_props_excel]=fetch_entries_book_art(catnumbers,catstrings, initval);
 load([initval.outpath 'ImageProps.mat'],'DB_props');
 
 %DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});  %just a hack
-DB_fullstats = analyze_DB(DB_props,TypeList);
+[DB_fullstats_exc,PG_fullstats] = analyze_DB(DB_props_excel,PlacedPerPage);
 
 %% get illustrations
 [Illu_num,Illu_list]=xlsread(strcat(Illu_pth,Illu_xls));
@@ -133,7 +133,7 @@ for ch_i=1:L_Chapt
             %%add statistics to this specific section
             if strcmp(this_section, '\section{Getallen}' )
                 disp('\\');
-                display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats, catalogus_name);                
+                display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats_exc, PG_fullstats, catalogus_name);                
             end
             disp('\\'); 
             disp('\\'); 
@@ -549,7 +549,7 @@ if LN>0
     artwork_lines_secondary=artwork_lines_secondary(1:end-2); 
 end
 
-function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,versionname); 
+function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,PG_fullstats, versionname); 
      %% (statistics from full database
     disp(['In totaal bevat mijn archief ten tijde van deze druk ', num2str(DB_fullstats.N_pics) ...
            ' beelden, gemaakt in ',num2str(DB_fullstats.N_places),' verschillende oorden, met ',...
@@ -563,20 +563,21 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,vers
        disp('\\');
     disp('\\'); 
     
+    
     %% (statistics from current catalogue)
     N_art_total=nansum(all_story_stats.N_art);
     N_art_sales=nansum(all_story_stats.N_sales);
     N_art_perc=round(N_art_sales/N_art_total*100);    
     N_box_total=nansum(all_box_stats.N_box);
     N_places=length(unique(all_story_stats.list_place));
-    %sales statisticsperiode
     
     ix=find(~isnan(all_story_stats.list_shelve_time));
     shelftime=all_story_stats.list_shelve_time(ix);
     Le0=length(shelftime);
     Le1=length(find(shelftime<1));
     shelf0perc=round(Le1/Le0*100);    
-    %write them
+    %write them   
+    disp('\\');
     disp(['In deze catalogus staat dus bijna alles: ',...
            num2str(N_art_total) ...
            ' kunstwerken met een gezamenlijke lengte van '...
@@ -592,24 +593,30 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,vers
          num2str(nansum(all_box_stats.N_box)) ...
          ' werken hoort een kort verhaal.']);
     disp('\\');   
+    disp('\\');    
+    disp(['Verder is dit boek verluchtigd met ',num2str(PG_fullstats.N_placed_locs) ...
+           ' fotos van het werk in uitvoering en nog ', num2str(PG_fullstats.N_placed_extra) ...
+           ' extra informatieve panelen. Tenslotte zijn nog  ', num2str(PG_fullstats.N_placed_deco) ...
+           ' schetsboek-krabbels gebruikt als navulling voor de hoofdstukken.', ...
+           ' Bij elkaar zijn dat ', num2str(PG_fullstats.N_placed_total), ' plaatjes.']);
+       disp('\\');   
     disp('\\'); 
-
   
-    function DB_fullstats=analyze_DB(DB_props,TypeList);
+    function [DB_fullstats,PG_fullstats]=analyze_DB(DB_excel_props,PlacedPerPage);
     %get some overview stats
-    isart=find(~strcmp(DB_props.Type, 'No_field'));
-    techniques=sort(unique(DB_props.Technique(isart)));
-    places=sort(unique(DB_props.Place(isart)));
-    schools=find(strcmp(DB_props.Place(isart), 'Les'));
-    freeworks=find(~strcmp(DB_props.Place(isart), 'Les'));
+    isart=find(~strcmp(DB_excel_props.Type, 'No_field'));
+    techniques=sort(unique(DB_excel_props.Technique(isart)));
+    places=sort(unique(DB_excel_props.Place(isart)));
+    schools=find(strcmp(DB_excel_props.Place(isart), 'Les'));
+    freeworks=find(~strcmp(DB_excel_props.Place(isart), 'Les'));
 
-    failures=length(find(DB_props.Ranking(isart)<4));
-    poor=length(find((DB_props.Ranking(isart)>=4)&(DB_props.Ranking(isart)<6)));
-    okay=length(find((DB_props.Ranking(isart)>=6)&(DB_props.Ranking(isart)<8)));
-    good=length(find(DB_props.Ranking(isart)>=8));
+    failures=length(find(DB_excel_props.Ranking(isart)<4));
+    poor=length(find((DB_excel_props.Ranking(isart)>=4)&(DB_excel_props.Ranking(isart)<6)));
+    okay=length(find((DB_excel_props.Ranking(isart)>=6)&(DB_excel_props.Ranking(isart)<8)));
+    good=length(find(DB_excel_props.Ranking(isart)>=8));
 
     
-    DB_fullstats.N_pics=length(DB_props.Technique(isart));
+    DB_fullstats.N_pics=length(DB_excel_props.Technique(isart));
     DB_fullstats.N_free=length(freeworks);
     DB_fullstats.N_school=length(schools);   
     DB_fullstats.N_failures=failures;
@@ -619,10 +626,11 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,vers
     DB_fullstats.N_places=length(places);
     DB_fullstats.N_techs=length(techniques);
     
-    placed_art=length(find(strcmp(TypeList,'A')==1));
-    placed_locations=length(find(strcmp(TypeList,'L')==1));
-    placed_extras=length(find(strcmp(TypeList,'X')==1));
-    placed_fillers=length(find(strcmp(TypeList,'D')==1));
+    PG_fullstats.N_placed_total=length(PlacedPerPage.TypeList);
+    PG_fullstats.N_placed_art=length(find(strcmp(PlacedPerPage.TypeList,'A')==1));
+    PG_fullstats.N_placed_locs=length(find(strcmp(PlacedPerPage.TypeList,'L')==1));
+    PG_fullstats.N_placed_extra=length(find(strcmp(PlacedPerPage.TypeList,'X')==1));
+    PG_fullstats.N_placed_deco=length(find(strcmp(PlacedPerPage.TypeList,'D')==1));
     dum=1;
     
     
