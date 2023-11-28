@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_23_2023_00_04\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_25_2023_13_13\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -89,7 +89,7 @@ cd (cur_path);
 load([initval.outpath 'ImageProps.mat'],'DB_props');
 
 %DB_props = rmfield(DB_props,{'TypesAvailable','Statustypes'});  %just a hack
-DB_fullstats = analyze_DB(DB_props);
+DB_fullstats = analyze_DB(DB_props,TypeList);
 
 %% get illustrations
 [Illu_num,Illu_list]=xlsread(strcat(Illu_pth,Illu_xls));
@@ -133,7 +133,7 @@ for ch_i=1:L_Chapt
             %%add statistics to this specific section
             if strcmp(this_section, '\section{Getallen}' )
                 disp('\\');
-                display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats,catalogus_name);                
+                display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats, catalogus_name);                
             end
             disp('\\'); 
             disp('\\'); 
@@ -595,7 +595,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,vers
     disp('\\'); 
 
   
-    function DB_fullstats=analyze_DB(DB_props);
+    function DB_fullstats=analyze_DB(DB_props,TypeList);
     %get some overview stats
     isart=find(~strcmp(DB_props.Type, 'No_field'));
     techniques=sort(unique(DB_props.Technique(isart)));
@@ -618,6 +618,11 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,vers
     DB_fullstats.N_good=good;
     DB_fullstats.N_places=length(places);
     DB_fullstats.N_techs=length(techniques);
+    
+    placed_art=length(find(strcmp(TypeList,'A')==1));
+    placed_locations=length(find(strcmp(TypeList,'L')==1));
+    placed_extras=length(find(strcmp(TypeList,'X')==1));
+    placed_fillers=length(find(strcmp(TypeList,'D')==1));
     dum=1;
     
     

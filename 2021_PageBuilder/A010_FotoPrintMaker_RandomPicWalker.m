@@ -18,6 +18,7 @@ for vv=1:reps  %repeats to select the nicest one
     PlacedPerPage=struct(   'PageIndices',{[]},...
                             'PageNos_num',{[]},...
                             'FigNos_num',{[]},...
+                            'TypeList',{[]},...
                             'NameList',{[]});
     %Initialize the image set that is used to place images per page: 
    
@@ -30,6 +31,8 @@ for vv=1:reps  %repeats to select the nicest one
     Lc=length(chaps);    
     pg=0;
     fullset=worksetSetup(initval);
+    N_to_place=length(fullset.stock.NameList);
+    Placed=zeros(N_to_place,1);
     
     for chi=1:length(chaps)
         chap=chaps(chi); 
@@ -80,11 +83,13 @@ for vv=1:reps  %repeats to select the nicest one
                 PageNo_num(ni,1)=pg;
                 FigNo_num(ni,1)=ni;
             end
+            
             PlacedPerPage.NameList=   [PlacedPerPage.NameList ;    workset.placed.NameList];
             PlacedPerPage.PageIndices=[PlacedPerPage.PageIndices ; PageIndices];
             PlacedPerPage.PageNos_num=[PlacedPerPage.PageNos_num ; PageNo_num];
             PlacedPerPage.FigNos_num= [PlacedPerPage.FigNos_num;   FigNo_num];
-
+            PlacedPerPage.TypeList=   [PlacedPerPage.TypeList ;    workset.placed.IM_props.types];
+            
             %% build the page!
             if initval.buildpages
             [ArtDesign.PlacedImages,~]=size(placelist);
