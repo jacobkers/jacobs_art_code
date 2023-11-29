@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_28_2023_13_49\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_28_2023_21_50\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -131,7 +131,7 @@ for ch_i=1:L_Chapt
                 check_and_insert_graphics(ctx_name,Illu_list,Illu_num);
             end
             %%add statistics to this specific section
-            if strcmp(this_section, '\section{Getallen}' )
+            if strcmp(this_section, '\section{De liefde voor het getal}' )
                 disp('\\');
                 display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats_exc, PG_fullstats, catalogus_name);                
             end

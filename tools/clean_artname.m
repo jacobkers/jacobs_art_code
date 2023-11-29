@@ -29,7 +29,8 @@ if nargin ==1
 {'Wackers2_VanAmstel_Lokatie'},  {'Wck2_HvA'};
 {'Wackers2_Vluggen_Lokatie'},  {'Wck2_CV'};
 {'Wackers3_Gastdocenten'},  {'Wck2_GDc'};
-{'Wackers3_Welbergen_ModelPortret'},  {'Wck3_MW'}; 
+{'Wackers3_Welbergen_ModelPortret'},  {'Wck3_MW'};
+{'Wackers3_Vorstman_LokatieAtelier'},  {'Wck3_RV'};
 {'Wackers4_Welbergen_Atelier'},  {'Wck4_MW'};
 {'Wackers4_Vorstman_Atelier'},  {'Wck4_RV'};
 {'Wackers4_Somos_ModelPortret'},  {'Wck4_GS'}; 
