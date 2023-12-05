@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeNovember_28_2023_21_50\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_Print7_V0.0.07\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -178,7 +178,7 @@ for ch_i=1:L_Chapt
                     workname=Replace_underscores(box_artline);                   
                     disp(['\textit{' workname '}']);
                     disp('\\');
-                    %disp('\\');                   
+                    disp('\\');             
                     disp('\end{small}');
                     if initval.artdesign.use_story_frames
                         disp('\end{mdframed}');
@@ -391,7 +391,7 @@ if LN>0
         %get figure number
         idx1=find(strcmp(artname, PlacedPerPage.NameList));
         artname_figno=char(PlacedPerPage.PageIndices(idx1));
-        artname_short=['Cat.Fig.', artname_figno,blanks(1), artname(1:end-4)];
+        artname_short=['Fig.', artname_figno,blanks(1), artname(1:end-4)];
         artname_short=Replace_underscores(artname_short);
         name_lines{ii}=artname_short;    
     end
@@ -414,7 +414,7 @@ DB_props_thisart=structAdapt(DB_props,idx2);
 width=num2str(DB_props_thisart.Length);
 height=num2str(DB_props_thisart.Height);
 tech=char(DB_props_thisart.Technique);
-artwork_lines=Replace_underscores(['Cat.Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
+artwork_lines=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
 tech,blanks(1), width, 'x',height,'cm', blanks(1),...
 '(',artname_date,')']);
 
@@ -524,7 +524,7 @@ if LN>0
             switch type_of_art
                 case 'primary' 
                     if initval.artdesign.use_full_filenames_in_text
-                    catline_1=Replace_underscores(['Cat.Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
+                    catline_1=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"',blanks(1), ...
                      tech,blanks(1), width, 'x',height,'cm', blanks(1),...
                      '(',artname_date,');',blanks(1)]);
                     else
@@ -533,7 +533,7 @@ if LN>0
                     artwork_lines_primary=[artwork_lines_primary ,catline_1];
                 case 'secondary'
                     if initval.artdesign.use_full_filenames_in_text
-                    catline_2=Replace_underscores(['Cat.Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
+                    catline_2=Replace_underscores(['Fig.', artname_figno,blanks(1) ,'"',artname_short,'"', ...
                         ';',blanks(1)]);
                     else
                         catline_2=Replace_underscores([artname_figno,blanks(1)]);

@@ -68,13 +68,15 @@ switch design
         wiel.L_stok=500; 
         wiel.binnenmarge=15;
         wiel.zijruimte=100;
-    case 'Dag en nacht'
+    case 'Dag en nacht_doorloop'
         %alles als boven maar doek loopt door, omslag buisjes fungeert als
         %stikzoom achterop (of ergens anders)
+        wiel.N_stok=8;  
+        wiel.L_stok=500;  
+        koord.doekspanners.stijl='metselkoord_dubbellus';
         doek.zijzoomstijl='doorloop';  %'doorloop';
-        doek.zoom_buisjes=20;
-        %wiel.L_stok=500*(400/450);  %voor alu buis 2m
-    
+        doek.zoom_buisjes=20; 
+        wiel.zijruimte=50;
 end
 
 %% afgeleiden: haakpunten, blokjes

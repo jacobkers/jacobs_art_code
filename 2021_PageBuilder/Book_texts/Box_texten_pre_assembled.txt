@@ -1,4 +1,4 @@
-﻿Toelichting
+﻿.Toelichting
 Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat Matlab code splits ik die weer op in bruikbare individuele boxschotel
 jes, gekoppeld aan kunst of toelichting.
 Format per box:
@@ -317,9 +317,7 @@ Weerfront
 Soms moet je al buiten schilderend behoorlijk snel klaar zijn. Vooral in de zomer kan een blauwe lucht onmerkbaar verlopen tot het ineens een gigantische wand van naderend onweer blijkt te zijn.. Wel is het uitzicht dan zeer de moeite aard, met dat harde vaalgele schijnsel dat je midden in de donkerte van de monsterwolk kan zien. 
 A
 3
-
-X 2018_06_22 NW18_09 Bospad Zuid
-
+Voetnoot: Ineens kan het onweer daar zijn. 
 NL Kust
 
 1999_00_00 aq_Terschel2_zandslierten3.jpg

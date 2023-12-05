@@ -119,11 +119,11 @@ switch initval.style
         artdesign.handsize=min([initval.shortset-1 artdesign.handsize]);
         
         %% what to do with the text
-        artdesign.text_include_illustrations=0; 
+        artdesign.text_include_illustrations=1; 
         
         artdesign.content_N_columns=1;
-        artdesign.text_N_columns=1;
-        artdesign.use_story_frames=1; %if 0, only a thin line
+        artdesign.text_N_columns=2;
+        artdesign.use_story_frames=0; %if 0, only a thin line, nice w/columns
         artdesign.use_full_filenames_in_text=1;
         %broad layout
         artdesign.merge_art_and_text=0;        

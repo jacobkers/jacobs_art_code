@@ -68,13 +68,13 @@ function Box=Evaluate_caption_file(content,HeaderLabel)
         lne_1=(char(content(kk)));  %this is the current line
         lne_3=(char(content(kk+2)));
         %various text to recognize comments         
-        foundcaption=strfind(lne_1,HeaderLabel); %  'jpg'    
-        if length(foundcaption)>0 %found a caption!
-            box_title=lne_1;
+        jpg_i=strfind(lne_1,HeaderLabel); %  'jpg'    
+        if length(jpg_i)>0 %found a caption!
+            box_title=lne_1(1:jpg_i+length(HeaderLabel)-1);
             disp(box_title);
             box_text=lne_3(1:end);
-            isokay=isempty(strfind(box_text,'XXX')); 
-            if isokay
+            has_text=isempty(strfind(box_text,'XXX'));
+            if has_text
                 cnt=cnt+1;
                 lne_2=(char(content(kk+1)));  %titel
                 lne_4=(char(content(kk+3)));  %type                
@@ -93,7 +93,7 @@ function Box=Evaluate_caption_file(content,HeaderLabel)
                 Box.wordcount(cnt)=length(words_idx);
                 dum=1;
             else
-                unfinished=unfinished+1;
+                    unfinished=unfinished+1;
             end                
         end  
     end
