@@ -37,6 +37,7 @@ if nargin ==1
 {'Wackers40_Tentamen_Portret'},  {'Wck4_Tnt'}; 
 {'Wackers40_Tentamen_KopieParijs'},  {'Wck_TnT'};
 {'Wackers40_Tentamen_Stilleven'},  {'Wck_TnT'};
+{'Wackers40_Tentamen_Lokatie'},  {'Wck_TnT'};
 ];
 
 

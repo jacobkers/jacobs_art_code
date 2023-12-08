@@ -739,11 +739,13 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,PG_f
     end
     
     function rule_cm=calc_title_line(L_boxtitle);
-        switch 2 
+        switch 3 
             case 1    %original: 1column A4 standing
                 rule_cm=num2str(12-(round(0.21*L_boxtitle)));
-            case 2    
+            case 2    %V06: A3, 4 cols
                 rule_cm=num2str(8-(round(0.21*L_boxtitle)));
+            case 3    %V07: A$, 2 columns
+                rule_cm=num2str(7-(round(0.21*L_boxtitle)));
         end
         
     function check_and_insert_graphics(box_text_name,Illu_list,illu_widths);

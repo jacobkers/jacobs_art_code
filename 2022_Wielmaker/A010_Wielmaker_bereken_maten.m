@@ -23,9 +23,9 @@ format short g
     radsperstrook=anglepersstrook*pi/180;
     hoogte(1)=wiel.R0_aanhaak*sin(radsperstrook/2);
     lengte(1)=2*wiel.R0_aanhaak*cos(radsperstrook/2);
-    for ii=1:N_full_blokslots
-        hoogte(ii+1)=wiel.R0_aanhaak*sin(radsperstrook/2+ii*radsperstrook);
-        lengte(ii+1)=2*wiel.R0_aanhaak*cos(radsperstrook/2+ii*radsperstrook);
+    for strook_i=1:N_full_blokslots
+        hoogte(strook_i+1)=wiel.R0_aanhaak*sin(radsperstrook/2+strook_i*radsperstrook);
+        lengte(strook_i+1)=2*wiel.R0_aanhaak*cos(radsperstrook/2+strook_i*radsperstrook);
     end
 
     %% zet beeld op
@@ -43,12 +43,9 @@ format short g
     template_im=zeros(image_size,image_size)+1;
     [XX,YY]=meshgrid(1:image_size, 1:image_size);
     RR=((XX-image_size/2).^2+((YY-image_size/2).^2)).^0.5;
-    template_im((RR<wiel.R0+wiel.rim/2) & (RR>wiel.R0-wiel.rim/2))=0;
-    figure;
-    pcolor(template_im); colormap bone; shading flat; axis equal; axis tight
-    axis off
-    hold on;
-    title(Replace_underscores([ontwerp, ' : ', koord.doekspanners.stijl, '; ' num2str(wiel.N_stok), ' blokparen']));
+        
+ 
+    
 
     %% buisjes
     a0=0;
@@ -56,7 +53,7 @@ format short g
         busje.ai(ix)=a0+(ix-1)*radsperstrook*2;
         busje.x(ix)=image_size/2+wiel.R0*cos(busje.ai(ix));
         busje.y(ix)=image_size/2+wiel.R0*sin(busje.ai(ix));
-        plot(busje.x,busje.y, 'ksq', 'MarkerSize', 4, 'MarkerFaceColor', 'y');
+        %plot(busje.x,busje.y, 'ksq', 'MarkerSize', 4, 'MarkerFaceColor', 'y');
     end
 
     %% blokjes
@@ -65,7 +62,7 @@ format short g
         blokjes.ai(ix)=a0+(ix-1)*radsperstrook;
         blokjes.x(ix)=wiel.R0*cos(blokjes.ai(ix));
         blokjes.y(ix)=wiel.R0*sin(blokjes.ai(ix));
-        plot(image_size/2+blokjes.x,image_size/2+blokjes.y, 'ko', 'MarkerSize', 5,'MarkerFaceColor', 'w');
+        %plot(image_size/2+blokjes.x,image_size/2+blokjes.y, 'ko', 'MarkerSize', 5,'MarkerFaceColor', 'w');
     end
 
     %% haakpunten (=koordcontact, iets naar binnen)
@@ -75,7 +72,7 @@ format short g
         haakpunten.ai(ix)=a0+(ix-1)*radsperstrook;
         haakpunten.x(ix)=wiel.R0_aanhaak*cos(haakpunten.ai(ix));
         haakpunten.y(ix)=wiel.R0_aanhaak*sin(haakpunten.ai(ix));
-        plot(image_size/2+haakpunten.x,image_size/2+haakpunten.y, 'bx', 'MarkerSize', 5,'MarkerFaceColor', 'w');
+        %plot(image_size/2+haakpunten.x,image_size/2+haakpunten.y, 'bx', 'MarkerSize', 5,'MarkerFaceColor', 'w');
     end
 
     %% voorspanners
@@ -90,7 +87,7 @@ format short g
                 x1=image_size/2+(wiel.R0-koord.voorspanners.werkstraal)*cos(ai_mid_i);
                 y1=image_size/2+(wiel.R0-koord.voorspanners.werkstraal)*sin(ai_mid_i);    
                 voorspanners_werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
-                plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
+                %plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
             end
         case 'verticaal'
             LB=length(haakpunten.x);
@@ -100,29 +97,28 @@ format short g
                 x1=image_size/2+haakpunten.x(LB-ix+1);
                 y1=image_size/2+haakpunten.y(LB-ix+1);    
                 voorspanners_werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
-                plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
+                %plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
             end
     end
     knoopextra=koord.voorspanners.paalsteek;
     voorspanners_kniplengte=voorspanners_werklengte+2*(knoopextra);
-
     %% midstrook:
     strook_i=1;
     x_R=image_size/2+lengte(1)/2-wiel.zijruimte;
     x_L=image_size/2-lengte(1)/2+wiel.zijruimte;
     y_T=image_size/2+hoogte(1)-doek.tussenruimte/2;
     y_B=image_size/2-hoogte(1)+doek.tussenruimte/2;
-    plot_rectangle(x_R, x_L, y_T,y_B);
+    %plot_rectangle(x_R, x_L, y_T,y_B);
     LTRB=[x_L y_T x_R y_B]-image_size/2;
-
+    %collect:
+    all_LTRB=[strook_i LTRB];
     bungeelengtes=zeros(doek.N_stroken,1);
     koordlengtes=zeros(doek.N_stroken,1);
     rekking=zeros(doek.N_stroken,1);
     spankracht=zeros(doek.N_stroken,1);
     mid_i=round((doek.N_stroken-1)/2)+1;
 
-    plot_koord=1;
-    [L_koord, rek, kg_nodig, L_bungee]=calc_and_plot_koordlengte(strook_i,LTRB, wiel, doek, koord, blokjes, haakpunten,  image_size);
+    [L_koord, rek, kg_nodig, L_bungee]=calc_and_plot_koordlengte(strook_i,LTRB, wiel, doek, koord, blokjes, haakpunten,  image_size, 0);
 
     bungeelengtes(mid_i)=L_bungee;
     koordlengtes(mid_i)=L_koord;
@@ -140,29 +136,29 @@ format short g
         y_T2=image_size/2-(hoogte(strook_i)-doek.tussenruimte/2);
         y_B2=image_size/2-(hoogte(strook_i-1)+doek.tussenruimte/2);
 
-        if x_R-x_L>0
-            plot_koord=1;
-            plot_rectangle(x_R, x_L, y_T1,y_B1);
-            plot_rectangle(x_R, x_L, y_T2,y_B2);
-        else
-            plot_koord=0;
-        end
         LTRB1=[x_L y_T1 x_R y_B1]-image_size/2;
         LTRB2=[x_L y_T2 x_R y_B2]-image_size/2;
+        if x_R-x_L>0
+            plot_rectangle(x_R, x_L, y_T1,y_B1);
+            plot_rectangle(x_R, x_L, y_T2,y_B2);
+            all_LTRB=[  [strook_i LTRB1];
+                        all_LTRB;
+                        [strook_i LTRB2]];
+        end
+        
         %onder:
-        [L_koord, rek,kg_nodig,L_bungee]=calc_and_plot_koordlengte(strook_i,LTRB1, wiel, doek, koord, blokjes, haakpunten, image_size);        
+        [L_koord, rek,kg_nodig,L_bungee]=calc_and_plot_koordlengte(strook_i,LTRB1, wiel, doek, koord, blokjes, haakpunten, image_size,0);        
         bungeelengtes(mid_i+strook_i-1)=L_bungee;
         koordlengtes(mid_i+strook_i-1)=L_koord;
         rekking(mid_i+strook_i-1)=rek;
         spankracht(mid_i+strook_i-1)=kg_nodig;
         %boven:
-        [L_koord, rek,kg_nodig]=calc_and_plot_koordlengte(strook_i,LTRB2, wiel, doek, koord, blokjes, haakpunten, image_size);
+        [L_koord, rek,kg_nodig]=calc_and_plot_koordlengte(strook_i,LTRB2, wiel, doek, koord, blokjes, haakpunten, image_size,0);
         bungeelengtes(mid_i-strook_i+1)=L_bungee;
         koordlengtes(mid_i-strook_i+1)=L_koord;
         rekking(mid_i-strook_i+1)=rek;
         spankracht(mid_i-strook_i+1)=kg_nodig;
     end
-
     alle_voorspanners=round(voorspanners_kniplengte(1:length(stroken_te_snijden_L)))/10;
 
     if floor(wiel.N_stok/2)~=wiel.N_stok/2  %oneven
@@ -197,7 +193,92 @@ format short g
     disp(snijplan);
     disp('totalen')
     disp(totalen)
-
+    
+    %% re-plot to allow processing canvas with coordinates
+    close all;
+    % plot ring
+    image_size=round(2*wiel.R0*1.2);  %image maat
+    [XX,YY]=meshgrid(1:image_size, 1:image_size);
+    %mask:
+    mask=0*XX;
+    [N_str,~]=size(all_LTRB);
+    for strook_i=1:N_str
+        x_L=round(all_LTRB(strook_i,2)+image_size/2);
+        y_T=round(all_LTRB(strook_i,3)+image_size/2);
+        x_R=round(all_LTRB(strook_i,4)+image_size/2);
+        y_B=round(all_LTRB(strook_i,5)+image_size/2);
+        %sorting...
+        lox=min([x_L x_R]);
+        hix=max([x_L x_R]);
+        loy=min([y_T y_B]);
+        hiy=max([y_T y_B]);
+        mask(loy:hiy, lox:hix)=1;
+    end
+    
+    
+    %ring:
+    RR=((XX-image_size/2).^2+((YY-image_size/2).^2)).^0.5;
+    %rgb_im=repmat(template_im, 1 ,1, 3);
+    stroken_im=double(imread('stroken_image.jpg'));
+    rgb_im=(Deform_it(stroken_im,image_size,image_size));
+    for cli=1:3       
+        buf_im=rgb_im(:,:,cli);
+        maxval=max(buf_im(:));
+        buf_im=buf_im.*uint8(mask);
+        buf_im(buf_im==0)=maxval;
+        buf_im(((RR<wiel.R0+wiel.rim/2) & (RR>wiel.R0-wiel.rim/2)))=0;       
+        rgb_im(:,:,cli)=buf_im;        
+    end
+    %adapt stroken
+    
+    
+    for ii=1:N_str
+        strook_i=all_LTRB(strook_i,1);
+        x_L=round(all_LTRB(strook_i,2)+image_size/2);
+        y_T=round(all_LTRB(strook_i,3)+image_size/2);
+        x_R=round(all_LTRB(strook_i,4)+image_size/2);
+        y_B=round(all_LTRB(strook_i,5)+image_size/2);
+        plot_rectangle(x_R, x_L, y_T,y_B);
+        
+    end
+    
+    
+    
+    
+    
+    figure;
+    imshow(rgb_im); 
+        colormap bone; shading flat; 
+        axis equal; axis tight;     axis off ;    hold on;    
+    %plot busjes
+     plot(busje.x,busje.y, 'ksq', 'MarkerSize', 4, 'MarkerFaceColor', 'y');
+     plot(image_size/2+blokjes.x,image_size/2+blokjes.y, 'ko', 'MarkerSize', 5,'MarkerFaceColor', 'w');
+     plot(image_size/2+haakpunten.x,image_size/2+haakpunten.y, 'bx', 'MarkerSize', 5,'MarkerFaceColor', 'w'); 
+     %plot voorspanners
+     for ix=1:2*wiel.N_stok
+        x0=image_size/2+haakpunten.x(ix);
+        y0=image_size/2+haakpunten.y(ix);
+        x1=image_size/2+haakpunten.x(LB-ix+1);
+        y1=image_size/2+haakpunten.y(LB-ix+1);    
+        plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1); 
+     end
+     
+    %plot stroken
+    [N_str,~]=size(all_LTRB);
+    for strook_i=1:N_str
+        x_L=all_LTRB(strook_i,2)+image_size/2;
+        y_T=all_LTRB(strook_i,3)+image_size/2;
+        x_R=all_LTRB(strook_i,4)+image_size/2;
+        y_B=all_LTRB(strook_i,5)+image_size/2;
+        plot_rectangle(x_R, x_L, y_T,y_B);
+        LTRB=all_LTRB(strook_i,2:end);
+        strook_i=all_LTRB(strook_i,1);
+        calc_and_plot_koordlengte(strook_i,LTRB, wiel, doek, koord, blokjes, haakpunten,  image_size,1);
+    end
+    
+     title(Replace_underscores([ontwerp, ' : ', koord.doekspanners.stijl, '; ' num2str(wiel.N_stok), ' blokparen']));
+    
+    
     %% save: plot en tabel
     outpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2023_Wielmaker\');
     saveas(gcf,[outpath,'Wielontwerpen\', ontwerp, '.jpg']);

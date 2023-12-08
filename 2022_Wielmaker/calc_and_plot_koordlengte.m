@@ -1,4 +1,4 @@
-function [L_koord, rek, kg_nodig, L_bungee_knip]=calc_and_plot_koordlengte(ID_plus,LTRB, wiel, doek, koord, blokjes, haakpunten,  image_size)
+function [L_koord, rek, kg_nodig, L_bungee_knip]=calc_and_plot_koordlengte(ID_plus,LTRB, wiel, doek, koord, blokjes, haakpunten,  image_size,plot_it)
 %Reken eerst geometrie uit
 %calc:
 %punten voor 1 koord: rechterzijde aanzicht, klok mee
@@ -70,11 +70,13 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         dist34=((koord_x4-koord_x3)^2+(koord_y4-koord_y3)^2)^0.5;
         dist45=((koord_x5-koord_x4)^2+(koord_y5-koord_y4)^2)^0.5;
         LR=[-1 1];  %boven en onder
-        for lri=1:2      
-                plot(image_size/2+LR(lri)*[koord_x1 koord_x2], image_size/2+[koord_y1 koord_y2],'b-');
-                plot(image_size/2+LR(lri)*[koord_x4 koord_x5], image_size/2+[koord_y4 koord_y5],'b-');
-                plot(image_size/2+LR(lri)*[koord_x2 koord_x3], image_size/2+[koord_y2 koord_y3],'b-');
-                plot(image_size/2+LR(lri)*[koord_x3 koord_x4], image_size/2+[koord_y3 koord_y4],'b-');
+        if plot_it
+            for lri=1:2      
+                    plot(image_size/2+LR(lri)*[koord_x1 koord_x2], image_size/2+[koord_y1 koord_y2],'b-');
+                    plot(image_size/2+LR(lri)*[koord_x4 koord_x5], image_size/2+[koord_y4 koord_y5],'b-');
+                    plot(image_size/2+LR(lri)*[koord_x2 koord_x3], image_size/2+[koord_y2 koord_y3],'b-');
+                    plot(image_size/2+LR(lri)*[koord_x3 koord_x4], image_size/2+[koord_y3 koord_y4],'b-');
+            end
         end
         L_koord=dist01+ dist12+dist23+dist34+dist45+...
                 koord.metsel.omslagverlies_klassiek+ ...
@@ -99,11 +101,13 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         dist2h4h=((koord_x4h-koord_x2h)^2+(koord_y4h-koord_y2h)^2)^0.5; %blok-blok
         dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5; %bot blok-buis
         LR=[-1 1];  %boven en onder
-        for lri=1:2
-                plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-');
-                plot(image_size/2+LR(lri)*[koord_x2h koord_x4h], image_size/2+[koord_y2h koord_y4h],'b-');
-                plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b-');
-        end     
+        if plot_it
+            for lri=1:2
+                    plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-');
+                    plot(image_size/2+LR(lri)*[koord_x2h koord_x4h], image_size/2+[koord_y2h koord_y4h],'b-');
+                    plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b-');
+            end     
+        end
         %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
         %--> rek = [kg/Ksq]^2; 
         rek=(kg_nodig/koord.doekspanners.Ksq).^2; %in rek percentage
@@ -131,10 +135,12 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5; %top buis-blok
         dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5; %bot blok-buis
         LR=[-1 1];  %boven en onder
-        for lri=1:2
-                plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-', 'LineWidth', 2);
-                plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b-', 'LineWidth', 2);
-        end     
+        if plot_it
+            for lri=1:2
+                    plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-', 'LineWidth', 2);
+                    plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b-', 'LineWidth', 2);
+            end 
+        end
         %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
         %--> rek = [kg/Ksq]^2; 
         rek=((kg_nodig)/(2*koord.doekspanners.Ksq)).^2; %in rek percentage, let op: dubbel duplex stijfheid
@@ -159,9 +165,11 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5;  %top buisje naar lijst
         dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5; % bot buisje naar lijst
         LR=[-1 1];  %boven en onder
-        for lri=1:2
-                plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-');
-                plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b-');
+        if plot_it
+            for lri=1:2
+                    plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-');
+                    plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b-');
+            end
         end
         %reken hier de benodigde spanning uit (per doek), daarna de rek
         langste_overbrugging=koord_x4*2;
@@ -191,9 +199,11 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5;  %top buisje naar lijst
         dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5; % bot buisje naar lijst
         LR=[-1 1];  %boven en onder
-        for lri=1:2
-                plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-');
-                plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b-');
+        if plot_it
+            for lri=1:2
+                    plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b-');
+                    plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b-');
+            end
         end
         rek=0;
         L_koord=2*(dist01+ dist12h+dist4h5)+...
