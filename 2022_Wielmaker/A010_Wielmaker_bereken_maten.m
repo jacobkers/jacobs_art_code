@@ -16,7 +16,7 @@ clc;
 
 format short g
     close all;
-    [wiel, doek, koord, materialen]=A001_Wielmaker_ontwerpen(ontwerp);
+    [wiel, doek, koord, materialen,extern]=A001_Wielmaker_ontwerpen(ontwerp);
 
     N_full_blokslots=((wiel.N_stok/4)*2)-1;  %N=mid+top
     anglepersstrook=360/wiel.N_stok/2;
@@ -39,7 +39,7 @@ format short g
         case 'doorloop'; stroken_te_snijden_L=round(2*stroken_gestikt_L+2*doek.zoom_buisjes);
     end
     %ring
-    image_size=round(2*wiel.R0*1.2);  %image maat
+    image_size=round(2*wiel.R0*1.05);  %image maat
     template_im=zeros(image_size,image_size)+1;
     [XX,YY]=meshgrid(1:image_size, 1:image_size);
     RR=((XX-image_size/2).^2+((YY-image_size/2).^2)).^0.5;
@@ -53,7 +53,6 @@ format short g
         busje.ai(ix)=a0+(ix-1)*radsperstrook*2;
         busje.x(ix)=image_size/2+wiel.R0*cos(busje.ai(ix));
         busje.y(ix)=image_size/2+wiel.R0*sin(busje.ai(ix));
-        %plot(busje.x,busje.y, 'ksq', 'MarkerSize', 4, 'MarkerFaceColor', 'y');
     end
 
     %% blokjes
@@ -72,7 +71,6 @@ format short g
         haakpunten.ai(ix)=a0+(ix-1)*radsperstrook;
         haakpunten.x(ix)=wiel.R0_aanhaak*cos(haakpunten.ai(ix));
         haakpunten.y(ix)=wiel.R0_aanhaak*sin(haakpunten.ai(ix));
-        %plot(image_size/2+haakpunten.x,image_size/2+haakpunten.y, 'bx', 'MarkerSize', 5,'MarkerFaceColor', 'w');
     end
 
     %% voorspanners
@@ -87,7 +85,6 @@ format short g
                 x1=image_size/2+(wiel.R0-koord.voorspanners.werkstraal)*cos(ai_mid_i);
                 y1=image_size/2+(wiel.R0-koord.voorspanners.werkstraal)*sin(ai_mid_i);    
                 voorspanners_werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
-                %plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
             end
         case 'verticaal'
             LB=length(haakpunten.x);
@@ -97,7 +94,6 @@ format short g
                 x1=image_size/2+haakpunten.x(LB-ix+1);
                 y1=image_size/2+haakpunten.y(LB-ix+1);    
                 voorspanners_werklengte(ix,1)=2*((x1-x0)^2+(y1-y0)^2)^0.5;
-                %plot([x0 x1],[y0 y1], 'r--', 'LineWidth', 1);
             end
     end
     knoopextra=koord.voorspanners.paalsteek;
@@ -197,7 +193,7 @@ format short g
     %% re-plot to allow processing canvas with coordinates
     close all;
     % plot ring
-    image_size=round(2*wiel.R0*1.2);  %image maat
+    %image_size=round(2*wiel.R0);  %image maat
     [XX,YY]=meshgrid(1:image_size, 1:image_size);
     %mask:
     mask=0*XX;
@@ -219,7 +215,7 @@ format short g
     %ring:
     RR=((XX-image_size/2).^2+((YY-image_size/2).^2)).^0.5;
     %rgb_im=repmat(template_im, 1 ,1, 3);
-    stroken_im=double(imread('stroken_image.jpg'));
+    stroken_im=double(imread(extern.stroken_image));
     rgb_im=(Deform_it(stroken_im,image_size,image_size));
     for cli=1:3       
         buf_im=rgb_im(:,:,cli);
@@ -229,22 +225,6 @@ format short g
         buf_im(((RR<wiel.R0+wiel.rim/2) & (RR>wiel.R0-wiel.rim/2)))=0;       
         rgb_im(:,:,cli)=buf_im;        
     end
-    %adapt stroken
-    
-    
-    for ii=1:N_str
-        strook_i=all_LTRB(strook_i,1);
-        x_L=round(all_LTRB(strook_i,2)+image_size/2);
-        y_T=round(all_LTRB(strook_i,3)+image_size/2);
-        x_R=round(all_LTRB(strook_i,4)+image_size/2);
-        y_B=round(all_LTRB(strook_i,5)+image_size/2);
-        plot_rectangle(x_R, x_L, y_T,y_B);
-        
-    end
-    
-    
-    
-    
     
     figure;
     imshow(rgb_im); 
@@ -288,7 +268,8 @@ format short g
     xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], snijplan, 'snijplan per strook','A2');
     xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], ColNames,'snijplan totalen','A1');
     xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], totalen, 'snijplan totalen','A2');
-
+    xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], {'strookmarkers'}, 'strookmarkers','A1');
+    xlswrite([outpath,'Wielontwerpen\', ontwerp, '_maten.xlsx'], round((haakpunten.x)'), 'strookmarkers','A2');
     %wrap up all properties
 
     [wiel_cat,wiel_namen,wiel_col]=get_fields(wiel, 'wiel');

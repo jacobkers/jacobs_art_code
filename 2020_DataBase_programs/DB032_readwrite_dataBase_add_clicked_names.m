@@ -23,7 +23,7 @@ switch 9
     case 6, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeAugust_05_2022_13_26\'];
     case 7, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_23_2023_21_39\'];
     case 8, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJune_06_2023_18_30\'];
-    case 9, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeAugust_17_2023_18_36\'];
+    case 9, clickpath=[mainpath 'Book_All\Catalogue_Book_All_Print7_V0.0.07\\'];
 end
 %source database
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';

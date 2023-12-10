@@ -35,8 +35,8 @@ try_lanes=(try_lanes<=3).*try_lanes+...  %regular
     ((try_lanes>3)&(strcmp(TypeList,'X'))).*try_lanes;  %multi, X
 
 %% 3) artwork: adapt size to ranking
-    enlarge= 8.5;  %and above, enlarge
-    half_shrink= [4.0 6.5]; %this range, mediocre, bring to half-size
+    enlarge= initval.artdesign.prominence(3) ;  %and above, enlarge
+    half_shrink= initval.artdesign.prominence(1:2); %this range, mediocre, bring to half-size
     quartershrink=half_shrink(1); % poor, below this, quartersize (de facto invisible)
     regular=[half_shrink(1) enlarge];  %just for completeness, not used
     

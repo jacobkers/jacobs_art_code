@@ -86,6 +86,8 @@ artdesign.Nfillers=1E4;    %small ones, of 206
 artdesign.MSkips=0;        %randomly 'decimated' designs; 0=full
 artdesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
 artdesign.FSkips=0;        %randomly 'decimated' designs; 0=full
+artdesign.prominence=[4.0 6.5 8.5]
+
 
 %% design-specific rules
 switch initval.style

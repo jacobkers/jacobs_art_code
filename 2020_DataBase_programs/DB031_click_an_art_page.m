@@ -19,25 +19,35 @@ switch 9
     case 3, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_ding_dier_curi_sci\'];
     case 4, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_madeJanuary_goodones_left\'];
     case 8, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJune_06_2023_18_30\'];
-    case 9, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeAugust_17_2023_18_36\'];
+    case 9, clickpath=[mainpath 'Book_All\Catalogue_Book_All_Print7_V0.0.07\'];
 end
- 
+
 cd(clickpath);
 pagefiles=dir('*.jpg');
 cd(curpth);
 LP=length(pagefiles);
-exist_clicked_data=(exist([clickpath 'clickresults.mat'])==2);
-if exist_clicked_data
-   load([clickpath 'clickresults.mat'], 'clicked_names', 'up_or_down_list','last_page');
-   if repeat_last_page,
-       last_page=last_page-1
-   end 
-else
-    %null it
-    clicked_names=[{}]; 
-    up_or_down_list=[0];
-    last_page=0;
+switch 1
+    case 1
+        exist_clicked_data=(exist([clickpath 'clickresults.mat'])==2);
+        if exist_clicked_data
+           load([clickpath 'clickresults.mat'], 'clicked_names', 'up_or_down_list','last_page');
+           if repeat_last_page,
+               last_page=last_page-1
+           end 
+        else
+            %null it
+            clicked_names=[{}]; 
+            up_or_down_list=[0];
+            last_page=0;
+        end
+    case 2
+        %null it, choose start
+            clicked_names=[{}]; 
+            up_or_down_list=[0];
+            last_page=93; %0        
 end
+
+
 figure('Units','normalized','Position',[0 0 1 1]);
 cnt=0;
 for pgi=last_page+1:LP    

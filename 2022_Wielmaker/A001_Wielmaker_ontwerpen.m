@@ -1,11 +1,11 @@
-function [wiel, doek, koord, materialen]=Ontwerpen(design);
+function [wiel, doek, koord, materialen,extern]=Ontwerpen(design);
 
 %defaults (als basis Arikok/Curacao) 
 %defaults 
 cur_code_pth=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools']);
 cd(cur_code_pth); addpath(genpath(pwd));
 
-[wiel, doek, koord, materialen]=get_defaults;
+[wiel, doek, koord, materialen,extern]=get_defaults;
 
 %overrides per ontwerp:
 switch design
@@ -63,6 +63,19 @@ switch design
         wiel.zijruimte=85;    
         doek.tussenruimte=30;
         koord.doekspanners.stijl='metselkoord_dubbellus';
+     case 'CarlDenig_doorloop'  %
+        %Gebruikt de witte driehoeksprofiel-lijst (6 segmenten) 
+        %buitenrand is 75 cm per segment, de 'haakjes' zijn hier houten bolletjes
+        %en steken 60 mm naar binnen. Gebruikt geen bungeekoord maar
+        %scheerlijnen
+        wiel.N_stok=8;  
+        wiel.L_stok=500;  
+        wiel.binnenmarge=10;  
+        wiel.zijruimte=80;    
+        doek.tussenruimte=40;  
+        doek.zoom_buisjes=20;
+        doek.zijzoomstijl='doorloop';
+        koord.doekspanners.stijl= 'bungee_loop_dubbel';
     case 'Jupiter'        
         wiel.N_stok=12;  
         wiel.L_stok=500; 
@@ -73,10 +86,11 @@ switch design
         %stikzoom achterop (of ergens anders)
         wiel.N_stok=8;  
         wiel.L_stok=500;  
-        koord.doekspanners.stijl='metselkoord_dubbellus';
+        koord.doekspanners.stijl= 'bungee_loop_dubbel';
         doek.zijzoomstijl='doorloop';  %'doorloop';
         doek.zoom_buisjes=20; 
         wiel.zijruimte=50;
+        extern.stroken_image='zonnebloem.jpg';
 end
 
 %% afgeleiden: haakpunten, blokjes
@@ -101,7 +115,7 @@ switch koord.doekspanners.stijl
     case 'spin', koord.doekspanners=add_fields(koord.doekspanners, materialen.spin);    
 end
 
-function [wiel, doek, koord, materialen]=get_defaults
+function [wiel, doek, koord, materialen,extern]=get_defaults
     %% wiel: hoofdas
     wiel.rim=10; %tenstokdikte, alleen gebruikt voor plotten (mm)
     wiel.N_stok=9;  %aantal basis-eenheden
@@ -164,4 +178,6 @@ function [wiel, doek, koord, materialen]=get_defaults
     materialen.spin.Ksq=0.55;  %kg per %rek  volgens kg=Ksq*(%rek^0.5) 
     materialen.spin.backbungee_L0=680;  %als dubbel bungee, lengte onbelast
  
+    %extern
+    extern.stroken_image='palet.jpg';
     
