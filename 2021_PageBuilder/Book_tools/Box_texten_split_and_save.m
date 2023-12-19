@@ -82,6 +82,7 @@ function Box=Evaluate_caption_file(content,HeaderLabel)
                 Box.artfilename(cnt)={box_title};
                 Box.boxtitle(cnt)={lne_2};
                 Box.type(cnt)={lne_4(1)};
+                lne_5
                 Box.ranking(cnt)=str2num(lne_5);
                 Box.isok(cnt)=isempty(strfind(box_text,'XXX'));                
                 Box.count=cnt; 
