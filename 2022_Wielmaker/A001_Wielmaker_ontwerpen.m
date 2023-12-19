@@ -1,7 +1,6 @@
 function [wiel, doek, koord, materialen,extern]=Ontwerpen(design);
 
 %defaults (als basis Arikok/Curacao) 
-%defaults 
 cur_code_pth=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools']);
 cd(cur_code_pth); addpath(genpath(pwd));
 
@@ -81,6 +80,10 @@ switch design
         wiel.L_stok=500; 
         wiel.binnenmarge=15;
         wiel.zijruimte=100;
+        extern.stroken_image='zonnebloem3.jpg';
+        extern.cropit=0.1;
+        extern.crop_x=-0.01;
+        extern.crop_y=-0.01;
     case 'Dag en nacht_doorloop'
         %alles als boven maar doek loopt door, omslag buisjes fungeert als
         %stikzoom achterop (of ergens anders)
@@ -90,7 +93,10 @@ switch design
         doek.zijzoomstijl='doorloop';  %'doorloop';
         doek.zoom_buisjes=20; 
         wiel.zijruimte=50;
-        extern.stroken_image='zonnebloem.jpg';
+        extern.stroken_image='zonnebloem3.jpg';  %3:0.15/-0.01/-0.01
+        extern.cropit=0.18;
+        extern.crop_x=-0.01;
+        extern.crop_y=-0.01;
 end
 
 %% afgeleiden: haakpunten, blokjes
@@ -179,5 +185,9 @@ function [wiel, doek, koord, materialen,extern]=get_defaults
     materialen.spin.backbungee_L0=680;  %als dubbel bungee, lengte onbelast
  
     %extern
+    extern.outpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2023_Wielmaker\');
     extern.stroken_image='palet.jpg';
+    extern.cropit=0.001; 
+    extern.crop_x=0;
+    extern.crop_y=0;
     

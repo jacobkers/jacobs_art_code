@@ -48,7 +48,7 @@ Inleiding
 LEGENDA
 Legenda
 Begin TEXT
-Het verslag is verdeeld in beeldbladen en tekstbladen met elk eigen nummering. In de beeldbladen staat links van elke figuur het figuurnummer en het bijbehorende hoofdstuk in de tekst: 'Figuur 2 van beeldblad 1, horend bij de tekst in Hoofdstuk 1, paragraaf 2' is genoteerd als 'Fig.2.1-H1.2'. Linksonder staan naam, maten en plaats waar het gemaakt is. Bij werken sommige werken hoort een verhaal, die hebben een gele kleurenbalk links. Een kleine rode stip betekent dat het werk ten tijde van deze druk verkocht was. In de tekstbladen verwijzen de lijsten met figuurnummers weer naar de beeldbladen. 
+Het verslag is verdeeld in beeldbladen en tekstbladen met elk eigen nummering. In de beeldbladen staat links van elke figuur het figuurnummer en het bijbehorende hoofdstuk in de tekst: 'Figuur 2 van beeldblad 1, horend bij de tekst in Hoofdstuk 1, paragraaf 2' is genoteerd als 'Fig.2.1-H1.2'. Linksonder staan naam, maten en plaats waar het gemaakt is. Bij sommige werken hoort een verhaal, die hebben een gele kleurenbalk links. Een kleine rode stip betekent dat het werk ten tijde van deze druk verkocht was. In de tekstbladen verwijzen de lijsten met figuurnummers weer naar de beeldbladen. 
 \\ 
 \\ 
 Verklaring van de afkortingen:
@@ -663,7 +663,7 @@ Trucjes
 ROLT
 Roltekenen
 Begin TEXT
-In 2001 tekende ik eens een rol grafiekpapier - over van het lab, uit de tijd van echte plotters- vol met fantasie. Jaren later bedacht ik dat een rolplankje zo gemaakt is, van wat spielatjes en karton. Ik kon ermee naar buiten en lange horizonten langs-tekenen, wat erg plezierig bleek. Roltekenen lijkt meer op het voortplanten van een bestaande tekening, dan het elke keer weer opnieuw beginnen met een blanco papier. Het eerste is rustgevend, het tweede juist niet.
+In 2001 tekende ik eens een rol grafiekpapier vol met fantasie. Jaren later bedacht ik dat een rolplankje zo gemaakt is, van wat spielatjes en karton. Ik kon ermee naar buiten en lange horizonten langs-tekenen, wat erg plezierig bleek. Roltekenen lijkt meer op het voortplanten van een bestaande tekening, dan het elke keer weer opnieuw beginnen met een blanco papier. Het eerste is rustgevend, het tweede juist niet.
 Einde TEXT
  
  
@@ -816,3 +816,4 @@ En Ja, de Mens
 Begin TEXT
 Ik heb niks tegen mensen hoor, en heb in de opleiding ein-de-loos veel modellen en portretten moeten doen. Maar nee, ik heb er geen Sturm und Drang bij en zoals iemand ooit zeer raak zei, ze ‘’lopen door je sluitertijd heen”. Een mens en diens mimiek veranderen voortdurend, en het voelt geconstrueerd om de statische wereld te volgen, en vervolgens de poppetjes er half in te verzinnen. Dus, in mijn werk lijkt het altijd een hele vroege zondagmorgen. 
 Einde TEXT
+

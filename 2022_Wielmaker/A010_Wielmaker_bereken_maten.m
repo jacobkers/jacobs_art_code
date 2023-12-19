@@ -40,7 +40,6 @@ format short g
     end
     %ring
     image_size=round(2*wiel.R0*1.05);  %image maat
-    template_im=zeros(image_size,image_size)+1;
     [XX,YY]=meshgrid(1:image_size, 1:image_size);
     RR=((XX-image_size/2).^2+((YY-image_size/2).^2)).^0.5;
         
@@ -215,16 +214,34 @@ format short g
     %ring:
     RR=((XX-image_size/2).^2+((YY-image_size/2).^2)).^0.5;
     %rgb_im=repmat(template_im, 1 ,1, 3);
-    stroken_im=double(imread(extern.stroken_image));
-    rgb_im=(Deform_it(stroken_im,image_size,image_size));
+    template_path=[extern.outpath, '\templates\'];
+    stroken_im=double(imread([template_path, extern.stroken_image]));
+    load_im=(Deform_it(stroken_im,image_size,image_size));
+    lox=round((extern.cropit-extern.crop_x)*image_size);
+    hix=round((1-extern.cropit-extern.crop_x)*image_size);
+    loy=round((extern.cropit-extern.crop_y)*image_size);
+    hiy=round((1-extern.cropit-extern.crop_y)*image_size);
+    %load
     for cli=1:3       
+        buf_im=load_im(loy:hiy,lox:hix,cli);
+        if cli==1
+            crop_im=buf_im;
+        else
+            crop_im(:,:,cli)=buf_im; 
+        end
+    end
+    rgb_im=(Deform_it(crop_im,image_size,image_size));
+    %mask:
+    for cli=1:3
         buf_im=rgb_im(:,:,cli);
         maxval=max(buf_im(:));
         buf_im=buf_im.*uint8(mask);
         buf_im(buf_im==0)=maxval;
         buf_im(((RR<wiel.R0+wiel.rim/2) & (RR>wiel.R0-wiel.rim/2)))=0;       
-        rgb_im(:,:,cli)=buf_im;        
+        rgb_im(:,:,cli)=buf_im;    
     end
+    
+    
     
     figure;
     imshow(rgb_im); 
@@ -260,7 +277,7 @@ format short g
     
     
     %% save: plot en tabel
-    outpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2023_Wielmaker\');
+    outpath=extern.outpath;
     saveas(gcf,[outpath,'Wielontwerpen\', ontwerp, '.jpg']);
     ColNames=[{'canv_knipL'} , {'canv_knipH'}, {'knipkoord'} ,{'knipbungee'},...
               {'rek%'}, {'kg'}, {'knipvoorspanners'}, {'zichtbare lengte'}, {'buisjes_hoogte'}];

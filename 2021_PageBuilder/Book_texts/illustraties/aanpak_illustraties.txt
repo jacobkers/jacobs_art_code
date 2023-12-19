@@ -1,0 +1,11 @@
+tekeningen:
+-maak tekeningen, waterverf
+-photoshop: magic wand, witte achtergrond
+-files, elke naam is goed maar met underscores verbonden
+-aanpassen excel 'illustraties' is leidend voor code, pas evt breedte aan (default = 8cm)
+-upload naar Overleaf
+-run opnieuw: A001?
+
+code, layout:
+-textbreedte op A3 liggend, 4-coloms (=8cm) of staand A4, 2-columns
+-geen frames mar 'thin line' optie
