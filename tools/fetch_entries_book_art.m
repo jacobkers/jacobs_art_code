@@ -63,7 +63,6 @@ colno.context=find(strcmp(Headers,context_colname)); %identify type column
  entries.Context=catstrings(2:end,colno.context);
  entries.Easel=catstrings(2:end,colno.easel);
  entries.Expo=catnumbers(1:end,colno.expo);
- 
 
  entries.TypesAvailable=unique(entries.Type);
  entries.Statustypes=unique(entries.Status);
