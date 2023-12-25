@@ -35,6 +35,10 @@ if strcmp(initval.collect.collector, 'type_Book')
     [catnumbers,catstrings]=xlsread(strcat(myArtspace.DB_pth,myArtspace.DB_xls));
     [~, ~,art_entries]=fetch_entries_book_art(catnumbers,catstrings, initval);
 
+    %adapt context code where needed
+    art_entries=Context_adaptor(art_entries,initval);
+    
+    
     %read properties from other types
      %load story info from correct sheet   
     [all_story_entries_num,all_story_entries_txt]=xlsread(strcat(curpth,  '\Book_texts\',myArtspace.Story_xls), CatName);

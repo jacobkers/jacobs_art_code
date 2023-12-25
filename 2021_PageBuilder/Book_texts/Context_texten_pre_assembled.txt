@@ -1,17 +1,14 @@
-Toelichting
-Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
-Format per box (moet precies):
-1.	Regel i: filename met suffix voor herkenning
-2.	Regel i+1: Hoofdstuk/Thema
-3.	Regel i+2: context code
-4.	Regel i+3: titel
-5.	Regel i+4: startcode
-6.	Regel i+….: tekst
-7.	Regel i+….: stopcode
-
-Jacob feb 2022.
-
 Inleiding
+
+Ctx_NEW Vers Van De Pers.txt
+Inleiding
+VERS
+Vers van de Pers
+Begin TEXT
+Tijdens het kunstleven zijn we vooral bezig met het recente. Oud werk tonen wort gezien een zwaktebod, de kunstenaar dient te onderzoeken, te ontwikkelen, te verrassen. De ironie is, pas na je dood weten we of er überhaupt nog wat vermeldenswaardigs in het oeuvre zat. En dan nog, dan zal  het in de trant zal zijn van die van ‘de verfslierten’, ‘die pijp’, ‘WOII bruin’, ‘zonnebloemen‘ ,  ‘dikke mensen’ enzovoort, vul de namen zelf maar in. Toch is het bij leven inzichtelijk om je laatste werken eens te aanschouwen zonder het meteen in de thema’s in te kapselen: gaat het goed, is het een zijpad en zo ja leuk, moet al dat bruin er niet eens uit, verveel ik me al? Laten we dus beginnen met wat er het laatste jaar zoal gedaan is.
+Rond januari wat korte probeersels met een ‘Duplex’ hand-ezeltje, om hele kleine olieverfjes makkelijk onderweg te kunnen maken. Zoals met een redelijk groot deel van de nieuwe ezels en rolplankjes, is de jury daar nog niet helemaal terug. Februari en maart, een reis naar Aruba en Curacao, voor nostalgie op het eerste eiland en een schilderfestival op het laatste. Hier nam ik ook de lichtgewicht rondlijst mee naartoe, dat pakte goed uit. Verder klein oliewerk en veel schetsjes. Rond begin mei roeiraces op de Isles of Scilly, met ook daar weer een reiswiel gemaakt van de raceboten. Daarna wat schetsjes aan de Moezel, en aansluitend een serie ‘Tekening van de Dag’, waar ik gewoon weer eens probeerde een goede tekening te maken van een plek, zonder verdere poespas. In de zomer een schilderweek te Katwijk, ook daar een rondlijst gemaakt. In de zomer een heerlijke serie vakantieschetsjes, op de fiets in Nederland, later bij de Cote d’Azur. In het najaar verhuisde ik mijn atelier van aan huis naar het Pakhuis in de Looijerstraat, waar ik nu bezig ben met wat studiowerken, waaronder het vermaken van een tent en het voorbereiden van een rondlijst van de Kaag. De rondlijsten blijven leuk, ik heb dit jaar diverse materialen geprobeerd: tentstok, divers hout en aluminium. Wordt vervolgd!
+Einde TEXT
+
 
 Ctx_INTRO Inleiding.txt
 Inleiding
@@ -123,8 +120,8 @@ Uitspraken die ik zo her en der heb opgevangen:
 •	Nou, daar moet wel meer blauw bij”
 •	En snijdt u het thuis dan weer in stukken?
 •	En werkt u het dan thuis verder uit?
-•	Ja ja, het is een prachtig plekkie hier 
-•	Ja, ga dan ook niet op een hondenveldje staan!
+•	Het is inderdaad een prachtig plekkie hier 
+•	Ga dan ook niet op een hondenveldje staan!
 Einde TEXT
 
 Ctx_Slot als Laatste.txt
@@ -135,7 +132,7 @@ Begin TEXT
 Dank aan: Jaap, die vond dat men van het verhaal moet uitgaan. Jack en Annemarie, voor het hart onder de riem. Wayne, met wie ik aangenaam en gericht inzicht vond over het nut en plezier van schrijvend formuleren en daarnaast het reduceren van bergen data. Mijn collega's van het lab, voor de dagelijkse dosis scherpte en humor. Alle kopers voor het vertrouwen. Sander 'Bro' voor het drukwerk en meedenken. Henriëtte, voor het kritisch meelezen. Als laatste mijzelf voor dit verslag met als beoogd lezerspubliek nogmaals mijzelf, wat blijmoedige herinneringen aan mijn proefschrift oproept.
 \\ 
 \\
-Jacob, september 2022 
+Jacob, december 2023 
 Einde TEXT
  
  
@@ -144,7 +141,10 @@ Colofon
 JAC
 Over de maker
 Begin TEXT
-Jacob Kerssemakers (1968); jacobkerssemakers@gmail.com; website: www.kunstkerssemakers.nl; KVK: 57470669  
+Jacob Kerssemakers (1968) \\
+ jacobkerssemakers@gmail.com \\ 
+website: www.kunstkerssemakers.nl \\ 
+KVK: 57470669 \\  
 \\ \\	
 Kunstopleidingen \\ 
 2007-2012 Wackers Academie, Amsterdam \\ 
@@ -519,7 +519,9 @@ ateliers: \\
 2011 Atelier 04, Oosterspoorplein, Amsterdam \\ 
 2012-2018 Middenweg, Amsterdam \\
 2018-2020 BK49, Tweede Boerhaavestraat, Amsterdam \\ 
-2015-nu Kloostertuin, Brouwersgracht, Den Haag \\ 
+2015-heden Kloostertuin, Brouwersgracht, Den Haag \\ 
+2023-heden Pakhuis, Looierstraat, Den Haag \\ 
+
 \\ 
 toonruimtes: \\ 
 2013-14 Studio Noordwijk\\ 
@@ -814,6 +816,7 @@ Varia
 MENS
 En Ja, de Mens
 Begin TEXT
-Ik heb niks tegen mensen hoor, en heb in de opleiding ein-de-loos veel modellen en portretten moeten doen. Maar nee, ik heb er geen Sturm und Drang bij en zoals iemand ooit zeer raak zei, ze ‘’lopen door je sluitertijd heen”. Een mens en diens mimiek veranderen voortdurend, en het voelt geconstrueerd om de statische wereld te volgen, en vervolgens de poppetjes er half in te verzinnen. Dus, in mijn werk lijkt het altijd een hele vroege zondagmorgen. 
+Ik heb niks tegen mensen hoor, en heb in de opleiding ein-de-loos veel modellen en portretten moeten doen. Maar nee, ik heb er geen Sturm und Drang bij en zoals iemand ooit zei, ze ‘’lopen door je sluitertijd heen”. Een mens en diens mimiek veranderen voortdurend, en het voelt geconstrueerd om de statische wereld te volgen, en vervolgens de poppetjes er half in te verzinnen. Dus, in mijn werk lijkt het altijd een hele vroege zondagmorgen. 
 Einde TEXT
+
 

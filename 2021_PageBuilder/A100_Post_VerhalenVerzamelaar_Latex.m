@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_Print7_V0.0.07\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeDecember_19_2023_19_40\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -177,12 +177,13 @@ for ch_i=1:L_Chapt
                     disp('\\');
                     workname=Replace_underscores(box_artline);                   
                     disp(['\textit{' workname '}']);
-                    disp('\\');
                     disp('\\');             
                     disp('\end{small}');
                     if initval.artdesign.use_story_frames
                         disp('\end{mdframed}');
                     end
+                    disp('\\');
+                    disp('\\');
                     if initval.artdesign.text_include_illustrations
                         check_and_insert_graphics(box_text_name,Illu_list,Illu_num);
                     end
