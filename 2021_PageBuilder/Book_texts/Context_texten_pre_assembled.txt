@@ -1,8 +1,21 @@
+Toelichting
+Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
+Format per box (moet precies):
+1.	Regel i: filename met suffix voor herkenning
+2.	Regel i+1: Hoofdstuk/Thema
+3.	Regel i+2: context code
+4.	Regel i+3: titel
+5.	Regel i+4: startcode
+6.	Regel i+….: tekst
+7.	Regel i+….: stopcode
+
+Jacob december 2023.
+
 Inleiding
 
 Ctx_NEW Vers Van De Pers.txt
 Inleiding
-VERS
+NEW
 Vers van de Pers
 Begin TEXT
 Tijdens het kunstleven zijn we vooral bezig met het recente. Oud werk tonen wort gezien een zwaktebod, de kunstenaar dient te onderzoeken, te ontwikkelen, te verrassen. De ironie is, pas na je dood weten we of er überhaupt nog wat vermeldenswaardigs in het oeuvre zat. En dan nog, dan zal  het in de trant zal zijn van die van ‘de verfslierten’, ‘die pijp’, ‘WOII bruin’, ‘zonnebloemen‘ ,  ‘dikke mensen’ enzovoort, vul de namen zelf maar in. Toch is het bij leven inzichtelijk om je laatste werken eens te aanschouwen zonder het meteen in de thema’s in te kapselen: gaat het goed, is het een zijpad en zo ja leuk, moet al dat bruin er niet eens uit, verveel ik me al? Laten we dus beginnen met wat er het laatste jaar zoal gedaan is.
@@ -818,5 +831,4 @@ En Ja, de Mens
 Begin TEXT
 Ik heb niks tegen mensen hoor, en heb in de opleiding ein-de-loos veel modellen en portretten moeten doen. Maar nee, ik heb er geen Sturm und Drang bij en zoals iemand ooit zei, ze ‘’lopen door je sluitertijd heen”. Een mens en diens mimiek veranderen voortdurend, en het voelt geconstrueerd om de statische wereld te volgen, en vervolgens de poppetjes er half in te verzinnen. Dus, in mijn werk lijkt het altijd een hele vroege zondagmorgen. 
 Einde TEXT
-
 
