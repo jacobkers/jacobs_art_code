@@ -147,7 +147,48 @@ switch koord.doekspanners.stijl %specifieke gedeelte:
         oprek=(1/(1+rek/100));
         L_koord=2*(oprek*(dist01+ dist12h+dist4h5))+...
                   koord.doekspanners.tiewrap_connect; 
-        L_bungee_knip=L_koord;        
+        L_bungee_knip=L_koord;       
+    case 'bungee_hiddenloop'
+        %alls dubbeloop, maar bungee koord zit als verstopte lus tussen
+        %twee lussen metselkoord. standaardlengte bungee is 20 knip, 18
+        %ongerekt, 9cm als lus in buisje. De brekening gaat alleen over het metselkoord
+        
+        %haakpunten:
+        alphaT=haakpunten.ai(ID);
+        if ID==1   
+            alphaB=haakpunten.ai(end)-2*pi;           
+        else    
+            alphaB=haakpunten.ai(ID-to_equator);
+        end
+        %haakpunten:
+        koord_x2h=koord_x2-abs(wiel.binnenmarge*cos(alphaT));
+        koord_y2h=koord_y2-to_equator*abs(wiel.binnenmarge*sin(alphaT));
+        koord_x4h=koord_x4-abs(wiel.binnenmarge*cos(alphaB));
+        koord_y4h=koord_y4-to_equator*abs(wiel.binnenmarge*sin(alphaB));
+        dist01=abs(koord_y5-koord_y1);  %buis-buis
+        dist12h=((koord_x2h-koord_x1)^2+(koord_y2h-koord_y1)^2)^0.5; %top buis-blok
+        dist4h5=((koord_x5-koord_x4h)^2+(koord_y5-koord_y4h)^2)^0.5; %bot blok-buis
+        LR=[-1 1];  %boven en onder
+        if plot_it
+            for lri=1:2
+                    plot(image_size/2+LR(lri)*[koord_x1 koord_x2h], image_size/2+[koord_y1 koord_y2h],'b--', 'LineWidth', 1);
+                    plot(image_size/2+LR(lri)*[koord_x5 koord_x4h], image_size/2+[koord_y5 koord_y4h],'b--', 'LineWidth', 1);
+            end 
+        end
+        %kg per %rek  volgens kg=Ksq*(%rek^0.5) dubbele streng
+        %--> rek = [kg/Ksq]^2; 
+        L_bungee_knip=200;
+        rek=((kg_nodig)/(2*koord.doekspanners.Ksq)).^2; %in rek percentage, let op: dubbel duplex stijfheid
+        oprek=(1/(1+rek/100));
+        %we rekenen het uit per buiten-lus
+        hidden_L=oprek*180/2; %helft van binnen
+        
+        
+        L_koord1=2*(dist01/2+ dist12h)+50; %top, in mm
+        L_koord2=2*(dist01/2+ dist4h5)+50; %bot, in mm
+        L_koord=L_koord1;  %voor later 1-col
+        L_bungee_knip=L_koord2;
+            
     case 'bungee_stopknoop'
         %bungee koord eindigt met stopknoopje op haakjes
         alphaT=blokjes.ai(ID);

@@ -283,7 +283,11 @@ if strcmp(initval.collect.collector, 'type_Book')
                 sectionTypeList= [sectionTypeList; Chapters(ch_i).Sections(sc_i).locations_types];
                 sectionHasBoxList=[sectionHasBoxList; Chapters(ch_i).Sections(sc_i).locations_hasbox];
             end
-            [sectionNameList,sortidx]=sort(sectionNameList);
+            
+            %sort the names
+            [~,asc_sortidx]=sort(sectionNameList);  %ascending
+            sortidx=flipud(asc_sortidx);
+            sectionNameList=sectionNameList(sortidx); 
             sectionDirList=sectionDirList(sortidx);
             sectionTypeList=sectionTypeList(sortidx);
             sectionHasBoxList=sectionHasBoxList(sortidx);

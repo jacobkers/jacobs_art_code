@@ -41,8 +41,18 @@ switch design
         wiel.binnenmarge=15;  
         wiel.zijruimte=50;    
         doek.tussenruimte=30;
-        %doek.zoom_buisjes=50; 
-       % doek.zijzoomstijl='doorloop';
+        koord.doekspanners.stijl= 'bungee_hiddenloop';
+    case 'Synthetic Cell'  %
+        %gebaseerd op standaard 1m/2m aluminium buis, buiten 10mm, binnen 8      
+        wiel.N_stok=8;  
+        wiel.L_stok=500;  
+        wiel.binnenmarge=15;  
+        wiel.zijruimte=50;    
+        doek.tussenruimte=40;
+        extern.stroken_image='Peer Review.jpg';
+        extern.cropit=0.07;
+        extern.crop_x=-0.001;
+        extern.crop_y=-0.02;
       case 'Alu6M'  %
         %gebaseerd op standaard 1m/2m aluminium buis, buiten 10mm, binnen 8      
         wiel.N_stok=12;
@@ -117,6 +127,7 @@ switch koord.doekspanners.stijl
     case 'bungee_loop', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm); 
     case 'bungee_loop_dubbel', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm);
     case 'bungee_stopknoop', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm);
+    case 'bungee_hiddenloop', koord.doekspanners=add_fields(koord.doekspanners, materialen.bungee4mm);
     case 'metselkoord_dubbellus', koord.doekspanners=add_fields(koord.doekspanners, materialen.metselkoord);
     case 'spin', koord.doekspanners=add_fields(koord.doekspanners, materialen.spin);    
 end

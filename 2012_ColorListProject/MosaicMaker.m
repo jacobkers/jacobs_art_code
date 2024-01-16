@@ -10,7 +10,7 @@ function MosaicMaker;
       figure;              
     end
     initval.cmperpixel=0.09;
-    initval.crudeness=200;  %The higher, the cruder
+    initval.crudeness=200;  %The higher, the quicker the splitting will stop
    
     initval.minsize=80; %smaller areas will not be splitted
     initval.maxarea=10000; %larger areas will be splitted

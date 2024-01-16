@@ -1,8 +1,8 @@
 
 
-ontwerpen=[{'Arikok'},{'Skuytevaert'},{'Jupiter'}, {'Dag en nacht_doorloop'}, {'Cyclomania'} , {'Alu4M'}, {'Alu6M'},{'CarlDenig_doorloop'}];
+ontwerpen=[{'Synthetic Cell'},{'Arikok'},{'Skuytevaert'},{'Jupiter'}, {'Dag en nacht_doorloop'}, {'Cyclomania'} , {'Alu4M'}, {'Alu6M'},{'CarlDenig_doorloop'}];
 
-ontwerpen=[{'Jupiter'}];
+ontwerpen=[ {'Alu4M'} ];
 
 for oidx=1:length(ontwerpen)
     ontwerp=ontwerpen{oidx};
