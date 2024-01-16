@@ -492,31 +492,3 @@ function [idx,dcleft,dcright,crudeness]=Split(line,initval);
 	end
 
 
-
-    
-    
-    % function treshold_estimate=Estimate_blocks(im)
-%     %This function makes a pre-estimate of the number of blocks needed to reach
-%     %a certain accuracy. It does so by shifting the image along a third (9 images), a quarter (16),
-%     %and a fifth (25) and one_tenth(100) and taking its autovariance.
-%     %input: image
-%     %output: treshold_estimate vs. number of sub_images
-% %-------------------------------------------
-% 	[h,w,d]=size(im);
-% 	im=double(im)+1;
-% 	gr_im=zeros(h,w);
-%     
-% 	for i=1:d,  gr_im=gr_im+im(:,:,i); ,  end 
-% 	gr_im=gr_im/d;
-%     treshold_estimate=[1 mean(std(gr_im))/2^0.5]';
-%     for d=3:30
-%         dif=(mean(mean((gr_im(1:ceil(h/d),1:ceil(w/d))-gr_im(h-ceil(h/d)+1:h,(w-ceil(w/d)+1:w)))).^2))^0.5;
-%         treshold_estimate=[treshold_estimate [d^2 dif*d^0.5]'];
-%     end
-% 	treshold_estimate=treshold_estimate';
-%     subplot(2,2,2);
-%     plot(treshold_estimate(:,1),treshold_estimate(:,2), '-o');
-%   	title('Estimate');
-% 	xlabel('Number of sub-ims needed, upper limit');
-% 	ylabel('treshold estimate dif*d^0.5');
-

@@ -1,29 +1,21 @@
 function dum=ImageMapperStandalone;
 %This program codes an image in other images, such that a mosaic of varying
 %size is made. JacobKers2010
+%edits 2024
 
-switch 4
+switch 1
     case 1
-        initval.inpath='D:\Jacob\Art_and_Frequent\200910Wackers\Wack0910_RobertVorstman\';
-        initval.FileName='DSCF9657.jpg'; %oosterdok
-    case 2
-        initval.inpath='D:\Jacob\Art_and_Frequent\200910Wackers\Wack0910_Vrij_Chielvluggen\';
-        initval.FileName='DSCF9447.jpg'; %tether
-    case 3
-        initval.inpath='D:\Jacob\Art_and_Frequent\200910Wackers\Wack0910_Vrij_Chielvluggen\';
-        initval.FileName='DSCF9379.jpg'; %tether
-   case 4
-        initval.inpath='D:\jkerssemakers\My Documents\Art_and_Leisure\Art\2012 All Wackers\2012 WackExamen\ImageMapTryOuts\';
-        initval.FileName='2011_Clicos Cut1.jpg'; %tether  
+        initval.inpath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2024_Golden_Ratio_Cutter\';
+        initval.FileName='2020_09_08 Mijn Oog.jpg'; %tether  
         
 end
 initval.outpath=initval.inpath;
 initval.minsize=20; %smaller areas will not be splitted
 initval.maxarea=180000; %larger areas will be splitted
 initval.maxaspectratio=10; %longer areas will be splitted
-initval.blackline=0;
+initval.blackline=1;
 
-initval.crudeness=30;  %The higher, the cruder
+initval.crudeness=100;  %The higher, the cruder
 initval.k1=1;   %relative weight of aspect ratio to brightness
 initval.k2=5;   %relative weight of color to brightness
 initval.modus='auto';
@@ -244,10 +236,10 @@ function [done_list,N]=Iterative_split(im,treshold,initval);
 	N=length(done_list);
 	temp_im=uint8(round(temp_im-1)); size(temp_im)
 	figure %subplot(2,2,3),;
-    imagesc(temp_im); dum=1; titl=strcat(int2str(N) , ' Pictures Mapped');
+    imagesc(temp_im); dum=1; 
+    titl=strcat(int2str(N) , ' Pictures Mapped');
     axis equal tight
-	Title(titl);
-    dum=1;
+	title(titl);
     dum=ginput(1) %wait user
 
 function props=Get_Props(initval);
