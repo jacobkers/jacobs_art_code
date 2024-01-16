@@ -1,7 +1,27 @@
 function Golden_ratio_cutter;
 %This program codes an image in other images, such that a mosaic of varying
 %size is made. JacobKers2010
+%This program will split an image in succesive rectangles
+%A rectangles is split horizontally or vertically, via a stepfit on its column
+%or row values respectively. This is essentially analogous to a one-D
+%stepfit on a position-time track	
+% The user input is the 'crudeness' of rectangles to be made.
+
+%started 18-1-2007 
+%works 20-1 :-)
 %2024 edits: try a splitter that iteratively cuts following golden ratio
+%this will standardize pieces in gr-rectangles and squares of discrete
+%sizes
+%Jacob Kerssemakers 
+
+%output: [pos_w0 pos_h0 w h  Av_red Av_gre Av_blu]'
+%------------------------------------------------------------
+
+%Main Sequence-------------------------------------------------
+%function Get ori_image
+
+
+
 
 switch 1
     case 1
@@ -23,31 +43,9 @@ Get_Areas(initval);
 disp('done');
 
 
-function dum=Get_Areas(initval)
+function Get_Areas(initval)
 	%-------------------------------------------------
-	%This program will split an image in succesive rectangles
-	%A rectangles is split horizontally or vertically, via a stepfit on its column
-	%or row values respectively. This is essentially analogous to a one-D
-	%stepfit on a position-time track
 	
-	% The user input is the 'crudeness' of rectangles to be made.
-	% later, the set of squares can be fitted with other images, via aspect ratio,
-	% average value etc. 
-	
-	% note for later: might adapt treshold to brightness of result to refine lighter parts
-	% note: might drop darkest list to create smooth background
-	% for later, webgame: 'pixel-fight' where people can conquer pixel space
-	% note: it is easy to add a manual split by clicking in the picture; to
-	% refine certain parts!
-	%there is some loop here: the resulting pictures themselves can be fed
-	%back---a way to store giant archives of pictures?
-	%Jacob Kerssemakers, started 18-1-2007 works 20-1 :-)
-	
-	%output: [pos_w0 pos_h0 w h  Av_red Av_gre Av_blu]'
-	%------------------------------------------------------------
-	
-	%Main Sequence-------------------------------------------------
-	%function Get ori_image
 	close all; 	cd(initval.inpath);
     source=strcat(initval.inpath,initval.FileName);        
 	im=imread(source); 
