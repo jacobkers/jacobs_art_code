@@ -19,10 +19,6 @@ function Golden_ratio_cutter;
 
 %Main Sequence-------------------------------------------------
 %function Get ori_image
-
-
-
-
 switch 1
     case 1
         initval.inpath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2024_Golden_Ratio_Cutter\';
@@ -34,8 +30,7 @@ initval.minsize=50; %smaller areas will not be splitted
 initval.maxarea=180000; %larger areas will be splitted
 initval.maxaspectratio=10; %longer areas will be splitted
 initval.blackline=1;
-
-initval.crudeness=500;  %The higher, the cruder
+initval.required_stepgain=10;  %The higher, the cruder
 initval.k1=1;   %relative weight of aspect ratio to brightness
 initval.k2=5;   %relative weight of color to brightness
 
@@ -44,8 +39,7 @@ disp('done');
 
 
 function Get_Areas(initval)
-	%-------------------------------------------------
-	
+	%-------------------------------------------------	
 	close all; 	cd(initval.inpath);
     source=strcat(initval.inpath,initval.FileName);        
 	im=imread(source); 
@@ -62,9 +56,8 @@ function Get_Areas(initval)
 	cnt=0;
 	
 	%Main--------------------	   
-    [N_estimate,treshold_click, dont_stop]=Get_treshold(treshold_found,initval);
     if dont_stop==1
-        [done_list,N, split_im]=Iterative_split(im,treshold_click,initval); 
+        [done_list,N, split_im]=Iterative_split(im,initval); 
         figure;
         imagesc(split_im);
         titl=strcat('Split-', int2str(N) , ' Pictures Mapped');
@@ -75,7 +68,7 @@ function Get_Areas(initval)
 
         % Plotmenu: collect clicked tresholds plus associated file numbers
         %-----------------------------------
-        mapnumbers=[mapnumbers [N,treshold_click]'];
+        mapnumbers=[mapnumbers [N,initval.required_stepgain]'];
         figure;
         subplot(2,2,2); plot(mapnumbers(1,:),mapnumbers(2,:), '.', 'MarkerSize', 20); hold; 
         axis([0 1.2*max(mapnumbers(1,:)) 0 1.2*max(mapnumbers(2,:))]); title('How much pictures needed?');
@@ -88,9 +81,6 @@ function Get_Areas(initval)
         csvwrite('Areas.csv',areas');
     end	
 
- function [N_estimate,treshold_click, dont_stop]=Get_treshold(treshold_found,initval)
-    %User_action: plot the number&treshold in the estimate_graph; 
-        treshold_click=initval.crudeness;     N_estimate=150;     dont_stop=1; pause(1);
      
     
  function areas=Convert_Result(done_list,im);
@@ -113,7 +103,7 @@ function Get_Areas(initval)
   end
 
 
-function [done_list,N, split_im]=Iterative_split(im,treshold,initval);
+function [done_list,N, split_im]=Iterative_split(im,initval);
 	%work through the to_split_list until it is empty.
         %pick an unflagged sub_im from to_split_list
         %split the sub_im (Split_it); store the crudeness_ratio
@@ -124,26 +114,43 @@ function [done_list,N, split_im]=Iterative_split(im,treshold,initval);
 	
 	[h,w,d]=size(im);
 	temp_im=0*im;
-	to_do_list=[treshold+1 1,1,w,h]';       %[w0, h0, w, h, dcval, crudeness]
+	to_do_list=[initval.required_stepgain+1 1,1,w,h]';       %[w0, h0, w, h, dcval, crudeness]
 	done_list=[];
 	to_do_list_nw=[];
 	changes=1;
 	while changes==1
+    %walk all areas and check if these need to be split.
+    %the new list of areas to gets longer if an area is split. 
         li=length(to_do_list(1,:));
-        for i=1:li
-            h0=to_do_list(5,i)-1;         w0=to_do_list(4,i)-1;         w1=to_do_list(2,i);
-            w2=to_do_list(2,i)+w0;        h1=to_do_list(3,i);           h2=to_do_list(3,i)+h0;
-            sub_im=im(h1:h2,w1:w2,:);
-            if initval.blackline==1, fr=1; else fr=0; end;   
-            outbuf=Split_it(sub_im,initval);            %output gives relative coordinates
-            outbuf(2,:)=outbuf(2,:)+w1-1;               %adjust to absolute coordinates : [crudeness w0 h0 w h greyval]
+        for rect_i=1:li
+            %pick a rectangle:
+            w0=to_do_list(4,rect_i)-1;
+            h0=to_do_list(5,rect_i)-1;                              
+            w1=to_do_list(2,rect_i);
+            w2=to_do_list(2,rect_i)+w0;        
+            h1=to_do_list(3,rect_i);           
+            h2=to_do_list(3,rect_i)+h0;
+            sub_im=im(h1:h2,w1:w2,:);              
+            outbuf=Split_it(sub_im,initval);            
+                %output gives relative coordinates [crudeness w0 h0 w h
+                %greyval]' of two rectangles
+            %adjust to absolute coordinates:
+            outbuf(2,:)=outbuf(2,:)+w1-1;               
             outbuf(3,:)=outbuf(3,:)+h1-1;  
-     
-             if (outbuf(1,1) < treshold) & (h0*w0<initval.maxarea)   %one might stop  
-                    done_list=[done_list (to_do_list(:,i))];  %take the last one as 'done'
-                    for j=1:d 
-                           temp_im(h1+1+fr:h2-fr,w1+fr:w2-fr,j)=mean(mean(sub_im(:,:,j))); %show it
-                    end
+            %cosmetics:
+            if initval.blackline==1, 
+                fr=1; 
+            else
+                fr=0; 
+            end;
+            %test if one should continue:  
+            if (outbuf(1,1) < initval.required_stepgain) && (h0*w0<initval.maxarea)  
+                %transfer unsplit-area to 'done':
+                 done_list=[done_list (to_do_list(:,rect_i))]; 
+                 %adapt picture: 
+                 for j=1:d 
+                    temp_im(h1+1+fr:h2-fr,w1+fr:w2-fr,j)=mean(mean(sub_im(:,:,j))); 
+                 end
              else                                    %correct split, addit
                     to_do_list_nw=[to_do_list_nw outbuf];   %take the new ones as 'to do'
             end     
@@ -153,46 +160,29 @@ function [done_list,N, split_im]=Iterative_split(im,treshold,initval);
         if length(to_do_list)==0, changes=0;,end         %all sub_ims have passsed the treshold
 	end
 	N=length(done_list);
-	split_im=uint8(round(temp_im-1)); size(temp_im)
-	
+	split_im=uint8(round(temp_im-1)); size(temp_im);
     
-    
-
-
-    
-    function splitprops=Split_it(im,initval)
+function splitprops=Split_it(im,initval)
 %This function splits an image in stepfit fashion
 %determine aspect ratio
 %average along longest direction over RGB %note: this promotes compact
 %shapes. split this segment via simple fit; store values; add rank value; 
 %input: double image, greyscale
 %output: coordinates of 2 new images, %[crudeness w0 h0 w h greyval]
-
-%functional part--------------------
 [h,w,d]=size(im);
 gr_im=zeros(h,w);
-for i=1:d,  gr_im=gr_im+im(:,:,i); ,  end ; im=gr_im/d;  %convert to grayscale
 
-r=(w>h)*1;
-switch r
-    case 1, line=mean(gr_im);    %landscape
-    case 0, line=mean(gr_im');   %portrait
-end
-[idx,dcleft,dcright,crudeness]=Split(line,initval); 
+%convert to grayscale
+for i=1:d,  
+    gr_im=gr_im+im(:,:,i); ,  
+end ; 
+gr_im=gr_im/d;  
 
-switch r
-    case 1    %landscape
-        sq1=[crudeness      1      1     idx   h   dcleft];
-        sq2=[crudeness      idx+1  1     w-idx h   dcright]; 
-        splitprops=[sq1' sq2'];
-    case 0   %portrait
-        sq1=[crudeness  1 1        w   idx   dcleft];  %[crudeness w0 h0 w h greyval]
-        sq2=[crudeness  1 idx+1    w   h-idx dcright]; 
-        splitprops=[sq1' sq2'];
-end
- %----------------------------------------------
 
-function [idx,dcleft,dcright,crudeness]=Split(line,initval);
+splitprops=classic_split(gr_im,initval);
+    
+
+function [idx,dcleft,dcright,step_gain]=Split(line,initval);
 	%this function adresses a one-dim array 'rij'and determines the best step-fit there
     %As the aim is to map pictures, only a split in the middle part is
     %allowed
@@ -211,10 +201,33 @@ function [idx,dcleft,dcright,crudeness]=Split(line,initval);
         Chisq(1:lowlim-1)=Chisq(lowlim)+1;                      %padding
         Chisq(window-lowlim:window-1)=Chisq(window-1-lowlim)+1;
         [g,idx]=min(Chisq);     
-        crudeness=stp*sqrt(window);        %expected rel.step accuracy relative to background noise
+        step_gain=stp*sqrt(window);        %expected rel.step accuracy relative to background noise
         
     else
-        idx=0; ,dcleft=0;,dcright=0;,crudeness=0;    %blocked split
-	end
+        idx=0; ,dcleft=0;,dcright=0;,step_gain=0;    %blocked split
+    end
 
 
+function splitprops=classic_split(gr_im,initval);
+% the following is the classic simple split: 
+% always split on the longest axis
+% find the best split, 
+
+[hh,ww]=size(gr_im);
+is_landscape=(ww>hh)*1;
+switch is_landscape
+    case 1, line=mean(gr_im);    %landscape
+    case 0, line=mean(gr_im');   %portrait
+end
+[idx,dcleft,dcright,step_gain]=Split(line,initval); 
+
+switch is_landscape
+    case 1    %landscape
+        sq1=[step_gain      1      1     idx   hh   dcleft];
+        sq2=[step_gain      idx+1  1     ww-idx hh   dcright]; 
+        splitprops=[sq1' sq2'];
+    case 0   %portrait
+        sq1=[step_gain  1 1        ww   idx   dcleft];  %[crudeness w0 h0 w h greyval]
+        sq2=[step_gain  1 idx+1    ww   hh-idx dcright]; 
+        splitprops=[sq1' sq2'];
+end
