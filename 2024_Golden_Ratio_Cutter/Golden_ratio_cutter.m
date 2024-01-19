@@ -16,21 +16,22 @@ function Golden_ratio_cutter;
 
 %output: [pos_w0 pos_h0 w h  Av_red Av_gre Av_blu]'
 %------------------------------------------------------------
-
+close all
 %Main Sequence-------------------------------------------------
 %function Get ori_image
 switch 1
     case 1
         initval.inpath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2024_Golden_Ratio_Cutter\';
-        initval.FileName='2023_02_23 CUR Lagun Mercho_gr.jpg';  
+        initval.FileName='2023_02_23 CUR Lagun Mercho_gr.jpg'; 
+        initval.FileName='2023_07_02 Hooibalen Compositie.jpg';
         
 end
 initval.outpath=initval.inpath;
-initval.minsize=50; %smaller areas will not be splitted
+initval.minsize=200; %smaller areas will not be splitted
 initval.maxarea=180000; %larger areas will be splitted
 initval.maxaspectratio=10; %longer areas will be splitted
 initval.blackline=1;
-initval.required_stepgain=10;  %The higher, the cruder
+initval.required_stepgain_meas=10;  %The higher, the cruder
 initval.k1=1;   %relative weight of aspect ratio to brightness
 initval.k2=5;   %relative weight of color to brightness
 
@@ -43,7 +44,7 @@ function Get_Areas(initval)
 	close all; 	cd(initval.inpath);
     source=strcat(initval.inpath,initval.FileName);        
 	im=imread(source); 
-	figure; 
+	figure(2); 
     %subplot(2,2,1); 
     imagesc(im);
     title('Original image');
@@ -58,7 +59,7 @@ function Get_Areas(initval)
 	%Main--------------------	   
     if dont_stop==1
         [done_list,N, split_im]=Iterative_split(im,initval); 
-        figure;
+        figure(3);
         imagesc(split_im);
         titl=strcat('Split-', int2str(N) , ' Pictures Mapped');
         axis equal tight
@@ -68,12 +69,14 @@ function Get_Areas(initval)
 
         % Plotmenu: collect clicked tresholds plus associated file numbers
         %-----------------------------------
-        mapnumbers=[mapnumbers [N,initval.required_stepgain]'];
-        figure;
-        subplot(2,2,2); plot(mapnumbers(1,:),mapnumbers(2,:), '.', 'MarkerSize', 20); hold; 
-        axis([0 1.2*max(mapnumbers(1,:)) 0 1.2*max(mapnumbers(2,:))]); title('How much pictures needed?');
-        xlabel('number of mapped pictures'); ylabel('crudeness value, a.u.');
-        dont_stop=3;
+        if 0
+            mapnumbers=[mapnumbers [N,initval.required_stepgain]'];
+            figure(1);
+            subplot(2,2,2); plot(mapnumbers(1,:),mapnumbers(2,:), '.', 'MarkerSize', 20); hold; 
+            axis([0 1.2*max(mapnumbers(1,:)) 0 1.2*max(mapnumbers(2,:))]); title('How much pictures needed?');
+            xlabel('number of mapped pictures'); ylabel('crudeness value, a.u.');
+            dont_stop=3;
+        end
     end
     if dont_stop==3 
         areas=Convert_Result(done_list,im); 
@@ -114,7 +117,7 @@ function [done_list,N, split_im]=Iterative_split(im,initval);
 	
 	[h,w,d]=size(im);
 	temp_im=0*im;
-	to_do_list=[initval.required_stepgain+1 1,1,w,h]';       %[w0, h0, w, h, dcval, crudeness]
+	to_do_list=[initval.required_stepgain+1 1,1,w,h, initval.required_stepgain+1]';       %[w0, h0, w, h, dcval, crudeness]
 	done_list=[];
 	to_do_list_nw=[];
 	changes=1;
@@ -143,8 +146,10 @@ function [done_list,N, split_im]=Iterative_split(im,initval);
             else
                 fr=0; 
             end;
-            %test if one should continue:  
-            if (outbuf(1,1) < initval.required_stepgain) && (h0*w0<initval.maxarea)  
+            %test if one should continue:            
+            is_smooth=(outbuf(7,1) < initval.required_stepgain_meas);
+            
+            if  is_smooth && (h0*w0<initval.maxarea)  
                 %transfer unsplit-area to 'done':
                  done_list=[done_list (to_do_list(:,rect_i))]; 
                  %adapt picture: 
@@ -182,7 +187,7 @@ gr_im=gr_im/d;
 splitprops=classic_split(gr_im,initval);
     
 
-function [idx,dcleft,dcright,step_gain]=Split(line,initval);
+function [idx,dcleft,dcright,step_gain, step_gain_meas]=Split(line,initval);
 	%this function adresses a one-dim array 'rij'and determines the best step-fit there
     %As the aim is to map pictures, only a split in the middle part is
     %allowed
@@ -200,11 +205,15 @@ function [idx,dcleft,dcright,step_gain]=Split(line,initval);
         end
         Chisq(1:lowlim-1)=Chisq(lowlim)+1;                      %padding
         Chisq(window-lowlim:window-1)=Chisq(window-1-lowlim)+1;
-        [g,idx]=min(Chisq);     
+        [min_Chisq,idx]=min(Chisq);     
         step_gain=stp*sqrt(window);        %expected rel.step accuracy relative to background noise
-        
+        step_gain_meas=nanmax(Chisq)-min_Chisq;  %same, measured residu gain
     else
-        idx=0; ,dcleft=0;,dcright=0;,step_gain=0;    %blocked split
+        idx=0; 
+        dcleft=0; 
+        dcright=0;
+        step_gain=0; 
+        step_gain_meas=0;   %blocked split
     end
 
 
@@ -219,15 +228,74 @@ switch is_landscape
     case 1, line=mean(gr_im);    %landscape
     case 0, line=mean(gr_im');   %portrait
 end
-[idx,dcleft,dcright,step_gain]=Split(line,initval); 
+[idx,dcleft,dcright,step_gain, step_gain_meas]=Split(line,initval); 
 
 switch is_landscape
     case 1    %landscape
-        sq1=[step_gain      1      1     idx   hh   dcleft];
-        sq2=[step_gain      idx+1  1     ww-idx hh   dcright]; 
+        sq1=[step_gain     1      1     idx   hh   dcleft step_gain_meas];
+        sq2=[step_gain     idx+1  1     ww-idx hh   dcright step_gain_meas]; 
         splitprops=[sq1' sq2'];
     case 0   %portrait
-        sq1=[step_gain  1 1        ww   idx   dcleft];  %[crudeness w0 h0 w h greyval]
-        sq2=[step_gain  1 idx+1    ww   hh-idx dcright]; 
+        sq1=[step_gain  1 1        ww   idx   dcleft step_gain_meas];  %[crudeness w0 h0 w h greyval]
+        sq2=[step_gain  1 idx+1    ww   hh-idx dcright step_gain_meas]; 
         splitprops=[sq1' sq2'];
 end
+
+function splitprops=goldenratio_split(gr_im,initval);
+% the following is the classic simple split: 
+% always split on the longest axis
+% find the best split, 
+
+%check if it a square (SQ) or a golden Ratio Rectangle (GR)
+margin=0.1;
+[rr,cc]=size(gr_im);
+longax=max([rr cc]);
+shortax=min([rr cc]);
+%check shape:
+if longax/shortax<(1+margin) 
+    is_GR=0; %square
+    is_landscape=1;
+else
+    is_GR=1;  %goldenratio
+    is_landscape=(cc>rr)*1;
+end
+
+
+%the only possible cuts:
+long_rr=round(rr/phi);
+long_cc=round(cc/phi);
+
+if is_GR
+    splitprops=get_best_GR_cut(gr_im, initval);
+    %try only two GR_splits along long axis
+else
+    splitprops=get_best_SQ_cut(gr_im, initval);
+    %try the 8th possible SQ_cuts   
+end
+
+
+
+function splitprops=get_best_GR_cut(gr_im, initval);
+    phi=(1+5^0.5)/2;
+    if window>initval.minsize
+        is_landscape=(cc>rr)*1;            
+        switch is_landscape
+            case 1, line=mean(gr_im);    %landscape
+            case 0, line=mean(gr_im');   %portrait
+        end
+        window=length(line);
+        %check which cut: short or long, is best
+
+switch is_landscape
+    case 1    %landscape
+        sq1=[step_gain     1      1     idx   rr   dcleft step_gain_meas];
+        sq2=[step_gain     idx+1  1     cc-idx rr   dcright step_gain_meas]; 
+        splitprops=[sq1' sq2'];
+    case 0   %portrait
+        sq1=[step_gain  1 1        cc   idx   dcleft step_gain_meas];  %[crudeness w0 h0 w h greyval]
+        sq2=[step_gain  1 idx+1    cc   rr-idx dcright step_gain_meas]; 
+        splitprops=[sq1' sq2'];
+end
+        
+        
+function splitprops=get_best_SQ_cut(gr_im, initval);
