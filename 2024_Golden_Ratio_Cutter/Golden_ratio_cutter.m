@@ -24,19 +24,26 @@ switch 1
         initval.inpath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art\2024_Golden_Ratio_Cutter\';
         initval.FileName='2023_02_23 CUR Lagun Mercho_gr.jpg'; 
         initval.FileName='2023_07_02 Hooibalen Compositie.jpg';
+        %initval.FileName='2023_12_16 Groot Vogelnest_sq.jpg';
+        %initval.FileName='Jacob.jpg';
         
 end
 initval.outpath=initval.inpath;
-initval.minsize=30; %smaller areas will not be splitted
+initval.split_style='classic';
+initval.split_style='golden_ratio';
+initval.minsize=100; %smaller areas will not be splitted
 initval.maxarea=180000; %larger areas will be splitted
 initval.maxaspectratio=10; %longer areas will be splitted
-initval.blackline=1;
-initval.required_stepgain_meas=70;  %The higher, the cruder
+initval.blackline=0;
+initval.required_stepgain_meas=10;  %The higher, the cruder
 initval.k1=1;   %relative weight of aspect ratio to brightness
 initval.k2=5;   %relative weight of color to brightness
 
 Get_Areas(initval);
 disp('done');
+
+
+
 
 
 function Get_Areas(initval)
@@ -132,23 +139,27 @@ function [done_list,N, split_im]=Iterative_split(im,initval);
             h2=to_do_list(3,rect_i)+h0;
             sub_im=im(h1:h2,w1:w2,:);
             %convert to grayscale                      
-            sub_im_gr=sum(sub_im,3)/d;  
-            %outbuf=classic_split(sub_im_gr,initval); 
-            outbuf=goldenratio_split(sub_im_gr,initval);
-                %output gives relative coordinates [crudeness w0 h0 w h
-                %greyval]' of two rectangles
+            sub_im_gr=sum(sub_im,3)/d; 
+            switch initval.split_style
+                case 'classic',
+                    outbuf=classic_split(sub_im_gr,initval); 
+                case 'golden_ratio',
+                    outbuf=goldenratio_split(sub_im_gr,initval);
+            end
+            %output gives relative coordinates [crudeness w0 h0 w h
+                %greyval]' of two or three rectangles
             %adjust to absolute coordinates:
             outbuf(2,:)=outbuf(2,:)+w1-1;               
             outbuf(3,:)=outbuf(3,:)+h1-1;  
             %cosmetics:
             if initval.blackline==1, 
-                fr=1; 
+                fr=2; 
             else
                 fr=0; 
             end;
             %test if one should continue:            
-            is_smooth=(outbuf(7,1) < initval.required_stepgain_meas);            
-            if  is_smooth && (h0*w0<initval.maxarea)  
+            is_good=(outbuf(7,1) < initval.required_stepgain_meas);            
+            if  is_good && (h0*w0<initval.maxarea)  
                 %transfer unsplit-area to 'done':
                  done_list=[done_list (to_do_list(:,rect_i))]; 
                  %adapt picture: 
@@ -181,39 +192,7 @@ gr_im=zeros(h,w);
 
     
 
-function [chosen_idx,dcleft,dcright,step_gain, step_gain_meas]=Split(line,initval,forced_idx);
-	%this function adresses a one-dim array 'rij'and determines the best step-fit there
-    %As the aim is to map pictures, only a split in the middle part is
-    %allowed
-	window=length(line);
-    if window>initval.minsize
-        lowlim=ceil(window/4);
-        Chisq=(1:window-1)*0;
-        for t=lowlim:window-lowlim;
-            left=line(1:t);
-            right=line(t+1:window);
-            dcleft=mean(left);
-            dcright=mean(right);
-            stp=abs(dcright-dcleft);
-            Chisq(t)=(sum((left-dcleft).^2)+sum((right-dcright).^2))/(window-1);
-        end
-        Chisq(1:lowlim-1)=Chisq(lowlim)+1;                      %padding
-        Chisq(window-lowlim:window-1)=Chisq(window-1-lowlim)+1;
-        if forced_idx==0
-            [chosen_Chisq,chosen_idx]=min(Chisq);     
-        else
-            chosen_idx=forced_idx;
-            chosen_Chisq=Chisq(chosen_idx);                       
-        end
-        step_gain=stp*sqrt(window);        %expected rel.step accuracy relative to background noise
-        step_gain_meas=nanmax(Chisq)-chosen_Chisq;  %same, measured residu gain
-    else
-        chosen_idx=0; 
-        dcleft=0; 
-        dcright=0;
-        step_gain=0; 
-        step_gain_meas=0;   %blocked split
-    end
+
 
 function splitprops=classic_split(gr_im,initval);
 % the following is the classic simple split: 
@@ -244,44 +223,86 @@ function splitprops=goldenratio_split(gr_im,initval);
 % always split on the longest axis
 % find the best split, 
 
-%check if it a square (SQ) or a golden Ratio Rectangle (GR)
-margin=0.1;
-[rr,cc]=size(gr_im);
-longax=max([rr cc]);
-shortax=min([rr cc]);
-%check shape:
-if longax/shortax<(1+margin) 
-    is_GR=0; %square
-    splitprops=get_best_GR_cut(gr_im, initval);
+
+splitprops=get_best_GR_cut(gr_im, initval);
     %splitprops=get_best_SQ_cut(gr_im, initval);
-    %try the 8th possible SQ_cuts   
-else
-    is_GR=1;  %goldenratio
-    splitprops=get_best_GR_cut(gr_im, initval);
-    %try only two GR_splits along long axis
-    
-end
-
-
-
 
 function splitprops=get_best_GR_cut(gr_im, initval);
-    %get a square and a rectangle
+    %split a square in 3 areas (8 possibilities);
+    %split a rectangle in 2 (two possibilities)
+    %check if it a square (SQ) or a golden Ratio Rectangle (GR).
     phi=(1+5^0.5)/2;
+    margin=0.1;
+    [rr,cc]=size(gr_im);
+    longax=max([rr cc]);
+    shortax=min([rr cc]);
+    %check shape:
+    if longax/shortax<(1+margin) 
+       shape='square';
+    else
+       shape='rectangle';
+    end
+    %GR: get a square and a rectangle
+    %SQ: get two rectangles and a square
+    
+    South_North_line=mean(gr_im');
+    West_East_line=mean(gr_im)';
+    
     [rr,cc]=size(gr_im);
     is_landscape=(cc>rr)*1;            
-    switch is_landscape
-        case 1, line=mean(gr_im);    %landscape
-        case 0, line=mean(gr_im');   %portrait
+    if is_landscape
+       line=West_East_line;    %landscape
+    else 
+        line=South_North_line;   %portrait
      end
     LW=length(line);
     short_idx=round(LW/(phi^2));
-    long_idx=round(LW/phi);    
+    long_idx=round(LW/phi); 
+    cut_pair=[short_idx long_idx];
+    %build rectangle list---------------------------
+    sub_area_list=[];
+    zo'n lijst moet aangeven:
+    rect: 
+      if landscape:
+        hor-shrt (new_sq East)
+        hor-long (new_sq West)
+      if portrait
+         ver_shrt (new_sq North)
+         ver_long (new_sq_South)
+    qu: 
+        hor shrt-shrt (vert_rect, nw_sq in SouthWest)
+        hor-shrt-long (vert_rect, nw_sq in NorthWest)
+        hor-long-shrt (vert_rect, nw_sq in NorthEast
+        hor-long-shrt (vert_rect, nw_sq in SouthEast)
+        ver shrt-shrt (hor_rect, nw_sq in SouthEast)
+        ver-shrt-long (hor_rect, nw_sq in SouthWest)
+        ver-long-shrt (hor_rect, nw_sq in NorthWest)
+        ver-long-shrt (hor_rect, nw_sq in NortEast))
+        
+    
+    
+    
+    for ii=1:2 %horizontal/vertical
+        if 
+        for jj=1:2 %long_short 1 side
+        cut1=cut_pair(jj);
+        if square
+            pick smallest area, split on long axis
+            for kk=1:2
+                cut2=cut_pair(jj);
+            end
+        end
+     end
+    replace by follwing: for all rectangles (within the loop)
+    %try two splits, along the long direction of the rectangle:
     [idx1,dcleft1,dcright1,step_gain1, step_gain_meas1]=Split(line,initval,long_idx);    
     [idx2,dcleft2,dcright2,step_gain2, step_gain_meas2]=Split(line,initval,short_idx); 
+    fit_score1=cc*rr*step_gain_meas1;
+    fit_score2=cc*rr*step_gain_meas2;
     
     candidates=[[idx1,dcleft1,dcright1,step_gain1, step_gain_meas1] ;
                 [idx2,dcleft2,dcright2,step_gain2, step_gain_meas2]];
+    %pick the best one (based on which single-split ChisQ is lowest)
     [~, bi]=min([step_gain_meas1 step_gain_meas2]);
     idx=candidates(bi,1);
     dcleft=candidates(bi,2);
@@ -289,17 +310,51 @@ function splitprops=get_best_GR_cut(gr_im, initval);
     step_gain=candidates(bi,4);
     step_gain_meas=candidates(bi,5);
     
-
+%build the list of new squares
 switch is_landscape
     case 1    %landscape
         sq1=[step_gain     1      1     idx   rr   dcleft step_gain_meas];
         sq2=[step_gain     idx+1  1     cc-idx rr   dcright step_gain_meas]; 
         splitprops=[sq1' sq2'];
     case 0   %portrait
-        sq1=[step_gain  1 1        cc   idx   dcleft step_gain_meas];  %[crudeness w0 h0 w h greyval]
-        sq2=[step_gain  1 idx+1    cc   rr-idx dcright step_gain_meas]; 
+        sq1=[step_gain  1 1  cc   idx   dcleft step_gain_meas]; 
+        sq2=[step_gain  1 idx+1  cc   rr-idx dcright step_gain_meas]; 
         splitprops=[sq1' sq2'];
 end
-        
-dum=1;        
-function splitprops=get_best_SQ_cut(gr_im, initval)
+
+function [chosen_idx,chosen_dcleft,chosen_dcright,step_gain, step_gain_meas]=Split(line,initval,forced_idx);
+	%this function adresses a one-dim array 'rij'and determines the best step-fit there
+    %As the aim is to map pictures, only a split in the middle part is
+    %allowed
+	window=length(line);
+    if window>initval.minsize
+        lowlim=ceil(window/4);
+        Chisq=(1:window-1)*0;
+        for t=lowlim:window-lowlim;
+            left=line(1:t);
+            right=line(t+1:window);
+            dcleft=mean(left);
+            dcright=mean(right);
+            stp=abs(dcright-dcleft);
+            Chisq(t)=(sum((left-dcleft).^2)+sum((right-dcright).^2))/(window-1);
+        end
+        Chisq(1:lowlim-1)=Chisq(lowlim)+1;                      %padding
+        Chisq(window-lowlim:window-1)=Chisq(window-1-lowlim)+1;
+        if forced_idx==0
+            [chosen_Chisq,chosen_idx]=min(Chisq);     
+        else
+            chosen_idx=forced_idx;
+            chosen_Chisq=Chisq(chosen_idx);                       
+        end
+        chosen_dcleft=mean(line(1:chosen_idx));
+        chosen_dcright=mean(line(chosen_idx+1:end));
+
+        step_gain=stp*sqrt(window);        %expected rel.step accuracy relative to background noise
+        step_gain_meas=nanmax(Chisq)-chosen_Chisq;  %same, measured residu gain
+    else
+        chosen_idx=0; 
+        chosen_dcleft=0; 
+        chosen_dcright=0;
+        step_gain=0; 
+        step_gain_meas=0;   %blocked split
+    end
