@@ -28,21 +28,21 @@ function DB0251_Enhance_Resave_WorkSelection
 loadit=1;
 savit=1;
 shoit=0;
-enhance_it=1;
+enhance_it=0;
 write_cat=1;
-scale_it=3000; %max size any direction
+scale_it=0; %max size any direction
 close all;
 
 sourcetype='Works';
 %sourcetype='Examples';  %'Works'
 %sourcetype='Manual';
-InPath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\');
+InPath=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\');
 curpath=pwd; cd ..,cd('tools'); addpath(pwd); addpath(curpath);
 
 switch sourcetype
     case 'Works', 
-        ImageSourcePath=swap_path('Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\DataBase_Works\');
-        ImageOutPath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2022_Selected_Works\');
+        ImageSourcePath=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\DataBase_Works\');
+        ImageOutPath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2024_Selected_Works\');
     case 'Examples', ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\Examples\';
         ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
         ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
@@ -92,7 +92,7 @@ else %use DB
     case 11,row_candidates=find(strcmp(all_entries.Type,'portrait/model')&(Ranking==0)); 
     case 12,row_candidates=find(strcmp(all_entries.Type,'postcard')&(all_entries.Ranking>60)); 
     case 13, row_candidates=find((strcmp(all_entries.Type,'quicknotes'))&strcmp(all_entries.Place,'Frankrijk'));  
-    case 14, row_candidates=find((strcmp(all_entries.Place,'Kaag')) & all_entries.Ranking>2);    
+    case 14, row_candidates=find((strcmp(all_entries.Place,'Scilly')) & all_entries.Ranking>2);    
  end
    NameList=all_entries.FileNames(row_candidates);  
  
