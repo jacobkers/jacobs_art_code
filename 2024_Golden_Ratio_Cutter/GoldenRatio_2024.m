@@ -3,15 +3,16 @@ close all;
 phi=(1+5^0.5)/2;
 unit_size=290;  %translate to non-unitary size (such as mm A4)
 
-max_areas=100;
+max_areas=50;
 %% set up first elemant:
 Areas(1)=Init_area;
 Areas(1).x_phi(1)=0;
 Areas(1).y_phi(1)=0;
-Areas(1).w_h_phi=[0,-1];
+Areas(1).w_h_phi=[-1,0];
 Areas(1).is_SQ=0;
-Areas(1).is_landscape=1;
+Areas(1).is_landscape=0;
 
+%% expand the list of areas
 stop_it=0; 
 while ~stop_it     
     new_Areas=Init_area;
@@ -48,7 +49,8 @@ while ~stop_it
         Areas=new_Areas;
     end
 end
-        
+
+%% calculate true sizes areas and show
 figure;
 plot(0,0); axis equal, hold on;
 [~,N_areas]=size(Areas);
@@ -95,6 +97,7 @@ plot([x_L x_L],[y_B y_T], 'k-','LineWidth', Lw);
 plot([x_L x_R],[y_T y_T], 'k-','LineWidth', Lw);
 plot([x_R x_R],[y_B y_T], 'k-', 'LineWidth', Lw);
 plot([x_R x_L],[y_B y_B], 'k-', 'LineWidth', Lw);
+axis tight
 
 function okay2split=check_split(area);
     %check various limits
