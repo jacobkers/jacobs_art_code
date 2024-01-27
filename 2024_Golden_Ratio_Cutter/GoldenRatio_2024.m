@@ -1,52 +1,72 @@
 function GoldenRatio_2024
-
 close all;
 phi=(1+5^0.5)/2;
 unit_size=290;  %translate to non-unitary size (such as mm A4)
-depth=11;  %maximum power of phi to consider
-max_areas=100;
-x_phi_list=NaN*zeros(1,depth);; %sums of phi^-n; [.. + .. +..] etc
-y_phi_list=NaN*zeros(1,depth);
-w_h_phi_list=NaN*zeros(1,2); %powers of phi
 
-%set up 
-x_phi_list(1,1)=0;
-y_phi_list(1,1)=0;
-w_h_phi_list(1,:)=[0, -1];
+max_areas=10;
 
-N_areas=length(w_h_phi_list(:,1));
-for idx=1:length(N_areas)   
-    %diagnosis:
-    [L_phi,long_ax]=max(w_h_phi_list(idx,:));
-    
-    is_SQ=(w_h_phi_list(idx,1)==w_h_phi_list(idx,2));  %square
-    
-    %pick an area: 
-    area.x_phi=x_phi_list(idx,:);
-    area.y_phi=y_phi_list(idx,:);
-    area.w_h_phi=w_h_phi_list(idx,:);
+%set up first elemant:
+Areas(1)=Init_area;
+Areas(1).x_phi(1)=0;
+Areas(1).y_phi(1)=0;
+Areas(1).w_h_phi=[0,-1];
+Areas(1).is_SQ=0;
+Areas(1).is_landscape=1;
 
-    if ~is_SQ, area_duplex=Split_in_two(area,1); end  %long cut
-    
+stop_it=0; 
+while ~stop_it     
+    new_Areas=Init_area;
+    new_counter=0;
+    [~,N_areas]=size(Areas);
+    %disp(N_areas);
+    for ai=1:N_areas   
+        if ~ Areas(ai).is_SQ
+            longcut=round(rand(1));
+            new_multiplet=Split_in_two(Areas(ai),longcut);  %1=long cut yes
+        else  %SQ
+            new_multiplet=Areas(ai);
+        end
+        %append to area list.....
+        [~,n_areas]=size(new_multiplet);
+        for nai=1:n_areas
+            new_counter=new_counter+1;
+            new_Areas(new_counter)=new_multiplet(nai);
+        end                                 
+    end    
+    Areas=new_Areas;
+    [~,N_areas]=size(Areas);
+    if N_areas>=max_areas, 
+        stop_it=1; 
+    end
 end
-   
-
-figure; 
+        
+figure;
 plot(0,0); axis equal, hold on;
-
-for idx=1:N_areas
-    x_phi=x_phi_list(idx,:); 
-    y_phi=y_phi_list(idx,:); 
-    w_phi=w_h_phi_list(idx,1);
-    h_phi=w_h_phi_list(idx,2);
-    [x_L,y_B,width,height]=translate_ID(phi, x_phi, y_phi,w_phi,h_phi);
+[~,N_areas]=size(Areas);
+for ai=1:N_areas
+    area=Areas(ai);
+    [x_L,y_B,width,height]=translate_ID(phi, area);
     draw_rectangle(x_L,y_B,width,height);
 end
 
+dum=1;
 
-function [x0,y0,width,height]=translate_ID(phi, x_phi, y_phi,w_phi,h_phi);
-x_phi=x_phi(~isnan(x_phi));
-y_phi=y_phi(~isnan(y_phi));
+function Areas_def=Init_area
+%set up area list:
+depth=11;  %maximum power of phi to consider
+Areas_def=struct('w_h_phi',[]);
+Areas_def.x_phi=NaN*zeros(1,depth); %sums of phi^-n; [.. + .. +..] etc
+Areas_def.y_phi=NaN*zeros(1,depth);
+Areas_def.w_h_phi=[];
+Areas_def.is_SQ=[];
+Areas_def.is_landscape=[];
+
+function [x0,y0,width,height]=translate_ID(phi,area);
+%calculate real values from expressions(phi)
+x_phi=area.x_phi(~isnan(area.x_phi));
+y_phi=area.y_phi(~isnan(area.y_phi));
+w_phi=area.w_h_phi(1);
+h_phi=area.w_h_phi(2);
 x0=-1;
 y0=-1;
 for ii=1:length(x_phi)
@@ -69,31 +89,64 @@ plot([x_R x_R],[y_B y_T], 'k-', 'LineWidth', Lw);
 plot([x_R x_L],[y_B y_B], 'k-', 'LineWidth', Lw);
 
 function area_duplex=Split_in_two(area,long_cut)
+area_duplex(1)=area;
+area_duplex(2)=area;
 %split a rectangle in two, golden ratio-style 
-is_landscape=(area.w_h_phi(1)>area.w_h_phi(2)) ;          %else portrait
 n_terms_x=length(find(~isnan(area.x_phi)));
-n_terms_y=length(find(~isnan(area.y_phi)))
-if is_landscape & long_cut
-    area_duplex.w_h_phi=[[area.w_h_phi(1)-1,area.w_h_phi(2)];       %SQ
-                         [area.w_h_phi(1)-2,area.w_h_phi(2)]];      %GR
-    area_duplex.x_phi=[area.x_phi; area.x_phi];  %set up
-    area_duplex.x_phi(2,n_terms_x+1)=-1;  %adapt second area x-coordinate
+n_terms_y=length(find(~isnan(area.y_phi)));
+
+if area.is_landscape && long_cut  %1
+    L_cut=area.w_h_phi(2);  %new length in units of phi
+    %SQ
+    area_duplex(1).is_SQ=1;
+    area_duplex(1).is_landscape=[];
+    area_duplex(1).w_h_phi=[L_cut,L_cut];           
+    %GR_portrait
+    area_duplex(2).is_SQ=0;
+    area_duplex(2).is_landscape=0;
+    area_duplex(2).w_h_phi=[L_cut-1,L_cut]; 
+    area_duplex(2).x_phi(n_terms_x+1)=L_cut;           % [*]
+            %[*] adapt second area x-coordinate with length or first area
 end
-if ~is_landscape & long_cut
-    area_duplex.w_h_phi=[[area.w_h_phi(1),area.w_h_phi(2)-1];       %SQ
-                         [area.w_h_phi(1),area.w_h_phi(2)-2]];      %GR
-    area_duplex.x_phi=[area.x_phi; area.x_phi];
-                      
+if ~area.is_landscape && long_cut   %2                              
+    L_cut=area.w_h_phi(1);  %new length in units of phi
+    %SQ
+    area_duplex(1).is_SQ=1;
+    area_duplex(1).is_landscape=[];
+    area_duplex(1).w_h_phi=[L_cut,L_cut];           
+    %GR_landscape
+    area_duplex(2).is_SQ=0;
+    area_duplex(2).is_landscape=1;
+    area_duplex(2).w_h_phi=[L_cut,L_cut-1]; 
+    area_duplex(2).y_phi(n_terms_y+1)=L_cut;           % [*]
+            %[*] adapt second area x-coordinate with length or first area 
 end
-if is_landscape & ~long_cut
-    area_duplex.w_h_phi=[[area.w_h_phi(1)-2,area.w_h_phi(2)];       %GR
-                         [area.w_h_phi(1)-1,area.w_h_phi(2)]];      %SQ      
+if area.is_landscape && ~long_cut     %3                            
+    L_cut=area.w_h_phi(2)-1;  %new length in units of phi              
+    %GR_portrait
+    area_duplex(1).is_SQ=0;
+    area_duplex(1).is_landscape=0;
+    area_duplex(1).w_h_phi=[L_cut,L_cut+1]; 
+    %SQ
+    area_duplex(2).is_SQ=1;
+    area_duplex(2).is_landscape=[];
+    area_duplex(2).w_h_phi=[L_cut+1,L_cut+1]; 
+    area_duplex(2).x_phi(n_terms_x+1)=L_cut;           % [*]
+            %[*] adapt second area x-coordinate with length or first area
 end
-if ~is_landscape & ~long_cut
-    area_duplex.w_h_phi=[[area.w_h_phi(1),area.w_h_phi(2)-2];       %GR
-                         [area.w_h_phi(1),area.w_h_phi(2)-1]];      %SQ      
-end
-    
-dum=1;
+if ~area.is_landscape && ~long_cut                            
+    L_cut=area.w_h_phi(1)-1;  %new length in units of phi              
+    %GR_portrait
+    area_duplex(1).is_SQ=0;
+    area_duplex(1).is_landscape=1;
+    area_duplex(1).w_h_phi=[L_cut+1,L_cut]; 
+    %SQ
+    area_duplex(2).is_SQ=1;
+    area_duplex(2).is_landscape=[];
+    area_duplex(2).w_h_phi=[L_cut+1,L_cut+1]; 
+    area_duplex(2).y_phi(n_terms_y+1)=L_cut;           % [*]
+            %[*] adapt second area x-coordinate with length or first area
+end  
+
 
 
