@@ -217,15 +217,15 @@ function split_im=build_split_image(im0,phi,areas)
     end
     
 function [hist_short, hist_long, binax]=diagnose_areas(areas)
-        binax=(0:12);
+        binax=(0:0.5:12);
         [~,n_areas]=size(areas);
         for ai=1:n_areas
-            shortaxes(ai)=min(-areas(ai).w_h_phi);
-            longaxes(ai)=max(-areas(ai).w_h_phi);
+            av_axes(ai)=mean(-areas(ai).w_h_phi);
         end
-        hist_short=hist(shortaxes,binax);
-        hist_long=hist(longaxes,binax);
-        bar(binax',[hist_long' hist_short']);
+        hist_axes=hist(av_axes,binax);
+        bar(binax',hist_axes');
         title('phi counts');
-        legend('short axis', 'long axis');
+        ylabel('counts');
+        xlabel('<size>, in phi^-n')
+        legend('gem. aslengte');
      
