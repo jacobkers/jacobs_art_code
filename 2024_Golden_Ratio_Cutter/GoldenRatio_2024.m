@@ -6,18 +6,18 @@ switch 1
     case 1
         initval.inpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art\2024_Golden_Ratio_Cutter\input\');
         initval.FileName='2023_02_23 CUR Lagun Mercho_gr.jpg'; 
-        initval.FileName='2023_07_02 Hooibalen Compositie.jpg';        
+        initval.FileName='2023_07_02 Hooibalen Compositie.jpg';   
+        initval.FileName='2023_12_16 Groot Vogelnest_sq.jpg';   
 end
 source=strcat(initval.inpath,initval.FileName);        
 im0=imread(source); 
 im=double(im0)+1;
 gr_im=mean(im,3);
 
-
 phi=(1+5^0.5)/2;
 unit_size=290;  %translate to non-unitary size (such as mm A4)
-max_depth=-6;   % power of phi
-max_areas=100;
+max_depth=-10;   % power of phi
+max_areas=1000;
 %% set up first elemant:
 Areas(1)=Init_area;
 Areas(1).xy_phi(:,1)=[0; 0];
@@ -142,6 +142,7 @@ plot([x_L x_L],[y_B y_T], 'k-','LineWidth', Lw);
 plot([x_L x_R],[y_T y_T], 'k-','LineWidth', Lw);
 plot([x_R x_R],[y_B y_T], 'k-', 'LineWidth', Lw);
 plot([x_R x_L],[y_B y_B], 'k-', 'LineWidth', Lw);
+
 axis tight
 
 function okay2split=check_split(area, max_depth);
