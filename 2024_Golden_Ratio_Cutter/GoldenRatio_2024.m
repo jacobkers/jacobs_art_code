@@ -2,8 +2,8 @@ function GoldenRatio_2024
 close all;
 phi=(1+5^0.5)/2;
 unit_size=290;  %translate to non-unitary size (such as mm A4)
-max_depth=-7;   % power of phi
-max_areas=100;
+max_depth=-10;   % power of phi
+max_areas=300;
 %% set up first elemant:
 Areas(1)=Init_area;
 Areas(1).xy_phi(:,1)=[0; 0];
