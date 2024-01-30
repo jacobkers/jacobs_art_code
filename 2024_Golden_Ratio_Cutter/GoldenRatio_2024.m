@@ -7,9 +7,13 @@ max_areas=300;
 %% set up first elemant:
 Areas(1)=Init_area;
 Areas(1).xy_phi(:,1)=[0; 0];
-Areas(1).w_h_phi=[0,-1];
-Areas(1).is_SQ=0;
-Areas(1).is_landscape=(Areas(1).w_h_phi(1)>Areas(1).w_h_phi(2));
+Areas(1).w_h_phi=[0,0];
+Areas(1).is_SQ=1;
+if ~Areas(1).is_SQ
+    Areas(1).is_landscape=(Areas(1).w_h_phi(1)>Areas(1).w_h_phi(2));
+else
+     Areas(1).is_landscape=[];
+end
 
 %% expand the list of areas
 stop_it=0; 

@@ -11,9 +11,8 @@ area_triplex(1)=area;
 area_triplex(2)=area;
 area_triplex(3)=area;
 L0=area.w_h_phi(1);  %square size in units of phi 
-co_sh=[NaN L0-2];
-co_lo=[NaN L0-1];
-
+co_sh=[NaN L0-2];    %the short cut options
+co_lo=[NaN L0-1];    %the long cut options
 %% translate vector in actions:
 %pick index of short ax for GR1 and GR2:
 where_shortax1=(ax1==split_vector(1));             
