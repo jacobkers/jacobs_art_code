@@ -2,14 +2,14 @@ function GoldenRatio_2024
 close all;
 phi=(1+5^0.5)/2;
 unit_size=290;  %translate to non-unitary size (such as mm A4)
-
-max_areas=2;
+max_depth=-7;   % power of phi
+max_areas=100;
 %% set up first elemant:
 Areas(1)=Init_area;
 Areas(1).xy_phi(:,1)=[0; 0];
 Areas(1).w_h_phi=[0,-1];
 Areas(1).is_SQ=0;
-Areas(1).is_landscape=1;
+Areas(1).is_landscape=(Areas(1).w_h_phi(1)>Areas(1).w_h_phi(2));
 
 %% expand the list of areas
 stop_it=0; 
@@ -21,14 +21,14 @@ while ~stop_it
     for ai=1:N_areas 
         area=Areas(ai);
         new_multiplet=area; 
-        okay2split=check_split(area);
+        okay2split=check_split(area,max_depth);
         if okay2split
             if ~ area.is_SQ
                 longcut=round(rand(1));
                 new_multiplet=Split_in_two(area,longcut);  %1=long cut yes
             else 
-                vector=[2 0 0];  %shortax1,shift2,shift3
-                %new_multiplet=Split_in_three(area,vector);
+                vector=[1+round(rand(1)) round(rand(1)) round(rand(1))];  %shortax1,shift2,shift3
+                new_multiplet=Split_in_three(area,vector);
             end
         end
         %append to area list:
@@ -59,11 +59,9 @@ for ai=1:N_areas
     draw_rectangle(x_L,y_B,width,height);
 end
 
-dum=1;
-
 function Areas_def=Init_area
 %set up area list:
-init_depth=2;  %maximum power of phi to consider (can expand)
+init_depth=10;  %maximum power of phi to consider (can expand)
 Areas_def=struct('w_h_phi',[]);
 Areas_def.xy_phi=NaN*zeros(2,init_depth); %sums of phi^-n; [.. + .. +..] etc
 Areas_def.w_h_phi=[];
@@ -72,12 +70,16 @@ Areas_def.is_landscape=[];
 
 function [x0,y0,width,height]=translate_ID(phi,area);
 %calculate real values from expressions(phi)
-x_phi=area.xy_phi(1,~isnan(area.xy_phi(1,:)));
-y_phi=area.xy_phi(2,~isnan(area.xy_phi(2,:)));
 w_phi=area.w_h_phi(1);
 h_phi=area.w_h_phi(2);
-x0=-1;
-y0=-1;
+%clean:
+x_phi=area.xy_phi(1,~isnan(area.xy_phi(1,:)));
+y_phi=area.xy_phi(2,~isnan(area.xy_phi(2,:)));
+x_phi=x_phi((x_phi~=0));
+y_phi=y_phi((y_phi~=0));
+%sum poers of phi:
+x0=0;
+y0=0;
 for ii=1:length(x_phi)
     x0=x0+phi^x_phi(ii);
 end
@@ -86,7 +88,6 @@ for ii=1:length(y_phi)
 end
 width=phi^w_phi;
 height=phi^h_phi;
-dum=1;
 
 function draw_rectangle(x_L,y_B,width,height);
 x_R=x_L+width;
@@ -98,10 +99,9 @@ plot([x_R x_R],[y_B y_T], 'k-', 'LineWidth', Lw);
 plot([x_R x_L],[y_B y_B], 'k-', 'LineWidth', Lw);
 axis tight
 
-function okay2split=check_split(area);
+function okay2split=check_split(area, max_depth);
     %check various limits
-    maxdepth=-10;
     depth=min(area.w_h_phi);
-    too_deep=depth<=maxdepth;
+    too_deep=depth<=max_depth;
     okay2split=~too_deep;
 
