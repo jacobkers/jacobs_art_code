@@ -5,7 +5,7 @@ function area_triplex=Split_in_three(area,split_vector)
 %Jacob, 2024
 
 ax1=[1,2];
-shf=[0 1];  %note: 0 is later replaced by NaN
+shf=[0 1];
 %init:
 area_triplex(1)=area;
 area_triplex(2)=area;

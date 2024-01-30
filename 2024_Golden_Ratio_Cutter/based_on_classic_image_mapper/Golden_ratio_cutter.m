@@ -179,19 +179,6 @@ function [done_list,N, split_im]=Iterative_split(im,initval);
 	N=length(done_list);
 	split_im=uint8(round(temp_im-1)); size(temp_im);
     
-function splitprops=Split_it(im,initval)
-%This function splits an image in stepfit fashion
-%determine aspect ratio
-%average along longest direction over RGB %note: this promotes compact
-%shapes. split this segment via simple fit; store values; add rank value; 
-%input: double image, greyscale
-%output: coordinates of 2 new images, %[crudeness w0 h0 w h greyval]
-[h,w,d]=size(im);
-gr_im=zeros(h,w);
-
-
-    
-
 
 
 function splitprops=classic_split(gr_im,initval);

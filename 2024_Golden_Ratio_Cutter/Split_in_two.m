@@ -2,7 +2,7 @@ function area_duplex=Split_in_two(area,split_vector)
 %split a golden-ratio rectangle (GR) in a square and a smaller GR
 %all in phi-notation
 %Jacob, 2024
-
+shf=[0 1]; 
 %init:
 area_duplex(1)=area;
 area_duplex(2)=area;

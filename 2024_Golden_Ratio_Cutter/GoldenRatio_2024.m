@@ -1,9 +1,23 @@
 function GoldenRatio_2024
 close all;
+
+%% collect imagery
+switch 1
+    case 1
+        initval.inpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art\2024_Golden_Ratio_Cutter\input\');
+        initval.FileName='2023_02_23 CUR Lagun Mercho_gr.jpg'; 
+        initval.FileName='2023_07_02 Hooibalen Compositie.jpg';        
+end
+source=strcat(initval.inpath,initval.FileName);        
+im0=imread(source); 
+im=double(im0)+1;
+gr_im=mean(im,3);
+
+
 phi=(1+5^0.5)/2;
 unit_size=290;  %translate to non-unitary size (such as mm A4)
-max_depth=-10;   % power of phi
-max_areas=300;
+max_depth=-6;   % power of phi
+max_areas=100;
 %% set up first elemant:
 Areas(1)=Init_area;
 Areas(1).xy_phi(:,1)=[0; 0];
@@ -28,11 +42,33 @@ while ~stop_it
         okay2split=check_split(area,max_depth);
         if okay2split
             if ~ area.is_SQ
-                longcut=round(rand(1));
-                new_multiplet=Split_in_two(area,longcut);  %1=long cut yes
-            else 
-                vector=[1+round(rand(1)) round(rand(1)) round(rand(1))];  %shortax1,shift2,shift3
-                new_multiplet=Split_in_three(area,vector);
+                %try-run
+                scorelist=[];
+                for longcut=0:1
+                    try_multiplet=Split_in_two(area,longcut); 
+                    score=eval_multiplet(try_multiplet,gr_im,phi);
+                    scorelist=[scorelist; [score, longcut]]; 
+                end
+                [~,worst_i]=max(scorelist(:,1));
+                longcut=scorelist(worst_i,2);
+                new_multiplet=Split_in_two(area,longcut); 
+            else
+                %try-run
+                scorelist=[];
+                for ax=1:2
+                    for sh1=0:1
+                        for sh2=0:1
+                            try_multiplet=Split_in_three(area,[ax,sh1,sh2]);
+                            score=eval_multiplet(try_multiplet,gr_im,phi);
+                            scorelist=[scorelist; [score, ax,sh1,sh2]]; 
+                        end
+                    end
+                end
+                [~,worst_i]=max(scorelist(:,1));
+                ax=scorelist(worst_i,2);
+                sh1=scorelist(worst_i,3);
+                sh2=scorelist(worst_i,4);
+                new_multiplet=Split_in_three(area,[ax,sh1,sh2]);
             end
         end
         %append to area list:
@@ -54,14 +90,19 @@ while ~stop_it
 end
 
 %% calculate true sizes areas and show
-figure;
-plot(0,0); axis equal, hold on;
-[~,N_areas]=size(Areas);
-for ai=1:N_areas
-    area=Areas(ai);
-    [x_L,y_B,width,height]=translate_ID(phi, area);
-    draw_rectangle(x_L,y_B,width,height);
-end
+figure(15);
+subplot(1,2,1);
+    imagesc(im0);
+    title('Original image');
+    axis equal tight
+subplot(1,2,2);
+    plot(0,0); axis equal, hold on;
+    [~,N_areas]=size(Areas);
+    for ai=1:N_areas
+        area=Areas(ai);
+        [x_L,y_B,width,height]=translate_ID(phi, area);
+        draw_rectangle(x_L,y_B,width,height);
+    end
 
 function Areas_def=Init_area
 %set up area list:
@@ -109,3 +150,20 @@ function okay2split=check_split(area, max_depth);
     too_deep=depth<=max_depth;
     okay2split=~too_deep;
 
+function score=eval_multiplet(areas,gr_im,phi);
+[~,n_areas]=size(areas);
+[rr,cc]=size(gr_im);
+for ai=1:n_areas
+    [x_L,y_B,width,height]=translate_ID(phi, areas(ai));
+    lox=max([1 ceil(cc*x_L)]);
+    hix=min([cc lox+floor(cc*width)]);
+    loy=max([1 ceil(rr*y_B)]);
+    hiy=min([rr loy+floor(rr*height)]);
+    im_area=gr_im(loy:hiy,lox:hix);
+    [rr1,cc1]=size(im_area);
+    Area_i=(rr1*cc1);
+    subscore(ai)=std(im_area(:)).^2*(Area_i);     
+end
+score=(sum(subscore)/sum(Area_i)).^0.5;
+dum=1;
+        
