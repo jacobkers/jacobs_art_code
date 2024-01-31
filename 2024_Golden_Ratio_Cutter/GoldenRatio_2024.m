@@ -1,12 +1,10 @@
 function GoldenRatio_2024
 
 phi=(1+5^0.5)/2;
-unit_size=290;  %translate to non-unitary size (such as mm A4)
-
-max_depth=-6;   % power of phi, sets smallest square to split
+max_depth=-7;   % power of phi, sets smallest square to split
 max_areas=200;
-sigmas=25;  %for treshold; lower is deeper iteration
-
+sigmas=2;  %for treshold; lower is deeper iteration
+unit_size=290;  %translate export to non-unitary size (such as mm A4)
 
 close all;
 cur_code=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools']);
@@ -18,8 +16,8 @@ switch 1
         initval.inpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art\2024_Golden_Ratio_Cutter\input\');      
         initval.FileName='2023_07_02 Hooibalen Compositie.jpg';   
         initval.FileName='2023_12_16 Groot Vogelnest_sq.jpg'; 
-        initval.FileName='LetterJee.jpg';
-        %initval.FileName='2020_04_09 Zutphen Keucheniusstraat.jpg'; 
+        %initval.FileName='LetterJee.jpg';
+        initval.FileName='2020_04_09 Zutphen Keucheniusstraat.jpg'; 
         %initval.FileName='2023_07_02 Hooibalen Compositie.jpg';
         
 end
@@ -28,17 +26,12 @@ im0=imread(source);
 im=double(im0)+1;
 gr_im=(mean(im,3));
 noise_estimate=std(diff(gr_im(:)))/2^0.5;
-
-
-
-
-
 treshold=sigmas*noise_estimate;
 %% set up first elemant:
 Areas(1)=Init_area;
 Areas(1).xy_phi(:,1)=[0; 0];
-Areas(1).w_h_phi=[0,0];
-Areas(1).is_SQ=1;
+Areas(1).w_h_phi=[0,-1];
+Areas(1).is_SQ=0;
 if ~Areas(1).is_SQ
     Areas(1).is_landscape=(Areas(1).w_h_phi(1)>Areas(1).w_h_phi(2));
 else
@@ -60,31 +53,31 @@ while ~stop_it
         if okay2split
             if ~ area.is_SQ
                 %try-run
-                scorelist=[];
+                residu_list=[];
                 for longcut=0:1
                     try_multiplet=Split_in_two(area,longcut); 
-                    [score,~]=eval_multiplet(try_multiplet,gr_im,phi);
-                    scorelist=[scorelist; [score, longcut]]; 
+                    residu=eval_multiplet(try_multiplet,gr_im,phi);
+                    residu_list=[residu_list; [residu, longcut]]; 
                 end
-                [~,worst_i]=max(scorelist(:,1));
-                longcut=scorelist(worst_i,2);
+                [~,worst_i]=max(residu_list(:,1));
+                longcut=residu_list(worst_i,2);
                 new_multiplet=Split_in_two(area,longcut); 
             else
                 %try-run
-                scorelist=[];
+                residu_list=[];
                 for ax=1:2
                     for sh1=0:1
                         for sh2=0:1
                             try_multiplet=Split_in_three(area,[ax,sh1,sh2]);
-                            [score,~]=eval_multiplet(try_multiplet,gr_im,phi);
-                            scorelist=[scorelist; [score, ax,sh1,sh2]]; 
+                            residu=eval_multiplet(try_multiplet,gr_im,phi);
+                            residu_list=[residu_list; [residu, ax,sh1,sh2]]; 
                         end
                     end
                 end
-                [~,worst_i]=max(scorelist(:,1));
-                ax=scorelist(worst_i,2);
-                sh1=scorelist(worst_i,3);
-                sh2=scorelist(worst_i,4);
+                [~,worst_i]=max(residu_list(:,1));
+                ax=residu_list(worst_i,2);
+                sh1=residu_list(worst_i,3);
+                sh2=residu_list(worst_i,4);
                 new_multiplet=Split_in_three(area,[ax,sh1,sh2]);
             end
         end
@@ -177,11 +170,12 @@ function okay2split=check_split(area, gr_im,max_depth, treshold,phi);
     depth=min(area.w_h_phi);
     too_deep=depth<=max_depth;
     
-    [~,residu]=eval_multiplet(area,gr_im,phi);
+    residu=eval_multiplet(area,gr_im,phi);
     noisy=residu>treshold;
     okay2split=~too_deep & noisy;
 
-function [score,residu]=eval_multiplet(areas,gr_im,phi);
+function residu=eval_multiplet(areas,gr_im,phi)
+%calculate weighted residual noise for a set of chosen rectangles
 [~,n_areas]=size(areas);
 [rr,cc]=size(gr_im);
 for ai=1:n_areas
@@ -192,11 +186,10 @@ for ai=1:n_areas
     hiy=min([rr loy+floor(rr*height)]);
     im_area=gr_im(loy:hiy,lox:hix);
     [rr1,cc1]=size(im_area);
-    Area_i=(rr1*cc1);
-    residu=std(im_area(:));
-    subscore(ai)=residu.^2*(Area_i);     
+    subarea_i=(rr1*cc1);
+    subresidu(ai)=std(im_area(:));   
 end
-score=(sum(subscore)/sum(Area_i)).^0.5;
+residu=(sum(subresidu(ai).^2*(subarea_i))/sum(subarea_i)).^0.5;
 
 function split_im=build_split_image(im0,phi,areas)
     split_im=0*im0;
@@ -219,13 +212,23 @@ function split_im=build_split_image(im0,phi,areas)
 function [hist_short, hist_long, binax]=diagnose_areas(areas)
         binax=(0:0.5:12);
         [~,n_areas]=size(areas);
+        sq_count=0;
+        gr_count=0;
         for ai=1:n_areas
-            av_axes(ai)=mean(-areas(ai).w_h_phi);
+            if areas(ai).is_SQ
+                sq_count=sq_count+1;
+                sq_sizes(sq_count)=-areas(ai).w_h_phi(1);
+            else     
+                gr_count=gr_count+1;
+                gr_sizes(gr_count)=-min(areas(ai).w_h_phi);
+            end
         end
-        hist_axes=hist(av_axes,binax);
-        bar(binax',hist_axes');
-        title('phi counts');
+        hist_sq=hist(sq_sizes,binax);
+        hist_gr=hist(gr_sizes,binax);
+        bar(binax',hist_gr', 'b'); hold on;
+        bar(binax+0.2',hist_sq', 'r'); hold on;
+        title('sizes');
         ylabel('counts');
         xlabel('<size>, in phi^-n')
-        legend('gem. aslengte');
+        legend('GR', 'SQ');
      
