@@ -10,6 +10,7 @@
 *.tiff
 *.jpeg
 *.jpg
+*.dxf
 
 
 # Executables
