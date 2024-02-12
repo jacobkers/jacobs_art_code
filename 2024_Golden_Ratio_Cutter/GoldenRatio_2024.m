@@ -2,11 +2,12 @@ function GoldenRatio_2024
 
 %defaults:
 GR.phi=(1+5^0.5)/2;
+GR.squ_favor_LS=1000;
 GR.max_depth=-5;   % power of phi, sets smallest square to split
 GR.max_areas=200;
 GR.sigmas=6;  %for treshold; lower is deeper iteration
 GR.fakenoise=0;  %for treshold; for smooth images
-GR.conversion_size=290;  %translate largest short axis to cut
+GR.conversion_size=1987;  %translate largest short axis to cut
 GR.conversion_phi=0;   %short axis of largest object
 GR.conversion_unit=GR.conversion_size*GR.phi.^GR.conversion_phi;
 close all;
@@ -15,14 +16,14 @@ cd(cur_code);
 GR.inpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art\2024_Golden_Ratio_Cutter\input\');      
 
 %% collect imagery
-switch 6  
+switch 5.5
     case 1
         GR.FileName='LetterJee.jpg';
         GR.size0=[0,0];   
         GR.SQ0=1;
-        GR.max_depth=-6;   % power of phi, sets smallest square to split
+        GR.max_depth=-5;   % power of phi, sets smallest square to split
         GR.max_areas=500;
-        GR.sigmas=20;  %for treshold; lower is deeper iteration
+        GR.sigmas=30;  %for treshold; lower is deeper iteration
     case 2
         GR.FileName='LetterJee_tilt.jpg';
         GR.size0=[0,0]; 
@@ -39,11 +40,23 @@ switch 6
         GR.FileName='2019_03_25 Kloostertuin Kers B.jpg';
         GR.size0=[0,0];   
         GR.SQ0=1;
+        GR.max_depth=-5;   % power of phi, sets smallest square to split
+        GR.max_areas=300;
+        GR.sigmas=6;  %for treshold; lower is deeper iteration
+        GR.fakenoise=0;   
+    case 5.5
+        GR.FileName='2017_09_07 Murad Hassil Blokjes_GRL.jpg';
+        GR.size0=[0,-1];   
+        GR.SQ0=0;
+        GR.max_depth=-6;   % power of phi, sets smallest square to split
+        GR.max_areas=300;
+        GR.sigmas=6;  %for treshold; lower is deeper iteration
+        GR.fakenoise=0;   
     case 6
         GR.FileName='2018_12_16 Frankendael Revisit_sq.jpg';
         GR.size0=[0,0];   
         GR.SQ0=1;
-        GR.max_depth=-7;   % power of phi, sets smallest square to split
+        GR.max_depth=-6;   % power of phi, sets smallest square to split
         GR.max_areas=200;
         GR.sigmas=5;  %for treshold; lower is deeper iteration
     case 7
@@ -54,17 +67,33 @@ switch 6
         GR.max_areas=200;
         GR.sigmas=3;  %for treshold; lower is deeper iteration
         GR.fakenoise=10;
+    case 8
+        GR.FileName='Noordveen.jpg';
+        GR.size0=[0,0];   
+        GR.SQ0=1;
+        GR.max_depth=-4;   % power of phi, sets smallest square to split
+        GR.max_areas=200;
+        GR.sigmas=3;  %for treshold; lower is deeper iteration
+        GR.fakenoise=0;    
+   case 9
+        GR.FileName='Beeld_4.jpeg';
+        GR.size0=[0,-1];   
+        GR.SQ0=0;
+        GR.max_depth=-6;   % power of phi, sets smallest square to split
+        GR.max_areas=300;
+        GR.sigmas=6;  %for treshold; lower is deeper iteration
+        GR.fakenoise=0;    
 end
 source=strcat(GR.inpath,GR.FileName); 
 savename=GR.FileName(1:end-4);
 im0=imread(source); 
 im=double(im0)+1;
-gr_im=(mean(im,3));
-[rr,cc]=size(gr_im);
+tone_im=(mean(im,3));
+[rr,cc]=size(tone_im);
 
 
-gr_im=gr_im+GR.fakenoise*rand(rr,cc);
-noise_estimate=std(diff(gr_im(:)))/2^0.5;
+tone_im=tone_im+GR.fakenoise*rand(rr,cc);
+noise_estimate=std(diff(tone_im(:)))/2^0.5;
 %noise_estimate=(max(gr_im(:))-min(gr_im(:)))/4;
 GR.treshold=GR.sigmas*noise_estimate;
 
@@ -98,14 +127,14 @@ while ~stop_it
         area=Areas(ai);
         new_multiplet=area; 
         
-        okay2split=check_split(area,gr_im,GR);
+        okay2split=check_split(area,tone_im,GR);
         if okay2split
             if ~ area.is_SQ
                 %try-run
                 residu_list=[];
                 for longcut=0:1
                     try_multiplet=Split_in_two(area,longcut); 
-                    residu=eval_multiplet(try_multiplet,gr_im,GR);
+                    residu=eval_multiplet(try_multiplet,tone_im,GR);
                     residu_list=[residu_list; [residu, longcut]]; 
                 end
                 [~,worst_i]=max(residu_list(:,1));
@@ -118,7 +147,7 @@ while ~stop_it
                     for sh1=0:1
                         for sh2=0:1
                             try_multiplet=Split_in_three(area,[ax,sh1,sh2]);
-                            residu=eval_multiplet(try_multiplet,gr_im,GR);
+                            residu=eval_multiplet(try_multiplet,tone_im,GR);
                             residu_list=[residu_list; [residu, ax,sh1,sh2]]; 
                         end
                     end
@@ -239,6 +268,7 @@ function residu=eval_multiplet(areas,gr_im,GR)
 %calculate weighted residual noise for a set of chosen rectangles
 [~,n_areas]=size(areas);
 [rr,cc]=size(gr_im);
+orientation_score=[];
 for mi=1:n_areas
     %coordinates based on GR ratio:
     [x_L,y_B,width,height]=translate_ID(GR, areas(mi));   
@@ -250,13 +280,22 @@ for mi=1:n_areas
     im_area=gr_im(loy:hiy,lox:hix);
     [rr1,cc1]=size(im_area);
     subarea(mi)=(rr1*cc1);
+    orientation_score=[orientation_score areas(mi).is_landscape];
     subresidu(mi)=std(im_area(:));   
 end
 residu=(sum(subresidu.^2.*(subarea))/sum(subarea)).^0.5;
+%IF a triplet, add a correction based on orientation
+if n_areas==3 && nansum(orientation_score)==0 %portrait type, less favored
+    residu=residu/GR.squ_favor_LS;
+end
+if n_areas==2 && nansum(orientation_score)==0 %portrait type, less favored
+    residu=residu/GR.squ_favor_LS;
+end
+
 
 function split_im=build_split_image(im0,GR,areas)
     split_im=0*im0;
-    BL=2;  %blackline
+    BL=3;  %blackline
     [~,n_areas]=size(areas);
     [rr,cc,dd]=size(im0);
     for ai=1:n_areas
@@ -269,7 +308,7 @@ function split_im=build_split_image(im0,GR,areas)
         
         for clr=1:dd
             sub_area=im0(loy:hiy,lox:hix, clr);
-            tone=mean(sub_area(:));
+            tone=median(sub_area(:));
             split_im(loy+BL:hiy-BL,lox+BL:hix-BL, clr)=tone;
         end
     end
@@ -309,11 +348,17 @@ function [outdata,outheaders]=diagnose_areas(areas,GR)
         hist_gr=hist(gr_sizes,binax);
         %count landscapes per gr
         LS_per_size=0*binax;
+        PO_per_size=0*binax;
         for ai=1:n_areas
             if areas(ai).is_landscape
                 bin_ix=find(binax==-min(areas(ai).w_h_phi));
                 LS_per_size(bin_ix)=LS_per_size(bin_ix)+1;
             end
+            if areas(ai).is_landscape==0
+                bin_ix=find(binax==-min(areas(ai).w_h_phi));
+                PO_per_size(bin_ix)=PO_per_size(bin_ix)+1;
+            end
+            
         end
         bar(binax',hist_gr', 'b'); hold on;
         bar(binax+0.2',hist_sq', 'r'); hold on;
@@ -327,6 +372,6 @@ function [outdata,outheaders]=diagnose_areas(areas,GR)
         outdata(:,2)=floor(GR.phi.^-binax*GR.conversion_unit);     %short axis
         outdata(:,3)=hist_sq;
         outdata(:,4)=floor(GR.phi.^-(binax-1)*GR.conversion_unit); %long axis       
-        outdata(:,5)=hist_gr;
+        outdata(:,5)=PO_per_size;
         outdata(:,6)=LS_per_size;
         outheaders=[{'phis'},{'square axis'},{'# squares'},{'long axis'},{'# GR-rectangles'}, {'GR_landscapes'}];;
