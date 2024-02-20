@@ -1,216 +1,140 @@
 function GoldenRatio_2024
+%Cut any image iteratively in squares and rectangles within the Golden
+%Ratio series.
+%Jacob Kers 2024
+runID=['_run_', datestr(now,'yyyy_mm_dd_HH_MM_SS')];
+designs=1:7;
+designs=7;
 
-%defaults:
-GR.phi=(1+5^0.5)/2;
-GR.squ_favor_LS=1000;
-GR.max_depth=-5;   % power of phi, sets smallest square to split
-GR.max_areas=200;
-GR.sigmas=6;  %for treshold; lower is deeper iteration
-GR.fakenoise=0;  %for treshold; for smooth images
-GR.conversion_size=1987;  %translate largest short axis to cut
-GR.conversion_phi=0;   %short axis of largest object
-GR.conversion_unit=GR.conversion_size*GR.phi.^GR.conversion_phi;
-close all;
-cur_code=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools']);
-cd(cur_code);
-GR.inpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art\2024_Golden_Ratio_Cutter\input\');      
+for idx=1:length(designs)
+    close all;
+    design_index=designs(idx);
+    GR=get_design(design_index);
+    GR.runID=runID;  %override for batch
+    source=strcat(GR.inpath,GR.FileName); 
+    savename=GR.FileName(1:end-4);
+    im0=imread(source); 
+    im=double(im0)+1;
+    tone_im=(mean(im,3));
+    [rr,cc]=size(tone_im);
 
-%% collect imagery
-switch 5.5
-    case 1
-        GR.FileName='LetterJee.jpg';
-        GR.size0=[0,0];   
-        GR.SQ0=1;
-        GR.max_depth=-5;   % power of phi, sets smallest square to split
-        GR.max_areas=500;
-        GR.sigmas=30;  %for treshold; lower is deeper iteration
-    case 2
-        GR.FileName='LetterJee_tilt.jpg';
-        GR.size0=[0,0]; 
-        GR.SQ0=1;
-        GR.max_depth=-10;   % power of phi, sets smallest square to split
-        GR.max_areas=500;
-        GR.sigmas=2;  %for treshold; lower is deeper iteration
-    
-    case 4
-        GR.FileName='2020_09_10 Noordwijk Veldje.jpg';
-        GR.size0=[0,0];   
-        GR.SQ0=1;
-    case 5
-        GR.FileName='2019_03_25 Kloostertuin Kers B.jpg';
-        GR.size0=[0,0];   
-        GR.SQ0=1;
-        GR.max_depth=-5;   % power of phi, sets smallest square to split
-        GR.max_areas=300;
-        GR.sigmas=6;  %for treshold; lower is deeper iteration
-        GR.fakenoise=0;   
-    case 5.5
-        GR.FileName='2017_09_07 Murad Hassil Blokjes_GRL.jpg';
-        GR.size0=[0,-1];   
-        GR.SQ0=0;
-        GR.max_depth=-6;   % power of phi, sets smallest square to split
-        GR.max_areas=300;
-        GR.sigmas=6;  %for treshold; lower is deeper iteration
-        GR.fakenoise=0;   
-    case 6
-        GR.FileName='2018_12_16 Frankendael Revisit_sq.jpg';
-        GR.size0=[0,0];   
-        GR.SQ0=1;
-        GR.max_depth=-6;   % power of phi, sets smallest square to split
-        GR.max_areas=200;
-        GR.sigmas=5;  %for treshold; lower is deeper iteration
-    case 7
-        GR.FileName='KatwijkKerk_sq_smz1.jpg';
-        GR.size0=[0,0];   
-        GR.SQ0=1;
-        GR.max_depth=-6;   % power of phi, sets smallest square to split
-        GR.max_areas=200;
-        GR.sigmas=3;  %for treshold; lower is deeper iteration
-        GR.fakenoise=10;
-    case 8
-        GR.FileName='Noordveen.jpg';
-        GR.size0=[0,0];   
-        GR.SQ0=1;
-        GR.max_depth=-4;   % power of phi, sets smallest square to split
-        GR.max_areas=200;
-        GR.sigmas=3;  %for treshold; lower is deeper iteration
-        GR.fakenoise=0;    
-   case 9
-        GR.FileName='Beeld_4.jpeg';
-        GR.size0=[0,-1];   
-        GR.SQ0=0;
-        GR.max_depth=-6;   % power of phi, sets smallest square to split
-        GR.max_areas=300;
-        GR.sigmas=6;  %for treshold; lower is deeper iteration
-        GR.fakenoise=0;    
-end
-source=strcat(GR.inpath,GR.FileName); 
-savename=GR.FileName(1:end-4);
-im0=imread(source); 
-im=double(im0)+1;
-tone_im=(mean(im,3));
-[rr,cc]=size(tone_im);
+    tone_im=tone_im+GR.fakenoise*rand(rr,cc);
+    noise_estimate=std(diff(tone_im(:)))/2^0.5;
+    %noise_estimate=(max(gr_im(:))-min(gr_im(:)))/4;
+    GR.treshold=GR.sigmas*noise_estimate;
 
+    %check y correction:
+    GR.unit2pix=max([rr,cc]);
+    AR_real=(cc/rr);
+    AR_set=GR.phi^GR.size0(1)/GR.phi^GR.size0(2);
+    GR.vertcorrect=AR_set/AR_real;
 
-tone_im=tone_im+GR.fakenoise*rand(rr,cc);
-noise_estimate=std(diff(tone_im(:)))/2^0.5;
-%noise_estimate=(max(gr_im(:))-min(gr_im(:)))/4;
-GR.treshold=GR.sigmas*noise_estimate;
+    %% set up first elemant:
+    Areas=Init_area;
+    Areas(1)=Init_area;
+    Areas(1).xy_phi(:,1)=[0; 0];
+    Areas(1).w_h_phi=GR.size0;
+    Areas(1).is_SQ=GR.SQ0;
+    if ~Areas(1).is_SQ
+        Areas(1).is_landscape=(Areas(1).w_h_phi(1)>Areas(1).w_h_phi(2));
+    else
+         Areas(1).is_landscape=[];
+    end
 
-%check y correction:
+    %% expand the list of areas
+    stop_it=0; 
+    while ~stop_it     
+        new_Areas=Init_area;
+        new_counter=0;
+        [~,N_areas]=size(Areas);
+        %disp(N_areas);
+        for ai=1:N_areas 
+            area=Areas(ai);
+            new_multiplet=area; 
 
-GR.unit2pix=max([rr,cc]);
-AR_real=(cc/rr);
-AR_set=GR.phi^GR.size0(1)/GR.phi^GR.size0(2);
-GR.vertcorrect=AR_set/AR_real;
-
-%% set up first elemant:
-Areas(1)=Init_area;
-Areas(1).xy_phi(:,1)=[0; 0];
-Areas(1).w_h_phi=GR.size0;
-Areas(1).is_SQ=GR.SQ0;
-if ~Areas(1).is_SQ
-    Areas(1).is_landscape=(Areas(1).w_h_phi(1)>Areas(1).w_h_phi(2));
-else
-     Areas(1).is_landscape=[];
-end
-
-
-%% expand the list of areas
-stop_it=0; 
-while ~stop_it     
-    new_Areas=Init_area;
-    new_counter=0;
-    [~,N_areas]=size(Areas);
-    %disp(N_areas);
-    for ai=1:N_areas 
-        area=Areas(ai);
-        new_multiplet=area; 
-        
-        okay2split=check_split(area,tone_im,GR);
-        if okay2split
-            if ~ area.is_SQ
-                %try-run
-                residu_list=[];
-                for longcut=0:1
-                    try_multiplet=Split_in_two(area,longcut); 
-                    residu=eval_multiplet(try_multiplet,tone_im,GR);
-                    residu_list=[residu_list; [residu, longcut]]; 
-                end
-                [~,worst_i]=max(residu_list(:,1));
-                longcut=residu_list(worst_i,2);
-                new_multiplet=Split_in_two(area,longcut); 
-            else
-                %try-run
-                residu_list=[];
-                for ax=1:2
-                    for sh1=0:1
-                        for sh2=0:1
-                            try_multiplet=Split_in_three(area,[ax,sh1,sh2]);
-                            residu=eval_multiplet(try_multiplet,tone_im,GR);
-                            residu_list=[residu_list; [residu, ax,sh1,sh2]]; 
+            okay2split=check_split(area,tone_im,GR);
+            if okay2split
+                if ~ area.is_SQ
+                    %try-run
+                    residu_list=[];
+                    for longcut=0:1
+                        try_multiplet=Split_in_two(area,longcut); 
+                        residu=eval_multiplet(try_multiplet,tone_im,GR);
+                        residu_list=[residu_list; [residu, longcut]]; 
+                    end
+                    [~,worst_i]=max(residu_list(:,1));
+                    longcut=residu_list(worst_i,2);
+                    new_multiplet=Split_in_two(area,longcut); 
+                else
+                    %try-run
+                    residu_list=[];
+                    for ax=1:2
+                        for sh1=0:1
+                            for sh2=0:1
+                                try_multiplet=Split_in_three(area,[ax,sh1,sh2]);
+                                residu=eval_multiplet(try_multiplet,tone_im,GR);
+                                residu_list=[residu_list; [residu, ax,sh1,sh2]]; 
+                            end
                         end
                     end
+                    [~,worst_i]=max(residu_list(:,1));
+                    ax=residu_list(worst_i,2);
+                    sh1=residu_list(worst_i,3);
+                    sh2=residu_list(worst_i,4);
+                    new_multiplet=Split_in_three(area,[ax,sh1,sh2]);
                 end
-                [~,worst_i]=max(residu_list(:,1));
-                ax=residu_list(worst_i,2);
-                sh1=residu_list(worst_i,3);
-                sh2=residu_list(worst_i,4);
-                new_multiplet=Split_in_three(area,[ax,sh1,sh2]);
             end
+            %append to area list:
+            [~,n_areas]=size(new_multiplet);
+            for nai=1:n_areas
+                new_counter=new_counter+1;
+                new_Areas(new_counter)=new_multiplet(nai);
+            end                                 
+        end  
+        %compare old and new:
+        [~,N_new_areas]=size(new_Areas);
+        [~,N_areas]=size(Areas);    
+        %limit or no change
+        if N_areas>=GR.max_areas | N_new_areas==N_areas
+            stop_it=1; 
+        else
+            Areas=new_Areas;
         end
-        %append to area list:
-        [~,n_areas]=size(new_multiplet);
-        for nai=1:n_areas
-            new_counter=new_counter+1;
-            new_Areas(new_counter)=new_multiplet(nai);
-        end                                 
-    end  
-    %compare old and new:
-    [~,N_new_areas]=size(new_Areas);
-    [~,N_areas]=size(Areas);    
-    %limit or no change
-    if N_areas>=GR.max_areas | N_new_areas==N_areas
-        stop_it=1; 
-    else
-        Areas=new_Areas;
     end
+    Areas=sort_Areas(Areas);
+
+    %% calculate true sizes areas and show
+    figure(15);
+    subplot(2,2,1);
+        imagesc(im0);
+        title('original image');
+        axis equal tight off;
+    subplot(2,2,2);
+        plot(0,0); axis equal, hold on;
+        [~,N_areas]=size(Areas);
+        for ai=1:N_areas
+            area=Areas(ai);
+            [x_L,y_B,width,height]=translate_ID(GR, area);
+            draw_rectangle(x_L,-y_B,width,-height);
+        end
+        title([num2str(N_areas) ' rectangles'])
+    subplot(2,2,3);
+        split_im=build_split_image(im0,GR,Areas);
+        imagesc(split_im);
+        title('result');
+        axis equal tight off;
+    subplot(2,2,4);
+        [outdata,outheaders]=diagnose_areas(Areas, GR);
+
+    jpgname=[GR.outpath, savename,GR.runID, '.jpg'];
+    saveas(gcf,jpgname);
+
+    outdata=[outdata;sum(outdata)];   
+    %save:
+    excelname=[GR.outpath, savename,GR.runID, '.xlsx'];
+    xlswrite(excelname,outheaders,'sizes','A1');
+    xlswrite(excelname,outdata,'sizes','A2');
 end
-
-Areas=sort_Areas(Areas);
-
-%% calculate true sizes areas and show
-figure(15);
-subplot(2,2,1);
-    imagesc(im0);
-    title('original image');
-    axis equal tight off;
-subplot(2,2,2);
-    plot(0,0); axis equal, hold on;
-    [~,N_areas]=size(Areas);
-    for ai=1:N_areas
-        area=Areas(ai);
-        [x_L,y_B,width,height]=translate_ID(GR, area);
-        draw_rectangle(x_L,-y_B,width,-height);
-    end
-    title([num2str(N_areas) ' rectangles'])
-subplot(2,2,3);
-    split_im=build_split_image(im0,GR,Areas);
-    imagesc(split_im);
-    title('result');
-    axis equal tight off;
-subplot(2,2,4);
-    [outdata,outheaders]=diagnose_areas(Areas, GR);
-
-jpgname=['output\', savename, '.jpg'];
-saveas(gcf,jpgname);
-    
-outdata=[outdata;sum(outdata)];   
-%save:
-
-excelname=['output\', savename, '.xlsx'];
-xlswrite(excelname,outheaders,'sizes','A1');
-xlswrite(excelname,outdata,'sizes','A2');
 
 
 function Areas_def=Init_area
@@ -252,7 +176,7 @@ plot([x_L x_L],[y_B y_T], 'r-','LineWidth', Lw);
 plot([x_L x_R],[y_T y_T], 'r-','LineWidth', Lw);
 plot([x_R x_R],[y_B y_T], 'r-', 'LineWidth', Lw);
 plot([x_R x_L],[y_B y_B], 'r-', 'LineWidth', Lw);
-
+axis equal
 axis tight
 
 function okay2split=check_split(area, gr_im,GR);
@@ -295,21 +219,22 @@ end
 
 function split_im=build_split_image(im0,GR,areas)
     split_im=0*im0;
-    BL=3;  %blackline
+    [rr,cc,dd]=size(im0);
+    BL=ceil(rr/100);  %blackline
     [~,n_areas]=size(areas);
     [rr,cc,dd]=size(im0);
     for ai=1:n_areas
         [x_L,y_B,width,height]=translate_ID(GR, areas(ai));    
         %limit:
-        lox=max([1 ceil(GR.unit2pix*x_L)]);
-        hix=min([cc lox+floor(GR.unit2pix*width)]);
-        loy=max([1 ceil(GR.vertcorrect*GR.unit2pix*y_B)]);
-        hiy=min([rr loy+floor(GR.vertcorrect*GR.unit2pix*height)]);
+        lox=max([1 ceil(GR.unit2pix*x_L)+BL]);
+        hix=min([cc lox+floor(GR.unit2pix*width)-BL]);
+        loy=max([1 ceil(GR.vertcorrect*GR.unit2pix*y_B)+BL]);
+        hiy=min([rr loy+floor(GR.vertcorrect*GR.unit2pix*height)-BL]);
         
         for clr=1:dd
             sub_area=im0(loy:hiy,lox:hix, clr);
             tone=median(sub_area(:));
-            split_im(loy+BL:hiy-BL,lox+BL:hix-BL, clr)=tone;
+            split_im(loy:hiy,lox:hix, clr)=tone;
         end
     end
     
@@ -368,10 +293,20 @@ function [outdata,outheaders]=diagnose_areas(areas,GR)
         legend('GR', 'SQ');
         %calculate sizes:
         %phi short axis long axis #squares #Grs
-        outdata(:,1)=-binax;
-        outdata(:,2)=floor(GR.phi.^-binax*GR.conversion_unit);     %short axis
-        outdata(:,3)=hist_sq;
-        outdata(:,4)=floor(GR.phi.^-(binax-1)*GR.conversion_unit); %long axis       
-        outdata(:,5)=PO_per_size;
-        outdata(:,6)=LS_per_size;
-        outheaders=[{'phis'},{'square axis'},{'# squares'},{'long axis'},{'# GR-rectangles'}, {'GR_landscapes'}];;
+        %squares:
+        outdata_sq(:,1)=-binax;
+        outdata_sq(:,2)=floor(GR.phi.^-binax*GR.conversion_unit);     %short axis        
+        outdata_sq(:,3)=floor(GR.phi.^-binax*GR.conversion_unit); %long axis
+        outdata_sq(:,4)=hist_sq;
+        outdata_sq(:,5)=0*LS_per_size;
+        outdata_sq(:,6)=0*PO_per_size;
+        
+        %rectangles:
+        outdata_gr(:,1)=-binax;
+        outdata_gr(:,2)=floor(GR.phi.^-binax*GR.conversion_unit);     %short axis        
+        outdata_gr(:,3)=floor(GR.phi.^-(binax-1)*GR.conversion_unit); %long axis
+        outdata_gr(:,4)=0*hist_gr;        
+        outdata_gr(:,5)=LS_per_size;
+        outdata_gr(:,6)=PO_per_size;
+        outdata=[outdata_sq ;outdata_gr];
+        outheaders=[{'phis'},{'short axis'},{'long axis'},{'# squares'}, {'# landscape'}, {'# portrait'}];

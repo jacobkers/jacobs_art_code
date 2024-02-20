@@ -33,7 +33,7 @@ artnamelist=fullartfilenamelist(2,:)';
 
 dum=1;
 cnt=0;
-for ii=862:FF
+for ii=1:FF
     FileName=fullartlist(ii).filname;
     FullDirName=fullartlist(ii).dirname;
     ThisdirName=get_immediate_dir(FullDirName);
