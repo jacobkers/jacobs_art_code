@@ -131,9 +131,11 @@ for idx=1:length(designs)
 
     outdata=[outdata;sum(outdata)];   
     %save:
+    label=[savename GR.runID];
     excelname=[GR.outpath, savename,GR.runID, '.xlsx'];
-    xlswrite(excelname,outheaders,'sizes','A1');
-    xlswrite(excelname,outdata,'sizes','A2');
+    xlswrite(excelname,{label},'sizes','A1');
+    xlswrite(excelname,outheaders,'sizes','A2');
+    xlswrite(excelname,outdata,'sizes','A3');
 end
 
 

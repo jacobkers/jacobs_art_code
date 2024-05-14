@@ -104,9 +104,9 @@ function [moz_im,N]=Get_Areas(im,initval)
       h1=done_list(3,i);
       h2=done_list(3,i)+h0;
       sub_im=im(h1:h2,w1:w2,:); 
-      Av_red=mean(mean(sub_im(:,:,1)));
-      Av_gre=mean(mean(sub_im(:,:,2)));
-      Av_blu=mean(mean(sub_im(:,:,3)));
+      Av_red=median(mean(sub_im(:,:,1)));
+      Av_gre=median(mean(sub_im(:,:,2)));
+      Av_blu=median(mean(sub_im(:,:,3)));
       areas=[areas [w1 h1 done_list(4,i) done_list(5,i)  Av_red Av_gre Av_blu]'];
   end
 
@@ -122,6 +122,7 @@ function [done_list,N, moz_im]=Iterative_split(im,treshold,initval);
 	
 	[h,w,d]=size(im);
 	moz_im=0*im;
+    %moz_im(:,:,1)=255;
 	to_do_list=[treshold+1 1,1,w,h]';       %[w0, h0, w, h, dcval, crudeness]
 	done_list=[];
 	to_do_list_nw=[];
@@ -179,15 +180,15 @@ function props=Get_Props(initval);
 		im=imread(FileName);
 		im=double(im)+1;
 		[h,w,d]=size(im);
-        Av_red=mean(mean(im(:,:,1)));
+        Av_red=median(mean(im(:,:,1)));
         if d>1
-            Av_gre=mean(mean(im(:,:,2)));
-            Av_blu=mean(mean(im(:,:,3)));
+            Av_gre=median(median(im(:,:,2)));
+            Av_blu=median(median(im(:,:,3)));
         else
             Av_gre=0;
             Av_blu=0;
         end
-        hue=mean([Av_red Av_gre Av_blu]');
+        hue=median([Av_red Av_gre Av_blu]');
         aspect=ceil(100*h/w);
         filarr=double(FileName);
         filcode_a=sum(filarr);

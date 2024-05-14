@@ -8,8 +8,8 @@ cd(cur_code_pth);
 
 close all;
 
-inpath=[pwd '\input\'];
-outpath=[pwd '\output\'];
+inpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2024_SRV\input\');
+outpath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2024_SRV\output\');
 
 %% scroll directory tree
 fullartlist=Scroll_ImageDirs(inpath,'*.j*g');

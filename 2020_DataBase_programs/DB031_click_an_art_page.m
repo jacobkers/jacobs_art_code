@@ -19,7 +19,7 @@ switch 9
     case 3, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_ding_dier_curi_sci\'];
     case 4, clickpath=[mainpath 'Book_Klad\Catalogue_Book_Klad_madeJanuary_goodones_left\'];
     case 8, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJune_06_2023_18_30\'];
-    case 9, clickpath=[mainpath 'Book_All\Catalogue_Book_All_Print7_V0.0.07\'];
+    case 9, clickpath=[mainpath 'Book_All\Catalogue_Book_All_madeJanuary_01_2024_17_15\'];
 end
 
 cd(clickpath);
