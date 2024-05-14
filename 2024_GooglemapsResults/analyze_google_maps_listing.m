@@ -7,12 +7,15 @@ cur_code_pth=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools'])
 cd(cur_code_pth);
 textpath=[cur_code_pth, '\google_texts\'];
 outpath=[cur_code_pth, '\results\'];
-keyword='kunstuitleen_regio_';
+keyword='kunstuitleen_regio_denhaag';
+keyword='galerie_regio_amersfoort';
+LKW=length(keyword);
 cd(textpath);
 filenames=dir(['*', keyword,'*']);
 LF=length(filenames);
 cd(cur_code_pth);
 places=[];
+rating=[];
 reviews=[];
 adress=[];
 region=[];
@@ -25,25 +28,29 @@ for ii=1:LF
     Artplace=Evaluate_googlemaps_file(filecontent);  
     %% loop 2 to transfer new titles to excel 
     for ii=1:length(Artplace.name_of_place)
-        places=[places ; {char(Artplace.name_of_place{ii})}]; 
+        places=[places ; {char(Artplace.name_of_place{ii})}];
+        rating=[rating ; {char(Artplace.rating{ii})}];
         reviews=[reviews ; {char(Artplace.reviews{ii})}];
         adress=[adress ; {char(Artplace.location{ii})}]; 
         region=[region ; {char(regio)}];
     end
 end
-[places,idx]=unique(places);
-reviews=reviews(idx);
-adress=adress(idx);
-
+if 0
+    [places,idx]=unique(places);
+    rating=rating(idx);
+    reviews=reviews(idx);
+    adress=adress(idx);
+end
 
 target_excel=[outpath,[keyword, '_results_temp.xlsx']]
-columnnames=[{'places'}, {'reviews'}, {'adress'}, {'regio'}];
+columnnames=[{'places'}, {'rating'}, {'reviews'}, {'adress'}, {'regio'}];
 %excel   format
 xlswrite(target_excel,columnnames,'Sheet1','A1');
 xlswrite(target_excel,places,'Sheet1','A2');
-xlswrite(target_excel,reviews,'Sheet1','B2');
-xlswrite(target_excel,adress,'Sheet1','C2');
-xlswrite(target_excel,region,'Sheet1','D2');
+xlswrite(target_excel,rating,'Sheet1','B2');
+xlswrite(target_excel,reviews,'Sheet1','C2');
+xlswrite(target_excel,adress,'Sheet1','D2');
+xlswrite(target_excel,region,'Sheet1','E2');
 
     function Artplace=Evaluate_googlemaps_file(content)
     %This function evaluates a piece of google maps text 
@@ -66,7 +73,17 @@ xlswrite(target_excel,region,'Sheet1','D2');
             if paragraph_start %found a caption!
                 cnt=cnt+1;
                 Artplace.name_of_place{cnt}=char(try_lne_1);
-                Artplace.reviews{cnt}=char(try_lne_2);
+                reviews=char(try_lne_2);
+                has_review=strfind(reviews, "(");
+                if ~ isempty(has_review)
+                    nr_start=has_review+1
+                    nr_stop=strfind(reviews, ")")-1;
+                    Artplace.rating{cnt}= char(reviews(1:nr_start-2));
+                    Artplace.reviews{cnt}=char(reviews(nr_start:nr_stop));
+                else
+                    Artplace.rating{cnt}=char('no review')
+                    Artplace.reviews{cnt}=0;
+                end
                 type_location=char(try_lne_3);
                 has_loc=strfind(type_location, " · ");
                 if ~isempty(has_loc)
