@@ -4,7 +4,6 @@ current version under construction: 0.0.7. See "Boekversies geprint.xlsx" for al
 Jacob 2023
 
 	
-
 # Step by step
 
 A) Text:
@@ -39,7 +38,7 @@ C) Main run
 5) Build the new book: re-open A000_RunShell_photoprints.m
 * Run the rest
 	-don't forget to update the versionname (top in shell)
-	-latest count: 2226 (V0.0.5, 7-4-2022)
+	-latest count: ~5700 (V0.0.7, 7-4-2022)
 
 NB: layout: 
 even links, oneven rechts;
