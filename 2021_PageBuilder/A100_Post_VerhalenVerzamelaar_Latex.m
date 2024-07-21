@@ -24,7 +24,7 @@ switch 1
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeDecember_19_2023_19_40\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeJuly_21_2024_18_48\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -655,6 +655,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,PG_f
                 disp('\documentclass[oneside]{book}')
             end
             disp('\usepackage{layout}');
+            disp('\usepackage[paperheight=25cm,paperwidth=48cm,top=1in,bottom=2.5cm,right=2.5cm,left=2.5cm,heightrounded]{geometry}');
             disp('\usepackage[utf8]{inputenc}');  
             disp('\usepackage[framemethod=TikZ]{mdframed}');            
             disp('\usepackage{geometry}');

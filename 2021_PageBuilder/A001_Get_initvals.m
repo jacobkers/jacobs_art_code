@@ -128,7 +128,7 @@ switch initval.style
         artdesign.text_include_illustrations=1; 
         
         artdesign.content_N_columns=1;
-        artdesign.text_N_columns=2;
+        artdesign.text_N_columns=5;
         artdesign.use_story_frames=0; %if 0, only a thin line, nice w/columns
         artdesign.use_full_filenames_in_text=1;
         %broad layout
