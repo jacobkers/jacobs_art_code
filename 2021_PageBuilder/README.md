@@ -6,15 +6,19 @@ Jacob 2023
 	
 # Step by step
 
-A) Text:
+A) Text and imagery updates:
 ----------------------------------
-1) prepare text
+1) Update 
+* all 'Works'
+* all 'Lokaties'
+* consider new cartoons
+2) prepare text
 * Go 2021_PageBuilder\Book_texts: 
 * edit in one of the two Word files (Box or Context); 
 	-follow example formats precisely! 
 	-Marks: limit is 3.0 for use
 * copy this word text to the txt file with the same name.
-2) export all stories to separate txt files
+3) export all stories to separate .txt files
 * open A000_RunShell_photoprints.m
 * Run Box_texten_split_and_save.m or Context_texten_split_and_save.m
 	-Exports all stories to separate txt files
