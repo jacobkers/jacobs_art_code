@@ -73,13 +73,12 @@ Begin TEXT
 •	Zelfgemaakte uitrusting werkt zowel leuker als klunziger
 •	Buitenwerk is een oefening in stress- en verwachtingsmanagement
 •	In een wereld waar mandala’s bestaan is het onnodig roltekenen uit te leggen
-•	Een roltekening voelt zo na de eerste draai
 •	De kilometer is een onderschatte eenheid in de kunst
-•	Dat het wiel al bestaat is nooit een reden om het uit te vinden
+•	Dat het wiel al bestaat is nooit een reden om het niet nog eens uit te vinden
 •	Een roltekening heeft een tijdlijn van ongeveer een uur per getekende meter
-•	Een opgerolde tekening voelt zo prettig als een goed gekaft boek
-•	Welke werken de wereld in gaan en welke de coulissen weet je nooit van tevoren
-•	Plein air is theatraal, werken in het schetsboekje intiem 
+•	Een opgerolde tekening is als een goed gekaft boek
+•	Welke werken de wereld in gaan en welke de coulissen is onvoorspelbaar
+•	Plein air is deels een podium-act, werken in het schetsboekje intiem 
 •	Ogen kijken, hersenen zien
 
 Einde TEXT
@@ -91,6 +90,7 @@ En dit vond men ervan
 Begin TEXT
 Uitspraken die ik zo her en der heb opgevangen:  
 •	Ga maar even bij die mijnheer kijken Charlotte. En? Vind je het mooi?
+•	Kom, even kijken of die meneer er nog wat van kan.
 •	Kijk die mijnheer schildert! [vinger bij papier] Oh nee, het is inkt! 
 •	Ik ben zo nieuwsgierig; mag ik even kijken?
 •	Do you know the way the red light district?
@@ -270,11 +270,13 @@ Inleiding
 NEW
 Vers van de pers
 Begin TEXT
-Tijdens het kunstleven zijn we vooral bezig met het recente. Oud werk tonen schijnt een zwaktebod te zijn, de kunstenaar dient te onderzoeken, te ontwikkelen, te verrassen. De ironie is dat we pas na het overlijden weten of er überhaupt nog wat vermeldenswaardigs in het oeuvre zat. En dan nog, dan zal het in de trant zal zijn van die van ‘de verfslierten’, ‘die pijp’, ‘WOII bruin’, ‘zonnebloemen‘ , ‘dikke mensen’ enzovoort, vul de namen zelf maar in. Toch is het bij leven inzichtelijk om je laatste werken zelf eens te aanschouwen zonder het meteen in de thema’s in te kapselen: gaat het goed, is het een zijpad en zo ja leuk, mis ik niet het bruin, verveel ik mezelf al? Hier dus de en-toen-en-toen van afgelopen jaar. 
-\\ Rond januari deed ik wat korte probeersels met een ‘Duplex’ hand-ezeltje, om hele kleine olieverfjes makkelijk onderweg te kunnen maken. Zoals vaker met nieuwe ezels en rolplankjes, is de jury daar nog niet helemaal terug. 
-\\ Februari en maart: een reis naar Aruba en Curaçao, met jeugdnostalgie op het eerste eiland en een schilderfestival op het laatste. Hier nam ik ook een lichtgewicht rondlijst mee voor het werk ‘Rondje Pontje’. 
-\\ Verder veel schetsjes-op-reis:  begin mei roeiraces op de Isles of Scilly, met ook daar weer een reiswiel gemaakt van de roeiboten. Daarna wat schetsjes aan de Moezel, en aansluitend veel van de serie ‘Tekening van de Dag’: een technische tekening van een gewone plek, zonder verdere poespas. In de zomer een schilderweek te Katwijk, ook daar onder andere een rondlijst gemaakt. In de zomer een heerlijke serie vakantieschetsjes, op de fiets in Nederland en later rond de Côte d’Azur. 
-\\ In het najaar verhuisde ik het schilderwerk van mijn wat volslibbende atelier-plus-schuur-aan-huis naar het Pakhuis in de Looijerstraat, waar ik nu bezig ben met zaken als het tot schilderij vermaken van een tent,  het doorgronden van een verlept trio zonnebloemen uit 2016 en het voorbereiden van nieuwe wielwerken. Die laatsten blijven me boeien, ik heb dit jaar diverse materialen geprobeerd met wisselend succes: tentstokken, diverse houtconstructies en aluminium. Wordt vervolgd!
+Tijdens het kunstleven zijn we vooral bezig met het recente. Oud werk tonen schijnt een zwaktebod te zijn, de kunstenaar dient te onderzoeken, te ontwikkelen, te verrassen. De ironie is dat we pas na het overlijden weten of er überhaupt nog wat vermeldenswaardigs in het oeuvre zat. En dan nog, dan zal het in de trant zal zijn van die van ‘de verfslierten’, ‘die pijp’, ‘WOII bruin’, ‘zonnebloemen‘ , ‘dikke mensen’ enzovoort, vul de namen zelf maar in. Toch is het bij leven inzichtelijk om je laatste werken zelf eens te aanschouwen zonder het meteen in de thema’s in te kapselen: gaat het goed, is het een zijpad en zo ja leuk, mis ik niet het bruin, verveel ik mezelf al? Hier dus de en-toen-en-toen van afgelopen periode. 
+•	In het najaar verhuisde ik het schilderwerk van mijn wat volslibbende atelier-plus-schuur-aan-huis naar het Pakhuis in de Looijerstraat, waar ik tot nu toe bezig was ben met belangwekkende zaken als het tot schilderij vermaken van een tent,  het doorgronden van een verlept trio zonnebloemen uit 2016 en het voorbereiden van nieuwe wielwerken. Die laatsten blijven me boeien, ik heb dit jaar diverse materialen geprobeerd met wisselend succes: tentstokken, diverse houtconstructies en aluminium. Wordt vervolgd!
+•	Een ander studioproject zijn de “mozaieken”: een poging om van heel veel kleine schilderijtjes een groot beeld te maken, met als aardige bijkomstigheid dat al die schilderijtjes schalen volgens de Gulden Snede, zodat elk beeld op elke schaal ingezet kan worden. 
+•	Verder veel schetsjes-op-reis:  Langs de Côte d’Azur, De westkust van Frankrijk, Baskenland en een weekend Parijs. Als er al regels zijn, is het dat het vakantiegevoel onaangetast blijft: de onderwerpen zijn volstrekt willekeurig, hooguit een drietal per dag en enige pretentie is een no-go. Na afloop gaan ze, zoals altijd, in de doosjes, zo langzamerhand een duizendtal bij elkaar.
+•	Op de boot: de winter bracht ik vaak door op de plecht van “Olijfje” om de stille plas te schilderen, afgewisseld met wat opwarmende koffie en zo nu en dan een mijmering.
+•	Daarnaast ben ik bezig met een ‘landschaps-canon’: werken van een vast panoramisch formaat, op zoveel mogelijk aansprekende plekken in Nederland te maken. Ik maak me nog niet te druk om een verantwoorde spreiding – het is tas pakken, de reis kiezen en op pad!
+•	En natuurlijk het werk aan deze catalogus, altijd een groot plezier.  De huidige versie bereikt zo’n beetje de maximale omvang qua afbeeldingen, daarna zien we wel weer verder.
 Einde TEXT
 
 
@@ -829,4 +831,3 @@ En Ja, de Mens
 Begin TEXT
 Ik heb niks tegen mensen hoor, en heb in de opleiding ein-de-loos veel modellen en portretten moeten doen. Maar nee, ik heb er geen Sturm und Drang bij en zoals iemand ooit zei, ze ‘’lopen door je sluitertijd heen”. Een mens en diens mimiek veranderen voortdurend, en het voelt geconstrueerd om de statische wereld te volgen, en vervolgens de poppetjes er half in te verzinnen. Dus, in mijn werk lijkt het altijd een hele vroege zondagmorgen. 
 Einde TEXT
-
