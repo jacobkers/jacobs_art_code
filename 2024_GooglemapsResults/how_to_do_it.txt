@@ -1,4 +1,5 @@
 1) open google maps, zoom sufficiently in
 2) apply search-this-area
 3) copy the left bar result to tekst
+4) save using [regio]_[xypos]_[zoekterm]_regio_centercity]
 4) run the analyzer
