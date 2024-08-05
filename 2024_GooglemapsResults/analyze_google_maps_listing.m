@@ -9,6 +9,7 @@ cd(cur_code_pth);
 textpath=[cur_code_pth, '\google_texts\'];
 outpath=[cur_code_pth, '\results\'];
 keyword='kunstuitleen_regio';
+keyword='galerie_of_kunstuitleen_regio';
 
 %compare with existing file
 source_excel=[outpath,[keyword, '_results_BASIS.xlsx']]
