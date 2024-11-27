@@ -4,7 +4,9 @@ function GoldenRatio_2024
 %Jacob Kers 2024
 runID=['_run_', datestr(now,'yyyy_mm_dd_HH_MM_SS')];
 designs=1:7;
-designs=7;
+designs=9;
+
+counterfit_it=0;
 
 for idx=1:length(designs)
     close all;
@@ -62,11 +64,15 @@ for idx=1:length(designs)
                         residu=eval_multiplet(try_multiplet,tone_im,GR);
                         residu_list=[residu_list; [residu, longcut]]; 
                     end
-                    [~,worst_i]=max(residu_list(:,1));
+                    if ~counterfit_it
+                        [~,worst_i]=max(residu_list(:,1)); %follow contours
+                    else
+                        [~,worst_i]=min(residu_list(:,1)); %cross contours
+                    end
                     longcut=residu_list(worst_i,2);
                     new_multiplet=Split_in_two(area,longcut); 
                 else
-                    %try-run
+                     %try-run
                     residu_list=[];
                     for ax=1:2
                         for sh1=0:1
@@ -77,7 +83,11 @@ for idx=1:length(designs)
                             end
                         end
                     end
-                    [~,worst_i]=max(residu_list(:,1));
+                    if ~counterfit_it
+                        [~,worst_i]=max(residu_list(:,1)); %follow contours
+                    else
+                        [~,worst_i]=min(residu_list(:,1));  %cross contours
+                    end
                     ax=residu_list(worst_i,2);
                     sh1=residu_list(worst_i,3);
                     sh2=residu_list(worst_i,4);
@@ -222,6 +232,7 @@ end
 function split_im=build_split_image(im0,GR,areas)
     split_im=0*im0;
     [rr,cc,dd]=size(im0);
+    split_im(:,:,1)=max(im0(:));
     BL=ceil(rr/100);  %blackline
     [~,n_areas]=size(areas);
     [rr,cc,dd]=size(im0);

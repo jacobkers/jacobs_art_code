@@ -77,15 +77,23 @@ switch idx
         GR.max_areas=300;
         GR.sigmas=5;  %for treshold; lower is deeper iteration  
    case 8
-        GR.FileName='Kloostertuin_sq.jpg';
+        GR.FileName='Boom1.jpg';
         GR.size0=[0,0];   
         GR.SQ0=1;
-        GR.conversion_size=469;  %translate largest short axis to cut
+        GR.conversion_size=1228;  %translate largest short axis to cut
         GR.max_depth=-6;   % power of phi, sets smallest square to split
-        GR.max_areas=300;
-        GR.sigmas=10;  %for treshold; lower is deeper iteration  
-        GR.fakenoise=15;
+        GR.max_areas=30;
+        GR.sigmas=7;  %for treshold; lower is deeper iteration  
+        GR.fakenoise=0;
         GR.squ_favor_LS=1;  %1000;  %5 is okay %1 to not favor
+    case 9
+        GR.FileName='2015_11_22 Octopus_sq.jpg';
+        GR.size0=[0,0];   
+        GR.SQ0=1;
+        GR.conversion_size=1228;  %translate largest short axis to cut
+        GR.max_depth=-5;   % power of phi, sets smallest square to split
+        GR.max_areas=30;
+        GR.sigmas=3;  %for treshold; lower is deeper iteration 
 end
 %post-process
 GR.conversion_unit=GR.conversion_size*GR.phi.^GR.conversion_phi;

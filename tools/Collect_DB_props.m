@@ -14,7 +14,6 @@ function DB_props=Collect_DB_props(names,all_entries);
         DB_props.Ranking(ii,1)=all_entries.Ranking(idx);
         DB_props.Sold(ii,1)=all_entries.Sold(idx);
         DB_props.Owner(ii,1)=all_entries.Owner(idx);
-        DB_props.Where(ii,1)=all_entries.Where(idx);
         DB_props.lanes(ii,1)=all_entries.Lanes(idx);
         DB_props.Price(ii,1)=all_entries.Price(idx);
         DB_props.AspectRatio(ii,1)=all_entries.AspectRatio(idx);

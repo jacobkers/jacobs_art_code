@@ -25,6 +25,7 @@ Headers=catstrings(1,:);
  colno.context=find(strcmp(Headers,'context')); %identify type column
  colno.context_use=find(strcmp(Headers,'context_use')); %identify type column
  colno.easel=find(strcmp(Headers,'made with')); %identify type column
+ colno.mains=find(strcmp(Headers,'mainline')); %identify type column
  
 %Define some columns for selection
  entries.FileIndex=catnumbers(1:end,colno.index);
@@ -50,6 +51,7 @@ Headers=catstrings(1,:);
  entries.Context=catstrings(2:end,colno.context);
  entries.Context_UseIt=catnumbers(1:end,colno.context_use);
  entries.Easel=catstrings(2:end,colno.easel);
+ entries.Mains=catnumbers(1:end,colno.mains);
  
  %entries=orderfields(entries);
  
