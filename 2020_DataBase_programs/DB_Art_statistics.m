@@ -3,7 +3,11 @@ function DB_Art_statistics
 
 close all; clc; clear all
 project_path=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\\');
+save_path=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\\Database_Statistics\');
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';
+
+formatOut = 'mmmm dd yyyy';
+dt=datestr(now,formatOut);  
 
 actions.get_production=1;
 actions.get_residencetime=1;
@@ -16,9 +20,11 @@ actions.stockvalue =1;
 
  %% production
  if actions.get_production;
-     hx=1980:2023;
+     hx=1980:2025;
      labels=unique(entries.Type);
-     excludelabels=[{'Theme'}, {'representation'}, {'photo'}];
+     excludelabels=[{'Theme'}, 
+                    {'representation'}, 
+                    {'photo'}];
      legenda=[]; counter=0;
      %1) per type
      for ii=1:length(labels);
@@ -51,7 +57,9 @@ actions.stockvalue =1;
      title('production');
      xlabel('jaar');
      ylabel('aantal');
-     legend([legenda 'all']);
+     legend([legenda 'all'], 'Location', 'EastOutside');
+     plotname=['b_produktie_per_', dt];
+     saveas(gcf, [save_path plotname, '.jpg'], 'jpg'); 
  end
  
  
@@ -61,7 +69,17 @@ actions.stockvalue =1;
  %% Sale chance
  if actions.get_salestatistics
      labels=unique(entries.Type);
-     excludelabels=[{'Theme'}, {'representation'}, {'photo'}, {'quicknotes'}, {'science_thesis'}];
+     includelabels=[   
+    {'assembly'          },
+    {'painting small/med'},
+    {'palette knife'     },
+    {'panorama'          }];
+
+     excludelabels=[{'Theme'}, 
+                    {'representation'}, 
+                    {'photo'}, 
+                    {'quicknotes'}, 
+                    {'science_thesis'}];
      legenda=[]; counter=0;
      %1) general 
      idx_sold=find(strcmp(entries.Sold,'y')); LS=length(idx_sold);
@@ -74,7 +92,8 @@ actions.stockvalue =1;
      label_ii=0; sales=0; made=0;
      for ii=1:length(labels);
         thistype=labels{ii};
-        if ~ismember(thistype,excludelabels);
+        %if ~ismember(thistype,excludelabels)
+        if ismember(thistype,includelabels)
             label_ii=label_ii+1;
              
         Type_idx=find(strcmp(entries.Type,thistype));
@@ -96,18 +115,19 @@ actions.stockvalue =1;
      end
      Avsalechance=sales/made*100;
      
-     
-     
       [~,sortit]=sort(salesort,'descend');
      salepercentage=salepercentage(sortit,sortit);
      legenda=legenda(sortit);
      figure(2);
+     subplot(1,2,1)
      bar((1:label_ii),salepercentage, 'stacked'); hold on;
      plot((1:label_ii),(1:label_ii)*0+Avsalechance, 'r-')
      ylabel('verkoopkans');
      title('verkoopkans');
      %legend([legenda ,{'gemiddeld'}]);
-     legend([legenda, {'al het verkoopbare'}]);
+     legend([legenda, {'gemiddeld'}], 'Location', 'NorthOutside');
+     plotname=['a_verkoopkans_per_', dt];
+     saveas(gcf, [save_path plotname, '.jpg'], 'jpg');
  end
  
  if actions.get_residencetime
@@ -116,6 +136,16 @@ actions.stockvalue =1;
      Hometime=Hometime(sel);
      yrs=1:10;
      HistSales=hist(Hometime, yrs);
+     if 1
+         figure(2)
+         subplot(1,2,2);
+         bar(yrs,HistSales/sum(HistSales)*100); hold on;
+         title('doorloop');
+            ylabel('percentage van verkopen');
+            xlabel('jaren op voorraad');
+         plotname=['a_verkoopkans_per_', dt];
+         saveas(gcf, [save_path plotname, '.jpg'], 'jpg');
+     end
      figure(3);
      subplot(2,1,1);
      bar(yrs,HistSales/sum(HistSales)*100); hold on;
@@ -126,7 +156,8 @@ actions.stockvalue =1;
      plot(yrs,cumsum(HistSales/sum(HistSales)*100), 'ro-');
     ylabel('percentage van verkopen');
     xlabel('jaren op voorraad');
-
+    plotname=['b_doorlooptijd_', dt];
+    saveas(gcf, [save_path plotname, '.jpg'], 'jpg');
      dum=1;
  end
 
@@ -146,7 +177,7 @@ actions.stockvalue =1;
     if actions.stocknumbers
      Statustypes= unique(entries.Status); 
      LS=length(Statustypes);
-     clr=[{'k'},{'b'},{'r'},{'m'},{'g'}];
+     clr=repmat([{'k'},{'b'},{'r'},{'m'},{'g'}],1,5);
      amount=[];
      for ii=1:LS;
         thisstatus=Statustypes{ii};       

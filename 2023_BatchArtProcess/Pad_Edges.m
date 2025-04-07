@@ -6,8 +6,8 @@ function outim=Pad_Edges(im)
 % 'End of Quicksheet section'
 
 edg=4;            %amount of rows used for padding profile
-PadRelWidth=0.01; %relative width (to original) of padded edges
-EndRatio=1; %150/105 ; %if other than 1, pad files such that this is aspect ratio; width is leading
+PadRelWidth=0.3; %relative width (to original) of padded edges
+EndRatio=1 ; %if other than 1, pad files such that this is aspect ratio; width is leading
 ForceEqualSize=0; 
 ForceW=2500; 
 ForceH=ceil(ForceW/EndRatio);
@@ -17,7 +17,7 @@ im=double(im);
 hh=round(hh);
 ww=round(ww);
 padwidth=ceil(PadRelWidth*hh);
-
+padval=255;
 for ii=1:dd  %for all colors; build pad edges 
     %(naming based on plot visibility) 
     chan_im=(flipud(im(:,:,ii)));
@@ -26,19 +26,19 @@ for ii=1:dd  %for all colors; build pad edges
     [padded_chan_im, backim]=Flatten_It(chan_im, flattening_order);     
  
     odr=8;
-    LeftPrf=get_edge_profile(padded_chan_im(:,1:edg),2,odr);           %pad left
+    LeftPrf=get_edge_profile(padded_chan_im(:,1:edg),2,odr,padval);           %pad left
     LeftPad=repmat(LeftPrf,1,padwidth);
     padded_chan_im=[LeftPad padded_chan_im];
     
-    BotPrf=get_edge_profile(padded_chan_im(1:edg,:),1,odr);            %pad bottom
+    BotPrf=get_edge_profile(padded_chan_im(1:edg,:),1,odr,padval);            %pad bottom
     BotPad=repmat(BotPrf',padwidth,1);
     padded_chan_im=[BotPad ; padded_chan_im];
        
-    RightPrf=get_edge_profile(padded_chan_im(:,end-edg:end),2,odr);   %pad right
+    RightPrf=get_edge_profile(padded_chan_im(:,end-edg:end),2,odr,padval);   %pad right
     RightPad=repmat(RightPrf,1,padwidth);
     padded_chan_im=[padded_chan_im RightPad];
     
-    TopPrf=get_edge_profile(padded_chan_im(end-edg:end,:),1,odr);   %pad top
+    TopPrf=get_edge_profile(padded_chan_im(end-edg:end,:),1,odr,padval);   %pad top
     TopPad=repmat(TopPrf',padwidth,1);
     padded_chan_im=[padded_chan_im; TopPad];
     

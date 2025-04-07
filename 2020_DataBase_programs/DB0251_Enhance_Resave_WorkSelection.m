@@ -80,7 +80,7 @@ if (strcmp(sourcetype, 'Examples'))|(strcmp(sourcetype, 'Manual'))   %raw mode: 
     cd(cur_code_pth);
 else %use DB
 
- switch 16
+ switch 15
     case 1, row_candidates=find(all_entries.Ranking>2); 
     case 2, row_candidates=find((strcmp(all_entries.Technique,'B/W Drawing')&(all_entries.Ranking>=3))); 
     case 5, row_candidates=find((strcmp(all_entries.Type,'panorama'))&(strcmp(Technique,'B/W Drawing')));             
@@ -93,8 +93,9 @@ else %use DB
     case 12,row_candidates=find(strcmp(all_entries.Type,'postcard')&(all_entries.Ranking>60)); 
     case 13, row_candidates=find((strcmp(all_entries.Type,'quicknotes'))&strcmp(all_entries.Place,'Frankrijk'));  
     case 14, row_candidates=find((strcmp(all_entries.Place,'Den Haag')) & all_entries.Ranking>1);    
-    case 15, row_candidates=find((strcmp(all_entries.Place,'Katwijk')) & strcmp(all_entries.Sold,'n'));  
-    case 16, row_candidates=find((all_entries.Mains==1) & strcmp(all_entries.Sold,'n'));  
+    case 15, row_candidates=find(strcmp(all_entries.Sold,'y'));  
+    case 16, row_candidates=find((all_entries.Mains==1) & strcmp(all_entries.Sold,'y')); 
+    case 17, row_candidates=find((strcmp(all_entries.Type,'assembly')));
  end
    NameList=all_entries.FileNames(row_candidates);  
  

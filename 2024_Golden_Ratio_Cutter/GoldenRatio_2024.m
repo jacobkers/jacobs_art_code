@@ -4,9 +4,9 @@ function GoldenRatio_2024
 %Jacob Kers 2024
 runID=['_run_', datestr(now,'yyyy_mm_dd_HH_MM_SS')];
 designs=1:7;
-designs=9;
+designs=10;
 
-counterfit_it=0;
+
 
 for idx=1:length(designs)
     close all;
@@ -64,7 +64,7 @@ for idx=1:length(designs)
                         residu=eval_multiplet(try_multiplet,tone_im,GR);
                         residu_list=[residu_list; [residu, longcut]]; 
                     end
-                    if ~counterfit_it
+                    if ~GR.counterfit_it
                         [~,worst_i]=max(residu_list(:,1)); %follow contours
                     else
                         [~,worst_i]=min(residu_list(:,1)); %cross contours
@@ -83,7 +83,7 @@ for idx=1:length(designs)
                             end
                         end
                     end
-                    if ~counterfit_it
+                    if ~GR.counterfit_it
                         [~,worst_i]=max(residu_list(:,1)); %follow contours
                     else
                         [~,worst_i]=min(residu_list(:,1));  %cross contours
@@ -141,8 +141,8 @@ for idx=1:length(designs)
 
     outdata=[outdata;sum(outdata)];   
     %save:
-    label=[savename GR.runID];
-    excelname=[GR.outpath, savename,GR.runID, '.xlsx'];
+    label=[savename, '_N',num2str(N_areas), GR.runID];
+    excelname=[GR.outpath, label, '.xlsx'];
     xlswrite(excelname,{label},'sizes','A1');
     xlswrite(excelname,outheaders,'sizes','A2');
     xlswrite(excelname,outdata,'sizes','A3');

@@ -25,6 +25,7 @@ switch idx
         GR.max_depth=-5;   % power of phi, sets smallest square to split
         GR.max_areas=500;
         GR.sigmas=30;  %for treshold; lower is deeper iteration
+        GR.counterfit_it=0;
     case 2
         GR.FileName='Murad Hassil.jpg';
         GR.size0=[0,-1];   
@@ -32,7 +33,8 @@ switch idx
         GR.conversion_size=1228;  %translate largest short axis to cut
         GR.max_depth=-6;   % power of phi, sets smallest square to split
         GR.max_areas=300;
-        GR.sigmas=10;  %for treshold; lower is deeper iteration  
+        GR.sigmas=10;  %for treshold; lower is deeper iteration 
+        GR.counterfit_it=0;
     case 2.1
         GR.FileName='Murad Hassil_sq.jpg';
         GR.size0=[0,0];   
@@ -40,11 +42,13 @@ switch idx
         GR.conversion_size=1228;  %translate largest short axis to cut
         GR.max_depth=-5;   % power of phi, sets smallest square to split
         GR.max_areas=300;
-        GR.sigmas=2;  %for treshold; lower is deeper iteration      
+        GR.sigmas=2;  %for treshold; lower is deeper iteration
+        GR.counterfit_it=0;
     case 3
         GR.FileName='2020_09_10 Noordwijk Veldje.jpg';
         GR.size0=[0,0];   
         GR.SQ0=1;
+        GR.counterfit_it=0;
     case 4
         GR.FileName='2018_12_16 Frankendael Revisit_sq.jpg';
         GR.size0=[0,0];   
@@ -52,6 +56,7 @@ switch idx
         GR.max_depth=-6;   % power of phi, sets smallest square to split
         GR.max_areas=200;
         GR.sigmas=5;  %for treshold; lower is deeper iteration
+        GR.counterfit_it=0;
     case 5
         GR.FileName='KatwijkKerk_sq_smz1.jpg';
         GR.size0=[0,0];   
@@ -60,6 +65,7 @@ switch idx
         GR.max_areas=200;
         GR.sigmas=3;  %for treshold; lower is deeper iteration
         GR.fakenoise=10;
+        GR.counterfit_it=0;
     case 6
         GR.FileName='Noordveen.jpg';
         GR.size0=[0,0];   
@@ -67,7 +73,8 @@ switch idx
         GR.max_depth=-5;   % power of phi, sets smallest square to split
         GR.max_areas=200;
         GR.sigmas=3;  %for treshold; lower is deeper iteration
-        GR.fakenoise=0;    
+        GR.fakenoise=0;
+        GR.counterfit_it=0;
     case 7
         GR.FileName='strandje_avond_LS.jpg';
         GR.size0=[0,-1];   
@@ -75,7 +82,8 @@ switch idx
         GR.conversion_size=1228;  %translate largest short axis to cut
         GR.max_depth=-6;   % power of phi, sets smallest square to split
         GR.max_areas=300;
-        GR.sigmas=5;  %for treshold; lower is deeper iteration  
+        GR.sigmas=5;  %for treshold; lower is deeper iteration
+        GR.counterfit_it=0;
    case 8
         GR.FileName='Boom1.jpg';
         GR.size0=[0,0];   
@@ -86,6 +94,7 @@ switch idx
         GR.sigmas=7;  %for treshold; lower is deeper iteration  
         GR.fakenoise=0;
         GR.squ_favor_LS=1;  %1000;  %5 is okay %1 to not favor
+        GR.counterfit_it=0;
     case 9
         GR.FileName='2015_11_22 Octopus_sq.jpg';
         GR.size0=[0,0];   
@@ -93,7 +102,19 @@ switch idx
         GR.conversion_size=1228;  %translate largest short axis to cut
         GR.max_depth=-5;   % power of phi, sets smallest square to split
         GR.max_areas=30;
-        GR.sigmas=3;  %for treshold; lower is deeper iteration 
+        GR.sigmas=3;  %for treshold; lower is deeper iteration
+        GR.counterfit_it=0;
+    case 10
+        GR.FileName='willemsbrug.jpg';
+        GR.size0=[0,0];   
+        GR.SQ0=1;
+        GR.conversion_size=758;  %translate largest short axis to cut
+        GR.max_depth=-6;   % power of phi, sets smallest square to split
+        GR.max_areas=30;
+        GR.sigmas=7;  %for treshold; lower is deeper iteration  
+        GR.fakenoise=0;
+        GR.squ_favor_LS=1;  %1000;  %5 is okay %1 to not favor
+        GR.counterfit_it=0; %if 1, take the worst split to avoid peallellisms
 end
 %post-process
 GR.conversion_unit=GR.conversion_size*GR.phi.^GR.conversion_phi;
