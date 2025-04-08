@@ -4,7 +4,7 @@ function GoldenRatio_2024
 %Jacob Kers 2024
 runID=['_run_', datestr(now,'yyyy_mm_dd_HH_MM_SS')];
 designs=1:7;
-designs=10;
+designs=11;
 
 
 
