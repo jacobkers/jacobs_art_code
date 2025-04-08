@@ -109,12 +109,12 @@ switch idx
         GR.size0=[0,0];   
         GR.SQ0=1;
         GR.conversion_size=758;  %translate largest short axis to cut
-        GR.max_depth=-6;   % power of phi, sets smallest square to split
+        GR.max_depth=-5;   % power of phi, sets smallest square to split
         GR.max_areas=30;
         GR.sigmas=7;  %for treshold; lower is deeper iteration  
         GR.fakenoise=0;
         GR.squ_favor_LS=1;  %1000;  %5 is okay %1 to not favor
-        GR.counterfit_it=0; %if 1, take the worst split to avoid peallellisms
+        GR.counterfit_it=1; %if 1, take the worst split to avoid peallellisms
 end
 %post-process
 GR.conversion_unit=GR.conversion_size*GR.phi.^GR.conversion_phi;

@@ -64,12 +64,12 @@ for idx=1:length(designs)
                         residu=eval_multiplet(try_multiplet,tone_im,GR);
                         residu_list=[residu_list; [residu, longcut]]; 
                     end
-                    if ~GR.counterfit_it
-                        [~,worst_i]=max(residu_list(:,1)); %follow contours
+                    if GR.counterfit_it
+                        [~,pick_i]=max(residu_list(:,1)); %worst fit, cross contours
                     else
-                        [~,worst_i]=min(residu_list(:,1)); %cross contours
+                        [~,pick_i]=min(residu_list(:,1));  %best fit, align w/contours
                     end
-                    longcut=residu_list(worst_i,2);
+                    longcut=residu_list(pick_i,2);
                     new_multiplet=Split_in_two(area,longcut); 
                 else
                      %try-run
@@ -83,14 +83,14 @@ for idx=1:length(designs)
                             end
                         end
                     end
-                    if ~GR.counterfit_it
-                        [~,worst_i]=max(residu_list(:,1)); %follow contours
+                    if GR.counterfit_it
+                        [~,pick_i]=max(residu_list(:,1)); %worst fit, cross contours
                     else
-                        [~,worst_i]=min(residu_list(:,1));  %cross contours
+                        [~,pick_i]=min(residu_list(:,1));  %best fit, align w/contours
                     end
-                    ax=residu_list(worst_i,2);
-                    sh1=residu_list(worst_i,3);
-                    sh2=residu_list(worst_i,4);
+                    ax=residu_list(pick_i,2);
+                    sh1=residu_list(pick_i,3);
+                    sh2=residu_list(pick_i,4);
                     new_multiplet=Split_in_three(area,[ax,sh1,sh2]);
                 end
             end
@@ -128,17 +128,27 @@ for idx=1:length(designs)
             draw_rectangle(x_L,-y_B,width,-height);
         end
         title([num2str(N_areas) ' rectangles'])
-    subplot(2,2,3);
-        split_im=build_split_image(im0,GR,Areas);
+    [split_im, overlay_im]=build_split_image(im0,GR,Areas);
+        subplot(2,2,3);       
         imagesc(split_im);
         title('result');
         axis equal tight off;
     subplot(2,2,4);
-        [outdata,outheaders]=diagnose_areas(Areas, GR);
-
-    jpgname=[GR.outpath, savename,GR.runID, '.jpg'];
+        [outdata,outheaders]=diagnose_areas(Areas, GR,0);
+        subplot(2,2,4);       
+        imagesc(overlay_im);
+        title('overlay');
+        axis equal tight off;
+    jpgname=[GR.outpath, savename,GR.runID, '_overview.jpg'];
     saveas(gcf,jpgname);
-
+    figure(16);
+        imagesc(overlay_im);
+        title('work image');
+        axis equal tight off;
+    jpgname=[GR.outpath, savename,GR.runID, '_work image.jpg'];
+    saveas(gcf,jpgname);
+    
+    
     outdata=[outdata;sum(outdata)];   
     %save:
     label=[savename, '_N',num2str(N_areas), GR.runID];
@@ -229,11 +239,14 @@ if n_areas==2 && nansum(orientation_score)==0 %portrait type, less favored
 end
 
 
-function split_im=build_split_image(im0,GR,areas)
+function [split_im, overlay_im]=build_split_image(im0,GR,areas)
+    
     split_im=0*im0;
     [rr,cc,dd]=size(im0);
     split_im(:,:,1)=max(im0(:));
-    BL=ceil(rr/100);  %blackline
+    overlay_im=split_im;
+    
+    BL=ceil(rr/200);  %blackline
     [~,n_areas]=size(areas);
     [rr,cc,dd]=size(im0);
     for ai=1:n_areas
@@ -248,10 +261,32 @@ function split_im=build_split_image(im0,GR,areas)
             sub_area=im0(loy:hiy,lox:hix, clr);
             tone=median(sub_area(:));
             split_im(loy:hiy,lox:hix, clr)=tone;
+            sub_area_ticks=add_ticks(sub_area);
+            overlay_im(loy:hiy,lox:hix, clr)=sub_area_ticks;
         end
+        
     end
     
-
+function sub_area_ticks=add_ticks(sub_area)
+    %add markers
+     sub_area_ticks=sub_area;
+    [rr,cc]=size(sub_area_ticks);    
+    tick_halfsize=ceil(rr/100);
+    h_ticks_x=round(linspace(1,cc,5));
+    v_ticks_y=round(linspace(1,rr,5));
+    for i=2:4
+        %bot/top
+        sub_area_ticks(1:1+tick_halfsize,h_ticks_x(i)-tick_halfsize:h_ticks_x(i)+tick_halfsize)=...
+            -sub_area_ticks(1:1+tick_halfsize,h_ticks_x(i)-tick_halfsize:h_ticks_x(i)+tick_halfsize);
+        sub_area_ticks(rr-tick_halfsize:rr,h_ticks_x(i)-tick_halfsize:h_ticks_x(i)+tick_halfsize)=...
+            -sub_area_ticks(rr-tick_halfsize:rr,h_ticks_x(i)-tick_halfsize:h_ticks_x(i)+tick_halfsize);
+        %left/right
+        sub_area_ticks(v_ticks_y(i)-tick_halfsize:v_ticks_y(i)+tick_halfsize,1:1+tick_halfsize)=...
+            -sub_area_ticks(v_ticks_y(i)-tick_halfsize:v_ticks_y(i)+tick_halfsize,1:1+tick_halfsize);
+        sub_area_ticks(v_ticks_y(i)-tick_halfsize:v_ticks_y(i)+tick_halfsize,cc-tick_halfsize:cc)=...
+            -sub_area_ticks(v_ticks_y(i)-tick_halfsize:v_ticks_y(i)+tick_halfsize,cc-tick_halfsize:cc);
+    end
+    
         
 function areas_sorted=sort_Areas(areas);
     sz=0;
@@ -264,7 +299,7 @@ function areas_sorted=sort_Areas(areas);
         areas_sorted(ai)=areas(idx(ai));
     end
 
-function [outdata,outheaders]=diagnose_areas(areas,GR)
+function [outdata,outheaders]=diagnose_areas(areas,GR, plotit)
         binax=(0:1:-GR.max_depth+2);
         [~,n_areas]=size(areas);
         sq_count=0; sq_sizes=[];
@@ -298,12 +333,14 @@ function [outdata,outheaders]=diagnose_areas(areas,GR)
             end
             
         end
-        bar(binax',hist_gr', 'b'); hold on;
-        bar(binax+0.2',hist_sq', 'r'); hold on;
-        title('sizes');
-        ylabel('counts');
-        xlabel('<size>, in phi^-n')
-        legend('GR', 'SQ');
+        if plotit
+            bar(binax',hist_gr', 'b'); hold on;
+            bar(binax+0.2',hist_sq', 'r'); hold on;
+            title('sizes');
+            ylabel('counts');
+            xlabel('<size>, in phi^-n')
+            legend('GR', 'SQ');
+        end
         %calculate sizes:
         %phi short axis long axis #squares #Grs
         %squares:
