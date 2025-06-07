@@ -130,9 +130,9 @@ switch initval.style
         artdesign.content_N_columns=1;
         artdesign.text_N_columns=5;
         artdesign.use_story_frames=0; %if 0, only a thin line, nice w/columns
-        artdesign.use_full_filenames_in_text=1;
+        artdesign.use_full_filenames_in_text=0;
         %broad layout
-        artdesign.merge_art_and_text=0;        
+        artdesign.merge_art_and_text=1;        
             %if 0, text is letters_only
             %if 1, a single pdf can be made (as in V0.0.6), 
             %....needs new pages uploading

@@ -10,7 +10,7 @@ switch 2
         themename='catalogue';
     case 2
         catname='Book_All';  %first book!
-        versionname='Catalogus 0.0.7';
+        versionname='Catalogus 0.0.8';
         themename='catalogue';
     case 3
         catname='Expositie'; %
