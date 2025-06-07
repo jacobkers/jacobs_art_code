@@ -4,7 +4,7 @@ function GoldenRatio_2024
 %Jacob Kers 2024
 runID=['_run_', datestr(now,'yyyy_mm_dd_HH_MM_SS')];
 designs=1:7;
-designs=11;
+designs=12;
 
 
 
@@ -243,7 +243,8 @@ function [split_im, overlay_im]=build_split_image(im0,GR,areas)
     
     split_im=0*im0;
     [rr,cc,dd]=size(im0);
-    split_im(:,:,1)=max(im0(:));
+    mx0=max(im0(:));
+    split_im(:,:,1)=mx0;
     overlay_im=split_im;
     
     BL=ceil(rr/200);  %blackline
@@ -261,13 +262,18 @@ function [split_im, overlay_im]=build_split_image(im0,GR,areas)
             sub_area=im0(loy:hiy,lox:hix, clr);
             tone=median(sub_area(:));
             split_im(loy:hiy,lox:hix, clr)=tone;
-            sub_area_ticks=add_ticks(sub_area);
+            if clr==1
+                sub_area_ticks=add_ticks(sub_area,mx0);          
+            else
+                sub_area_ticks=add_ticks(sub_area,0);
+            end
             overlay_im(loy:hiy,lox:hix, clr)=sub_area_ticks;
+            
         end
         
     end
     
-function sub_area_ticks=add_ticks(sub_area)
+function sub_area_ticks=add_ticks(sub_area,mx0)
     %add markers
      sub_area_ticks=sub_area;
     [rr,cc]=size(sub_area_ticks);    
@@ -276,15 +282,11 @@ function sub_area_ticks=add_ticks(sub_area)
     v_ticks_y=round(linspace(1,rr,5));
     for i=2:4
         %bot/top
-        sub_area_ticks(1:1+tick_halfsize,h_ticks_x(i)-tick_halfsize:h_ticks_x(i)+tick_halfsize)=...
-            -sub_area_ticks(1:1+tick_halfsize,h_ticks_x(i)-tick_halfsize:h_ticks_x(i)+tick_halfsize);
-        sub_area_ticks(rr-tick_halfsize:rr,h_ticks_x(i)-tick_halfsize:h_ticks_x(i)+tick_halfsize)=...
-            -sub_area_ticks(rr-tick_halfsize:rr,h_ticks_x(i)-tick_halfsize:h_ticks_x(i)+tick_halfsize);
+        sub_area_ticks(1:1+tick_halfsize,h_ticks_x(i)-tick_halfsize:h_ticks_x(i)+tick_halfsize)=mx0;
+        sub_area_ticks(rr-tick_halfsize:rr,h_ticks_x(i)-tick_halfsize:h_ticks_x(i)+tick_halfsize)=mx0;
         %left/right
-        sub_area_ticks(v_ticks_y(i)-tick_halfsize:v_ticks_y(i)+tick_halfsize,1:1+tick_halfsize)=...
-            -sub_area_ticks(v_ticks_y(i)-tick_halfsize:v_ticks_y(i)+tick_halfsize,1:1+tick_halfsize);
-        sub_area_ticks(v_ticks_y(i)-tick_halfsize:v_ticks_y(i)+tick_halfsize,cc-tick_halfsize:cc)=...
-            -sub_area_ticks(v_ticks_y(i)-tick_halfsize:v_ticks_y(i)+tick_halfsize,cc-tick_halfsize:cc);
+        sub_area_ticks(v_ticks_y(i)-tick_halfsize:v_ticks_y(i)+tick_halfsize,1:1+tick_halfsize)=mx0;
+        sub_area_ticks(v_ticks_y(i)-tick_halfsize:v_ticks_y(i)+tick_halfsize,cc-tick_halfsize:cc)=mx0;
     end
     
         

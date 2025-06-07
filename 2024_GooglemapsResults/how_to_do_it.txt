@@ -1,5 +1,7 @@
 1) open google maps, zoom sufficiently in
 2) apply search-this-area
 3) copy the left bar result to tekst
-4) save using [regio]_[xypos]_[zoekterm]_regio_centercity]
-4) run the analyzer
+4) save to google texts: using strikt [regio]_[xypos]_[zoekterm]_regio_centercity]
+4) run the analyzer, alleen nieuwe resultaten worden gesaved
+5) open nieuwste 'results' excel
+6) kopieer de nieuwe resultaten daar uit naar de moeder-file (Dropbox\JK_Art_recent\Continuous\Art_Admin\contactlijst_BASIS_met_status.xlsx)

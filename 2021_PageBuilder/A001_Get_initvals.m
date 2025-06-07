@@ -116,7 +116,7 @@ switch initval.style
         %% parameters per image:       
         artdesign.annotate=1;
         artdesign.add_scalebar=0;
-        artdesign.add_colorcoding=0;
+        artdesign.add_colorcoding=1;
         artdesign.numbersize=[40 120];        
         artdesign.lanelimit=42;  %in cm; everything larger will be allocated more lanes   
         artdesign.numberfraction=7;

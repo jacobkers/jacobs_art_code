@@ -42,7 +42,7 @@ curpath=pwd; cd ..,cd('tools'); addpath(pwd); addpath(curpath);
 switch sourcetype
     case 'Works', 
         ImageSourcePath=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\DataBase_Works\');
-        ImageOutPath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2024_Selected_Works\');
+        ImageOutPath=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2025_Selected_Works\');
     case 'Examples', ImageSourcePath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2021_ArtDataBaseWebsite\Examples\';
         ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
         ImageOutPath='C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Selected_Works\';
@@ -80,7 +80,7 @@ if (strcmp(sourcetype, 'Examples'))|(strcmp(sourcetype, 'Manual'))   %raw mode: 
     cd(cur_code_pth);
 else %use DB
 
- switch 15
+ switch 13
     case 1, row_candidates=find(all_entries.Ranking>2); 
     case 2, row_candidates=find((strcmp(all_entries.Technique,'B/W Drawing')&(all_entries.Ranking>=3))); 
     case 5, row_candidates=find((strcmp(all_entries.Type,'panorama'))&(strcmp(Technique,'B/W Drawing')));             
@@ -88,10 +88,12 @@ else %use DB
     case 7,  row_candidates=find((strcmp(all_entries.Type,'other'))&...
                   (strcmp(Place,'Academy/Course')));
     case 8,  row_candidates=find((strcmp(all_entries.Type,'Panorama'))&(strcmp(Technique,'Oil/Acrylic')));  
-    case 9, row_candidates=find((strcmp(Place,'Scilly')));
+    
+    case 9, row_candidates=find((strcmp(all_entries.Place,'Scilly'))& strcmp(all_entries.Sold,'n') & ~strcmp(all_entries.Type,'quicknotes'));
+    
     case 11,row_candidates=find(strcmp(all_entries.Type,'portrait/model')&(Ranking==0)); 
     case 12,row_candidates=find(strcmp(all_entries.Type,'postcard')&(all_entries.Ranking>60)); 
-    case 13, row_candidates=find((strcmp(all_entries.Type,'quicknotes'))&strcmp(all_entries.Place,'Frankrijk'));  
+    case 13, row_candidates=find((strcmp(all_entries.Type,'quicknotes')));  
     case 14, row_candidates=find((strcmp(all_entries.Place,'Den Haag')) & all_entries.Ranking>1);    
     case 15, row_candidates=find(strcmp(all_entries.Sold,'y'));  
     case 16, row_candidates=find((all_entries.Mains==1) & strcmp(all_entries.Sold,'y')); 
