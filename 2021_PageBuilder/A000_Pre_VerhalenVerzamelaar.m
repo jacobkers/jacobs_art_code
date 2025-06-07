@@ -43,7 +43,7 @@ if strcmp(initval.collect.collector, 'type_Book')
      %load story info from correct sheet   
     [all_story_entries_num,all_story_entries_txt]=xlsread(strcat(curpth,  '\Book_texts\',myArtspace.Story_xls), CatName);
     [all_box_entries_num,all_box_entries_txt]=xlsread([myArtspace.DB_txt_pth,'box_list.xlsx']);
-    [all_box_info, names2use]=get_all_box_info(all_box_entries_num,all_box_entries_txt);
+    [all_box_info, names2use]=get_all_box_info(all_box_entries_num,all_box_entries_txt, initval);
     [all_extras_entries_num,all_extras_entries_txt]=xlsread(strcat(myArtspace.DB_pth,myArtspace.DB_extras_xls),'Extras');
     [~,all_eazel_entries]=xlsread(strcat(myArtspace.DB_pth,myArtspace.DB_extras_xls),'Ezels');
     [Chapters, init_chapter]=build_book_from_excel(all_story_entries_num,all_story_entries_txt); 
@@ -436,9 +436,9 @@ box_info.filename=[box_name(1:end-4) '.txt'];
 box_info.pathname=DB_txt_pth;
 box_info.titel=allentries(idx,(strcmp(Headers,'titel')));
 
-function [all_box_info, names2use]=get_all_box_info(all_box_entries_num,all_box_entries_txt)
+function [all_box_info, names2use]=get_all_box_info(all_box_entries_num,all_box_entries_txt,initval)
 %note box limit:
-box_acceptance=3;
+box_acceptance=initval.artdesign.box_acceptance;
 Headers=all_box_entries_txt(1,:);
 all_box_entries_txt=all_box_entries_txt(2:end,:);
 

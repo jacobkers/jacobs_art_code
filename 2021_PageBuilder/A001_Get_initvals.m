@@ -126,7 +126,7 @@ switch initval.style
         
         %% what to do with the text
         artdesign.text_include_illustrations=1; 
-        
+        artdesign.box_acceptance=3; %for accepting ranked box stories
         artdesign.content_N_columns=1;
         artdesign.text_N_columns=5;
         artdesign.use_story_frames=0; %if 0, only a thin line, nice w/columns
