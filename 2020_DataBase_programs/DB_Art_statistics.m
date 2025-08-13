@@ -49,8 +49,12 @@ actions.stockvalue =1;
      Type_idx=1:length(entries.Type);  %all
      years=entries.When(Type_idx);
 
-
+     
      all_hist=hist(years,hx);
+     
+     hx'
+     all_hist'
+     
      figure(1);
      bar(hx(2:end),entryhist(2:end,:),'stacked');  hold on;
      plot(hx(2:end),all_hist(2:end),'r-');

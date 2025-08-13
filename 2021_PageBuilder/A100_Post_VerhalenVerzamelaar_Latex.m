@@ -19,12 +19,12 @@ if nargin<2
 switch 1
     case 1
         catname='Book_All';  %first book!
-        versionname='Catalogus 0.0.7';
+        versionname='Catalogus 0.0.8';
         themename='catalogue'; 
         initval=A001_Get_initvals(catname,versionname,themename);
         initval.collect.specify_context_per_work='columns_All';
         photoprintdir=swap_path('Dropbox\JK_Art_recent\Continuous\matlab_art_output\2021_Verhalen\Output\');
-        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeJuly_21_2024_18_48\'];
+        bookdir=[photoprintdir, initval.cataloguename '\Catalogue_Book_All_madeJune_08_2025_14_35\'];
         last_saved_path=bookdir;
     case 2
         catname='Book_Klad';  %first book!
@@ -44,8 +44,8 @@ end
 
 % paths to photoprint output to use
 %catalogus_name=initval.versionname;
-catalogus_name='Alles';
-drukdatum='\date{November 2023}';
+catalogus_name='Catalogus 0.0.8';
+drukdatum='\date{Juni 2025}';
 showit=1;
 max_page=10E6;  %to cut
 
@@ -131,7 +131,7 @@ for ch_i=1:L_Chapt
                 check_and_insert_graphics(ctx_name,Illu_list,Illu_num);
             end
             %%add statistics to this specific section
-            if strcmp(this_section, '\section{De liefde voor het getal}' )
+            if strcmp(this_section, '\section{Getallen liefde}' )
                 disp('\\');
                 display_statistics_text(all_story_stats_run1,all_box_stats_run1,DB_fullstats_exc, PG_fullstats, catalogus_name);                
             end
@@ -279,7 +279,7 @@ for ch_i=1:L_Chapt
             %graphics, local placement:           
             if initval.artdesign.merge_art_and_text && ~initval.artdesign.text_art_end_of_book 
                 if initval.artdesign.text_N_columns>1
-                    colstr2=numstr(initval.artdesign.text_N_columns);
+                    colstr2=num2str(initval.artdesign.text_N_columns);
                 disp(['\end{multicols}{', colstr2, '}']);  
                 end
                 disp('\pagebreak');
@@ -579,7 +579,7 @@ function display_statistics_text(all_story_stats,all_box_stats,DB_fullstats,PG_f
     shelf0perc=round(Le1/Le0*100);    
     %write them   
     disp('\\');
-    disp(['In deze catalogus staat dus bijna alles: ',...
+    disp(['In deze catalogus staan afgebeeld: ',...
            num2str(N_art_total) ...
            ' kunstwerken met een gezamenlijke lengte van '...
            , num2str(round(nansum(all_story_stats.total_length))), ' meter ' ...

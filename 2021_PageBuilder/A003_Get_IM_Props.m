@@ -110,7 +110,7 @@ end
 save([initval.outpath 'ImageProps.mat'],'IM_props', '-append');
 
 %copy for backup
-if 0
+if 1
 dt = datestr(now, 'yyyy_mm_dd');
 timestamp=datestr(now, 'HHMMSS');
 save([initval.outpath 'ImageProps_backup_',num2str(fils) ,'ims_date',timestamp, '.mat'],'NameList','IM_props','dt'); 

@@ -79,15 +79,16 @@ switch artdesign.quality
 end 
 
 %% image selection  rules  
-artdesign.ranklimit=0;
+
 artdesign.Nmulti=1E4;      %multilane, of ~40
 artdesign.Npano=1E4;       %panos, of 302
 artdesign.Nfillers=1E4;    %small ones, of 206
 artdesign.MSkips=0;        %randomly 'decimated' designs; 0=full
 artdesign.PSkips=0;        %randomly 'decimated' designs; 0=full  
 artdesign.FSkips=0;        %randomly 'decimated' designs; 0=full
-artdesign.prominence=[4.0 6.5 8.5]; 
-%below: quarterzsize
+artdesign.ranklimit=7.5;     %works below this limit will not be selected
+artdesign.prominence=[5.0 6.5 8.8]; %this sets the scaling borders of works
+%below: quartersize
 %>=1 up to 2: halfsize
 %>=2 up to 3: lanesize
 %>=3 : enlarge
