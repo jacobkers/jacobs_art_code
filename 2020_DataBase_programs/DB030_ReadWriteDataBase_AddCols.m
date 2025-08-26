@@ -12,13 +12,17 @@ function DB030_ReadWriteDataBase_AddCols
 %References: %Jacob Kers 2017 %
 %:JWJK_A-------------------------------------------------------------------
 close all;
-InPath=swap_path('Dropbox\JK Art_recent\2020_ArtDataBaseWebsite\');
-ImageSourcePath=swap_path('Dropbox\JK Art_recent\2020_ArtDataBaseWebsite\DataBase_Works\');
+InPath=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\');
+ImageSourcePath=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\DataBase_Works\');
 
 %source database
 sourcefile='Jacob KerssemakersArtDatabase.xlsx';
 formatOut = 'mmmm dd yyyy HH_MM_SS_AM';
 targetfile=strcat('Jacob KerssemakersArtDatabase_Target',datestr(now,formatOut),'.xlsx');
+
+runtype='add_ranking';
+runtype='add_imageprops';
+
 
 %% DATABASE IMAGES : pictures in database (optional)
 if 0
@@ -30,11 +34,19 @@ end
 %% DATABASE LIST: identify headers
 [numdat,txtdat]=xlsread(strcat(InPath,sourcefile));
 %the 'numdat' rows are shifted one, column indexes are identical
-%for re-writing, use first numdat row to detrmine text or numeric input
+%for re-writing, use first numdat row to determine text or numeric input
 %(for text, numeric is empty)
+
 HeadersIN=txtdat(1,:); 
-ValuesIN_text=txtdat(2:end,:);
-ValuesIN_num=numdat;
+
+%crop for testing
+N_max=100;
+[N_art,~]=size(numdat);
+cropit=min([N_art,N_max]);
+
+ValuesIN_text=txtdat(2:cropit,:);
+ValuesIN_num=numdat(1:cropit,:);
+
 LH=length(HeadersIN);
 IsItText=isnan(nanmax(ValuesIN_num));
  
@@ -48,10 +60,10 @@ col_filename=find(strcmp(HeadersIN,'filename')); %identify type column
  
 
 FileIndex=ValuesIN_num(1:end,col_index);
-Type=ValuesIN_text(2:end,col_type);
-Place=ValuesIN_text(2:end,col_place);
-Technique=ValuesIN_text(2:end,col_technique);
-FileName=ValuesIN_text(2:end,col_filename);
+Type=ValuesIN_text(1:end,col_type);
+Place=ValuesIN_text(1:end,col_place);
+Technique=ValuesIN_text(1:end,col_technique);
+FileName=ValuesIN_text(1:end,col_filename);
 
 
 %'Advanced category search: row selection by header keyword 
@@ -72,7 +84,7 @@ if 0
      outim=Scale_it(outim,500,500);
      imshow(outim)
      pause(0.5);
-     if 0         
+     if 0   %here, click to judge it. The better the painting, the more to the right,       
          [rr,cc,~]=size(outim);
          [x,y,but]=ginput(1);
          Rank=x/cc*100;
@@ -82,6 +94,37 @@ if 0
      end     
  end
 end
+
+%% image-by image loading, get RGB and other props
+if strcmp(runtype,'add_imageprops')
+
+ LC = length(FileName);
+ %Red Green Blue StdRed, StdGreen, StdBlue 
+ Improps=zeros(LC,6);
+ 
+ for  ii=1:LC
+     disp(strcat('entry',num2str(ii),'of',num2str(LC)));
+     outim=imread(strcat(ImageSourcePath,char(FileName(ii))));
+     %imshow(outim)
+     %pause(0.5);       
+     [rr,cc,dd]=size(outim);
+     if dd==3
+         Red=double(outim(:,:,1));
+         Green=double(outim(:,:,2));
+         Blue=double(outim(:,:,3));
+         RGB=round([mean(Red(:)), mean(Green(:)), mean(Blue(:))]);
+         stRGB=round([std(Red(:)), std(Green(:)), std(Blue(:))]);
+         Improps(ii,:)=[RGB stRGB];
+     end
+     if dd==1  %B/W
+         Gray=double(outim);
+         RGB=round([mean(Gray(:)), mean(Gray(:)), mean(Gray(:))]);
+         stRGB=round([std(Gray(:)), std(Gray(:)), std(Gray(:))]);
+     end
+     Improps(ii,:)=[RGB stRGB];       
+ end
+end
+
 
 %%  example of direct acces of single values
  if 0
@@ -99,8 +142,9 @@ end
      end
  end
 
-HeadersOUT=[HeadersIN 'clickrank' 'fittoshow' ,'miscategorized'];
-xlswrite(strcat(InPath,targetfile),HeadersOUT,'Sheet1','A1');
+%;
+
+
 
 dum=1;
 
@@ -125,11 +169,10 @@ for Field_colidx=1:LH
 end
 end
 
-
-%% write extra columns, processed from separate 'ranking' file
-if 1 
-    [RankingCol,Fit2ShowCol,MisCatCol]=Get_ClickRanking(InPath,ValuesIN_num);
-    
+%% write headers and extra columns, rankings
+if strcmp(runtype, 'add_ranking')   
+    HeadersOUT=[HeadersIN 'clickrank' 'fittoshow' ,'miscategorized'];
+    xlswrite(strcat(InPath,targetfile),HeadersOUT,'Sheet1','A1');
     if (LH+1)<27, colname1=strcat(ColLetters(LH+1),'2');else 
                   colname1=strcat('A',ColLetters(LH-26+1),'2'); end
     if (LH+2)<27, colname2=strcat(ColLetters(LH+2),'2');else 
@@ -139,6 +182,22 @@ if 1
     xlswrite(strcat(InPath,targetfile),RankingCol,'Sheet1',colname1);
     xlswrite(strcat(InPath,targetfile),Fit2ShowCol,'Sheet1',colname2);
     xlswrite(strcat(InPath,targetfile),MisCatCol,'Sheet1',colname3);
+end
+
+
+%% write extra columns, processed from imageprops
+if  strcmp(runtype,'add_imageprops'); 
+     HeadersOUT=[HeadersIN 'Reds' 'Greens' ,'Blues', 'std_Reds' 'std_Greens' ,'std_Blues'];
+    xlswrite(strcat(InPath,targetfile),HeadersOUT,'Sheet1','A1');
+    if (LH+1)<27, colname1=strcat(ColLetters(LH+1),'2');else 
+                  colname1=strcat('A',ColLetters(LH-26+1),'2'); end
+    if (LH+2)<27, colname2=strcat(ColLetters(LH+2),'2');else 
+                  colname2=strcat('A',ColLetters(LH-26+2),'2'); end
+    if (LH+3)<27, colname3=strcat(ColLetters(LH+3),'2');else 
+                  colname3=strcat('A',ColLetters(LH-26+3),'2'); end            
+    xlswrite(strcat(InPath,targetfile),Improps(:,1),'Sheet1',colname1);
+    xlswrite(strcat(InPath,targetfile),Improps(:,2),'Sheet1',colname2);
+    xlswrite(strcat(InPath,targetfile),Improps(:,3),'Sheet1',colname3);
 end
 
 function [RankingCol,Fit2ShowCol,MisCatCol]=Get_ClickRanking(InPath,ValuesIN_num);
