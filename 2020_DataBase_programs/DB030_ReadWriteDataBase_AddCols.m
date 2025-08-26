@@ -44,7 +44,7 @@ N_max=100;
 [N_art,~]=size(numdat);
 cropit=min([N_art,N_max]);
 
-ValuesIN_text=txtdat(2:cropit,:);
+ValuesIN_text=txtdat(2:cropit+1,:);
 ValuesIN_num=numdat(1:cropit,:);
 
 LH=length(HeadersIN);
@@ -57,14 +57,14 @@ col_type=find(strcmp(HeadersIN,'main/other')); %identify type column
 col_place=find(strcmp(HeadersIN,'place')); %identify type column
 col_technique=find(strcmp(HeadersIN,'technique')); %identify type column
 col_filename=find(strcmp(HeadersIN,'filename')); %identify type column
- 
+col_length=find(strcmp(HeadersIN,'length')); %identify type column
 
 FileIndex=ValuesIN_num(1:end,col_index);
 Type=ValuesIN_text(1:end,col_type);
 Place=ValuesIN_text(1:end,col_place);
 Technique=ValuesIN_text(1:end,col_technique);
 FileName=ValuesIN_text(1:end,col_filename);
-
+Length_cm=ValuesIN_num(1:end,col_length);
 
 %'Advanced category search: row selection by header keyword 
 if 0
@@ -100,28 +100,32 @@ if strcmp(runtype,'add_imageprops')
 
  LC = length(FileName);
  %Red Green Blue StdRed, StdGreen, StdBlue 
- Improps=zeros(LC,6);
- 
+ Improps=zeros(LC,7);
  for  ii=1:LC
      disp(strcat('entry',num2str(ii),'of',num2str(LC)));
      outim=imread(strcat(ImageSourcePath,char(FileName(ii))));
+     
      %imshow(outim)
      %pause(0.5);       
      [rr,cc,dd]=size(outim);
+     L_painting=Length_cm(ii);
+     pix_per_mm=cc/(L_painting*10);
      if dd==3
          Red=double(outim(:,:,1));
          Green=double(outim(:,:,2));
          Blue=double(outim(:,:,3));
+         Gray=(Red+Green+Blue)/3;
          RGB=round([mean(Red(:)), mean(Green(:)), mean(Blue(:))]);
          stRGB=round([std(Red(:)), std(Green(:)), std(Blue(:))]);
-         Improps(ii,:)=[RGB stRGB];
      end
      if dd==1  %B/W
          Gray=double(outim);
          RGB=round([mean(Gray(:)), mean(Gray(:)), mean(Gray(:))]);
          stRGB=round([std(Gray(:)), std(Gray(:)), std(Gray(:))]);
      end
-     Improps(ii,:)=[RGB stRGB];       
+     Toets_pix=Estimate_toets(Gray);
+     Toets_mm=Toets_pix*pix_per_mm;
+     Improps(ii,:)=[RGB stRGB Toets_mm];       
  end
 end
 
@@ -142,11 +146,6 @@ end
      end
  end
 
-%;
-
-
-
-dum=1;
 
 
 ColLetters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -186,19 +185,27 @@ end
 
 
 %% write extra columns, processed from imageprops
-if  strcmp(runtype,'add_imageprops'); 
-     HeadersOUT=[HeadersIN 'Reds' 'Greens' ,'Blues', 'std_Reds' 'std_Greens' ,'std_Blues'];
+if  strcmp(runtype,'add_imageprops');
+    extras=[{'Reds'}, {'Greens'} ,{'Blues'}, {'std_Reds'}, {'std_Greens'} ,{'std_Blues'},{'toets'}];
+    HeadersOUT=[HeadersIN extras];
     xlswrite(strcat(InPath,targetfile),HeadersOUT,'Sheet1','A1');
-    if (LH+1)<27, colname1=strcat(ColLetters(LH+1),'2');else 
-                  colname1=strcat('A',ColLetters(LH-26+1),'2'); end
-    if (LH+2)<27, colname2=strcat(ColLetters(LH+2),'2');else 
-                  colname2=strcat('A',ColLetters(LH-26+2),'2'); end
-    if (LH+3)<27, colname3=strcat(ColLetters(LH+3),'2');else 
-                  colname3=strcat('A',ColLetters(LH-26+3),'2'); end            
-    xlswrite(strcat(InPath,targetfile),Improps(:,1),'Sheet1',colname1);
-    xlswrite(strcat(InPath,targetfile),Improps(:,2),'Sheet1',colname2);
-    xlswrite(strcat(InPath,targetfile),Improps(:,3),'Sheet1',colname3);
+    for ci=1:length(extras)
+        if (LH+ci)<27, colname1=strcat(ColLetters(LH+1),'2');else 
+                      colname1=strcat('A',ColLetters(LH-26+ci),'2'); end
+        xlswrite(strcat(InPath,targetfile),Improps(:,ci),'Sheet1',colname1);
+    end
 end
+
+function Toets=Estimate_toets(Gray)
+%estimate the density of edge crossings
+resolution=5; %to handle smoothing factor
+Gray_ar=Gray(:);
+L_ar=length(Gray_ar);
+G_m=mean(Gray_ar);
+sel1=find((Gray_ar(1:end-resolution)>G_m) & (Gray_ar(resolution:end-1)<G_m));
+sel2=find((Gray_ar(1:end-resolution)<G_m) & (Gray_ar(resolution:end-1)>G_m));
+Toets=round(L_ar/(length(sel1)+length(sel2)));
+dum=1;
 
 function [RankingCol,Fit2ShowCol,MisCatCol]=Get_ClickRanking(InPath,ValuesIN_num);
 %JWJK_C:
