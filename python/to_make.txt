@@ -2,6 +2,7 @@ art projects
 ai rules: self-typing?
 
 
+swap-path
 
 neutralize/skip office (word, excel)
 

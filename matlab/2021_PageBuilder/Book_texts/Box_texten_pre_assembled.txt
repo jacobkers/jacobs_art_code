@@ -1,5 +1,4 @@
-﻿
-Toelichting
+﻿Toelichting
 Deze file gebruik ik om tekst makkelijk te redigeren. Alle tekst na de inhoudsopgave kan dan gekopieerd worden naar een gelijknamige kale tekst file. Met wat Matlab code splits ik die weer op in bruikbare individuele boxjes, gekoppeld aan kunst of toelichting.
 Format per box:
 1.	Regel i: filename met suffix voor herkenning
@@ -400,8 +399,8 @@ A
 8 
 Amsterdam
 
-DOEN: 2024_10_03 Gesprek aan het IJ
-Vocaal mirakel
+2024_10_03 Gesprek aan het IJ.jpg
+Gespreksstof
 Tijdens deze sessie zaten twee mensen naast mij de hele twee, drie uur in een intensief gesprek en zoals te vaak kon ik ook nu onvrijwillig meeluisteren. Gek genoeg wist ik aan het eind nog steeds niet zeker of het nu bevriende collega’s, vrienden of zelfs misschien zussen waren – alle context kwam langs en toch ook net niet de beslissende informatie. Dat was best bijzonder, want iedereen die wel eens in de trein in de forens heeft gezeten weet dat je meestal na twee zinnen wel weet naar welke bubbel je luistert: corporate gebeuren, roeiers, koppeltje, flirters, pubers en ga zo maar door. Dit gesprek gaf alles weg, maar dit bleef een mysterie.
 A
 7.8
@@ -806,10 +805,16 @@ A
 6.1
 Rond Europa
 
-DOEN: 2024_12_12 Andalusie Deep Field (over de eindeloze olijfvelden)
+2024_12_12 Andalusie Deep Field.jpg
+Eindeloze olijf
+Wie door Spanje rijdt, kan er niet omheen: de eindeloze droge heuvels, waar strakke roosters van olijfbomen overheen gedrapeerd zijn als een laatste levensvatbaar landbouwproduct. Op Lanzarote heb je de halvemaanvormige rotsmuurtjes die elke druivenknoest beschermen, maar hier redt de boom het zelf nog  even wel tot ook hier op een dag de Sahara arriveert. Het zijn mooie, stevige bomen. Kijk je langer, dan blijven ze zich vertakken, en lijkt elk takje weer een boom op zich: het recept voor elke boom is gebaseerd op herhaling van zichzelf.
+A
+7.7
 
-DOEN: 2024_11_07 Antequera Dolmen 2 (over kinderzee vs sereen)
-
+2024_11_07 Antequera Dolmen 2.jpg
+Hierin Spanje stond deze oeroude grafkamer. Dit soort plekken nodigen uit na te denken over generaties, millennia, pad der mensheid enzovoort, wat ze zoals elke ruïne aantrekkelijk maakt om te tekenen in  contemplatieve en licht melancholische stemming. Dat duurde niet lang: binnen een paar minuten was er een volledige middelbare school per touringcars gearriveerd en stond ik er middenin. De kinderen hadden geen boodschap aan de vergankelijkheid en waren, zoals het hoort, vooral bezig met hun klasdynamiek. Zelf denk ik aan die oerkindertjes van lang geleden, die vast precies hetzelfde deden zodra de heiligheid van het toenmalig heden van het grafmonument af was.
+A
+7.9
 2025_06_16 V2016_08_10 Zonnebloemen.jpg
 Uitwerkmantra’s
 In de top-drie van publieke vragen staat: “en werkt u het thuis dan verder uit?” Om mij niet helemaal duidelijke redenen was ik altijd locatie-purist en was het eerlijke antwoord dus ‘bijna nooit’. Omdat schilderijen nu eenmaal een eigen willetje hebben als het gaat over gelukt zijn, verwek je als purist dus door de jaren een eindeloze voorraad  winkeldochters. Daar was ik onlangs, ouder geworden, wel klaar mee en ben werken thuis maar weer eens onder handen gaan nemen. Dat blijkt plezierig en spannend te zijn: binnen de kortste keren is het principieel doek verworden tot prima materiaal om nog eens goed te kijken wat er mee kan.
@@ -1444,3 +1449,21 @@ Elleboogfout
 Ik heb nog nooit een partijtje armworstelen gedaan. Toch kan ik zonder moeite een tiental actieve top-armworstelaars opdreunen inclusief de legendes en wat opkomend talent. Dat is zo verschrikkelijk zinloze kennis dat ik me schaam.  Het komt omdat ik 1) een smartphone heb en 2) daar niet af kan blijven. Zo’n naar plankje is niets minder dan een voorgeborchte is naar een oneindig infoversum. 
 A
 7.9
+
+xxx1990_00_00 proteus.jpg
+ronselweek
+xxx1996_00_00 dagopgyas2.jpg
+De studentencartoon
+xxx1999_00_00 aq_Terschel2_opzee2.jpg
+branding
+xxx2001_00_00 Rom_kruis.jpg
+xxx2001_00_00 water2.jpg
+inktkronkels
+xxx2009_2010_00 Wackers3_Gastdocenten_002.jpg
+(hotdog)
+xxx2010_2011_00 Wackers4_Welbergen_Atelier_006.jpg
+Potjes en pannetjes
+Het leuke van een Echte opleiding doen is dat anders saaie activiteiten ineens leuk en zinvol worden omdat het deel is van een groter geheel, met andere woorden, je bent goed bezig. Zo ook met het vak ‘stilleven’.
+Stof
+We doen het allemaal: sportprestaties of pelgrimages doen en te vergeten boeken en schilderijen maken,  om maar aan elkaar nog wat te vertellen te hebben of ons tijdens het leven een beetje onsterfelijker te voelen
+De woedende vortex: over boosheid, het malende verhaal wat zich almaar versterkt
