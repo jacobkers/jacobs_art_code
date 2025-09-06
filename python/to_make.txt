@@ -1,0 +1,13 @@
+art projects
+ai rules: self-typing?
+
+
+
+neutralize/skip office (word, excel)
+
+read my database as pd - save as jsons
+read my database as pd - save with additions
+read jsons - check the existing text boxes
+transform .txt (full box file) to rst
+try: save text with jsons
+think Xarray?
