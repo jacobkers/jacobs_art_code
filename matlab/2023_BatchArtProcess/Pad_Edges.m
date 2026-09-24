@@ -6,7 +6,7 @@ function outim=Pad_Edges(im)
 % 'End of Quicksheet section'
 
 edg=4;            %amount of rows used for padding profile
-PadRelWidth=0.3; %relative width (to original) of padded edges
+PadRelWidth=0.15; %relative width (to original) of padded edges
 EndRatio=1 ; %if other than 1, pad files such that this is aspect ratio; width is leading
 ForceEqualSize=0; 
 ForceW=2500; 

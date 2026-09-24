@@ -10,6 +10,7 @@ cur_code_pth=pwd; cd .. ; main_code_path=pwd; addpath([main_code_path '\tools'])
 cd(cur_code_pth); addpath(genpath(pwd));
 inp=swap_path('Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite\DataBase_New2Upload\to_change\');
 inp=swap_path('Dropbox\JK_Art_recent\2024_12_13 Bruggen Bomen\');
+inp=swap_path('C:\Users\jkerssemakers\Dropbox\JK_Art_recent\2026 Aquarelcursus\praktisch\montage\');
 %%choose main standard batch\');
 
 %whatprocess='empty_test';

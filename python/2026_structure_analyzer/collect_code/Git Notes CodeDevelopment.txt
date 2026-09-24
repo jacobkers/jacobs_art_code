@@ -1,0 +1,21 @@
+3-6
+-new: DirName_out=Check_enhanced_version
+
+
+2-6 Enhancing by corners, enhanced works dir
+-trying a bit enhancing
+-DB0251: only save enhanced files if they were removed
+-DB0251: includes a catlogue write to commnd window, handy for selections
+-make a spare ''enhanced dir'' that has right-of-loading above 'Works',
+-named: ''DataBase_Works_Enh34partial'' ;  fill gradually
+
+
+20-5 enhancing
+-started Enhance it using props of DB
+-expanded fetch-entries
+
+6-5-21
+started a time-out ranking tool
+'timeout_screenResponse'
+-to do: read DB, all names&ranking
+-to do: write to excel, same order
