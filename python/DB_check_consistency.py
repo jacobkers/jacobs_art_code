@@ -79,44 +79,8 @@ def db012_check_database_consistency(in_path):
     print(f"\nNumber of files not entered in Excel: "
           f"{len(not_entered_in_excel)}")
 
-    # ------------------------------------------------------------------
-    # 5. Show different representations of unregistered files
-    # ------------------------------------------------------------------
-
-    #if not_entered_in_excel:
-    #    list_dates_or_names_or_dirs(not_entered_in_excel)
-
     return not_found_in_directory, not_entered_in_excel
 
-
-def list_dates_or_names_or_dirs(listing):
-    """
-    Display four representations of each filename.
-
-    Equivalent to the MATLAB List_dates_or_names_or_dirs() function.
-
-    Option 1: filename without .jpg
-    Option 2: complete filename
-    Option 3: first 10 characters
-    Option 4: first 4 characters
-    """
-
-    for option in range(1, 5):
-
-        for filename in listing:
-
-            if option == 1:
-                to_list = filename[:-4]
-
-            elif option == 2:
-                to_list = filename
-
-            elif option == 3:
-                to_list = filename[:10]
-
-            elif option == 4:
-                to_list = filename[:4]
-
-            print(to_list)
-
-        print()
+if __name__ == "__main__":
+    in_path = r"C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite"
+    not_found_in_directory, not_entered_in_excel = db012_check_database_consistency(in_path)
