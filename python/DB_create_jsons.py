@@ -1,74 +1,51 @@
 from pathlib import Path
 import pandas as pd
-
-# import importlib
-# import DB_check_consistency as dbmodule
-# importlib.reload(dbmodule)
-# in_path = r"C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite"
-# not_found_in_directory, not_entered_in_excel = (dbmodule.db012_check_database_consistency(in_path))
+import json
+from pathlib import Path
+from DB_get_image_props import get_image_properties
 
 def build_jsons(in_path):
     """
+    #collect info for each image
     """
-
     in_path = Path(in_path)
-    excel_path = in_path / "Jacob KerssemakersArtDatabase.xlsx"
-    image_source_path = in_path / "DataBase_Works"
-    story_source_path = in_path / "DataBase_Stories"
+    excel_dir = in_path / "Jacob KerssemakersArtDatabase.xlsx"
+    images_dir = in_path / "DataBase_Works"
+    stories_dir = in_path / "DataBase_Stories"
+    output_dir = Path(in_path / "DataBase_Jsons")
+    output_dir.mkdir(exist_ok=True)
+    df = pd.read_excel(excel_dir)
 
+    for _, row in df.iterrows():
+        filename = row["filename"]
 
+        # Start with filename
+        data = {
+            "filename": filename,
+        }
 
-    file_names = [
-        path.name
-        for path in image_source_path.glob("*.jpg")
-    ]
+        # Add story as second field
+        story_file = stories_dir / f"{Path(filename).stem}.txt"
+        if story_file.exists():
+            data["Story"] = story_file.read_text(encoding="utf-8")
+        else:
+            data["Story"] = None
 
-    # ------------------------------------------------------------------
-    # 2. Read Excel database
-    # ------------------------------------------------------------------
+        # Add the Excel properties
+        for key, value in row.items():
+            if key != "filename":
+                data[key] = value
 
-    df = pd.read_excel(excel_path)
+        # Add image properties
+        image_props = get_image_properties(images_dir / filename)
+        data.update(image_props)
 
-    excel_names = df["filename"].dropna().astype(str).tolist()
-
-    # ------------------------------------------------------------------
-    # 3. Check Excel entries that have no corresponding file
-    # ------------------------------------------------------------------
-
-    file_name_set = set(file_names)
-    excel_name_set = set(excel_names)
-
-    not_found_in_directory = [
-        name
-        for name in excel_names
-        if name not in file_name_set
-    ]
-
-    print("Not found in directory:")
-    for name in not_found_in_directory:
-        print(name)
-
-    # ------------------------------------------------------------------
-    # 4. Check files that have no corresponding Excel entry
-    # ------------------------------------------------------------------
-
-    not_entered_in_excel = [
-        name
-        for name in file_names
-        if name not in excel_name_set
-    ]
-
-    print("\nNot found in Excel list:")
-    for name in not_entered_in_excel:
-        print(name)
-
-    print(f"\nNumber of files not entered in Excel: "
-          f"{len(not_entered_in_excel)}")
-
-    return not_found_in_directory, not_entered_in_excel
+        # Save
+        with open(output_dir / f"{Path(filename).stem}.json", "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
 
 if __name__ == "__main__":
     #contains DB, images, stories:
     db_path=r"C:\Users\jkerssemakers\Dropbox\JK_Art_recent\Continuous\2038_ArtDataBaseWebsite"
 
-    not_found_in_directory, not_entered_in_excel = build_jsons(db_path)
+    build_jsons(db_path)
