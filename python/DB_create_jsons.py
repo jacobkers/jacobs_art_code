@@ -18,7 +18,7 @@ def build_jsons(in_path):
 
     for _, row in df.iterrows():
         filename = row["filename"]
-
+        print(filename)
         # Start with filename
         data = {
             "filename": filename,
