@@ -1,0 +1,21 @@
+Python catalogue maker
+0. precookers:
+a.split the collected txt file into separate stories
+b. check that database is full and correct
+
+1. Collector:
+
+
+                    MASTER / HUMAN EDITING
+                         DB_props.xlsx
+                              │
+                              ↓
+JPG ────────────────→  automatic builder
+TXT ────────────────→          │
+Image analysis ─────→          ↓
+                         artwork JSON
+                              │
+                 ┌────────────┼────────────┐
+                 ↓            ↓            ↓
+              [website]      catalogue    [calculations]
+			  
