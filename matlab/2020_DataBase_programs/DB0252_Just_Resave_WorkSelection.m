@@ -15,7 +15,7 @@ function DB0252_Just_Resave_WorkSelection
 
 
 loadit=1;
-savit=0;
+savit=1;
 shoit=0;
 enhance_it=0;
 write_cat=1;
@@ -60,9 +60,9 @@ cur_code_pth=pwd;
     case 11,row_candidates=find(strcmp(all_entries.Type,'portrait/model')&(Ranking==0)); 
     case 12,row_candidates=find(strcmp(all_entries.Type,'postcard')&(all_entries.Ranking>60)); 
     case 13, row_candidates=find((strcmp(all_entries.Type,'quicknotes')));  
-     case 14, row_candidates=find((strcmp(all_entries.Place,'Berlijn')) & all_entries.Ranking>1);    
+    case 14, row_candidates=find((strcmp(all_entries.Place,'Berlijn')) & all_entries.Ranking>1);    
     case 15, row_candidates=find(strcmp(all_entries.Sold,'y'));  
-    case 16, row_candidates=find((all_entries.Mains==1) & strcmp(all_entries.Sold,'n')); 
+    case 16, row_candidates=find((all_entries.Mains>=1) & strcmp(all_entries.Sold,'n')); 
     case 17, row_candidates=find((strcmp(all_entries.Type,'assembly')));
  end
 

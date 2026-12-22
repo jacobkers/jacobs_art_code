@@ -1,0 +1,15 @@
+python code that builds a 'catalog_page'
+* loads a color or BW .jpg art_picture and centers it in a white canvas of set pixel height and width
+* the image is rescaled according to an X-and Y margin, such that he most limiting counts.
+* a small descriptive text may be loaded using a .json info from this image
+
+python code that:
+* loads a color or BW .jpg picture and pastes it in an 'image field'
+* the field allows a bit- or more of white around the image
+* input: image name and path
+* settings: a canvas of a set size in pixel height, its aspect ratio set by relative margins of the image: 
+
+
+python code that loads a selection following DB keys, and saves images  & summary.txt to a separate dir
+
+
