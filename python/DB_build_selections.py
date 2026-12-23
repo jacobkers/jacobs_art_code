@@ -60,13 +60,22 @@ def DB0252_Just_Resave_WorkSelection(
 
     # Default selection: unsold, good enough
     if selection is None:
-        selection = (
-            (pd.to_numeric(all_entries["mainline"], errors="coerce") == 1) &
-            (all_entries["sold"].astype(str).str.strip().str.lower() == "n") &
-            (pd.to_numeric(all_entries["ranking"], errors="coerce") >= 7.5)
-        )
+        if 0:
+            selection = (
+                (pd.to_numeric(all_entries["mainline"], errors="coerce") == 1) &
+                (all_entries["sold"].astype(str).str.strip().str.lower() == "y") &
+                (pd.to_numeric(all_entries["ranking"], errors="coerce") >= 1.5)
+            )
+        if 1:
+            selection = (
+                    (all_entries["acties"].astype(str).str.strip().str.lower() == "e0.na/opwerken") |
+                    (all_entries["acties"].astype(str).str.strip().str.lower() == "f0.op lat in de rekken") |
+                    (all_entries["acties"].astype(str).str.strip().str.lower() == "f1.aflatten?")
+            )
 
-    # Select complete database rows
+
+
+        # Select complete database rows
     entries = all_entries.loc[selection].copy().reset_index(drop=True)
 
     image_out_path.mkdir(parents=True, exist_ok=True)
