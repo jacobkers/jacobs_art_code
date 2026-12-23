@@ -1,5 +1,12 @@
+% please generate python code that is based on 'build_combi_im'
+% The scalebar option is not used. It may be (much) simplified if possible, for example using direct inputs instead of the 'initval' prefix. 
+% I'd like to have some switches so I can show labels, text etc or not. I'd like to keep the nargin option.
+%It can use pre-transcribed functionality
+% matlab code follows:
+
 function outim= Build_CombiIm(annot, load_im, pixperlane,ww_canvas_lns, DB_props_thisim,IM_field_thisim,IM_props_thisim,initval)
     %build combined number%artwork
+
     if nargin < 2
         DB_props_thisim.FileNames='Test Image.jpg';
         DB_props_thisim.Height=30;

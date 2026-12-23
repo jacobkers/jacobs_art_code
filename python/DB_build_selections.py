@@ -3,70 +3,67 @@ from pathlib import Path
 import shutil
 import pandas as pd
 
+import DB_make_catalogue_page
+
+
+def _format_number(value):
+    """Format database numbers without unnecessary decimal zeros."""
+    if pd.isna(value):
+        return ""
+    return f"{float(value):g}"
+
 
 def DB0252_Just_Resave_WorkSelection(
         all_entries,
         image_source_path,
         image_out_path,
         selection=None,
+        output_mode="catalogue",
+        page_width_px=3000,
+        margin_fraction=0.20,
         write_cat=True,
-        scale_it=0,
         overwrite=False,
 ):
     """
-    Select artworks from the art database, copy their JPG images
-    to another directory, and write a compact catalogue text file.
+    Select artworks and export either original JPGs or catalogue pages.
 
-    Parameters
-    ----------
-    all_entries : pandas.DataFrame
-        Full art database, as returned by DB_read_art_db.
-
-    image_source_path : str or Path
-        Directory containing the original artwork JPG files.
-
-    image_out_path : str or Path
-        Destination directory.
-
-    selection : pandas.Series or None
-        Boolean selection mask. If None, selects Mains >= 1
-        and Sold == 'n'.
-
-    write_cat : bool
-        Write catalogue.txt.
-
-    scale_it : int
-        Maximum image dimension (0 = no scaling).
-
-    overwrite : bool
-        Replace existing images.
+    output_mode:
+        'raw'       : copy original JPGs
+        'catalogue' : create white A4 catalogue pages
     """
 
     image_source_path = Path(image_source_path)
     image_out_path = Path(image_out_path)
 
-    # Matlab cases:
-    # 1     Ranking > 2;
-    # 2 Technique, 'B/W Drawing' & (all_entries.Ranking >= 3
-    # 5 Type, 'panorama' & (strcmp(Technique, 'B/W Drawing'
-    # 6 Type, 'science'
-    # 7 Type, 'other' & (strcmp(Place, 'Academy/Course'
-    # 8, Type, 'Panorama' & (strcmp(Technique, 'Oil/Acrylic'
-    # 9 Sold, 'n' & ~strcmp(all_entries.Type, 'quicknotes'
-    # 11, Type, 'portrait/model' & (Ranking == 0
-    # 12 Type, 'postcard' & (all_entries.Ranking > 60
-    # 13 Type, 'quicknotes'
-    # 14 Place, 'Berlijn' & all_entries.Ranking > 1;
-    # 15 Sold, 'y'
-    # 16 Mains >= 1 & strcmp(all_entries.Sold, 'n'
-    # 17 Type, 'assembly'
+    if output_mode not in ("raw", "catalogue"):
+        raise ValueError(
+            "output_mode must be 'raw' or 'catalogue'"
+        )
+
+        # Matlab cases:
+        # 1     Ranking > 2;
+        # 2 Technique, 'B/W Drawing' & (all_entries.Ranking >= 3
+        # 5 Type, 'panorama' & (strcmp(Technique, 'B/W Drawing'
+        # 6 Type, 'science'
+        # 7 Type, 'other' & (strcmp(Place, 'Academy/Course'
+        # 8, Type, 'Panorama' & (strcmp(Technique, 'Oil/Acrylic'
+        # 9 Sold, 'n' & ~strcmp(all_entries.Type, 'quicknotes'
+        # 11, Type, 'portrait/model' & (Ranking == 0
+        # 12 Type, 'postcard' & (all_entries.Ranking > 60
+        # 13 Type, 'quicknotes'
+        # 14 Place, 'Berlijn' & all_entries.Ranking > 1;
+        # 15 Sold, 'y'
+        # 16 Mains >= 1 & strcmp(all_entries.Sold, 'n'
+        # 17 Type, 'assembly'
 
 
-    # Default selection: MATLAB case 16
+
+    # Default selection: unsold, good enough
     if selection is None:
         selection = (
-            (all_entries["mainline"] == 1) &
-            (all_entries["sold"].astype(str).str.strip() == "y")
+            (pd.to_numeric(all_entries["mainline"], errors="coerce") == 1) &
+            (all_entries["sold"].astype(str).str.strip().str.lower() == "n") &
+            (pd.to_numeric(all_entries["ranking"], errors="coerce") >= 7.5)
         )
 
     # Select complete database rows
@@ -80,32 +77,53 @@ def DB0252_Just_Resave_WorkSelection(
 
         filename = str(row["filename"])
         source_file = image_source_path / filename
-        destination_file = image_out_path / filename
 
-        # Copy image if necessary
-        if overwrite or not destination_file.exists():
+        # Catalogue text
+        # Equivalent to MATLAB FileName(12:end-4)
+        artwork_name = Path(filename).stem[11:]
+        year = filename[:4]
+
+        catline = (
+            f'{idx + 1} "{artwork_name}" '
+            f'{row["technique"]}; '
+            f'{_format_number(row["length"])}x'
+            f'{_format_number(row["height"])}cm '
+            f'({year})'
+        )
+
+        catalogue_lines.append(catline)
+
+        # Determine output filename
+        if output_mode == "raw":
+            output_filename = filename
+        else:
+            output_filename = "Cat_" + filename
+
+        output_file = image_out_path / output_filename
+
+        # Export image
+        if overwrite or not output_file.exists():
+
             if not source_file.exists():
                 raise FileNotFoundError(source_file)
 
-            shutil.copy2(source_file, destination_file)
+            if output_mode == "raw":
 
-        # Build catalogue line
-        if write_cat:
-            artwork_name = filename[11:-4]
-            year = filename[:4]
+                shutil.copy2(source_file, output_file)
 
-            catline = (
-                f'{idx + 1} "{artwork_name}" '
-                f'{row["technique"]}; '
-                f'{row["length"]}x{row["height"]}cm '
-                f'({year})'
-            )
+            elif output_mode == "catalogue":
 
-            catalogue_lines.append(catline)
+                DB_make_catalogue_page.make_catalogue_page(
+                    image_path=source_file,
+                    output_path=output_file,
+                    catline=catline,
+                    page_width_px=page_width_px,
+                    margin_fraction=margin_fraction,
+                )
 
-            print(catline)
+        print(catline)
 
-    # Write catalogue
+    # Write catalogue text file
     if write_cat:
         catalogue_file = image_out_path / "catalogue.txt"
 
@@ -113,6 +131,7 @@ def DB0252_Just_Resave_WorkSelection(
             f.write("\n".join(catalogue_lines))
 
     print(f"\nSelected {len(entries)} artworks.")
+    print(f"Output mode: {output_mode}")
     print(f"Output directory: {image_out_path}")
 
     return entries
