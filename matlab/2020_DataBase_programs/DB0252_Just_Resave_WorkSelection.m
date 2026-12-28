@@ -15,7 +15,7 @@ function DB0252_Just_Resave_WorkSelection
 
 
 loadit=1;
-savit=0;
+savit=1;
 shoit=0;
 enhance_it=0;
 write_cat=1;
@@ -60,9 +60,9 @@ cur_code_pth=pwd;
     case 11,row_candidates=find(strcmp(all_entries.Type,'portrait/model')&(Ranking==0)); 
     case 12,row_candidates=find(strcmp(all_entries.Type,'postcard')&(all_entries.Ranking>60)); 
     case 13, row_candidates=find((strcmp(all_entries.Type,'quicknotes')));  
-     case 14, row_candidates=find((strcmp(all_entries.Place,'Berlijn')) & all_entries.Ranking>1);    
+    case 14, row_candidates=find((strcmp(all_entries.Place,'Berlijn')) & all_entries.Ranking>1);    
     case 15, row_candidates=find(strcmp(all_entries.Sold,'y'));  
-    case 16, row_candidates=find((all_entries.Mains==1) & strcmp(all_entries.Sold,'n')); 
+    case 16, row_candidates=find((all_entries.Mains>=1) & strcmp(all_entries.Sold,'n')); 
     case 17, row_candidates=find((strcmp(all_entries.Type,'assembly')));
  end
 
@@ -108,6 +108,18 @@ function catline=Write_catalogue_line(cat_index,entries,ImIdx);
              tech, ';',blanks(1), width, 'x',height,'cm', blanks(1),...
              '(',FileName(1:4),')',blanks(1)]);
           
+function catline=Write_catalogue_line(cat_index,entries,ImIdx);
+ %build catalogue text line     
+width=num2str(entries.Length(ImIdx));
+height=num2str(entries.Height(ImIdx));
+tech=char(entries.Technique(ImIdx));
+price=num2str(entries.Price(ImIdx));
+FileName=char(entries.FileNames(ImIdx));
+%Date=char(entries.Date(ImIdx));
+ catline=([num2str(cat_index), blanks(1) ,'"',FileName(12:end-4),'"',blanks(1), ...
+         tech, ';',blanks(1), width, 'x',height,'cm', blanks(1),...
+         '(',FileName(1:4),')',blanks(1)]);
+
 
 function DB_props=Collect_DB_props(names,all_entries);
 %Add number of lanes to the multi-lane files
